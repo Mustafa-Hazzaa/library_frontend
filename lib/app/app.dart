@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:library_frontend/app/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/profile/presentation/widgets/language_selector.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'router/router_provider.dart';
 
@@ -14,6 +15,7 @@ class App extends ConsumerWidget {
       routerConfig: ref.watch(routerProvider),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
+      locale: ref.watch(localeProvider),
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ThemeMode.system,

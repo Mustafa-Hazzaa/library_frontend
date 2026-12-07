@@ -1,6 +1,20 @@
 {
-  "@@locale": "en",
-  "book": "Books",
-  "orders": "Orders",
-  "profile": "Profile"
+    "@@locale": "en",
+    "book": "Books",
+    "orders": "Orders",
+    "profile": "Profile",
+    "languageSystem": "System",
+    "languageEnglish": "English",
+    "languageArabic": "Arabic",
+    "settingsTitle": "Settings",
+    "languageSectionTitle": "Appearance & Language",
+    "languageLabel": "App Language",
+    "languageSystem": "System",
+    "languageEnglish": "English",
+    "languageArabic": "العربية",
+    "languageSystemDescription": "Following your device language setting.",
+    "languageActiveDescription": "Selected language code: {code}",
+    "generalSectionTitle": "General",
+    "cartTitle": "Cart",
+    "aboutAppTitle": "About"
 }

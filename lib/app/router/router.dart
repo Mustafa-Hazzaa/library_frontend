@@ -1,9 +1,11 @@
-import 'package:library_frontend/features/books/presentation/screen.dart';
+import 'package:library_frontend/features/books/presentation/home_screen.dart';
+import 'package:library_frontend/features/profile/presentation/screens/setting_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/widgets/main_shell.dart';
 import '../../features/auth/presentation/auth_provider.dart';
+import '../../features/profile/presentation/widgets/language_selector.dart';
 
 GoRouter createRouter({
   required Listenable refresh,
@@ -54,7 +56,7 @@ GoRouter createRouter({
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/profile', builder: (c, s) => const Screen()),
+              GoRoute(path: '/profile', builder: (c, s) => const SettingScreen()),
             ],
           ),
         ],

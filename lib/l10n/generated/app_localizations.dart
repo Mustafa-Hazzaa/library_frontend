@@ -98,8 +98,86 @@ abstract class AppLocalizations {
   /// No description provided for @book.
   ///
   /// In en, this message translates to:
-  /// **'book'**
+  /// **'Books'**
   String get book;
+
+  /// No description provided for @orders.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders'**
+  String get orders;
+
+  /// No description provided for @profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
+
+  /// No description provided for @languageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get languageSystem;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @languageArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'العربية'**
+  String get languageArabic;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @languageSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance & Language'**
+  String get languageSectionTitle;
+
+  /// No description provided for @languageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'App Language'**
+  String get languageLabel;
+
+  /// No description provided for @languageSystemDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Following your device language setting.'**
+  String get languageSystemDescription;
+
+  /// No description provided for @languageActiveDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected language code: {code}'**
+  String languageActiveDescription(Object code);
+
+  /// No description provided for @generalSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get generalSectionTitle;
+
+  /// No description provided for @cartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cart'**
+  String get cartTitle;
+
+  /// No description provided for @aboutAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get aboutAppTitle;
 }
 
 class _AppLocalizationsDelegate
