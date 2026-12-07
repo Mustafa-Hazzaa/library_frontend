@@ -1,11 +1,10 @@
-import 'dart:math';
 
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:library_frontend/core/widgets/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:liquid_glass_floating_tab_bar/liquid_glass_floating_tab_bar.dart';
 
-import '../../l10n/generated/app_localizations.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key, required this.navigationShell});
@@ -47,7 +46,6 @@ class _MainShellState extends State<MainShell> {
   @override
   Widget build(BuildContext context) {
     final shell = widget.navigationShell;
-    final l10n = AppLocalizations.of(context)!;
 
     return PopScope(
       canPop: shell.currentIndex == 0,
@@ -85,16 +83,16 @@ class _MainShellState extends State<MainShell> {
             LiquidGlassNavItem(
               icon: CupertinoIcons.house,
               activeIcon: CupertinoIcons.house_fill,
-              label: l10n.book,
+              label: context.l10n.book,
             ),
             LiquidGlassNavItem(
               icon: CupertinoIcons.archivebox,
-              label: 'orders',
+              label: context.l10n.orders,
             ),
             LiquidGlassNavItem(
               icon: CupertinoIcons.person,
               activeIcon: CupertinoIcons.person_fill,
-              label: 'Profile',
+              label: context.l10n.profile,
             ),
           ],
         ),
