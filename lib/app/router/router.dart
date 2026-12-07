@@ -40,10 +40,6 @@ GoRouter createRouter({
       }
     },
     routes: [
-      // GoRoute(path: '/splash', builder: (c, s) => const SplashScreen()),
-      // GoRoute(path: '/', builder: (c, s) => const HomeScreen()),
-      // GoRoute(path: '/login', builder: (c, s) => const LoginScreen()),
-
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             MainShell(navigationShell: navigationShell),
