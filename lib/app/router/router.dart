@@ -49,18 +49,16 @@ GoRouter createRouter({
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/search', builder: (c, s) => const Screen()),
+              GoRoute(path: '/orders', builder: (c, s) => const Screen()),
             ],
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(
-                path: '/profile',
-                builder: (c, s) => const Screen(),
-              ),
+              GoRoute(path: '/profile', builder: (c, s) => const Screen()),
             ],
           ),
         ],
+        
       ),
     ],
     errorBuilder: (context, state) =>
