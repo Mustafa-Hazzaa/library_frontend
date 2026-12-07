@@ -43,13 +43,4 @@ class AppLocalizationsAr extends AppLocalizations {
   String languageActiveDescription(Object code) {
     return 'رمز اللغة المحدد: $code';
   }
-
-  @override
-  String get generalSectionTitle => 'عام';
-
-  @override
-  String get cartTitle => 'السلة';
-
-  @override
-  String get aboutAppTitle => 'حول التطبيق';
 }

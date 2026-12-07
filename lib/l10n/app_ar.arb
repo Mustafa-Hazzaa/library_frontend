@@ -29,8 +29,5 @@
     "languageEnglish": "English",
     "languageArabic": "العربية",
     "languageSystemDescription": "يتبع إعداد لغة الجهاز.",
-    "languageActiveDescription": "رمز اللغة المحدد: {code}",
-    "generalSectionTitle": "عام",
-    "cartTitle": "السلة",
-    "aboutAppTitle": "حول التطبيق"
+    "languageActiveDescription": "رمز اللغة المحدد: {code}"
 }

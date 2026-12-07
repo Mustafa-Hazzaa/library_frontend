@@ -44,13 +44,4 @@ class AppLocalizationsEn extends AppLocalizations {
   String languageActiveDescription(Object code) {
     return 'Selected language code: $code';
   }
-
-  @override
-  String get generalSectionTitle => 'General';
-
-  @override
-  String get cartTitle => 'Cart';
-
-  @override
-  String get aboutAppTitle => 'About';
 }

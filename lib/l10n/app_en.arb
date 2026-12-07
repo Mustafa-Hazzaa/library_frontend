@@ -13,8 +13,5 @@
     "languageEnglish": "English",
     "languageArabic": "العربية",
     "languageSystemDescription": "Following your device language setting.",
-    "languageActiveDescription": "Selected language code: {code}",
-    "generalSectionTitle": "General",
-    "cartTitle": "Cart",
-    "aboutAppTitle": "About"
+    "languageActiveDescription": "Selected language code: {code}"
 }

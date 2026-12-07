@@ -160,24 +160,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Selected language code: {code}'**
   String languageActiveDescription(Object code);
-
-  /// No description provided for @generalSectionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'General'**
-  String get generalSectionTitle;
-
-  /// No description provided for @cartTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Cart'**
-  String get cartTitle;
-
-  /// No description provided for @aboutAppTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'About'**
-  String get aboutAppTitle;
 }
 
 class _AppLocalizationsDelegate

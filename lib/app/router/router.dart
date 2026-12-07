@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/widgets/main_shell.dart';
 import '../../features/auth/presentation/auth_provider.dart';
-import '../../features/profile/presentation/widgets/language_selector.dart';
 
 GoRouter createRouter({
   required Listenable refresh,
