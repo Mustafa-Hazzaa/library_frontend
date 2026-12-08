@@ -11,7 +11,7 @@ abstract class BooksState with _$BooksState {
     @Default([]) List<Book> books,
     @Default(false) bool isLoading,
     @Default(false) bool isLoadingMore,
-    @Default(true) bool hasMore,
+    @Default(false) bool hasMore,
     @Default(1) int currentPage,
     @Default('') String search,
     String? genre,

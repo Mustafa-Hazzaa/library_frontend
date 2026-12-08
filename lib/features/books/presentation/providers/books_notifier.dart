@@ -1,4 +1,6 @@
 
+import 'dart:async';
+
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/errors/exceptions/app_exception.dart';
@@ -12,8 +14,14 @@ part 'books_notifier.g.dart';
 class BooksNotifier extends _$BooksNotifier {
   int _requestId = 0;
 
+  Timer? _searchDebounce;
+
   @override
   BooksState build() {
+    ref.onDispose(() {
+      _searchDebounce?.cancel();
+    });
+
     return const BooksState();
   }
 
@@ -99,7 +107,7 @@ class BooksNotifier extends _$BooksNotifier {
     }
   }
 
-  Future<void> searchBooks(String query) async {
+  void searchBooks(String query) {
     final newQuery = query.trim();
 
     if (newQuery == state.search) return;
@@ -109,7 +117,15 @@ class BooksNotifier extends _$BooksNotifier {
       genre: state.genre,
     );
 
-    await loadBooks();
+    final requestId = _requestId;
+
+    _searchDebounce = Timer(
+      const Duration(milliseconds: 400),
+      () {
+        if (requestId != _requestId) return;
+        loadBooks();
+      },
+    );
   }
 
   Future<void> filterByGenre(String? genre) async {
@@ -123,7 +139,6 @@ class BooksNotifier extends _$BooksNotifier {
     await loadBooks();
   }
 
-  // Refresh using the current search and genre.
   Future<void> refresh() async {
     _resetForNewQuery(
       search: state.search,
@@ -133,11 +148,12 @@ class BooksNotifier extends _$BooksNotifier {
     await loadBooks();
   }
 
-  // Reset pagination and invalidate previous requests.
   void _resetForNewQuery({
     required String search,
     required String? genre,
   }) {
+    _searchDebounce?.cancel();
+
     _requestId++;
 
     state = state.copyWith(
@@ -152,7 +168,6 @@ class BooksNotifier extends _$BooksNotifier {
     );
   }
 
-  // Convert exceptions into messages suitable for the UI.
   String _getErrorMessage(Object error) {
     if (error is AppException) {
       return error.message;

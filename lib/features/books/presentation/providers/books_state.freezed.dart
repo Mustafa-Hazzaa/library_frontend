@@ -219,7 +219,7 @@ return $default(_that.books,_that.isLoading,_that.isLoadingMore,_that.hasMore,_t
 
 
 class _BooksState implements BooksState {
-  const _BooksState({ List<Book> books = const [], this.isLoading = false, this.isLoadingMore = false, this.hasMore = true, this.currentPage = 1, this.search = '', this.genre, this.errorMessage}): _books = books;
+  const _BooksState({ List<Book> books = const [], this.isLoading = false, this.isLoadingMore = false, this.hasMore = false, this.currentPage = 1, this.search = '', this.genre, this.errorMessage}): _books = books;
   
 
  final  List<Book> _books;
