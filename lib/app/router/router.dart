@@ -1,4 +1,5 @@
-import 'package:library_frontend/features/books/presentation/home_screen.dart';
+import 'package:library_frontend/core/home_screen.dart';
+import 'package:library_frontend/features/books/presentation/screens/books_screen.dart';
 import 'package:library_frontend/features/profile/presentation/screens/setting_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
@@ -46,7 +47,7 @@ GoRouter createRouter({
             MainShell(navigationShell: navigationShell),
         branches: [
           StatefulShellBranch(
-            routes: [GoRoute(path: '/', builder: (c, s) => const Screen())],
+            routes: [GoRoute(path: '/', builder: (c, s) => const BooksScreen())],
           ),
           StatefulShellBranch(
             routes: [
