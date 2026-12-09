@@ -7,6 +7,8 @@ import 'package:go_router/go_router.dart';
 import '../../core/widgets/main_shell.dart';
 import '../../features/auth/presentation/auth_provider.dart';
 
+import 'package:library_frontend/features/books/presentation/screens/cart_screen.dart';
+
 GoRouter createRouter({
   required Listenable refresh,
   required AuthState Function() readAuth,
@@ -62,6 +64,9 @@ GoRouter createRouter({
         ],
         
       ),
+
+      GoRoute(path: '/cart', builder: (c, s) => const CartScreen()),
+      
     ],
     errorBuilder: (context, state) =>
         Scaffold(body: Center(child: Text('Page not found: ${state.uri}'))),

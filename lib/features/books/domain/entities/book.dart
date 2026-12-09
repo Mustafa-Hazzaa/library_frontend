@@ -7,6 +7,7 @@ class Book {
   final int totalCopies;
   final String genre;
   final String author;
+  final double price;
 
   const Book({
     required this.id,
@@ -16,6 +17,7 @@ class Book {
     required this.totalCopies,
     required this.genre,
     required this.author,
+    this.price = 0,
   });
 
   bool get isAvailable => availableCopies > 0;
