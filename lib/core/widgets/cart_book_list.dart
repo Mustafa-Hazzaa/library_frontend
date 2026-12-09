@@ -16,12 +16,11 @@ class CartBookList extends StatelessWidget {
  
   @override
   Widget build(BuildContext context) {
-    // ListView.builder only builds the items that are visible,
-    // .separated also lets us put space between them.
+    //Dinosaur blaaaaaaaaaaaaah
     return ListView.separated(
       itemCount: books.length,
       separatorBuilder: (_, __) => const SizedBox(height: 16),
-      
+
       itemBuilder: (ctx, index) {
         final book = books[index];
  
