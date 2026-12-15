@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
-import 'package:library_frontend/l10n/app_localizations.dart'; // adjust to your package name
+import '../../../../l10n/generated/app_localizations.dart';
 
 import '../../data/bill.dart';
 import 'bill_stamp.dart';
