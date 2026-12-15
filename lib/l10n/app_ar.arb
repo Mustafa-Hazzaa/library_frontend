@@ -59,5 +59,6 @@
   "billStatusRejected": "مرفوضة",
   "billStatusFailed": "فشلت",
   "billStatusCompleted": "مكتملة",
-  "billStatusActive": "نشطة"
+  "billStatusActive": "نشطة",
+  "billUsername": "اسم المستخدم"
 }
