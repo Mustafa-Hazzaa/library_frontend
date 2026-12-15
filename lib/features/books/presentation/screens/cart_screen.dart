@@ -11,28 +11,8 @@ class CartScreen extends StatefulWidget {
 }
  
 class _CartScreenState extends State<CartScreen> {
-  final List<Book> _cartBooks = [
-    const Book(
-      id: 7,
-      title: 'Fourth Wing',
-      description: 'description',
-      availableCopies: 14,
-      totalCopies: 20,
-      genre: 'genre',
-      author: 'Rebecca Yarros',
-      price: 12.5,
-    ),
-    const Book(
-      id: 8,
-      title: 'Iron Flame',
-      description: 'description',
-      availableCopies: 14,
-      totalCopies: 20,
-      genre: 'genre',
-      author: 'Rebecca Yarros',
-      price: 14,
-    ),
-  ];
+  final List<Book> _cartBooks = [];
+  
  
   
   Future<void> _openOrderSheet(Book book) async {

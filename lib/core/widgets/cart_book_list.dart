@@ -19,7 +19,7 @@ class CartBookList extends StatelessWidget {
     //Dinosaur blaaaaaaaaaaaaah
     return ListView.separated(
       itemCount: books.length,
-      separatorBuilder: (_, __) => const SizedBox(height: 16),
+      separatorBuilder: (_, _) => const SizedBox(height: 16),
 
       itemBuilder: (ctx, index) {
         final book = books[index];
