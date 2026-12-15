@@ -59,5 +59,6 @@
   "billStatusRejected": "Rejected",
   "billStatusFailed": "Failed",
   "billStatusCompleted": "Completed",
-  "billStatusActive": "Active"
+  "billStatusActive": "Active",
+  "billUsername": "Username"
 }
