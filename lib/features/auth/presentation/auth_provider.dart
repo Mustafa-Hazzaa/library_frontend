@@ -20,12 +20,14 @@ class AuthNotifier extends _$AuthNotifier {
   }
 
   Future<void> _restoreSession() async {
-    final hasValidToken = true;
+    final hasValidToken = _hasValidToken;
 
     state = hasValidToken
         ? const AuthState(AuthStatus.authenticated, 'user')
         : const AuthState(AuthStatus.unauthenticated);
   }
+
+  bool get _hasValidToken => true;
 
   Future<void> login(String email, String password) async {
     state = const AuthState(AuthStatus.authenticated, 'user');
