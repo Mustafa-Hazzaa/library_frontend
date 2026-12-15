@@ -2,7 +2,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../domain/entities/book.dart';
-
 part 'book_model.freezed.dart';
 part 'book_model.g.dart';
 
@@ -14,12 +13,15 @@ abstract class BookModel with _$BookModel {
     required int id,
     required String title,
     required String description,
-    @JsonKey(name: 'available_copies')
-    required int availableCopies,
-    @JsonKey(name: 'total_copies')
-    required int totalCopies,
+    required bool available,
+    @JsonKey(name: 'published_year')
+    required int publicationYear,
+    @JsonKey(name: 'avg_rating')
+    required String averageRating,
     required String genre,
     required String author,
+    @JsonKey(name: 'image_url')
+    String? coverImageUrl,
   }) = _BookModel;
 
   factory BookModel.fromJson(Map<String, dynamic> json) =>
@@ -30,10 +32,12 @@ abstract class BookModel with _$BookModel {
       id: id,
       title: title,
       description: description,
-      availableCopies: availableCopies,
-      totalCopies: totalCopies,
+      available: available,
       genre: genre,
       author: author,
+      coverImageUrl: coverImageUrl,
+      publicationYear: publicationYear,
+      averageRating: double.parse(averageRating),
     );
   }
 }

@@ -1,34 +1,42 @@
-
 import 'dart:async';
 
+import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/errors/exceptions/app_exception.dart';
 import '../../data/repositories/books_repository_provider.dart';
+import '../../domain/entities/book.dart';
+import '../../domain/entities/books_filters.dart';
 import '../../domain/entities/books_page.dart';
 import 'books_state.dart';
+// import 'genres_provider.dart';
 
 part 'books_notifier.g.dart';
 
-@riverpod
+@Riverpod(keepAlive: true)
 class BooksNotifier extends _$BooksNotifier {
   int _requestId = 0;
-
   Timer? _searchDebounce;
+
+  final Map<String, _BooksCacheEntry> _cache = {};
 
   @override
   BooksState build() {
+    // ref.read(genresProvider);
     ref.onDispose(() {
       _searchDebounce?.cancel();
+      _requestId++;
     });
 
     return const BooksState();
   }
 
   Future<void> loadBooks() async {
-    if (state.isLoading || state.isLoadingMore) return;
-
     final requestId = ++_requestId;
+
+    final search = state.search;
+    final filters = state.filters;
+    final cacheKey = _getCacheKey(search, filters);
 
     state = state.copyWith(
       isLoading: true,
@@ -40,8 +48,8 @@ class BooksNotifier extends _$BooksNotifier {
 
       final BooksPage result = await repository.getBooks(
         page: 1,
-        search: state.search,
-        genre: state.genre,
+        search: search,
+        filters: filters,
       );
 
       if (requestId != _requestId) return;
@@ -53,7 +61,10 @@ class BooksNotifier extends _$BooksNotifier {
         isLoading: false,
         errorMessage: null,
       );
+
+      _saveCache(cacheKey);
     } catch (error) {
+      debugPrint('loadBooks failed: $error');
       if (requestId != _requestId) return;
 
       state = state.copyWith(
@@ -72,6 +83,9 @@ class BooksNotifier extends _$BooksNotifier {
     }
 
     final requestId = _requestId;
+    final search = state.search;
+    final filters = state.filters;
+    final cacheKey = _getCacheKey(search, filters);
     final nextPage = state.currentPage + 1;
 
     state = state.copyWith(
@@ -84,8 +98,8 @@ class BooksNotifier extends _$BooksNotifier {
 
       final result = await repository.getBooks(
         page: nextPage,
-        search: state.search,
-        genre: state.genre,
+        search: search,
+        filters: filters,
       );
 
       if (requestId != _requestId) return;
@@ -97,6 +111,8 @@ class BooksNotifier extends _$BooksNotifier {
         isLoadingMore: false,
         errorMessage: null,
       );
+
+      _saveCache(cacheKey);
     } catch (error) {
       if (requestId != _requestId) return;
 
@@ -112,9 +128,9 @@ class BooksNotifier extends _$BooksNotifier {
 
     if (newQuery == state.search) return;
 
-    _resetForNewQuery(
+    _switchQuery(
       search: newQuery,
-      genre: state.genre,
+      filters: state.filters,
     );
 
     final requestId = _requestId;
@@ -128,43 +144,75 @@ class BooksNotifier extends _$BooksNotifier {
     );
   }
 
-  Future<void> filterByGenre(String? genre) async {
-    if (genre == state.genre) return;
+  Future<void> applyFilters(BooksFilters filters) async {
+    if (filters == state.filters) return;
 
-    _resetForNewQuery(
+    _switchQuery(
       search: state.search,
-      genre: genre,
+      filters: filters,
     );
 
     await loadBooks();
   }
 
   Future<void> refresh() async {
-    _resetForNewQuery(
-      search: state.search,
-      genre: state.genre,
-    );
-
+    _searchDebounce?.cancel();
     await loadBooks();
   }
 
-  void _resetForNewQuery({
+  void _switchQuery({
     required String search,
-    required String? genre,
+    required BooksFilters filters,
   }) {
     _searchDebounce?.cancel();
 
     _requestId++;
 
-    state = state.copyWith(
-      books: [],
-      currentPage: 1,
-      hasMore: true,
-      isLoading: false,
-      isLoadingMore: false,
-      errorMessage: null,
-      search: search,
-      genre: genre,
+    final cacheKey = _getCacheKey(search, filters);
+    final cached = _cache[cacheKey];
+
+    if (cached != null) {
+      state = state.copyWith(
+        books: cached.books,
+        currentPage: cached.currentPage,
+        hasMore: cached.hasMore,
+        search: search,
+        filters: filters,
+        isLoading: true,
+        isLoadingMore: false,
+        errorMessage: null,
+      );
+    } else {
+      state = state.copyWith(
+        books: [],
+        currentPage: 1,
+        hasMore: false,
+        search: search,
+        filters: filters,
+        isLoading: true,
+        isLoadingMore: false,
+        errorMessage: null,
+      );
+    }
+  }
+
+  String _getCacheKey(String search, BooksFilters filters) {
+    final genres = filters.genres.map((g) => g.trim().toLowerCase()).toList()
+      ..sort();
+
+    return '${search.trim().toLowerCase()}'
+        '::${genres.join(',')}'
+        '::${filters.favoritesOnly}'
+        '::${filters.minRating}';
+  }
+
+  void _saveCache(String key) {
+    state = state.copyWith();
+
+    _cache[key] = _BooksCacheEntry(
+      books: List<Book>.unmodifiable(state.books),
+      currentPage: state.currentPage,
+      hasMore: state.hasMore,
     );
   }
 
@@ -175,4 +223,16 @@ class BooksNotifier extends _$BooksNotifier {
 
     return 'Something went wrong. Please try again.';
   }
+}
+
+class _BooksCacheEntry {
+  final List<Book> books;
+  final int currentPage;
+  final bool hasMore;
+
+  const _BooksCacheEntry({
+    required this.books,
+    required this.currentPage,
+    required this.hasMore,
+  });
 }

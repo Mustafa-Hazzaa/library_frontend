@@ -1,13 +1,16 @@
 import '../entities/book.dart';
+import '../entities/books_filters.dart';
 import '../entities/books_page.dart';
 
 abstract class BooksRepository {
   Future<BooksPage> getBooks({
     int page = 1,
     String? search,
-    String? genre,
+    BooksFilters filters = const BooksFilters(),
   });
 
   Future<Book> getBookById(int id);
+
+  // Future<List<String>> getGenres();
 
 }

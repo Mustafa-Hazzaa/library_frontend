@@ -20,7 +20,7 @@ final class BooksNotifierProvider
         argument: null,
         retry: null,
         name: r'booksProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -41,7 +41,7 @@ final class BooksNotifierProvider
   }
 }
 
-String _$booksNotifierHash() => r'2607b840a5f94fa1814d0c6c5523f5c54a7ca6d7';
+String _$booksNotifierHash() => r'ed03c33faf503410c2e286fe9b87d9833424ff45';
 
 abstract class _$BooksNotifier extends $Notifier<BooksState> {
   BooksState build();

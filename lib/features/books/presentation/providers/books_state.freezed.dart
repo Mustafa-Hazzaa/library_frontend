@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$BooksState {
 
- List<Book> get books; bool get isLoading; bool get isLoadingMore; bool get hasMore; int get currentPage; String get search; String? get genre; String? get errorMessage;
+ List<Book> get books; bool get isLoading; bool get isLoadingMore; bool get hasMore; int get currentPage; String get search; BooksFilters get filters; String? get errorMessage;
 /// Create a copy of BooksState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $BooksStateCopyWith<BooksState> get copyWith => _$BooksStateCopyWithImpl<BooksSt
 @override
 bool operator ==(Object other) {
   final _this = this as BooksState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BooksState&&const DeepCollectionEquality().equals(other.books, _this.books)&&(identical(other.isLoading, _this.isLoading) || other.isLoading == _this.isLoading)&&(identical(other.isLoadingMore, _this.isLoadingMore) || other.isLoadingMore == _this.isLoadingMore)&&(identical(other.hasMore, _this.hasMore) || other.hasMore == _this.hasMore)&&(identical(other.currentPage, _this.currentPage) || other.currentPage == _this.currentPage)&&(identical(other.search, _this.search) || other.search == _this.search)&&(identical(other.genre, _this.genre) || other.genre == _this.genre)&&(identical(other.errorMessage, _this.errorMessage) || other.errorMessage == _this.errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BooksState&&const DeepCollectionEquality().equals(other.books, _this.books)&&(identical(other.isLoading, _this.isLoading) || other.isLoading == _this.isLoading)&&(identical(other.isLoadingMore, _this.isLoadingMore) || other.isLoadingMore == _this.isLoadingMore)&&(identical(other.hasMore, _this.hasMore) || other.hasMore == _this.hasMore)&&(identical(other.currentPage, _this.currentPage) || other.currentPage == _this.currentPage)&&(identical(other.search, _this.search) || other.search == _this.search)&&(identical(other.filters, _this.filters) || other.filters == _this.filters)&&(identical(other.errorMessage, _this.errorMessage) || other.errorMessage == _this.errorMessage));
 }
 
 
 @override
 int get hashCode {
   final _this = this as BooksState;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.books),_this.isLoading,_this.isLoadingMore,_this.hasMore,_this.currentPage,_this.search,_this.genre,_this.errorMessage);
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.books),_this.isLoading,_this.isLoadingMore,_this.hasMore,_this.currentPage,_this.search,_this.filters,_this.errorMessage);
 }
 
 @override
 String toString() {
   final _this = this as BooksState;
-  return 'BooksState(books: ${_this.books}, isLoading: ${_this.isLoading}, isLoadingMore: ${_this.isLoadingMore}, hasMore: ${_this.hasMore}, currentPage: ${_this.currentPage}, search: ${_this.search}, genre: ${_this.genre}, errorMessage: ${_this.errorMessage})';
+  return 'BooksState(books: ${_this.books}, isLoading: ${_this.isLoading}, isLoadingMore: ${_this.isLoadingMore}, hasMore: ${_this.hasMore}, currentPage: ${_this.currentPage}, search: ${_this.search}, filters: ${_this.filters}, errorMessage: ${_this.errorMessage})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $BooksStateCopyWith<$Res>  {
   factory $BooksStateCopyWith(BooksState value, $Res Function(BooksState) _then) = _$BooksStateCopyWithImpl;
 @useResult
 $Res call({
- List<Book> books, bool isLoading, bool isLoadingMore, bool hasMore, int currentPage, String search, String? genre, String? errorMessage
+ List<Book> books, bool isLoading, bool isLoadingMore, bool hasMore, int currentPage, String search, BooksFilters filters, String? errorMessage
 });
 
 
@@ -68,7 +68,7 @@ class _$BooksStateCopyWithImpl<$Res>
 
 /// Create a copy of BooksState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? books = null,Object? isLoading = null,Object? isLoadingMore = null,Object? hasMore = null,Object? currentPage = null,Object? search = null,Object? genre = freezed,Object? errorMessage = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? books = null,Object? isLoading = null,Object? isLoadingMore = null,Object? hasMore = null,Object? currentPage = null,Object? search = null,Object? filters = null,Object? errorMessage = freezed,}) {
   return _then(BooksState(
 books: null == books ? _self.books : books // ignore: cast_nullable_to_non_nullable
 as List<Book>,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
@@ -76,8 +76,8 @@ as bool,isLoadingMore: null == isLoadingMore ? _self.isLoadingMore : isLoadingMo
 as bool,hasMore: null == hasMore ? _self.hasMore : hasMore // ignore: cast_nullable_to_non_nullable
 as bool,currentPage: null == currentPage ? _self.currentPage : currentPage // ignore: cast_nullable_to_non_nullable
 as int,search: null == search ? _self.search : search // ignore: cast_nullable_to_non_nullable
-as String,genre: freezed == genre ? _self.genre : genre // ignore: cast_nullable_to_non_nullable
-as String?,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
+as String,filters: null == filters ? _self.filters : filters // ignore: cast_nullable_to_non_nullable
+as BooksFilters,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -163,10 +163,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<Book> books,  bool isLoading,  bool isLoadingMore,  bool hasMore,  int currentPage,  String search,  String? genre,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<Book> books,  bool isLoading,  bool isLoadingMore,  bool hasMore,  int currentPage,  String search,  BooksFilters filters,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _BooksState() when $default != null:
-return $default(_that.books,_that.isLoading,_that.isLoadingMore,_that.hasMore,_that.currentPage,_that.search,_that.genre,_that.errorMessage);case _:
+return $default(_that.books,_that.isLoading,_that.isLoadingMore,_that.hasMore,_that.currentPage,_that.search,_that.filters,_that.errorMessage);case _:
   return orElse();
 
 }
@@ -184,10 +184,10 @@ return $default(_that.books,_that.isLoading,_that.isLoadingMore,_that.hasMore,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<Book> books,  bool isLoading,  bool isLoadingMore,  bool hasMore,  int currentPage,  String search,  String? genre,  String? errorMessage)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<Book> books,  bool isLoading,  bool isLoadingMore,  bool hasMore,  int currentPage,  String search,  BooksFilters filters,  String? errorMessage)  $default,) {final _that = this;
 switch (_that) {
 case _BooksState():
-return $default(_that.books,_that.isLoading,_that.isLoadingMore,_that.hasMore,_that.currentPage,_that.search,_that.genre,_that.errorMessage);case _:
+return $default(_that.books,_that.isLoading,_that.isLoadingMore,_that.hasMore,_that.currentPage,_that.search,_that.filters,_that.errorMessage);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -204,10 +204,10 @@ return $default(_that.books,_that.isLoading,_that.isLoadingMore,_that.hasMore,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<Book> books,  bool isLoading,  bool isLoadingMore,  bool hasMore,  int currentPage,  String search,  String? genre,  String? errorMessage)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<Book> books,  bool isLoading,  bool isLoadingMore,  bool hasMore,  int currentPage,  String search,  BooksFilters filters,  String? errorMessage)?  $default,) {final _that = this;
 switch (_that) {
 case _BooksState() when $default != null:
-return $default(_that.books,_that.isLoading,_that.isLoadingMore,_that.hasMore,_that.currentPage,_that.search,_that.genre,_that.errorMessage);case _:
+return $default(_that.books,_that.isLoading,_that.isLoadingMore,_that.hasMore,_that.currentPage,_that.search,_that.filters,_that.errorMessage);case _:
   return null;
 
 }
@@ -219,7 +219,7 @@ return $default(_that.books,_that.isLoading,_that.isLoadingMore,_that.hasMore,_t
 
 
 class _BooksState implements BooksState {
-  const _BooksState({ List<Book> books = const [], this.isLoading = false, this.isLoadingMore = false, this.hasMore = false, this.currentPage = 1, this.search = '', this.genre, this.errorMessage}): _books = books;
+  const _BooksState({ List<Book> books = const [], this.isLoading = false, this.isLoadingMore = false, this.hasMore = false, this.currentPage = 1, this.search = '', this.filters = const BooksFilters(), this.errorMessage}): _books = books;
   
 
  final  List<Book> _books;
@@ -234,7 +234,7 @@ class _BooksState implements BooksState {
 @override@JsonKey() final  bool hasMore;
 @override@JsonKey() final  int currentPage;
 @override@JsonKey() final  String search;
-@override final  String? genre;
+@override@JsonKey() final  BooksFilters filters;
 @override final  String? errorMessage;
 
 /// Create a copy of BooksState
@@ -247,18 +247,18 @@ _$BooksStateCopyWith<_BooksState> get copyWith => __$BooksStateCopyWithImpl<_Boo
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BooksState&&const DeepCollectionEquality().equals(other.books, _books)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore)&&(identical(other.currentPage, currentPage) || other.currentPage == currentPage)&&(identical(other.search, search) || other.search == search)&&(identical(other.genre, genre) || other.genre == genre)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BooksState&&const DeepCollectionEquality().equals(other.books, _books)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore)&&(identical(other.currentPage, currentPage) || other.currentPage == currentPage)&&(identical(other.search, search) || other.search == search)&&(identical(other.filters, filters) || other.filters == filters)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_books),isLoading,isLoadingMore,hasMore,currentPage,search,genre,errorMessage);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_books),isLoading,isLoadingMore,hasMore,currentPage,search,filters,errorMessage);
 }
 
 @override
 String toString() {
-    return 'BooksState(books: $books, isLoading: $isLoading, isLoadingMore: $isLoadingMore, hasMore: $hasMore, currentPage: $currentPage, search: $search, genre: $genre, errorMessage: $errorMessage)';
+    return 'BooksState(books: $books, isLoading: $isLoading, isLoadingMore: $isLoadingMore, hasMore: $hasMore, currentPage: $currentPage, search: $search, filters: $filters, errorMessage: $errorMessage)';
 }
 
 
@@ -269,7 +269,7 @@ abstract mixin class _$BooksStateCopyWith<$Res> implements $BooksStateCopyWith<$
   factory _$BooksStateCopyWith(_BooksState value, $Res Function(_BooksState) _then) = __$BooksStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<Book> books, bool isLoading, bool isLoadingMore, bool hasMore, int currentPage, String search, String? genre, String? errorMessage
+ List<Book> books, bool isLoading, bool isLoadingMore, bool hasMore, int currentPage, String search, BooksFilters filters, String? errorMessage
 });
 
 
@@ -286,7 +286,7 @@ class __$BooksStateCopyWithImpl<$Res>
 
 /// Create a copy of BooksState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? books = null,Object? isLoading = null,Object? isLoadingMore = null,Object? hasMore = null,Object? currentPage = null,Object? search = null,Object? genre = freezed,Object? errorMessage = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? books = null,Object? isLoading = null,Object? isLoadingMore = null,Object? hasMore = null,Object? currentPage = null,Object? search = null,Object? filters = null,Object? errorMessage = freezed,}) {
   return _then(_BooksState(
 books: null == books ? _self._books : books // ignore: cast_nullable_to_non_nullable
 as List<Book>,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
@@ -294,8 +294,8 @@ as bool,isLoadingMore: null == isLoadingMore ? _self.isLoadingMore : isLoadingMo
 as bool,hasMore: null == hasMore ? _self.hasMore : hasMore // ignore: cast_nullable_to_non_nullable
 as bool,currentPage: null == currentPage ? _self.currentPage : currentPage // ignore: cast_nullable_to_non_nullable
 as int,search: null == search ? _self.search : search // ignore: cast_nullable_to_non_nullable
-as String,genre: freezed == genre ? _self.genre : genre // ignore: cast_nullable_to_non_nullable
-as String?,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
+as String,filters: null == filters ? _self.filters : filters // ignore: cast_nullable_to_non_nullable
+as BooksFilters,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

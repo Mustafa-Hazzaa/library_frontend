@@ -1,7 +1,7 @@
-
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../domain/entities/book.dart';
+import '../../domain/entities/books_filters.dart';
 
 part 'books_state.freezed.dart';
 
@@ -14,7 +14,7 @@ abstract class BooksState with _$BooksState {
     @Default(false) bool hasMore,
     @Default(1) int currentPage,
     @Default('') String search,
-    String? genre,
+    @Default(BooksFilters()) BooksFilters filters,
     String? errorMessage,
   }) = _BooksState;
 }

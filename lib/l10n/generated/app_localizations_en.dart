@@ -10,7 +10,16 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get appTitle => 'Library Manager';
+
+  @override
+  String get home => 'Home';
+
+  @override
   String get book => 'Books';
+
+  @override
+  String get booksTab => 'Books';
 
   @override
   String get orders => 'Orders';
@@ -19,13 +28,66 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profile => 'Profile';
 
   @override
-  String get languageSystem => 'System';
+  String get searchBooksHint => 'Search by title, author or genre';
 
   @override
-  String get languageEnglish => 'English';
+  String get filters => 'Filters';
 
   @override
-  String get languageArabic => 'العربية';
+  String get clearFilter => 'Clear filter';
+
+  @override
+  String get sortByLabel => 'Sort by';
+
+  @override
+  String get sortLatest => 'Latest';
+
+  @override
+  String get sortTitle => 'Title';
+
+  @override
+  String get sortAuthor => 'Author';
+
+  @override
+  String get sortAvailable => 'Available copies';
+
+  @override
+  String get sortGenre => 'Genre';
+
+  @override
+  String availableCopies(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count copies available',
+      two: '2 copies available',
+      one: '1 copy available',
+      zero: 'Unavailable',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String totalCopies(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count copies in total',
+      two: '2 copies in total',
+      one: '1 copy in total',
+      zero: 'No copies in total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noBooksFound => 'No books found';
+
+  @override
+  String get loadingError => 'Couldn\'t load books. Please try again.';
+
+  @override
+  String get retry => 'Retry';
 
   @override
   String get settingsTitle => 'Settings';
@@ -37,6 +99,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageLabel => 'App Language';
 
   @override
+  String get languageSystem => 'System';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageArabic => 'Arabic';
+
+  @override
   String get languageSystemDescription =>
       'Following your device language setting.';
 
@@ -44,4 +115,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String languageActiveDescription(Object code) {
     return 'Selected language code: $code';
   }
+
+  @override
+  String get searchBooksOrAuthors => 'Search books or authors';
+
+  @override
+  String get favoritesOnly => 'Favorites only';
+
+  @override
+  String get minimumRating => 'Minimum rating';
+
+  @override
+  String get available => 'Available';
+
+  @override
+  String get unavailable => 'Unavailable';
+
+  @override
+  String get apply => 'Apply';
+
+  @override
+  String get reset => 'Reset';
+
+  @override
+  String get any => 'Any';
+
+  @override
+  String get genre => 'Genre';
 }

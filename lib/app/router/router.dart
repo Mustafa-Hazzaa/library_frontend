@@ -12,13 +12,13 @@ GoRouter createRouter({
   required AuthState Function() readAuth,
 }) {
   return GoRouter(
-    initialLocation: '/splash',
+    initialLocation: '/',
     refreshListenable: refresh,
 
     redirect: (context, state) {
       final auth = readAuth();
       final path = state.uri.path;
-      final isSplash = path == '/splash';
+
       final isPublic = const [
         '/login',
         '/register',
@@ -27,17 +27,18 @@ GoRouter createRouter({
 
       switch (auth.status) {
         case AuthStatus.unknown:
-          return isSplash ? null : '/splash';
+          return null;
 
         case AuthStatus.unauthenticated:
           if (isPublic) return null;
-          if (isSplash) return '/login';
+
           return '/login?from=${Uri.encodeComponent(state.uri.toString())}';
 
         case AuthStatus.authenticated:
-          if (isSplash || isPublic) {
+          if (isPublic) {
             return state.uri.queryParameters['from'] ?? '/';
           }
+
           return null;
       }
     },
@@ -47,20 +48,32 @@ GoRouter createRouter({
             MainShell(navigationShell: navigationShell),
         branches: [
           StatefulShellBranch(
-            routes: [GoRoute(path: '/', builder: (c, s) => const BooksScreen())],
-          ),
-          StatefulShellBranch(
             routes: [
-              GoRoute(path: '/orders', builder: (c, s) => const Screen()),
+              GoRoute(
+                path: '/',
+                builder: (context, state) => const BooksScreen(),
+              ),
             ],
           ),
+
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/profile', builder: (c, s) => const SettingScreen()),
+              GoRoute(
+                path: '/orders',
+                builder: (context, state) => const Screen(),
+              ),
+            ],
+          ),
+
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/profile',
+                builder: (context, state) => const SettingScreen(),
+              ),
             ],
           ),
         ],
-        
       ),
     ],
     errorBuilder: (context, state) =>

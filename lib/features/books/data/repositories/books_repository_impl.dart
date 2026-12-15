@@ -1,4 +1,6 @@
+
 import '../../domain/entities/book.dart';
+import '../../domain/entities/books_filters.dart';
 import '../../domain/entities/books_page.dart';
 import '../../domain/repositories/books_repository.dart';
 import '../data_source/books_remote_data_source.dart';
@@ -12,14 +14,18 @@ class BooksRepositoryImpl implements BooksRepository {
   Future<BooksPage> getBooks({
     int page = 1,
     String? search,
-    String? genre,
+    BooksFilters filters = const BooksFilters(),
   }) async {
     final result = await _remoteDataSource.getBooks(
       page: page,
       search: search,
-      genre: genre,
+      filters: filters,
     );
-    final books = result.data.map((bookModel) => bookModel.toEntity()).toList();
+
+    final books = result.data
+        .map((bookModel) => bookModel.toEntity())
+        .toList();
+
     return BooksPage(
       books: books,
       currentPage: result.meta.currentPage,
@@ -27,11 +33,17 @@ class BooksRepositoryImpl implements BooksRepository {
       total: result.meta.total,
       perPage: result.meta.perPage,
     );
-  }
+}
 
   @override
   Future<Book> getBookById(int id) async {
     final result = await _remoteDataSource.getBookById(id);
     return result.toEntity();
   }
+
+  // @override
+  // Future<List<String>> getGenres() async {
+  //   final result = await _remoteDataSource.getGenres();
+  //   return result;
+  // }
 }

@@ -1,10 +1,12 @@
 
 import 'package:dio/dio.dart';
+import 'package:flutter/rendering.dart';
 
 import 'exceptions/app_exception.dart';
 
 class ErrorMapper {
   static AppException fromDioException(DioException exception) {
+    debugPrint('DioException: ${exception.message}');
     switch (exception.type) {
       case DioExceptionType.connectionError:
       case DioExceptionType.connectionTimeout:

@@ -10,10 +10,12 @@ _BookModel _$BookModelFromJson(Map<String, dynamic> json) => _BookModel(
   id: (json['id'] as num).toInt(),
   title: json['title'] as String,
   description: json['description'] as String,
-  availableCopies: (json['available_copies'] as num).toInt(),
-  totalCopies: (json['total_copies'] as num).toInt(),
+  available: json['available'] as bool,
+  publicationYear: (json['published_year'] as num).toInt(),
+  averageRating: json['avg_rating'] as String,
   genre: json['genre'] as String,
   author: json['author'] as String,
+  coverImageUrl: json['image_url'] as String?,
 );
 
 Map<String, dynamic> _$BookModelToJson(_BookModel instance) =>
@@ -21,8 +23,10 @@ Map<String, dynamic> _$BookModelToJson(_BookModel instance) =>
       'id': instance.id,
       'title': instance.title,
       'description': instance.description,
-      'available_copies': instance.availableCopies,
-      'total_copies': instance.totalCopies,
+      'available': instance.available,
+      'published_year': instance.publicationYear,
+      'avg_rating': instance.averageRating,
       'genre': instance.genre,
       'author': instance.author,
+      'image_url': instance.coverImageUrl,
     };

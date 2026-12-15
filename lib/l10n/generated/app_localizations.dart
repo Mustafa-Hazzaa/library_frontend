@@ -95,11 +95,29 @@ abstract class AppLocalizations {
     Locale('en'),
   ];
 
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Library Manager'**
+  String get appTitle;
+
+  /// No description provided for @home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get home;
+
   /// No description provided for @book.
   ///
   /// In en, this message translates to:
   /// **'Books'**
   String get book;
+
+  /// No description provided for @booksTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Books'**
+  String get booksTab;
 
   /// No description provided for @orders.
   ///
@@ -113,23 +131,89 @@ abstract class AppLocalizations {
   /// **'Profile'**
   String get profile;
 
-  /// No description provided for @languageSystem.
+  /// No description provided for @searchBooksHint.
   ///
   /// In en, this message translates to:
-  /// **'System'**
-  String get languageSystem;
+  /// **'Search by title, author or genre'**
+  String get searchBooksHint;
 
-  /// No description provided for @languageEnglish.
+  /// No description provided for @filters.
   ///
   /// In en, this message translates to:
-  /// **'English'**
-  String get languageEnglish;
+  /// **'Filters'**
+  String get filters;
 
-  /// No description provided for @languageArabic.
+  /// No description provided for @clearFilter.
   ///
   /// In en, this message translates to:
-  /// **'العربية'**
-  String get languageArabic;
+  /// **'Clear filter'**
+  String get clearFilter;
+
+  /// No description provided for @sortByLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get sortByLabel;
+
+  /// No description provided for @sortLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest'**
+  String get sortLatest;
+
+  /// No description provided for @sortTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get sortTitle;
+
+  /// No description provided for @sortAuthor.
+  ///
+  /// In en, this message translates to:
+  /// **'Author'**
+  String get sortAuthor;
+
+  /// No description provided for @sortAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available copies'**
+  String get sortAvailable;
+
+  /// No description provided for @sortGenre.
+  ///
+  /// In en, this message translates to:
+  /// **'Genre'**
+  String get sortGenre;
+
+  /// No description provided for @availableCopies.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Unavailable} =1{1 copy available} =2{2 copies available} other{{count} copies available}}'**
+  String availableCopies(num count);
+
+  /// No description provided for @totalCopies.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No copies in total} =1{1 copy in total} =2{2 copies in total} other{{count} copies in total}}'**
+  String totalCopies(num count);
+
+  /// No description provided for @noBooksFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No books found'**
+  String get noBooksFound;
+
+  /// No description provided for @loadingError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load books. Please try again.'**
+  String get loadingError;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
 
   /// No description provided for @settingsTitle.
   ///
@@ -149,6 +233,24 @@ abstract class AppLocalizations {
   /// **'App Language'**
   String get languageLabel;
 
+  /// No description provided for @languageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get languageSystem;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @languageArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic'**
+  String get languageArabic;
+
   /// No description provided for @languageSystemDescription.
   ///
   /// In en, this message translates to:
@@ -160,6 +262,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Selected language code: {code}'**
   String languageActiveDescription(Object code);
+
+  /// No description provided for @searchBooksOrAuthors.
+  ///
+  /// In en, this message translates to:
+  /// **'Search books or authors'**
+  String get searchBooksOrAuthors;
+
+  /// No description provided for @favoritesOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites only'**
+  String get favoritesOnly;
+
+  /// No description provided for @minimumRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum rating'**
+  String get minimumRating;
+
+  /// No description provided for @available.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get available;
+
+  /// No description provided for @unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get unavailable;
+
+  /// No description provided for @apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get apply;
+
+  /// No description provided for @reset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get reset;
+
+  /// No description provided for @any.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get any;
+
+  /// No description provided for @genre.
+  ///
+  /// In en, this message translates to:
+  /// **'Genre'**
+  String get genre;
 }
 
 class _AppLocalizationsDelegate

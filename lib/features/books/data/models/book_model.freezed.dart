@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$BookModel {
 
- int get id; String get title; String get description;@JsonKey(name: 'available_copies') int get availableCopies;@JsonKey(name: 'total_copies') int get totalCopies; String get genre; String get author;
+ int get id; String get title; String get description; bool get available;@JsonKey(name: 'published_year') int get publicationYear;@JsonKey(name: 'avg_rating') String get averageRating; String get genre; String get author;@JsonKey(name: 'image_url') String? get coverImageUrl;
 /// Create a copy of BookModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $BookModelCopyWith<BookModel> get copyWith => _$BookModelCopyWithImpl<BookModel>
 @override
 bool operator ==(Object other) {
   final _this = this as BookModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.availableCopies, _this.availableCopies) || other.availableCopies == _this.availableCopies)&&(identical(other.totalCopies, _this.totalCopies) || other.totalCopies == _this.totalCopies)&&(identical(other.genre, _this.genre) || other.genre == _this.genre)&&(identical(other.author, _this.author) || other.author == _this.author));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.available, _this.available) || other.available == _this.available)&&(identical(other.publicationYear, _this.publicationYear) || other.publicationYear == _this.publicationYear)&&(identical(other.averageRating, _this.averageRating) || other.averageRating == _this.averageRating)&&(identical(other.genre, _this.genre) || other.genre == _this.genre)&&(identical(other.author, _this.author) || other.author == _this.author)&&(identical(other.coverImageUrl, _this.coverImageUrl) || other.coverImageUrl == _this.coverImageUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as BookModel;
-  return Object.hash(runtimeType,_this.id,_this.title,_this.description,_this.availableCopies,_this.totalCopies,_this.genre,_this.author);
+  return Object.hash(runtimeType,_this.id,_this.title,_this.description,_this.available,_this.publicationYear,_this.averageRating,_this.genre,_this.author,_this.coverImageUrl);
 }
 
 @override
 String toString() {
   final _this = this as BookModel;
-  return 'BookModel(id: ${_this.id}, title: ${_this.title}, description: ${_this.description}, availableCopies: ${_this.availableCopies}, totalCopies: ${_this.totalCopies}, genre: ${_this.genre}, author: ${_this.author})';
+  return 'BookModel(id: ${_this.id}, title: ${_this.title}, description: ${_this.description}, available: ${_this.available}, publicationYear: ${_this.publicationYear}, averageRating: ${_this.averageRating}, genre: ${_this.genre}, author: ${_this.author}, coverImageUrl: ${_this.coverImageUrl})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $BookModelCopyWith<$Res>  {
   factory $BookModelCopyWith(BookModel value, $Res Function(BookModel) _then) = _$BookModelCopyWithImpl;
 @useResult
 $Res call({
- int id, String title, String description,@JsonKey(name: 'available_copies') int availableCopies,@JsonKey(name: 'total_copies') int totalCopies, String genre, String author
+ int id, String title, String description, bool available,@JsonKey(name: 'published_year') int publicationYear,@JsonKey(name: 'avg_rating') String averageRating, String genre, String author,@JsonKey(name: 'image_url') String? coverImageUrl
 });
 
 
@@ -71,16 +71,18 @@ class _$BookModelCopyWithImpl<$Res>
 
 /// Create a copy of BookModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? description = null,Object? availableCopies = null,Object? totalCopies = null,Object? genre = null,Object? author = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? description = null,Object? available = null,Object? publicationYear = null,Object? averageRating = null,Object? genre = null,Object? author = null,Object? coverImageUrl = freezed,}) {
   return _then(BookModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String,availableCopies: null == availableCopies ? _self.availableCopies : availableCopies // ignore: cast_nullable_to_non_nullable
-as int,totalCopies: null == totalCopies ? _self.totalCopies : totalCopies // ignore: cast_nullable_to_non_nullable
-as int,genre: null == genre ? _self.genre : genre // ignore: cast_nullable_to_non_nullable
+as String,available: null == available ? _self.available : available // ignore: cast_nullable_to_non_nullable
+as bool,publicationYear: null == publicationYear ? _self.publicationYear : publicationYear // ignore: cast_nullable_to_non_nullable
+as int,averageRating: null == averageRating ? _self.averageRating : averageRating // ignore: cast_nullable_to_non_nullable
+as String,genre: null == genre ? _self.genre : genre // ignore: cast_nullable_to_non_nullable
 as String,author: null == author ? _self.author : author // ignore: cast_nullable_to_non_nullable
-as String,
+as String,coverImageUrl: freezed == coverImageUrl ? _self.coverImageUrl : coverImageUrl // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -165,10 +167,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String title,  String description, @JsonKey(name: 'available_copies')  int availableCopies, @JsonKey(name: 'total_copies')  int totalCopies,  String genre,  String author)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String title,  String description,  bool available, @JsonKey(name: 'published_year')  int publicationYear, @JsonKey(name: 'avg_rating')  String averageRating,  String genre,  String author, @JsonKey(name: 'image_url')  String? coverImageUrl)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _BookModel() when $default != null:
-return $default(_that.id,_that.title,_that.description,_that.availableCopies,_that.totalCopies,_that.genre,_that.author);case _:
+return $default(_that.id,_that.title,_that.description,_that.available,_that.publicationYear,_that.averageRating,_that.genre,_that.author,_that.coverImageUrl);case _:
   return orElse();
 
 }
@@ -186,10 +188,10 @@ return $default(_that.id,_that.title,_that.description,_that.availableCopies,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String title,  String description, @JsonKey(name: 'available_copies')  int availableCopies, @JsonKey(name: 'total_copies')  int totalCopies,  String genre,  String author)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String title,  String description,  bool available, @JsonKey(name: 'published_year')  int publicationYear, @JsonKey(name: 'avg_rating')  String averageRating,  String genre,  String author, @JsonKey(name: 'image_url')  String? coverImageUrl)  $default,) {final _that = this;
 switch (_that) {
 case _BookModel():
-return $default(_that.id,_that.title,_that.description,_that.availableCopies,_that.totalCopies,_that.genre,_that.author);case _:
+return $default(_that.id,_that.title,_that.description,_that.available,_that.publicationYear,_that.averageRating,_that.genre,_that.author,_that.coverImageUrl);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -206,10 +208,10 @@ return $default(_that.id,_that.title,_that.description,_that.availableCopies,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String title,  String description, @JsonKey(name: 'available_copies')  int availableCopies, @JsonKey(name: 'total_copies')  int totalCopies,  String genre,  String author)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String title,  String description,  bool available, @JsonKey(name: 'published_year')  int publicationYear, @JsonKey(name: 'avg_rating')  String averageRating,  String genre,  String author, @JsonKey(name: 'image_url')  String? coverImageUrl)?  $default,) {final _that = this;
 switch (_that) {
 case _BookModel() when $default != null:
-return $default(_that.id,_that.title,_that.description,_that.availableCopies,_that.totalCopies,_that.genre,_that.author);case _:
+return $default(_that.id,_that.title,_that.description,_that.available,_that.publicationYear,_that.averageRating,_that.genre,_that.author,_that.coverImageUrl);case _:
   return null;
 
 }
@@ -221,16 +223,18 @@ return $default(_that.id,_that.title,_that.description,_that.availableCopies,_th
 @JsonSerializable()
 
 class _BookModel extends BookModel {
-  const _BookModel({required this.id, required this.title, required this.description, @JsonKey(name: 'available_copies') required this.availableCopies, @JsonKey(name: 'total_copies') required this.totalCopies, required this.genre, required this.author}): super._();
+  const _BookModel({required this.id, required this.title, required this.description, required this.available, @JsonKey(name: 'published_year') required this.publicationYear, @JsonKey(name: 'avg_rating') required this.averageRating, required this.genre, required this.author, @JsonKey(name: 'image_url') this.coverImageUrl}): super._();
   factory _BookModel.fromJson(Map<String, dynamic> json) => _$BookModelFromJson(json);
 
 @override final  int id;
 @override final  String title;
 @override final  String description;
-@override@JsonKey(name: 'available_copies') final  int availableCopies;
-@override@JsonKey(name: 'total_copies') final  int totalCopies;
+@override final  bool available;
+@override@JsonKey(name: 'published_year') final  int publicationYear;
+@override@JsonKey(name: 'avg_rating') final  String averageRating;
 @override final  String genre;
 @override final  String author;
+@override@JsonKey(name: 'image_url') final  String? coverImageUrl;
 
 /// Create a copy of BookModel
 /// with the given fields replaced by the non-null parameter values.
@@ -245,18 +249,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookModel&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.availableCopies, availableCopies) || other.availableCopies == availableCopies)&&(identical(other.totalCopies, totalCopies) || other.totalCopies == totalCopies)&&(identical(other.genre, genre) || other.genre == genre)&&(identical(other.author, author) || other.author == author));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookModel&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.available, available) || other.available == available)&&(identical(other.publicationYear, publicationYear) || other.publicationYear == publicationYear)&&(identical(other.averageRating, averageRating) || other.averageRating == averageRating)&&(identical(other.genre, genre) || other.genre == genre)&&(identical(other.author, author) || other.author == author)&&(identical(other.coverImageUrl, coverImageUrl) || other.coverImageUrl == coverImageUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,title,description,availableCopies,totalCopies,genre,author);
+    return Object.hash(runtimeType,id,title,description,available,publicationYear,averageRating,genre,author,coverImageUrl);
 }
 
 @override
 String toString() {
-    return 'BookModel(id: $id, title: $title, description: $description, availableCopies: $availableCopies, totalCopies: $totalCopies, genre: $genre, author: $author)';
+    return 'BookModel(id: $id, title: $title, description: $description, available: $available, publicationYear: $publicationYear, averageRating: $averageRating, genre: $genre, author: $author, coverImageUrl: $coverImageUrl)';
 }
 
 
@@ -267,7 +271,7 @@ abstract mixin class _$BookModelCopyWith<$Res> implements $BookModelCopyWith<$Re
   factory _$BookModelCopyWith(_BookModel value, $Res Function(_BookModel) _then) = __$BookModelCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String title, String description,@JsonKey(name: 'available_copies') int availableCopies,@JsonKey(name: 'total_copies') int totalCopies, String genre, String author
+ int id, String title, String description, bool available,@JsonKey(name: 'published_year') int publicationYear,@JsonKey(name: 'avg_rating') String averageRating, String genre, String author,@JsonKey(name: 'image_url') String? coverImageUrl
 });
 
 
@@ -284,16 +288,18 @@ class __$BookModelCopyWithImpl<$Res>
 
 /// Create a copy of BookModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? description = null,Object? availableCopies = null,Object? totalCopies = null,Object? genre = null,Object? author = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? description = null,Object? available = null,Object? publicationYear = null,Object? averageRating = null,Object? genre = null,Object? author = null,Object? coverImageUrl = freezed,}) {
   return _then(_BookModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String,availableCopies: null == availableCopies ? _self.availableCopies : availableCopies // ignore: cast_nullable_to_non_nullable
-as int,totalCopies: null == totalCopies ? _self.totalCopies : totalCopies // ignore: cast_nullable_to_non_nullable
-as int,genre: null == genre ? _self.genre : genre // ignore: cast_nullable_to_non_nullable
+as String,available: null == available ? _self.available : available // ignore: cast_nullable_to_non_nullable
+as bool,publicationYear: null == publicationYear ? _self.publicationYear : publicationYear // ignore: cast_nullable_to_non_nullable
+as int,averageRating: null == averageRating ? _self.averageRating : averageRating // ignore: cast_nullable_to_non_nullable
+as String,genre: null == genre ? _self.genre : genre // ignore: cast_nullable_to_non_nullable
 as String,author: null == author ? _self.author : author // ignore: cast_nullable_to_non_nullable
-as String,
+as String,coverImageUrl: freezed == coverImageUrl ? _self.coverImageUrl : coverImageUrl // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
