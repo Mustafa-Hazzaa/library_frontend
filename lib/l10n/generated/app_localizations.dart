@@ -316,6 +316,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Genre'**
   String get genre;
+
+  /// No description provided for @addToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Cart'**
+  String get addToCart;
+
+  /// No description provided for @writtenBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Written by {author}'**
+  String writtenBy(String author);
+
+  /// No description provided for @overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get overview;
+
+  /// No description provided for @readMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Read more'**
+  String get readMore;
+
+  /// No description provided for @readLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Read less'**
+  String get readLess;
+
+  /// No description provided for @customerReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer Reviews'**
+  String get customerReviews;
+
+  /// No description provided for @youMayAlsoLike.
+  ///
+  /// In en, this message translates to:
+  /// **'You May Also Like'**
+  String get youMayAlsoLike;
 }
 
 class _AppLocalizationsDelegate

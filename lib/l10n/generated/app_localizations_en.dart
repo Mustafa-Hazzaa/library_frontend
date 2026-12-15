@@ -142,4 +142,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get genre => 'Genre';
+
+  @override
+  String get addToCart => 'Add to Cart';
+
+  @override
+  String writtenBy(String author) {
+    return 'Written by $author';
+  }
+
+  @override
+  String get overview => 'Overview';
+
+  @override
+  String get readMore => 'Read more';
+
+  @override
+  String get readLess => 'Read less';
+
+  @override
+  String get customerReviews => 'Customer Reviews';
+
+  @override
+  String get youMayAlsoLike => 'You May Also Like';
 }

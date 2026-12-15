@@ -145,4 +145,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get genre => 'التصنيف';
+
+  @override
+  String get addToCart => 'أضف إلى السلة';
+
+  @override
+  String writtenBy(String author) {
+    return 'تأليف $author';
+  }
+
+  @override
+  String get overview => 'نبذة عن الكتاب';
+
+  @override
+  String get readMore => 'اقرأ المزيد';
+
+  @override
+  String get readLess => 'اقرأ أقل';
+
+  @override
+  String get customerReviews => 'تقييمات القراء';
+
+  @override
+  String get youMayAlsoLike => 'قد يعجبك أيضاً';
 }

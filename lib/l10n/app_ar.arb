@@ -36,7 +36,19 @@
     "apply": "تطبيق",
     "reset": "إعادة تعيين",
     "any": "أي",
-    "minimumRating": "أقل تقييم",
-    "favoritesOnly": "المفضلة فقط",
-    "genre": "التصنيف"
+    "genre": "التصنيف",
+    "addToCart": "أضف إلى السلة",
+    "writtenBy": "تأليف {author}",
+    "@writtenBy": {
+        "placeholders": {
+            "author": {
+                "type": "String"
+            }
+        }
+    },
+    "overview": "نبذة عن الكتاب",
+    "readMore": "اقرأ المزيد",
+    "readLess": "اقرأ أقل",
+    "customerReviews": "تقييمات القراء",
+    "youMayAlsoLike": "قد يعجبك أيضاً"
 }

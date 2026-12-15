@@ -36,5 +36,19 @@
   "apply": "Apply",
   "reset": "Reset",
   "any": "Any",
-  "genre": "Genre"
+  "genre": "Genre",
+  "addToCart": "Add to Cart",
+   "writtenBy": "Written by {author}",
+  "@writtenBy": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "overview": "Overview",
+  "readMore": "Read more",
+  "readLess": "Read less",
+  "customerReviews": "Customer Reviews",
+  "youMayAlsoLike": "You May Also Like"
 }
