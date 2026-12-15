@@ -100,10 +100,10 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
     return CachedNetworkImage(
       imageUrl: _coverUrl(url),
       fit: fit,
-      placeholder: (_, __) => const ColoredBox(
+      placeholder: (_, _) => const ColoredBox(
         color: Colors.black12,
       ),
-      errorWidget: (_, __, ___) => const ColoredBox(
+      errorWidget: (_, _, _) => const ColoredBox(
         color: Colors.black12,
         child: Center(
           child: Icon(
