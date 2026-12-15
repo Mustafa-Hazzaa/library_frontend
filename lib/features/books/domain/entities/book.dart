@@ -8,6 +8,7 @@ class Book {
   final bool available;
   final int publicationYear;
   final double averageRating;
+  final double price = 10;
 
   const Book({
     required this.id,
