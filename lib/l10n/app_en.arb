@@ -38,7 +38,7 @@
   "any": "Any",
   "genre": "Genre",
   "addToCart": "Add to Cart",
-   "writtenBy": "Written by {author}",
+  "writtenBy": "Written by {author}",
   "@writtenBy": {
     "placeholders": {
       "author": {
@@ -52,5 +52,12 @@
   "customerReviews": "Customer Reviews",
   "youMayAlsoLike": "You May Also Like",
   "billBookTitle": "Bill Books",
-  "billFlipUp": "Flip up"
+  "billFlipUp": "Flip up",
+  "billStatusPending": "Pending",
+  "billStatusCancelled": "Cancelled",
+  "billStatusApproved": "Approved",
+  "billStatusRejected": "Rejected",
+  "billStatusFailed": "Failed",
+  "billStatusCompleted": "Completed",
+  "billStatusActive": "Active"
 }
