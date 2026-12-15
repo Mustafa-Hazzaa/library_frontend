@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../domain/entities/book.dart';
 import '../../domain/entities/books_filters.dart';
 import '../providers/books_notifier.dart';
-import '../providers/genres_provider.dart';
 import '../widgets/active_genre_filter.dart';
 import '../widgets/books_content.dart';
 import '../widgets/books_search_bar.dart';
