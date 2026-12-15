@@ -52,7 +52,7 @@ class BillStamp extends StatelessWidget {
                         child: Text(
                           status.label(l10n),
                           style: TextStyle(
-                            color: status.color,
+                            color: status.stampColor,
                             fontSize: 31,
                             fontWeight: FontWeight.w800,
                             letterSpacing: isArabic ? 0 : 2,
@@ -69,4 +69,26 @@ class BillStamp extends StatelessWidget {
       ),
     );
   }
+}
+
+extension BillStatusPresentation on BillStatus {
+  String label(AppLocalizations l10n) => switch (this) {
+        BillStatus.pending => l10n.billStatusPending,
+        BillStatus.cancelled => l10n.billStatusCancelled,
+        BillStatus.approved => l10n.billStatusApproved,
+        BillStatus.rejected => l10n.billStatusRejected,
+        BillStatus.failed => l10n.billStatusFailed,
+        BillStatus.completed => l10n.billStatusCompleted,
+        BillStatus.active => l10n.billStatusActive,
+      };
+
+  Color get stampColor => switch (this) {
+        BillStatus.pending => const Color(0xFFB7791F),
+        BillStatus.cancelled => const Color(0xFF64748B),
+        BillStatus.approved => const Color(0xFF1E6B45),
+        BillStatus.rejected => const Color(0xFFB3261E),
+        BillStatus.failed => const Color(0xFFB3261E),
+        BillStatus.completed => const Color(0xFF1E6B45),
+        BillStatus.active => const Color(0xFF0081A7),
+      };
 }
