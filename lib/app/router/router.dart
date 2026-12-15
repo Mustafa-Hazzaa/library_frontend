@@ -1,6 +1,4 @@
-import 'package:library_frontend/core/home_screen.dart';
 import 'package:library_frontend/features/books/presentation/screens/books_screen.dart';
-import 'package:library_frontend/features/orders/presentation/orders_screen.dart';
 import 'package:library_frontend/features/profile/presentation/screens/setting_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
@@ -12,6 +10,7 @@ import 'package:library_frontend/features/books/presentation/screens/cart_screen
 
 import '../../features/books/domain/entities/book.dart' show Book;
 import '../../features/books/presentation/screens/book_details_screen.dart';
+import '../../features/orders/presentation/bill_book_page.dart' show BillBookPage;
 
 GoRouter createRouter({
   required Listenable refresh,
@@ -66,7 +65,7 @@ GoRouter createRouter({
             routes: [
               GoRoute(
                 path: '/orders',
-                builder: (context, state) => const OrdersScreen(),
+                builder: (context, state) => const BillBookPage(),
               ),
             ],
           ),

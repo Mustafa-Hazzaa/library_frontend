@@ -168,4 +168,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get youMayAlsoLike => 'قد يعجبك أيضاً';
+
+  @override
+  String get billBookTitle => 'فاتورة الكتب';
 }

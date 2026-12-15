@@ -165,4 +165,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get youMayAlsoLike => 'You May Also Like';
+
+  @override
+  String get billBookTitle => 'Bill Books';
 }

@@ -358,6 +358,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You May Also Like'**
   String get youMayAlsoLike;
+
+  /// No description provided for @billBookTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill Books'**
+  String get billBookTitle;
 }
 
 class _AppLocalizationsDelegate
