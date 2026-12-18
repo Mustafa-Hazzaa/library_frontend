@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../books/data/models/book_model.dart';
+import '../../domain/order_item.dart';
 part 'order_item_model.freezed.dart';
 part 'order_item_model.g.dart';
 
@@ -19,7 +20,7 @@ part 'order_item_model.g.dart';
       required String borrowedAt,
       @JsonKey(name : "due_at")
       required String dueAt,
-      @jsonKey(name: "book")
+      @JsonKey(name: "book")
       required BookModel bookModel,
     }) = _OrderItemModel;
 
@@ -32,7 +33,6 @@ part 'order_item_model.g.dart';
         borrowingDays: borrowingDays,
         subtotal: subtotal,
         status: status,
-        borrowedAt: borrowedAt,
         dueAt: dueAt,
         book: bookModel.toEntity(),
       );
