@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../../domain/create_order_item.dart';
+import '../../domain/entities/create_order_item.dart';
 
 part 'create_order_item_model.freezed.dart';
 part 'create_order_item_model.g.dart';
@@ -15,6 +15,8 @@ abstract class CreateOrderItemModel with _$CreateOrderItemModel {
 
     @JsonKey(name: 'borrowing_days')
     required int borrowingDays,
+
+    
   }) = _CreateOrderItemModel;
 
   factory CreateOrderItemModel.fromJson(Map<String, dynamic> json) =>

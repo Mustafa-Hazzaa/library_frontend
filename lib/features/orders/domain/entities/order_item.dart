@@ -1,4 +1,4 @@
-import '../../books/domain/entities/book.dart';
+import '../../../books/domain/entities/book.dart';
 
 class OrderItem {
   const OrderItem({

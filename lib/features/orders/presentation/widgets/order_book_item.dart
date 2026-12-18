@@ -1,7 +1,7 @@
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../domain/order_book.dart';
+import '../../domain/entities/order_book.dart';
 
 
 class OrderBookItem extends StatelessWidget {

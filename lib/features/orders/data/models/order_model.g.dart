@@ -8,6 +8,7 @@ part of 'order_model.dart';
 
 _OrderModel _$OrderModelFromJson(Map<String, dynamic> json) => _OrderModel(
   id: (json['id'] as num).toInt(),
+  address: json['address'] as String,
   userId: (json['user_id'] as num).toInt(),
   status: json['status'] as String,
   totalAmount: (json['totalAmount'] as num).toDouble(),
@@ -21,6 +22,7 @@ _OrderModel _$OrderModelFromJson(Map<String, dynamic> json) => _OrderModel(
 Map<String, dynamic> _$OrderModelToJson(_OrderModel instance) =>
     <String, dynamic>{
       'id': instance.id,
+      'address': instance.address,
       'user_id': instance.userId,
       'status': instance.status,
       'totalAmount': instance.totalAmount,

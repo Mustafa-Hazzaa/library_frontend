@@ -4,21 +4,25 @@ import 'package:library_frontend/features/orders/data/models/order_model.dart';
 import '../models/create_order_item_model.dart';
 import '../models/order_item_model.dart';
 
-class OrderItemRemoteDataSource {
-  const OrderItemRemoteDataSource({required this._dio});
+class OrderRemoteDataSource {
+  const OrderRemoteDataSource({required this._dio});
   final Dio _dio;
 
-  Future<OrderItemModel> getOrders() async {
-    final result = await _dio.get('orders');
+Future<List<OrderModel>> getOrders() async {
+  final result = await _dio.get('orders');
 
-    return OrderItemModel.fromJson(result.data);
-  }
+  return (result.data as List)
+      .map((json) => OrderModel.fromJson(json))
+      .toList();
+}
 
-  Future<OrderItemModel> getPendingOrders() async {
-    final result = await _dio.get('orders/pending');
+Future<List<OrderModel>> getPendingOrders() async {
+  final result = await _dio.get('orders/pending');
 
-    return OrderItemModel.fromJson(result.data);
-  }
+  return (result.data as List)
+      .map((json) => OrderModel.fromJson(json))
+      .toList();
+}
 
   Future<String> cancelOrder(int id) async {
     final result = await _dio.patch('orders/$id/cancel');

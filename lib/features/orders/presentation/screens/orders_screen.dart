@@ -1,9 +1,11 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:page_turn_animation/page_turn_animation.dart';
 
+import '../providers/orders_provider.dart';
 import '../widgets/page.dart';
 
-class OrdersScreen extends StatelessWidget {
+class OrdersScreen extends ConsumerWidget  {
   OrdersScreen({super.key});
 
   final pages = [
@@ -14,8 +16,9 @@ class OrdersScreen extends StatelessWidget {
   ];
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context,WidgetRef ref) {
     final theme = Theme.of(context);
+    final ordersAsync = ref.watch(ordersProvider);
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,

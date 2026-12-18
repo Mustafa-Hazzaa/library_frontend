@@ -47,4 +47,4 @@ final class DioProvider extends $FunctionalProvider<Dio, Dio, Dio>
   }
 }
 
-String _$dioHash() => r'b2b09a1001b7f67b8d9315a9fa089bea80fed322';
+String _$dioHash() => r'6d3934b15ea2796ee8fac6a86a2070b216c2f267';

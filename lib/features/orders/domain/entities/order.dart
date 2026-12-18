@@ -9,6 +9,7 @@ Order({
     required this.borrowedAt,
     required this.dailyRate,
     required this.items,
+    required this.address,
   });
 
   final int id;
@@ -18,4 +19,5 @@ Order({
   final String borrowedAt;
   final double dailyRate;
   final String status;
+  final String address;
 }

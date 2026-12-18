@@ -10,7 +10,7 @@ Dio dio(Ref ref) {
   const String bearerToken = '1|Q151SS24IR5fybvoAnbuFKnKP1N9Nof9Ux9P8Unha4adfee2';
   final dio = Dio(
     BaseOptions(
-      baseUrl: 'https://mac-mental-newark-ruling.trycloudflare.com/api',
+      baseUrl: 'https://cove-mai-vacations-notices.trycloudflare.com/api',
       connectTimeout: const Duration(seconds: 60),
       receiveTimeout: const Duration(seconds: 60),
       sendTimeout: const Duration(seconds: 60),
