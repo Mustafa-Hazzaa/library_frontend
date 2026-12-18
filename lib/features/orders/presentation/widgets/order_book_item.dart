@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/enums.dart';
 import '../../../../core/widgets/l10n.dart';
 import '../../domain/entities/order_item.dart';
 
@@ -83,7 +84,14 @@ class OrderBookItem extends StatelessWidget {
                       children: [
                         Text(
                           item.status,
-                          style: text.bodySmall?.copyWith(color: statusColor),
+                          style: text.bodySmall?.copyWith(
+                            color: ItemStatus.values
+                                .firstWhere(
+                                  (e) => e.name == item.status.toLowerCase(),
+                                  orElse: () => ItemStatus.pending,
+                                )
+                                .color,
+                          ),
                         ),
                       ],
                     ),

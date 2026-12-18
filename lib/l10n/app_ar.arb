@@ -81,5 +81,13 @@
   "stampRejected": "مرفوضة",
   "stampFailed": "فشلت",
   "stampCompleted": "مكتملة",
-  "stampActive": "نشطة"
-}
+  "stampActive": "نشطة",
+  "total":"الإجمالي",
+  "totalAmount":"المبلغ الإجمالي",
+  "orderStatus": "حالة الطلب",
+  "bookStatus": "حالة الكتاب",
+  "all": "الكل",
+  "itemPending": "قيد الانتظار",
+  "itemReturned": "تم الإرجاع",
+  "itemOverdue": "متأخر",
+  "itemBorrowed": "مُستعار"}

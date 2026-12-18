@@ -264,4 +264,31 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get stampActive => 'نشطة';
+
+  @override
+  String get total => 'الإجمالي';
+
+  @override
+  String get totalAmount => 'المبلغ الإجمالي';
+
+  @override
+  String get orderStatus => 'حالة الطلب';
+
+  @override
+  String get bookStatus => 'حالة الكتاب';
+
+  @override
+  String get all => 'الكل';
+
+  @override
+  String get itemPending => 'قيد الانتظار';
+
+  @override
+  String get itemReturned => 'تم الإرجاع';
+
+  @override
+  String get itemOverdue => 'متأخر';
+
+  @override
+  String get itemBorrowed => 'مُستعار';
 }

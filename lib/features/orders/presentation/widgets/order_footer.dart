@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/enums.dart';
+import '../../../../core/widgets/l10n.dart';
 import '../../domain/entities/order.dart';
 import 'bill_stamp.dart';
 
@@ -8,7 +9,6 @@ class OrderFooter extends StatelessWidget {
   const OrderFooter({super.key, required this.order});
 
   final Order order;
-  static const _ink = Color(0xFF29352F);
   static const _muted = Color(0xFF817967);
   static const _green = Color(0xFF557B59);
 
@@ -17,7 +17,7 @@ class OrderFooter extends StatelessWidget {
     final text = Theme.of(context).textTheme;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
       decoration: BoxDecoration(
         color: const Color(0xFFF0E8D6),
         border: Border(
@@ -29,34 +29,31 @@ class OrderFooter extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // Left: Status stamp only
             Expanded(
               flex: 1,
               child: Center(
                 child: BillStamp(
-                  status: BillStatus.values.firstWhere(
+                  status: OrderStatus.values.firstWhere(
                     (e) => e.name == order.status.toLowerCase(),
-                    orElse: () => BillStatus.pending,
+                    orElse: () => OrderStatus.pending,
                   ),
                   width: 155,
-                  angle: -6,
+                  angle: -12,
                 ),
               ),
             ),
 
-            // Vertical divider
-            Container(width: 1, height: 110, color: const Color(0xFFD8C9AE)),
+            Container(width: 1, height: 95, color: const Color(0xFFD8C9AE)),
 
             const SizedBox(width: 18),
 
-            // Right: Total information
             Expanded(
               flex: 2,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
-                    'TOTAL',
+                    context.l10n.totalAmount,
                     style: TextStyle(
                       color: _muted,
                       fontSize: 13,
@@ -75,11 +72,11 @@ class OrderFooter extends StatelessWidget {
                     ),
                   ),
 
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 4),
 
                   Divider(color: const Color(0xFFD8C9AE), height: 1),
 
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 4),
 
                   Text(
                     'Thank you for choosing Lubab',

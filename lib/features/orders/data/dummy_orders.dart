@@ -4,6 +4,33 @@ import 'package:library_frontend/features/orders/domain/entities/order.dart';
 import 'package:library_frontend/features/orders/domain/entities/order_item.dart';
 
 final List<Order> dummyOrders = [
+    _order(
+    id: 106,
+    status: 'rejected',
+    date: '2026-12-15',
+    total: 60,
+    items: [
+      _item(7, 'Clean Architecture', 'borrowed', 6, 60),
+    ],
+  ),
+    _order(
+    id: 106,
+    status: 'rejected',
+    date: '2026-12-15',
+    total: 60,
+    items: [
+      _item(7, 'Clean Architecture', 'borrowed', 6, 60),
+    ],
+  ),
+    _order(
+    id: 106,
+    status: 'rejected',
+    date: '2026-12-15',
+    total: 60,
+    items: [
+      _item(7, 'Clean Architecture', 'borrowed', 6, 60),
+    ],
+  ),
   _order(
     id: 101,
     status: 'pending',
@@ -12,6 +39,8 @@ final List<Order> dummyOrders = [
     items: [
       _item(1, 'Clean Code', 'borrowed', 5, 50),
       _item(2, 'The Pragmatic Programmer', 'borrowed', 5, 50),
+      _item(7, 'Clean Architecture', 'borrowed', 6, 60),
+      _item(7, 'Clean Architecture', 'borrowed', 6, 60)
     ],
   ),
   _order(

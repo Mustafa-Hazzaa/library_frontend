@@ -60,6 +60,7 @@ class _MainShellState extends State<MainShell> {
         ),
 
         appBar: AppBar(
+          title: Text(context.l10n.appTitle,style: Theme.of(context).textTheme.titleLarge),
           actions: [
             IconButton(
               icon: const Icon(Icons.shopping_cart_outlined),

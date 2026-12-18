@@ -35,9 +35,18 @@ class OrderHeader extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Text(
-                    context.l10n.orderDate,
-                    style: text.bodyMedium?.copyWith(color: _muted),
+                  Row(
+                    children: [
+                      Text(
+                        context.l10n.orderDate,
+                        style: text.bodyMedium?.copyWith(color: _muted),
+                      ),
+                      Icon(
+                        Icons.calendar_month_rounded,
+                        size: 16,
+                        color: _muted,
+                      ),
+                    ],
                   ),
                   Text(
                     order.borrowedAt,
@@ -59,21 +68,23 @@ class OrderHeader extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                '${context.l10n.orderId}: #${order.id}',
+                '${context.l10n.orderId}: # ${order.id}',
                 style: text.bodySmall?.copyWith(
                   color: _muted,
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              SizedBox(
-                width: 150,
-                child: Text(
-                  order.address,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.end,
-                  style: text.bodySmall?.copyWith(color: _muted),
-                ),
+              Row(
+                children: [
+                  Icon(Icons.location_on_rounded, size: 16, color: _muted),
+                  const SizedBox(width: 4),
+                  Expanded(
+                    child: Text(
+                      order.address,
+                      style: text.bodySmall?.copyWith(color: _muted),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

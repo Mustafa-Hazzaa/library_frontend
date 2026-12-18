@@ -13,7 +13,7 @@ class BillStamp extends StatelessWidget {
     this.angle = -6,
   });
 
-  final BillStatus status;
+  final OrderStatus status;
   final double width;
   final double angle;
 

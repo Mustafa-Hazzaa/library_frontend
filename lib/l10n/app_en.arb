@@ -81,5 +81,14 @@
   "stampRejected": "Rejected",
   "stampFailed": "Failed",
   "stampCompleted": "Completed",
-  "stampActive": "Active"
+  "stampActive": "Active",
+  "total":"total",
+  "totalAmount":"Total Amount",
+  "orderStatus": "Order status",
+  "bookStatus": "Book status",
+  "all": "All",
+  "itemPending": "Pending",
+  "itemReturned": "Returned",
+  "itemOverdue": "Overdue",
+  "itemBorrowed": "Borrowed"
 }

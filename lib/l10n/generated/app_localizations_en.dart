@@ -257,4 +257,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stampActive => 'Active';
+
+  @override
+  String get total => 'total';
+
+  @override
+  String get totalAmount => 'Total Amount';
+
+  @override
+  String get orderStatus => 'Order status';
+
+  @override
+  String get bookStatus => 'Book status';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get itemPending => 'Pending';
+
+  @override
+  String get itemReturned => 'Returned';
+
+  @override
+  String get itemOverdue => 'Overdue';
+
+  @override
+  String get itemBorrowed => 'Borrowed';
 }

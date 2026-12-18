@@ -502,6 +502,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Active'**
   String get stampActive;
+
+  /// No description provided for @total.
+  ///
+  /// In en, this message translates to:
+  /// **'total'**
+  String get total;
+
+  /// No description provided for @totalAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Amount'**
+  String get totalAmount;
+
+  /// No description provided for @orderStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Order status'**
+  String get orderStatus;
+
+  /// No description provided for @bookStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Book status'**
+  String get bookStatus;
+
+  /// No description provided for @all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all;
+
+  /// No description provided for @itemPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get itemPending;
+
+  /// No description provided for @itemReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned'**
+  String get itemReturned;
+
+  /// No description provided for @itemOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get itemOverdue;
+
+  /// No description provided for @itemBorrowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrowed'**
+  String get itemBorrowed;
 }
 
 class _AppLocalizationsDelegate

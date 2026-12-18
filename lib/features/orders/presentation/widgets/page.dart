@@ -18,12 +18,6 @@ class OrderPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final rentalDays = order.items.isEmpty
-        ? 0
-        : order.items
-            .map((item) => item.borrowingDays)
-            .reduce((a, b) => a > b ? a : b);
-
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
