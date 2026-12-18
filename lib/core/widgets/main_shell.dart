@@ -31,7 +31,7 @@ class _MainShellState extends State<MainShell> {
       indicatorColor: cs.secondaryContainer.withValues(alpha: 0.9),
       dragIndicatorColor: cs.secondaryContainer.withValues(alpha: 0.3),
       lensScale: 1.08,
-      lensOverflow: 2,
+      lensOverflow: 10,
       lensIconScale: 1.12,
 
       iconColor: cs.onSurfaceVariant,

@@ -1,6 +1,6 @@
 {
   "@@locale": "ar",
-  "appTitle": "مدير المكتبة",
+  "appTitle": "لباب ",
   "home": "الرئيسية",
   "book": "كتب",
   "booksTab": "الكتب",
@@ -60,5 +60,7 @@
   "billStatusFailed": "فشلت",
   "billStatusCompleted": "مكتملة",
   "billStatusActive": "نشطة",
-  "billUsername": "اسم المستخدم"
+  "billUsername": "اسم المستخدم",
+  "orderId": "رقم الطلب",
+  "orderDate": "تاريخ الطلب"
 }

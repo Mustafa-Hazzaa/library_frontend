@@ -10,7 +10,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appTitle => 'مدير المكتبة';
+  String get appTitle => 'لباب ';
 
   @override
   String get home => 'الرئيسية';
@@ -171,4 +171,37 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get billBookTitle => 'فاتورة الكتب';
+
+  @override
+  String get billFlipUp => 'اقلب للأعلى';
+
+  @override
+  String get billStatusPending => 'قيد الانتظار';
+
+  @override
+  String get billStatusCancelled => 'ملغاة';
+
+  @override
+  String get billStatusApproved => 'موافق عليها';
+
+  @override
+  String get billStatusRejected => 'مرفوضة';
+
+  @override
+  String get billStatusFailed => 'فشلت';
+
+  @override
+  String get billStatusCompleted => 'مكتملة';
+
+  @override
+  String get billStatusActive => 'نشطة';
+
+  @override
+  String get billUsername => 'اسم المستخدم';
+
+  @override
+  String get orderId => 'رقم الطلب';
+
+  @override
+  String get orderDate => 'تاريخ الطلب';
 }

@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Library Manager';
+  String get appTitle => 'Lubab';
 
   @override
   String get home => 'Home';
@@ -168,4 +168,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get billBookTitle => 'Bill Books';
+
+  @override
+  String get billFlipUp => 'Flip up';
+
+  @override
+  String get billStatusPending => 'Pending';
+
+  @override
+  String get billStatusCancelled => 'Cancelled';
+
+  @override
+  String get billStatusApproved => 'Approved';
+
+  @override
+  String get billStatusRejected => 'Rejected';
+
+  @override
+  String get billStatusFailed => 'Failed';
+
+  @override
+  String get billStatusCompleted => 'Completed';
+
+  @override
+  String get billStatusActive => 'Active';
+
+  @override
+  String get billUsername => 'Username';
+
+  @override
+  String get orderId => 'Order ID';
+
+  @override
+  String get orderDate => 'Order Date';
 }

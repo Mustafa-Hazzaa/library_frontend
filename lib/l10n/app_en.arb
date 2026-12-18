@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Library Manager",
+  "appTitle": "Lubab",
   "home": "Home",
   "book": "Books",
   "booksTab": "Books",
@@ -60,5 +60,7 @@
   "billStatusFailed": "Failed",
   "billStatusCompleted": "Completed",
   "billStatusActive": "Active",
-  "billUsername": "Username"
+  "billUsername": "Username",
+  "orderId": "Order ID",
+  "orderDate": "Order Date"
 }
