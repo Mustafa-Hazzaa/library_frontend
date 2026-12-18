@@ -5,5 +5,5 @@ flutter pub add riverpod_annotation
 flutter pub add --dev riverpod_generator
 flutter pub add --dev build_runner
 flutter pub add intl
-lutter pub add flutter_localizations --sdk=flutter
+flutter pub add flutter_localizations --sdk=flutter
 flutter pub add cached_network_image
