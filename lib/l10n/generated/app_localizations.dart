@@ -107,11 +107,11 @@ abstract class AppLocalizations {
   /// **'Home'**
   String get home;
 
-  /// No description provided for @book.
+  /// No description provided for @books.
   ///
   /// In en, this message translates to:
-  /// **'Books'**
-  String get book;
+  /// **'{count, plural, =0{books} =1{book} =2{books} other{books}}'**
+  String books(int count);
 
   /// No description provided for @booksTab.
   ///
@@ -430,6 +430,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Order Date'**
   String get orderDate;
+
+  /// No description provided for @address.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get address;
+
+  /// No description provided for @pricePerBookPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Price / book / day'**
+  String get pricePerBookPerDay;
+
+  /// No description provided for @rentalDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Rental days'**
+  String get rentalDays;
+
+  /// No description provided for @orderItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Order items'**
+  String get orderItems;
+
+  /// No description provided for @days.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{days} =1{day} =2{days} other{days}}'**
+  String days(num count);
+
+  /// No description provided for @stampPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get stampPending;
+
+  /// No description provided for @stampCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get stampCancelled;
+
+  /// No description provided for @stampApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get stampApproved;
+
+  /// No description provided for @stampRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get stampRejected;
+
+  /// No description provided for @stampFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get stampFailed;
+
+  /// No description provided for @stampCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get stampCompleted;
+
+  /// No description provided for @stampActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get stampActive;
 }
 
 class _AppLocalizationsDelegate

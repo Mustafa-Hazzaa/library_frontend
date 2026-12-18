@@ -1,18 +1,13 @@
-
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../domain/entities/order_book.dart';
-
+import '../../../../core/widgets/l10n.dart';
+import '../../domain/entities/order_item.dart';
 
 class OrderBookItem extends StatelessWidget {
-  const OrderBookItem({
-    super.key,
-    required this.book,
-    required this.rentalDays,
-  });
+  const OrderBookItem({super.key, required this.item});
 
-  final OrderBook book;
-  final int rentalDays;
+  final OrderItem item;
 
   static const _ink = Color(0xFF29352F);
   static const _muted = Color(0xFF817967);
@@ -23,7 +18,10 @@ class OrderBookItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final statusColor = book.available ? _green : _red;
+
+    final bookDetails = item.book;
+
+    final statusColor = bookDetails.available ? _green : _red;
 
     return Column(
       children: [
@@ -31,29 +29,32 @@ class OrderBookItem extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 14),
           child: Row(
             children: [
-              Container(
+              CachedNetworkImage(
+                imageUrl: bookDetails.coverImageUrl ?? "https://m.media-amazon.com/images/I/617lxveUjYL._AC_UF1000,1000_QL80_.jpg",
                 width: 54,
                 height: 82,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(5),
-                  gradient: LinearGradient(
-                    colors: book.available
-                        ? const [
-                            Color(0xFFB78362),
-                            Color(0xFF80533F),
-                          ]
-                        : const [
-                            Color(0xFF999999),
-                            Color(0xFF666666),
-                          ],
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.12),
-                      blurRadius: 5,
-                      offset: const Offset(2, 3),
+                fit: BoxFit.cover,
+                placeholder: (context, url) => Container(
+                  width: 54,
+                  height: 82,
+                  color: _muted,
+                  child: const Center(
+                    child: SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
                     ),
-                  ],
+                  ),
+                ),
+                errorWidget: (context, url, error) => Container(
+                  width: 54,
+                  height: 82,
+                  color: _muted,
+                  child: const Icon(
+                    Icons.menu_book_rounded,
+                    color: Colors.grey,
+                    size: 26,
+                  ),
                 ),
               ),
               const SizedBox(width: 14),
@@ -62,7 +63,7 @@ class OrderBookItem extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      book.title,
+                      bookDetails.title,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: text.titleMedium?.copyWith(
@@ -70,31 +71,19 @@ class OrderBookItem extends StatelessWidget {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    const SizedBox(height: 5),
+                    const SizedBox(height: 3),
                     Text(
-                      book.author,
+                      bookDetails.author,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: text.bodyMedium?.copyWith(
-                        color: _muted,
-                      ),
+                      style: text.bodyMedium?.copyWith(color: _muted),
                     ),
-                    const SizedBox(height: 7),
+                    const SizedBox(height: 6),
                     Row(
                       children: [
-                        Icon(
-                          book.available
-                              ? Icons.check_circle
-                              : Icons.cancel,
-                          size: 15,
-                          color: statusColor,
-                        ),
-                        const SizedBox(width: 5),
                         Text(
-                          book.available ? 'Available' : 'Unavailable',
-                          style: text.bodySmall?.copyWith(
-                            color: statusColor,
-                          ),
+                          item.status,
+                          style: text.bodySmall?.copyWith(color: statusColor),
                         ),
                       ],
                     ),
@@ -103,10 +92,10 @@ class OrderBookItem extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '\$${book.price.toStringAsFixed(2)}',
+                    '\$${item.subtotal.toStringAsFixed(2)}',
                     style: text.titleMedium?.copyWith(
                       color: _ink,
                       fontWeight: FontWeight.bold,
@@ -114,10 +103,9 @@ class OrderBookItem extends StatelessWidget {
                   ),
                   const SizedBox(height: 5),
                   Text(
-                    '$rentalDays days',
-                    style: text.bodySmall?.copyWith(
-                      color: _muted,
-                    ),
+                    '${item.borrowingDays} ${context.l10n.days(item.borrowingDays)}',
+                    textAlign: TextAlign.start,
+                    style: text.bodySmall?.copyWith(color: _muted),
                   ),
                 ],
               ),

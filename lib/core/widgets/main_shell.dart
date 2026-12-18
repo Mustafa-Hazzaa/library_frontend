@@ -83,7 +83,7 @@ class _MainShellState extends State<MainShell> {
             LiquidGlassNavItem(
               icon: CupertinoIcons.house,
               activeIcon: CupertinoIcons.house_fill,
-              label: context.l10n.book,
+              label: context.l10n.books(1),
             ),
             LiquidGlassNavItem(
               icon: CupertinoIcons.archivebox,

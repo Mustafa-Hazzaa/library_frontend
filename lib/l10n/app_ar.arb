@@ -2,7 +2,14 @@
   "@@locale": "ar",
   "appTitle": "لباب ",
   "home": "الرئيسية",
-  "book": "كتب",
+  "books": "{count, plural, =0{كتب} =1{كتاب} =2{كتابان} few{كتب} many{كتابًا} other{كتاب}}",
+  "@books": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "booksTab": "الكتب",
   "orders": "الطلبات",
   "profile": "الملف الشخصي",
@@ -62,5 +69,17 @@
   "billStatusActive": "نشطة",
   "billUsername": "اسم المستخدم",
   "orderId": "رقم الطلب",
-  "orderDate": "تاريخ الطلب"
+  "orderDate": "تاريخ الطلب",
+  "address": "العنوان",
+  "pricePerBookPerDay": "السعر / الكتاب / اليوم",
+  "rentalDays": "أيام الإيجار",
+  "orderItems": "الطلبات",
+  "days": "{count, plural, =0{أيام} =1{يوم} =2{يومان} few{أيام} many{يومًا} other{يوم}}",
+  "stampPending": "قيد الانتظار",
+  "stampCancelled": "ملغاة",
+  "stampApproved": "موافق عليها",
+  "stampRejected": "مرفوضة",
+  "stampFailed": "فشلت",
+  "stampCompleted": "مكتملة",
+  "stampActive": "نشطة"
 }

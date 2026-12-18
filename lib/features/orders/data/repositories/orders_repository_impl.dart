@@ -5,14 +5,13 @@ import '../../domain/entities/order.dart';
 import '../../domain/repositories/books_repository.dart';
 import '../data_source/order_remote_data_source.dart';
 import '../models/create_order_item_model.dart';
-import '../models/order_item_model.dart';
 
 class OrdersRepositoryImpl implements OrdersRepository {
   final OrderRemoteDataSource _remoteDataSource;
 
   const OrdersRepositoryImpl({
-    required OrderRemoteDataSource remoteDataSource,
-  }) : _remoteDataSource = remoteDataSource;
+    required this._remoteDataSource,
+  });
 
   @override
   Future<List<Order>> getOrders() async {

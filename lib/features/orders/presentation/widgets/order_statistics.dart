@@ -1,17 +1,12 @@
-
 import 'package:material_ui/material_ui.dart';
 
-class OrderStatistics extends StatelessWidget {
-  const OrderStatistics({
-    super.key,
-    required this.bookCount,
-    required this.pricePerBookPerDay,
-    required this.rentalDays,
-  });
+import '../../../../core/widgets/l10n.dart';
+import '../../domain/entities/order.dart';
 
-  final int bookCount;
-  final double pricePerBookPerDay;
-  final int rentalDays;
+class OrderStatistics extends StatelessWidget {
+  const OrderStatistics({super.key, required this.order});
+
+  final Order order;
 
   static const _ink = Color(0xFF29352F);
   static const _muted = Color(0xFF817967);
@@ -23,21 +18,15 @@ class OrderStatistics extends StatelessWidget {
 
     return Column(
       children: [
-        const Divider(height: 1, color: _line),
         Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 12,
-            vertical: 16,
-          ),
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
           child: Row(
             children: [
-              _stat(text, '$bookCount', 'Books'),
               _stat(
                 text,
-                '\$${pricePerBookPerDay.toStringAsFixed(2)}',
-                'Price / book / day',
+                '\$${order.dailyRate.toStringAsFixed(2)}',
+                context.l10n.pricePerBookPerDay,
               ),
-              _stat(text, '$rentalDays', 'Rental days'),
             ],
           ),
         ),

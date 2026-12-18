@@ -46,7 +46,7 @@ final class OrdersProvider
   }
 }
 
-String _$ordersHash() => r'004d0822571d0f27106a7ada9ce2c2cf39b56519';
+String _$ordersHash() => r'a7d23e66e3eb8d710f788c5e635699ac46fa28b9';
 
 @ProviderFor(pendingOrders)
 final pendingOrdersProvider = PendingOrdersProvider._();

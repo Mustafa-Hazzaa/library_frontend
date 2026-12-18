@@ -2,7 +2,14 @@
   "@@locale": "en",
   "appTitle": "Lubab",
   "home": "Home",
-  "book": "Books",
+  "books": "{count, plural, =0{books} =1{book} =2{books} other{books}}",
+  "@books": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "booksTab": "Books",
   "orders": "Orders",
   "profile": "Profile",
@@ -62,5 +69,17 @@
   "billStatusActive": "Active",
   "billUsername": "Username",
   "orderId": "Order ID",
-  "orderDate": "Order Date"
+  "orderDate": "Order Date",
+  "address": "Address",
+  "pricePerBookPerDay": "Price / book / day",
+  "rentalDays": "Rental days",
+  "orderItems": "Order items",
+  "days": "{count, plural, =0{days} =1{day} =2{days} other{days}}",
+  "stampPending": "Pending",
+  "stampCancelled": "Cancelled",
+  "stampApproved": "Approved",
+  "stampRejected": "Rejected",
+  "stampFailed": "Failed",
+  "stampCompleted": "Completed",
+  "stampActive": "Active"
 }

@@ -16,7 +16,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get home => 'Home';
 
   @override
-  String get book => 'Books';
+  String books(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'books',
+      two: 'books',
+      one: 'book',
+      zero: 'books',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get booksTab => 'Books';
@@ -201,4 +211,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orderDate => 'Order Date';
+
+  @override
+  String get address => 'Address';
+
+  @override
+  String get pricePerBookPerDay => 'Price / book / day';
+
+  @override
+  String get rentalDays => 'Rental days';
+
+  @override
+  String get orderItems => 'Order items';
+
+  @override
+  String days(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days',
+      two: 'days',
+      one: 'day',
+      zero: 'days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stampPending => 'Pending';
+
+  @override
+  String get stampCancelled => 'Cancelled';
+
+  @override
+  String get stampApproved => 'Approved';
+
+  @override
+  String get stampRejected => 'Rejected';
+
+  @override
+  String get stampFailed => 'Failed';
+
+  @override
+  String get stampCompleted => 'Completed';
+
+  @override
+  String get stampActive => 'Active';
 }

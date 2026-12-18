@@ -1,18 +1,16 @@
-
 import 'package:material_ui/material_ui.dart';
 
-import '../../domain/entities/order_book.dart';
+import '../../../../core/widgets/l10n.dart';
+import '../../domain/entities/order_item.dart';
 import 'order_book_item.dart';
 
 class OrderItems extends StatelessWidget {
   const OrderItems({
     super.key,
-    required this.books,
-    required this.rentalDays,
+    required this.items,
   });
 
-  final List<OrderBook> books;
-  final int rentalDays;
+  final List<OrderItem> items;
 
   static const _ink = Color(0xFF29352F);
   static const _muted = Color(0xFF817967);
@@ -24,19 +22,19 @@ class OrderItems extends StatelessWidget {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 10),
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 10),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Order items',
+                context.l10n.orderItems,
                 style: text.titleLarge?.copyWith(
                   color: _ink,
                   fontWeight: FontWeight.bold,
                 ),
               ),
               Text(
-                '${books.length} items',
+                '${items.length} ${context.l10n.books(items.length)}',
                 style: text.bodyMedium?.copyWith(
                   color: _muted,
                 ),
@@ -47,11 +45,10 @@ class OrderItems extends StatelessWidget {
         Expanded(
           child: ListView.builder(
             padding: const EdgeInsets.symmetric(horizontal: 20),
-            itemCount: books.length,
+            itemCount: items.length,
             itemBuilder: (context, index) {
               return OrderBookItem(
-                book: books[index],
-                rentalDays: rentalDays,
+                item: items[index],
               );
             },
           ),

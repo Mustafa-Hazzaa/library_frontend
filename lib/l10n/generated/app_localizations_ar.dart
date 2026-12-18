@@ -16,7 +16,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get home => 'الرئيسية';
 
   @override
-  String get book => 'كتب';
+  String books(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'كتاب',
+      many: 'كتابًا',
+      few: 'كتب',
+      two: 'كتابان',
+      one: 'كتاب',
+      zero: 'كتب',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get booksTab => 'الكتب';
@@ -204,4 +216,52 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get orderDate => 'تاريخ الطلب';
+
+  @override
+  String get address => 'العنوان';
+
+  @override
+  String get pricePerBookPerDay => 'السعر / الكتاب / اليوم';
+
+  @override
+  String get rentalDays => 'أيام الإيجار';
+
+  @override
+  String get orderItems => 'الطلبات';
+
+  @override
+  String days(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'يوم',
+      many: 'يومًا',
+      few: 'أيام',
+      two: 'يومان',
+      one: 'يوم',
+      zero: 'أيام',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stampPending => 'قيد الانتظار';
+
+  @override
+  String get stampCancelled => 'ملغاة';
+
+  @override
+  String get stampApproved => 'موافق عليها';
+
+  @override
+  String get stampRejected => 'مرفوضة';
+
+  @override
+  String get stampFailed => 'فشلت';
+
+  @override
+  String get stampCompleted => 'مكتملة';
+
+  @override
+  String get stampActive => 'نشطة';
 }
