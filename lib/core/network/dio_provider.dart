@@ -1,0 +1,45 @@
+
+import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'dio_provider.g.dart';
+
+@Riverpod(keepAlive: true)
+Dio dio(Ref ref) {
+  const String bearerToken = '1|Q151SS24IR5fybvoAnbuFKnKP1N9Nof9Ux9P8Unha4adfee2';
+  final dio = Dio(
+    BaseOptions(
+      baseUrl: 'https://mac-mental-newark-ruling.trycloudflare.com/api',
+      connectTimeout: const Duration(seconds: 60),
+      receiveTimeout: const Duration(seconds: 60),
+      sendTimeout: const Duration(seconds: 60),
+
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer $bearerToken',
+        'Accept-language': 'ar',
+      },
+    ),
+  );
+
+  if (kDebugMode) {
+    dio.interceptors.add(
+      LogInterceptor(
+        request: true,
+        requestHeader: true,
+        requestBody: true,
+        responseHeader: false,
+        responseBody: true,
+        error: true,
+      ),
+    );
+  }
+
+  ref.onDispose(() {
+    dio.close();
+  });
+
+  return dio;
+}

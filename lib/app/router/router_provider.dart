@@ -10,7 +10,7 @@ part 'router_provider.g.dart';
 @Riverpod(keepAlive: true)
 GoRouter router(Ref ref) {
   final refresh = ValueNotifier<int>(0);
-  ref.listen(authProvider, (_, __) => refresh.value++);
+  ref.listen(authProvider, (_, _) => refresh.value++);
   ref.onDispose(refresh.dispose);
 
   return createRouter(

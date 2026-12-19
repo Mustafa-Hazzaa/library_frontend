@@ -18,7 +18,7 @@ class App extends ConsumerWidget {
       locale: ref.watch(localeProvider),
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
+      themeMode: ThemeMode.light,
       debugShowCheckedModeBanner: false,
     );
   }
