@@ -115,7 +115,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageEnglish => 'English';
 
   @override
-  String get languageArabic => 'Arabic';
+  String get languageArabic => 'العربية';
 
   @override
   String get languageSystemDescription =>
@@ -316,5 +316,239 @@ class AppLocalizationsEn extends AppLocalizations {
       zero: 'No reviews',
     );
     return '$_temp0';
+  }
+
+  @override
+  String get noOrdersFound => 'No orders were found';
+
+  @override
+  String get timeToRead => 'It\'s time to read!';
+
+  @override
+  String get book => 'Books';
+
+  @override
+  String get authBrandName => 'Lubab';
+
+  @override
+  String get authBrandTagline => 'Your library, in your pocket';
+
+  @override
+  String get authCoverSubtitle => 'LIBRARY';
+
+  @override
+  String get authCoverTap => 'Tap to open';
+
+  @override
+  String get authCoverSemantics => 'Open the book';
+
+  @override
+  String get authBack => 'Back';
+
+  @override
+  String get authWelcomeBack => 'Welcome back.';
+
+  @override
+  String get authWelcomeBackSub => 'Pick up where you left off.';
+
+  @override
+  String get authIdLabel => 'Library card number or email';
+
+  @override
+  String get authPasswordLabel => 'Password';
+
+  @override
+  String get authPasswordHint => 'Your password';
+
+  @override
+  String get authPasswordHint8 => 'At least 8 characters';
+
+  @override
+  String get authShowPassword => 'Show password';
+
+  @override
+  String get authHidePassword => 'Hide password';
+
+  @override
+  String get authForgotPassword => 'Forgot password?';
+
+  @override
+  String get authOpenShelf => 'Open my shelf';
+
+  @override
+  String get authOrContinueWith => 'or continue with';
+
+  @override
+  String get authCardScan => 'Card';
+
+  @override
+  String get authScannerSoon => 'Card scanner coming soon';
+
+  @override
+  String get authNewHere => 'New here?';
+
+  @override
+  String get authCreateAccount => 'Create an account';
+
+  @override
+  String get authGetCardTitle => 'Get your library card.';
+
+  @override
+  String get authFullNameLabel => 'Full name';
+
+  @override
+  String get authFullNameHint => 'Your full name';
+
+  @override
+  String get authEmailLabel => 'Email';
+
+  @override
+  String get authJoiningAs => 'I\'m joining as';
+
+  @override
+  String get authMemberStudent => 'Student';
+
+  @override
+  String get authMemberStaff => 'Staff';
+
+  @override
+  String get authMemberGuest => 'Guest';
+
+  @override
+  String get authGetCardButton => 'Get my library card';
+
+  @override
+  String get authOrSignUpWith => 'or sign up with';
+
+  @override
+  String get authAlreadyMember => 'Already a member?';
+
+  @override
+  String get authLogIn => 'Log in';
+
+  @override
+  String get authCardHeader => 'LIBRARY CARD';
+
+  @override
+  String get authCardNamePlaceholder => 'Your name here';
+
+  @override
+  String get authCardSince => 'Member since today';
+
+  @override
+  String get authForgotTitle => 'Lost your place?';
+
+  @override
+  String get authForgotSub =>
+      'Enter your email and we will send you a bookmark to get back in.';
+
+  @override
+  String get authSendReset => 'Send reset link';
+
+  @override
+  String get authRememberedIt => 'Remembered it?';
+
+  @override
+  String get authBackToLogin => 'Back to log in';
+
+  @override
+  String get authTapPlane => 'TAP THE PLANE';
+
+  @override
+  String get authPlaneSemantics => 'Toss the paper plane';
+
+  @override
+  String get authCodeTitle => 'Check your inbox.';
+
+  @override
+  String get authCodeSub =>
+      'We sent a 6-digit code to your email. Enter it below.';
+
+  @override
+  String get authVerify => 'Verify code';
+
+  @override
+  String get authDidntGet => 'Did not get it?';
+
+  @override
+  String get authResend => 'Resend code';
+
+  @override
+  String get authTapMailbox => 'TAP THE MAILBOX';
+
+  @override
+  String get authMailboxSemantics => 'Open the mailbox';
+
+  @override
+  String get authNewPassTitle => 'Write a new chapter.';
+
+  @override
+  String get authNewPassSub => 'Choose a password you have not used before.';
+
+  @override
+  String get authNewPasswordLabel => 'New password';
+
+  @override
+  String get authConfirmLabel => 'Confirm password';
+
+  @override
+  String get authConfirmHint => 'Type it again';
+
+  @override
+  String get authSavePassword => 'Save password';
+
+  @override
+  String get authNewChapterTag => 'NEW CHAPTER';
+
+  @override
+  String get authStrength0 => 'Start typing your new password.';
+
+  @override
+  String get authStrength1 => 'Weak. Make it longer.';
+
+  @override
+  String get authStrength2 => 'Getting there. Mix upper and lower case.';
+
+  @override
+  String get authStrength3 => 'Strong. Add a symbol to make it perfect.';
+
+  @override
+  String get authStrength4 => 'Perfect.';
+
+  @override
+  String get authDoneTitle => 'You are all set.';
+
+  @override
+  String get authDoneSub =>
+      'Your shelf is waiting. Log in to pick up where you left off.';
+
+  @override
+  String get authShelfReady => 'YOUR SHELF IS READY';
+
+  @override
+  String get authErrorInvalidCredentials =>
+      'Check your card number or email and password.';
+
+  @override
+  String get authErrorEnterName => 'Please enter your name.';
+
+  @override
+  String get authErrorInvalidEmail => 'Enter a valid email.';
+
+  @override
+  String get authErrorWeakPassword => 'Password needs at least 8 characters.';
+
+  @override
+  String get authErrorEnterDigits => 'Enter all 6 digits.';
+
+  @override
+  String get authErrorMismatch => 'The two passwords do not match.';
+
+  @override
+  String get authErrorGeneric => 'Something went wrong. Please try again.';
+
+  @override
+  String ratingOutOfFive(String rating) {
+    return 'Rating $rating out of 5 stars';
   }
 }

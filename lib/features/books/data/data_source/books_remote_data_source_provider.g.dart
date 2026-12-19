@@ -55,4 +55,4 @@ final class BooksRemoteDataSourceProvider
 }
 
 String _$booksRemoteDataSourceHash() =>
-    r'7251db3acff29de9f1ed8d209c360c2b72421471';
+    r'8b2674367a110483fc9a88c9581e95f57c1d636a';

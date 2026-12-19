@@ -45,7 +45,6 @@ class OrderFooter extends StatelessWidget {
 
             Container(width: 1, height: 95, color: const Color(0xFFD8C9AE)),
 
-
             Expanded(
               flex: 2,
               child: Column(
@@ -63,12 +62,54 @@ class OrderFooter extends StatelessWidget {
 
                   const SizedBox(height: 4),
 
-                  Text(
-                    '\$${order.totalAmount.toStringAsFixed(2)}',
-                    style: text.headlineMedium?.copyWith(
-                      color: _green,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: order.isPaid
+                              ? const Color(0xFFE0EBDD)
+                              : const Color(0xFFF4DEDA),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              order.isPaid
+                                  ? Icons.check_circle_outline
+                                  : Icons.money_off_rounded,
+                              size: 14,
+                              color: order.isPaid
+                                  ? _green
+                                  : Colors.red.shade700,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              order.isPaid ? 'Paid' : 'Unpaid',
+                              style: text.bodySmall?.copyWith(
+                                color: order.isPaid
+                                    ? _green
+                                    : Colors.red.shade700,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      SizedBox(width: 4,),
+                      Text(
+                        '\$${order.totalAmount.toStringAsFixed(2)}',
+                        style: text.headlineMedium?.copyWith(
+                          color: _green,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
                   ),
 
                   const SizedBox(height: 4),

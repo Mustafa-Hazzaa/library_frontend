@@ -39,3 +39,14 @@ extension ItemStatusX on ItemStatus {
     ItemStatus.returned => l10n.itemReturned,
   };
 }
+
+enum AuthErrorCode {
+  invalidCredentials,
+  enterName,
+  invalidEmail,
+  weakPassword,
+  enterAllDigits,
+  passwordMismatch,
+}
+
+enum BookPage { cover, login, signUp, forgot, code, newPassword, done }

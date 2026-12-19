@@ -248,7 +248,7 @@ abstract class AppLocalizations {
   /// No description provided for @languageArabic.
   ///
   /// In en, this message translates to:
-  /// **'Arabic'**
+  /// **'العربية'**
   String get languageArabic;
 
   /// No description provided for @languageSystemDescription.
@@ -604,6 +604,462 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{No reviews} =1{1 review} other{{count} reviews}}'**
   String reviewCount(int count);
+
+  /// No description provided for @noOrdersFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No orders were found'**
+  String get noOrdersFound;
+
+  /// No description provided for @timeToRead.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s time to read!'**
+  String get timeToRead;
+
+  /// No description provided for @book.
+  ///
+  /// In en, this message translates to:
+  /// **'Books'**
+  String get book;
+
+  /// No description provided for @authBrandName.
+  ///
+  /// In en, this message translates to:
+  /// **'Lubab'**
+  String get authBrandName;
+
+  /// No description provided for @authBrandTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your library, in your pocket'**
+  String get authBrandTagline;
+
+  /// No description provided for @authCoverSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'LIBRARY'**
+  String get authCoverSubtitle;
+
+  /// No description provided for @authCoverTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to open'**
+  String get authCoverTap;
+
+  /// No description provided for @authCoverSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the book'**
+  String get authCoverSemantics;
+
+  /// No description provided for @authBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get authBack;
+
+  /// No description provided for @authWelcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back.'**
+  String get authWelcomeBack;
+
+  /// No description provided for @authWelcomeBackSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up where you left off.'**
+  String get authWelcomeBackSub;
+
+  /// No description provided for @authIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Library card number or email'**
+  String get authIdLabel;
+
+  /// No description provided for @authPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPasswordLabel;
+
+  /// No description provided for @authPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password'**
+  String get authPasswordHint;
+
+  /// No description provided for @authPasswordHint8.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters'**
+  String get authPasswordHint8;
+
+  /// No description provided for @authShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get authShowPassword;
+
+  /// No description provided for @authHidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get authHidePassword;
+
+  /// No description provided for @authForgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get authForgotPassword;
+
+  /// No description provided for @authOpenShelf.
+  ///
+  /// In en, this message translates to:
+  /// **'Open my shelf'**
+  String get authOpenShelf;
+
+  /// No description provided for @authOrContinueWith.
+  ///
+  /// In en, this message translates to:
+  /// **'or continue with'**
+  String get authOrContinueWith;
+
+  /// No description provided for @authCardScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Card'**
+  String get authCardScan;
+
+  /// No description provided for @authScannerSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Card scanner coming soon'**
+  String get authScannerSoon;
+
+  /// No description provided for @authNewHere.
+  ///
+  /// In en, this message translates to:
+  /// **'New here?'**
+  String get authNewHere;
+
+  /// No description provided for @authCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account'**
+  String get authCreateAccount;
+
+  /// No description provided for @authGetCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get your library card.'**
+  String get authGetCardTitle;
+
+  /// No description provided for @authFullNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get authFullNameLabel;
+
+  /// No description provided for @authFullNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your full name'**
+  String get authFullNameHint;
+
+  /// No description provided for @authEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get authEmailLabel;
+
+  /// No description provided for @authJoiningAs.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m joining as'**
+  String get authJoiningAs;
+
+  /// No description provided for @authMemberStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get authMemberStudent;
+
+  /// No description provided for @authMemberStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get authMemberStaff;
+
+  /// No description provided for @authMemberGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest'**
+  String get authMemberGuest;
+
+  /// No description provided for @authGetCardButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Get my library card'**
+  String get authGetCardButton;
+
+  /// No description provided for @authOrSignUpWith.
+  ///
+  /// In en, this message translates to:
+  /// **'or sign up with'**
+  String get authOrSignUpWith;
+
+  /// No description provided for @authAlreadyMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Already a member?'**
+  String get authAlreadyMember;
+
+  /// No description provided for @authLogIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get authLogIn;
+
+  /// No description provided for @authCardHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'LIBRARY CARD'**
+  String get authCardHeader;
+
+  /// No description provided for @authCardNamePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name here'**
+  String get authCardNamePlaceholder;
+
+  /// No description provided for @authCardSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Member since today'**
+  String get authCardSince;
+
+  /// No description provided for @authForgotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost your place?'**
+  String get authForgotTitle;
+
+  /// No description provided for @authForgotSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email and we will send you a bookmark to get back in.'**
+  String get authForgotSub;
+
+  /// No description provided for @authSendReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reset link'**
+  String get authSendReset;
+
+  /// No description provided for @authRememberedIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Remembered it?'**
+  String get authRememberedIt;
+
+  /// No description provided for @authBackToLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to log in'**
+  String get authBackToLogin;
+
+  /// No description provided for @authTapPlane.
+  ///
+  /// In en, this message translates to:
+  /// **'TAP THE PLANE'**
+  String get authTapPlane;
+
+  /// No description provided for @authPlaneSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Toss the paper plane'**
+  String get authPlaneSemantics;
+
+  /// No description provided for @authCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your inbox.'**
+  String get authCodeTitle;
+
+  /// No description provided for @authCodeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a 6-digit code to your email. Enter it below.'**
+  String get authCodeSub;
+
+  /// No description provided for @authVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify code'**
+  String get authVerify;
+
+  /// No description provided for @authDidntGet.
+  ///
+  /// In en, this message translates to:
+  /// **'Did not get it?'**
+  String get authDidntGet;
+
+  /// No description provided for @authResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get authResend;
+
+  /// No description provided for @authTapMailbox.
+  ///
+  /// In en, this message translates to:
+  /// **'TAP THE MAILBOX'**
+  String get authTapMailbox;
+
+  /// No description provided for @authMailboxSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the mailbox'**
+  String get authMailboxSemantics;
+
+  /// No description provided for @authNewPassTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a new chapter.'**
+  String get authNewPassTitle;
+
+  /// No description provided for @authNewPassSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a password you have not used before.'**
+  String get authNewPassSub;
+
+  /// No description provided for @authNewPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get authNewPasswordLabel;
+
+  /// No description provided for @authConfirmLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get authConfirmLabel;
+
+  /// No description provided for @authConfirmHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type it again'**
+  String get authConfirmHint;
+
+  /// No description provided for @authSavePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Save password'**
+  String get authSavePassword;
+
+  /// No description provided for @authNewChapterTag.
+  ///
+  /// In en, this message translates to:
+  /// **'NEW CHAPTER'**
+  String get authNewChapterTag;
+
+  /// No description provided for @authStrength0.
+  ///
+  /// In en, this message translates to:
+  /// **'Start typing your new password.'**
+  String get authStrength0;
+
+  /// No description provided for @authStrength1.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak. Make it longer.'**
+  String get authStrength1;
+
+  /// No description provided for @authStrength2.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting there. Mix upper and lower case.'**
+  String get authStrength2;
+
+  /// No description provided for @authStrength3.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong. Add a symbol to make it perfect.'**
+  String get authStrength3;
+
+  /// No description provided for @authStrength4.
+  ///
+  /// In en, this message translates to:
+  /// **'Perfect.'**
+  String get authStrength4;
+
+  /// No description provided for @authDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You are all set.'**
+  String get authDoneTitle;
+
+  /// No description provided for @authDoneSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your shelf is waiting. Log in to pick up where you left off.'**
+  String get authDoneSub;
+
+  /// No description provided for @authShelfReady.
+  ///
+  /// In en, this message translates to:
+  /// **'YOUR SHELF IS READY'**
+  String get authShelfReady;
+
+  /// No description provided for @authErrorInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your card number or email and password.'**
+  String get authErrorInvalidCredentials;
+
+  /// No description provided for @authErrorEnterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your name.'**
+  String get authErrorEnterName;
+
+  /// No description provided for @authErrorInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email.'**
+  String get authErrorInvalidEmail;
+
+  /// No description provided for @authErrorWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password needs at least 8 characters.'**
+  String get authErrorWeakPassword;
+
+  /// No description provided for @authErrorEnterDigits.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter all 6 digits.'**
+  String get authErrorEnterDigits;
+
+  /// No description provided for @authErrorMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The two passwords do not match.'**
+  String get authErrorMismatch;
+
+  /// No description provided for @authErrorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get authErrorGeneric;
+
+  /// No description provided for @ratingOutOfFive.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating {rating} out of 5 stars'**
+  String ratingOutOfFive(String rating);
 }
 
 class _AppLocalizationsDelegate

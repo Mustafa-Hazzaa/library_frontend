@@ -1,5 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../domain/entities/auth_session.dart';
+
 part 'auth_provider.g.dart';
 
 enum AuthStatus { unknown, authenticated, unauthenticated }
@@ -20,17 +22,19 @@ class AuthNotifier extends _$AuthNotifier {
   }
 
   Future<void> _restoreSession() async {
-    final hasValidToken = _hasValidToken;
+    // TODO: read the saved token and ask the API if it is still valid.
+    // (It was `true` while there was no login screen. Now the book shows.)
+    const hasValidToken = false;
 
     state = hasValidToken
         ? const AuthState(AuthStatus.authenticated, 'user')
         : const AuthState(AuthStatus.unauthenticated);
   }
 
-  bool get _hasValidToken => true;
-
-  Future<void> login(String email, String password) async {
-    state = const AuthState(AuthStatus.authenticated, 'user');
+  /// Called by the log in book animation (BookEnterOverlay) once the book
+  /// covers the screen. The router then moves to the app.
+  void startSession(AuthSession session) {
+    state = AuthState(AuthStatus.authenticated, session.role);
   }
 
   Future<void> logout() async {

@@ -4,6 +4,7 @@ import 'package:page_turn_animation/page_turn_animation.dart';
 
 import '../../domain/entities/order.dart';
 import '../providers/orders_provider.dart';
+import '../widgets/empty_order_page.dart';
 import '../widgets/page.dart';
 import '../widgets/orders_filter.dart';
 
@@ -59,6 +60,7 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> {
     });
   }
 
+
   Widget _buildBinder() {
     return Container(
       height: 38,
@@ -90,7 +92,6 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> {
     );
   }
 
-  /// A sheet of paper peeking out from underneath the notebook.
   Widget _stackedSheet({required double inset, required Color color}) {
     return Positioned(
       left: inset,
@@ -138,6 +139,7 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> {
                 ),
               ],
             ),
+
             child: ClipRRect(
               borderRadius: BorderRadius.circular(14),
               child: Column(
@@ -146,20 +148,23 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> {
                   Expanded(
                     child: Stack(
                       children: [
-                        PageTurnView.builder(
-                          controller: _pageController,
-                          edge: PageTurnEdge.top,
-                          drag: const PageTurnDrag(maxLeanAngle: 45),
-                          style: const PageTurnStyle(backgroundColor: _paper),
-                          itemCount: orders.length,
-                          itemBuilder: (context, index) {
-                            return OrderPage(
-                              index: index + 1,
-                              order: orders[index],
-                            );
-                          },
-                        ),
-                        // Shadow cast by the binder onto the page
+                        orders.isEmpty
+                            ? const EmptyOrderPage()
+                            : PageTurnView.builder(
+                                controller: _pageController,
+                                edge: PageTurnEdge.top,
+                                drag: const PageTurnDrag(maxLeanAngle: 35),
+                                style: const PageTurnStyle(
+                                  backgroundColor: _paper,
+                                ),
+                                itemCount: orders.length,
+                                itemBuilder: (context, index) {
+                                  return OrderPage(
+                                    index: index + 1,
+                                    order: orders[index],
+                                  );
+                                },
+                              ),
                         const Positioned(
                           top: 0,
                           left: 0,
@@ -234,21 +239,15 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> {
                         },
                       ),
                       const SizedBox(height: 20),
-                      if (filteredOrders.isEmpty)
-                        const Expanded(
-                          child: Center(child: Text('No orders found')),
-                        )
-                      else ...[
-                        Expanded(
-                          child: Center(
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(maxWidth: 400),
-                              child: _buildNotebook(filteredOrders),
-                            ),
+                      Expanded(
+                        child: Center(
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 400),
+                            child: _buildNotebook(filteredOrders),
                           ),
                         ),
-                        const SizedBox(height: 22),
-                      ],
+                      ),
+                      const SizedBox(height: 22),
                     ],
                   );
                 },
@@ -260,52 +259,55 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> {
     );
   }
 
-  Widget _buildFooter(int total) {
-    return ListenableBuilder(
-      listenable: _pageController,
-      builder: (context, child) {
-        final page = _pageController.isAttached ? _pageController.page : 0;
+ Widget _buildFooter(int total) {
+  return ListenableBuilder(
+    listenable: _pageController,
+    builder: (context, child) {
+      final empty = total == 0;
+      final page = !empty && _pageController.isAttached
+          ? _pageController.page
+          : 0;
 
-        return Container(
-          height: 44,
-          padding: const EdgeInsets.symmetric(horizontal: 4),
-          decoration: const BoxDecoration(
-            color: _paper,
-            border: Border(top: BorderSide(color: Color(0x14000000))),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              IconButton(
-                visualDensity: VisualDensity.compact,
-                onPressed: _pageController.hasPreviousPage
-                    ? _pageController.previousPage
-                    : null,
-                icon: const Icon(Icons.chevron_left_rounded),
-                color: _accent,
-                disabledColor: Colors.black26,
+      return Container(
+        height: 32,
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        decoration: const BoxDecoration(
+          color: _paper,
+          border: Border(top: BorderSide(color: Color(0x14000000))),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            IconButton(
+              visualDensity: VisualDensity.compact,
+              onPressed: !empty && _pageController.hasPreviousPage
+                  ? _pageController.previousPage
+                  : null,
+              icon: const Icon(Icons.chevron_left_rounded),
+              color: _accent,
+              disabledColor: Colors.black26,
+            ),
+            Text(
+              '${empty ? 0 : page + 1} / $total',
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: _binder,
               ),
-              Text(
-                '${page + 1} / $total',
-                style: const TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: _binder,
-                ),
-              ),
-              IconButton(
-                visualDensity: VisualDensity.compact,
-                onPressed: _pageController.hasNextPage
-                    ? _pageController.nextPage
-                    : null,
-                icon: const Icon(Icons.chevron_right_rounded),
-                color: _accent,
-                disabledColor: Colors.black26,
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
+            ),
+            IconButton(
+              visualDensity: VisualDensity.compact,
+              onPressed: !empty && _pageController.hasNextPage
+                  ? _pageController.nextPage
+                  : null,
+              icon: const Icon(Icons.chevron_right_rounded),
+              color: _accent,
+              disabledColor: Colors.black26,
+            ),
+          ],
+        ),
+      );
+    },
+  );
+}
 }

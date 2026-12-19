@@ -1,11 +1,10 @@
-
 import 'package:library_frontend/features/books/data/models/book_model.dart';
 import 'package:library_frontend/features/orders/domain/entities/order.dart';
 import 'package:library_frontend/features/orders/domain/entities/order_item.dart';
 
 final List<Order> dummyOrders = [
-    _order(
-    id: 106,
+  _order(
+    id: 108,
     status: 'rejected',
     date: '2026-12-15',
     total: 60,
@@ -13,8 +12,8 @@ final List<Order> dummyOrders = [
       _item(7, 'Clean Architecture', 'borrowed', 6, 60),
     ],
   ),
-    _order(
-    id: 106,
+  _order(
+    id: 109,
     status: 'rejected',
     date: '2026-12-15',
     total: 60,
@@ -22,8 +21,8 @@ final List<Order> dummyOrders = [
       _item(7, 'Clean Architecture', 'borrowed', 6, 60),
     ],
   ),
-    _order(
-    id: 106,
+  _order(
+    id: 110,
     status: 'rejected',
     date: '2026-12-15',
     total: 60,
@@ -35,12 +34,12 @@ final List<Order> dummyOrders = [
     id: 101,
     status: 'pending',
     date: '2026-12-10',
-    total: 100,
+    total: 220,
     items: [
       _item(1, 'Clean Code', 'borrowed', 5, 50),
       _item(2, 'The Pragmatic Programmer', 'borrowed', 5, 50),
       _item(7, 'Clean Architecture', 'borrowed', 6, 60),
-      _item(7, 'Clean Architecture', 'borrowed', 6, 60)
+      _item(7, 'Clean Architecture', 'borrowed', 6, 60),
     ],
   ),
   _order(
@@ -48,6 +47,7 @@ final List<Order> dummyOrders = [
     status: 'approved',
     date: '2026-12-12',
     total: 70,
+    isPaid: true,
     items: [
       _item(3, 'Design Patterns', 'borrowed', 7, 70),
     ],
@@ -57,6 +57,7 @@ final List<Order> dummyOrders = [
     status: 'active',
     date: '2026-12-01',
     total: 100,
+    isPaid: true,
     items: [
       _item(4, 'Introduction to Algorithms', 'overdue', 10, 100),
     ],
@@ -66,6 +67,7 @@ final List<Order> dummyOrders = [
     status: 'completed',
     date: '2026-11-20',
     total: 40,
+    isPaid: true,
     items: [
       _item(5, 'Flutter Complete Guide', 'returned', 4, 40),
     ],
@@ -105,6 +107,7 @@ Order _order({
   required String date,
   required double total,
   required List<OrderItem> items,
+  bool isPaid = false,
 }) {
   return Order(
     id: id,
@@ -114,6 +117,7 @@ Order _order({
     borrowedAt: date,
     dailyRate: 10,
     totalAmount: total,
+    isPaid: isPaid,
     items: items,
   );
 }
