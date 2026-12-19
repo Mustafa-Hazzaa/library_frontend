@@ -327,4 +327,28 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get profilePhone => 'رقم الهاتف';
+
+  @override
+  String get profileBirthDate => 'تاريخ الميلاد';
+
+  @override
+  String get profileNotSet => 'غير محدد';
+
+  @override
+  String get favoriteBooks => 'الكتب المفضلة';
+
+  @override
+  String get lubabPayBalance => 'رصيد لباب باي';
+
+  @override
+  String get chooseAvatar => 'اختر صورتك';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get chooseAvatarTitle => 'اختر صورتك';
 }

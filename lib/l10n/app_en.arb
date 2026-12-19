@@ -105,5 +105,14 @@
         "type": "int"
       }
     }
-  }
+  },
+  "profilePhone": "Phone",
+  "profileBirthDate": "Birth date",
+  "profileNotSet": "Not set",
+  "favoriteBooks": "Favorite books",
+  "lubabPayBalance": "Lubab pay balance",
+  "chooseAvatar": "Choose your avatar",
+  "save": "Save",
+  "chooseAvatarTitle": "Choose your avatar",
+  "save": "Save"
 }

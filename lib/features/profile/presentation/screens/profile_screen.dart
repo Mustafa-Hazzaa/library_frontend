@@ -1,0 +1,142 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:library_frontend/features/profile/presentation/screens/avatar_screen.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../../core/widgets/l10n.dart';
+import '../../domain/entities/profile.dart';
+import '../providers/profile_notifier.dart';
+import '../widgets/profile_avatar.dart';
+import '../widgets/profile_info_card.dart';
+import '../widgets/profile_menu_tile.dart';
+import 'setting_screen.dart';
+
+class ProfileScreen extends ConsumerWidget {
+  const ProfileScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final profileAsync = ref.watch(profileProvider);
+
+    return profileAsync.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (error, _) => Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.cloud_off_rounded, size: 40),
+            const SizedBox(height: 12),
+            FilledButton(
+              onPressed: () => ref.invalidate(profileProvider),
+              child: Text(context.l10n.retry),
+            ),
+          ],
+        ),
+      ),
+      data: (profile) => _ProfileContent(profile: profile),
+    );
+  }
+}
+
+class _ProfileContent extends StatelessWidget {
+  const _ProfileContent({required this.profile});
+
+  final Profile profile;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final bottomInset = MediaQuery.paddingOf(context).bottom + 110;
+
+    final divider = Divider(
+      height: 1,
+      color: scheme.outlineVariant.withValues(alpha: 0.6),
+    );
+
+    return ListView(
+      padding: EdgeInsets.fromLTRB(16, 8, 16, bottomInset),
+      children: [
+       Center(
+  child: ProfileAvatar(
+    avatarIndex: profile.avatarIndex,
+    onEdit: () {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => const AvatarScreen(),
+        ),
+      );
+    },
+  ),
+),
+        const SizedBox(height: 12),
+        Text(
+          profile.name,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          profile.email,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: scheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: 20),
+
+        ProfileInfoCard(profile: profile),
+        const SizedBox(height: 12),
+
+        Material(
+          color: scheme.surface,
+          borderRadius: BorderRadius.circular(24),
+          clipBehavior: Clip.antiAlias,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            child: Column(
+              children: [
+                ProfileMenuTile(
+                  icon: Icons.favorite_rounded,
+                  iconBackground: scheme.tertiary,
+                  iconColor: scheme.onTertiary,
+                  title: context.l10n.favoriteBooks,
+                  onTap: () {
+                   
+                  },
+                ),
+                divider,
+                ProfileMenuTile(
+                  icon: Icons.settings_outlined,
+                  iconBackground: scheme.secondaryContainer,
+                  iconColor: scheme.onSecondaryContainer,
+                  title: context.l10n.settingsTitle,
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const SettingScreen(),
+                    ),
+                  ),
+                ),
+                divider,
+                ProfileMenuTile(
+                  icon: Icons.account_balance_wallet_outlined,
+                  iconBackground: scheme.secondary,
+                  iconColor: scheme.onSecondary,
+                  title: context.l10n.lubabPayBalance,
+                  trailing: Text(
+                    profile.balance.toStringAsFixed(2),
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: scheme.primary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

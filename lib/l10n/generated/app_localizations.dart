@@ -604,6 +604,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{No reviews} =1{1 review} other{{count} reviews}}'**
   String reviewCount(int count);
+
+  /// No description provided for @profilePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get profilePhone;
+
+  /// No description provided for @profileBirthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth date'**
+  String get profileBirthDate;
+
+  /// No description provided for @profileNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get profileNotSet;
+
+  /// No description provided for @favoriteBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite books'**
+  String get favoriteBooks;
+
+  /// No description provided for @lubabPayBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Lubab pay balance'**
+  String get lubabPayBalance;
+
+  /// No description provided for @chooseAvatar.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your avatar'**
+  String get chooseAvatar;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @chooseAvatarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your avatar'**
+  String get chooseAvatarTitle;
 }
 
 class _AppLocalizationsDelegate
