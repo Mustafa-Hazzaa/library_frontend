@@ -1,13 +1,15 @@
+import 'package:library_frontend/features/books/domain/entities/book.dart';
+import 'package:library_frontend/features/cart/domain/entities/cart_order.dart';
 import 'package:material_ui/material_ui.dart';
  
-import '../../domain/entities/book.dart';
+import 'days_stepper.dart';
  
-enum PaymentMethod { cash, shamCash }
+const _defaultDays = 7;
  
 class OrderSheet extends StatefulWidget {
-  const OrderSheet({super.key, required this.book});
+  const OrderSheet({super.key, required this.books});
  
-  final Book book;
+  final List<Book> books; 
  
   @override
   State<OrderSheet> createState() => _OrderSheetState();
@@ -15,10 +17,13 @@ class OrderSheet extends StatefulWidget {
  
 class _OrderSheetState extends State<OrderSheet> {
   final _locationController = TextEditingController();
-  PaymentMethod _payment = PaymentMethod.cash;
-  DateTime? _returnDate;
+  PaymentMethod _payment = PaymentMethod.shamCash;
+
+  late final Map<int, int> _days = {
+    for (final book in widget.books) book.id: _defaultDays,
+  };
  
-  bool get _canConfirm => _locationController.text.trim().isNotEmpty && _returnDate != null;
+  bool get _canConfirm => _locationController.text.trim().isNotEmpty;
  
   @override
   void dispose() {
@@ -26,20 +31,27 @@ class _OrderSheetState extends State<OrderSheet> {
     super.dispose();
   }
  
-  Future<void> _pickReturnDate() async {
-    final now = DateTime.now();
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: now.add(const Duration(days: 7)),
-      firstDate: now,
-      lastDate: now.add(const Duration(days: 60)),
+  void _confirm() {
+    Navigator.pop(
+      context,
+      CartOrder(
+        orderDate: DateTime.now(),
+        location: _locationController.text.trim(),
+        payment: _payment,
+        items: [
+          for (final book in widget.books)
+            CartOrderItem(
+              bookId: book.id,
+              title: book.title,
+              days: _days[book.id]!,
+            ),
+        ],
+      ),
     );
-    if (picked != null) setState(() => _returnDate = picked);
   }
  
   @override
   Widget build(BuildContext context) {
-    final book = widget.book;
     final text = Theme.of(context).textTheme;
  
     return Padding(
@@ -55,19 +67,28 @@ class _OrderSheetState extends State<OrderSheet> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('Confirm your order', style: text.titleLarge),
-            const SizedBox(height: 12),
- 
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.menu_book),
-              title: Text(book.title),
-              subtitle: Text(book.author),
-              trailing: Text('\$${book.price.toStringAsFixed(2)}'),
+            const SizedBox(height: 4),
+            Text(
+              'Choose how many days you want to keep each book. '
+              'The days start counting when you receive it.',
+              style: text.bodySmall,
             ),
+            const SizedBox(height: 12),
 
+            for (final book in widget.books)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(book.title, maxLines: 1),
+                subtitle: Text(book.author, maxLines: 1),
+                trailing: DaysStepper(
+                  days: _days[book.id]!,
+                  onChanged: (value) => setState(() => _days[book.id] = value),
+                ),
+              ),
             const Divider(),
             const SizedBox(height: 12),
  
+            //...................................................................LOCATION
             TextField(
               controller: _locationController,
               onChanged: (_) => setState(() {}),
@@ -77,7 +98,6 @@ class _OrderSheetState extends State<OrderSheet> {
                 border: OutlineInputBorder(),
               ),
             ),
-
             const SizedBox(height: 16),
  
             Text('Payment method', style: text.titleSmall),
@@ -98,28 +118,13 @@ class _OrderSheetState extends State<OrderSheet> {
               selected: {_payment},
               onSelectionChanged: (s) => setState(() => _payment = s.first),
             ),
-
-            const SizedBox(height: 16),
- 
-            OutlinedButton.icon(
-              onPressed: _pickReturnDate,
-              icon: const Icon(Icons.event),
-              label: Text(
-                _returnDate == null
-                    ? 'Choose return date'
-                    : MaterialLocalizations.of(context)
-                        .formatMediumDate(_returnDate!),
-              ),
-            ),
-
             const SizedBox(height: 24),
 
             SizedBox(
               width: double.infinity,
               child: FilledButton(
-                onPressed:
-                    _canConfirm ? () => Navigator.pop(context, true) : null,
-                child: const Text('Confirm borrow'),
+                onPressed: _canConfirm ? _confirm : null,
+                child: Text('Confirm borrow (${widget.books.length})'),
               ),
             ),
           ],

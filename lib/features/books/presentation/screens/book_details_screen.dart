@@ -12,6 +12,9 @@ import '../../domain/entities/review.dart';
 import '../providers/book_reviews_provider.dart';
 import 'reviews_screen.dart';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart' show Consumer;
+import '../../../cart/presentation/widgets/add_to_cart.dart';
+
 class BookDetailsScreen extends StatefulWidget {
   const BookDetailsScreen({super.key, required this.book});
 
@@ -511,11 +514,16 @@ class _ReviewCard extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Expanded(
-              child: Text(
-                review.comment?.isNotEmpty == true ? review.comment! : '—',
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-              ),
+                child: Consumer(
+                  builder: (context, ref, _) => FilledButton(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppcColors.cerulean,
+                      foregroundColor: Colors.white,
+                    ),
+                    onPressed: () => addToCart(context, ref, book),
+                    child: Text(context.l10n.addToCart),
+                  ),
+                ),
             ),
           ],
         ),

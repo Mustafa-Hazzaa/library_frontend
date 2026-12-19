@@ -7,7 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/widgets/main_shell.dart';
 import '../../features/auth/presentation/auth_provider.dart';
 
-import 'package:library_frontend/features/books/presentation/screens/cart_screen.dart';
+import 'package:library_frontend/features/cart/presentation/screens/cart_screen.dart';
 
 import '../../features/books/domain/entities/book.dart';
 import '../../features/books/presentation/screens/book_details_screen.dart';
