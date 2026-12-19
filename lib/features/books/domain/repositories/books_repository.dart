@@ -12,7 +12,11 @@ abstract class BooksRepository {
 
   Future<Book> getBookById(int id);
   Future<List<Review>> getReviewsByBookId(int bookId);
-
+  Future<void> createReview({
+    required int bookId,
+    required int rating,
+    required String comment,
+  });
+Future<List<Book>> getBookRecommendations(int bookId);
   // Future<List<String>> getGenres();
-
 }

@@ -13,13 +13,11 @@ class FakeAuthRepository implements AuthRepository {
     name: 'Test User',
     email: 'test@gmail.com',
     phoneNumber: '0999999999',
-    role: MemberType.student,
     birthDate: DateTime(2003, 5, 12),
     address: 'Damascus',
-    createdAt: DateTime(2026, 1, 1),
-    updatedAt: DateTime(2026, 1, 1),
-    googleId: null,
   );
+
+  MemberType get _fakeRole => MemberType.student;
 
   @override
   Future<AuthSession> signIn({
@@ -33,7 +31,7 @@ class FakeAuthRepository implements AuthRepository {
     }
 
     return AuthSession(
-      role: _fakeUser.role.name,
+      role: _fakeRole.name,
       user: _fakeUser,
     );
   }
@@ -47,9 +45,17 @@ class FakeAuthRepository implements AuthRepository {
   }) async {
     await _wait();
 
-    if (name.isEmpty) throw AuthException(AuthErrorCode.enterName);
-    if (!email.contains('@')) throw AuthException(AuthErrorCode.invalidEmail);
-    if (password.length < 8) throw AuthException(AuthErrorCode.weakPassword);
+    if (name.isEmpty) {
+      throw AuthException(AuthErrorCode.enterName);
+    }
+
+    if (!email.contains('@')) {
+      throw AuthException(AuthErrorCode.invalidEmail);
+    }
+
+    if (password.length < 8) {
+      throw AuthException(AuthErrorCode.weakPassword);
+    }
   }
 
   @override
@@ -86,7 +92,7 @@ class FakeAuthRepository implements AuthRepository {
     await _wait();
 
     return AuthSession(
-      role: _fakeUser.role.name,
+      role: _fakeRole.name,
       user: _fakeUser,
     );
   }

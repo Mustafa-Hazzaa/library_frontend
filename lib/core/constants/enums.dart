@@ -50,3 +50,8 @@ enum AuthErrorCode {
 }
 
 enum BookPage { cover, login, signUp, forgot, code, newPassword, done }
+enum AuthStatus {
+  unknown,
+  authenticated,
+  unauthenticated,
+}

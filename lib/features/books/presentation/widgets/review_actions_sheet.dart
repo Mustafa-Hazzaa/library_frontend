@@ -1,43 +1,50 @@
-import 'package:library_frontend/features/books/presentation/widgets/report_sheet.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-
 
 import '../../domain/entities/review.dart';
 
-Future<void> showReviewActions(BuildContext context, Review review) {
+Future<void> showReviewActions(
+  BuildContext context,
+  Review review, {
+  required int? currentUserId,
+  required Future<void> Function() onDelete,
+}) {
   return showModalBottomSheet<void>(
     context: context,
     useSafeArea: true,
     backgroundColor: Colors.transparent,
-    builder: (_) => _ReviewActionsSheet(review: review, parentContext: context),
+    builder: (_) => _ReviewActionsSheet(
+      review: review,
+      currentUserId: currentUserId,
+      onDelete: onDelete,
+      parentContext: context,
+    ),
   );
 }
 
-class _ReviewActionsSheet extends ConsumerStatefulWidget {
-  const _ReviewActionsSheet({required this.review, required this.parentContext});
+class _ReviewActionsSheet extends StatefulWidget {
+  const _ReviewActionsSheet({
+    required this.review,
+    required this.currentUserId,
+    required this.onDelete,
+    required this.parentContext,
+  });
 
   final Review review;
-  final BuildContext parentContext; // used to open the report sheet afterwards
+  final int? currentUserId;
+  final Future<void> Function() onDelete;
+  final BuildContext parentContext;
 
   @override
-  ConsumerState<_ReviewActionsSheet> createState() =>
-      _ReviewActionsSheetState();
+  State<_ReviewActionsSheet> createState() => _ReviewActionsSheetState();
 }
 
-class _ReviewActionsSheetState extends ConsumerState<_ReviewActionsSheet> {
+class _ReviewActionsSheetState extends State<_ReviewActionsSheet> {
   bool _busy = false;
   String? _error;
 
-  void _report() {
-    Navigator.of(context).pop(); 
-    showReportSheet(
-      widget.parentContext,
-      type: ReportTargetType.review,
-      targetId: widget.review.id,
-    );
-  }
+  bool get _isMine =>
+      widget.currentUserId != null &&
+      widget.currentUserId == widget.review.userId;
 
   Future<void> _delete() async {
     final confirmed = await showDialog<bool>(
@@ -60,6 +67,7 @@ class _ReviewActionsSheetState extends ConsumerState<_ReviewActionsSheet> {
         ],
       ),
     );
+
     if (confirmed != true || !mounted) return;
 
     setState(() {
@@ -68,12 +76,14 @@ class _ReviewActionsSheetState extends ConsumerState<_ReviewActionsSheet> {
     });
 
     try {
-      await ref.read(destinationRepositoryProvider).deleteReview(widget.review.id);
-      // Reload every list of reviews (carousel and reviews page).
-      ref.invalidate(destinationReviewsProvider);
-      if (mounted) Navigator.of(context).pop();
+      await widget.onDelete();
+
+      if (mounted) {
+        Navigator.of(context).pop();
+      }
     } catch (_) {
       if (!mounted) return;
+
       setState(() {
         _busy = false;
         _error = 'Could not delete the review. Please try again.';
@@ -85,9 +95,6 @@ class _ReviewActionsSheetState extends ConsumerState<_ReviewActionsSheet> {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final review = widget.review;
-
-    final me = ref.watch(currentUserProvider);
-    final isMine = me != null && me.id == review.author.id;
 
     return Material(
       color: colors.surface,
@@ -108,22 +115,30 @@ class _ReviewActionsSheetState extends ConsumerState<_ReviewActionsSheet> {
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
+
               const SizedBox(height: 8),
-              // So the user knows which review the menu is about.
+
               ListTile(
-                leading: UserAvatar(
-                  name: review.author.name,
-                  imageUrl: review.author.avatarUrl,
+                leading: CircleAvatar(
+                  child: Text(
+                    review.userName.isNotEmpty
+                        ? review.userName[0].toUpperCase()
+                        : '?',
+                  ),
                 ),
-                title: Text(isMine ? 'Your review' : 'Review by ${review.author.name}'),
+                title: Text(
+                  _isMine ? 'Your review' : 'Review by ${review.userName}',
+                ),
                 subtitle: Text(
-                  review.text,
+                  review.comment ?? '',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
+
               const Divider(height: 1),
-              if (isMine)
+
+              if (_isMine)
                 ListTile(
                   enabled: !_busy,
                   leading: Icon(Icons.delete_outline, color: colors.error),
@@ -139,19 +154,12 @@ class _ReviewActionsSheetState extends ConsumerState<_ReviewActionsSheet> {
                         )
                       : null,
                   onTap: _delete,
-                )
-              else
-                // You cannot report your own review, so Report is only here.
-                ListTile(
-                  leading: const Icon(Icons.flag_outlined),
-                  title: const Text('Report review'),
-                  onTap: _report,
                 ),
-              if (_error != null)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-                  child: Text(_error!, style: TextStyle(color: colors.error)),
-                ),
+
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                child: Text(_error!, style: TextStyle(color: colors.error)),
+              ),
             ],
           ),
         ),

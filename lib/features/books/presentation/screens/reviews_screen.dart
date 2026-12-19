@@ -1,154 +1,172 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../application/destination_providers.dart';
-import '../../domain/entities/destination.dart';
+import '../../../../core/widgets/l10n.dart';
+import '../../data/repositories/books_repository_provider.dart';
+import '../../domain/entities/book.dart';
+import '../providers/book_reviews_provider.dart';
 import '../widgets/rating_summary.dart';
 import '../widgets/review_card.dart';
+import '../widgets/write_review_sheet.dart';
 
-Future<void> openReviewsPage(BuildContext context, Destination destination) {
+Future<void> openReviewsPage(
+  BuildContext context,
+  Book book,
+) {
   return Navigator.of(context).push(
     MaterialPageRoute<void>(
-      builder: (_) => ReviewsPage(destination: destination),
+      builder: (_) => ReviewsPage(book: book),
     ),
   );
 }
 
-class ReviewsPage extends ConsumerWidget {
-  const ReviewsPage({super.key, required this.destination, this.onWriteReview});
+class ReviewsPage extends ConsumerStatefulWidget {
+  const ReviewsPage({
+    super.key,
+    required this.book,
+  });
 
-  final Destination destination;
-  final VoidCallback? onWriteReview;
+  final Book book;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final colors = Theme.of(context).colorScheme;
-    final reviewsAsync = ref.watch(destinationReviewsProvider(destination.id));
-
-    return Scaffold(
-      backgroundColor: colors.surface,
-      appBar: AppBar(
-        title: const Text('Reviews'),
-        backgroundColor: colors.surface,
-        foregroundColor: colors.onSurface,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-      ),
-      body: Stack(
-        children: [
-          reviewsAsync.when(
-            loading: () => const Center(child: CircularProgressIndicator()),
-            error: (_, __) => Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Text('Could not load reviews'),
-                  TextButton(
-                    onPressed: () => ref.invalidate(
-                      destinationReviewsProvider(destination.id),
-                    ),
-                    child: const Text('Try again'),
-                  ),
-                ],
-              ),
-            ),
-            data: (reviews) {
-              if (reviews.isEmpty) {
-                return const Center(
-                  child: Text(
-                    'No reviews yet.\nBe the first to write one.',
-                    textAlign: TextAlign.center,
-                  ),
-                );
-              }
-
-              return ListView.separated(
-                // Bottom padding leaves room for the pinned button.
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 110),
-                itemCount: reviews.length + 1,
-                separatorBuilder: (_, __) => const SizedBox(height: 12),
-                itemBuilder: (context, i) {
-                  if (i == 0) {
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: RatingSummary(
-                        rating: destination.rating,
-                        reviewCount: destination.reviewCount,
-                        breakdown: destination.ratingBreakdown,
-                      ),
-                    );
-                  }
-                  return ReviewCard(review: reviews[i - 1], fullText: true);
-                },
-              );
-            },
-          ),
-
-          // The button stays pinned at the bottom.
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: _WriteReviewBar(
-              onPressed: onWriteReview ??
-                  () => ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('The review form comes next'),
-                        ),
-                      ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  ConsumerState<ReviewsPage> createState() => _ReviewsPageState();
 }
 
-class _WriteReviewBar extends StatelessWidget {
-  const _WriteReviewBar({required this.onPressed});
+class _ReviewsPageState extends ConsumerState<ReviewsPage> {
+  bool _submitting = false;
 
-  final VoidCallback onPressed;
+  Future<void> _writeReview() async {
+    final input = await openWriteReviewSheet(context);
+
+    if (input == null || !mounted) return;
+
+    setState(() => _submitting = true);
+
+    try {
+      final repository = ref.read(booksRepositoryProvider);
+
+      await repository.createReview(
+        bookId: widget.book.id,
+        rating: input.rating,
+        comment: input.comment,
+      );
+
+      ref.invalidate(bookReviewsProvider(widget.book.id));
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Review submitted successfully'),
+        ),
+      );
+    } catch (error) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(error.toString()),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _submitting = false);
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final l10n = context.l10n;
+    final book = widget.book;
 
-    return DecoratedBox(
-      // A fade so reviews slide softly under the button.
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [colors.surface.withValues(alpha: 0), colors.surface],
-          stops: const [0, 0.35],
-        ),
+    final reviewsAsync = ref.watch(
+      bookReviewsProvider(book.id),
+    );
+
+    return Scaffold(
+      backgroundColor: colors.surface,
+      appBar: AppBar(
+        title: Text(l10n.customerReviews),
       ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 28, 20, 16),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+      body: reviewsAsync.when(
+        loading: () => const Center(
+          child: CircularProgressIndicator(),
+        ),
+        error: (error, stackTrace) => Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              FilledButton.icon(
-                onPressed: onPressed,
-                icon: const Icon(Icons.edit_outlined),
-                label: const Text('Write a review'),
-                style: FilledButton.styleFrom(
-                  backgroundColor: colors.secondary, // adventure orange
-                  foregroundColor: colors.onSecondary,
-                  shape: const StadiumBorder(),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 26,
-                    vertical: 14,
-                  ),
-                  textStyle: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
+              Text(l10n.couldNotLoadReviews),
+              TextButton(
+                onPressed: () {
+                  ref.invalidate(
+                    bookReviewsProvider(book.id),
+                  );
+                },
+                child: Text(l10n.retry),
               ),
             ],
+          ),
+        ),
+        data: (reviews) {
+          if (reviews.isEmpty) {
+            return Center(
+              child: Text(l10n.noReviewsYet),
+            );
+          }
+
+          final breakdown = <int, int>{};
+
+          for (final review in reviews) {
+            breakdown.update(
+              review.rating,
+              (count) => count + 1,
+              ifAbsent: () => 1,
+            );
+          }
+
+          return ListView.separated(
+            padding: const EdgeInsets.all(20),
+            itemCount: reviews.length + 1,
+            separatorBuilder: (_, _) =>
+                const SizedBox(height: 12),
+            itemBuilder: (context, index) {
+              if (index == 0) {
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: RatingSummary(
+                    rating: book.averageRating,
+                    reviewCount: reviews.length,
+                    breakdown: breakdown,
+                  ),
+                );
+              }
+
+              return ReviewCard(
+                review: reviews[index - 1],
+                fullText: true,
+              );
+            },
+          );
+        },
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: FilledButton.icon(
+            onPressed: _submitting ? null : _writeReview,
+            icon: _submitting
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                    ),
+                  )
+                : const Icon(Icons.rate_review_outlined),
+            label: const Text('Write a review'),
           ),
         ),
       ),

@@ -50,6 +50,36 @@ Future<List<ReviewModel>> getReviewsByBookId(int bookId) async {
       )
       .toList();
 }
+
+Future<void> createReview({
+  required int bookId,
+  required int rating,
+  required String comment,
+}) async {
+  await _dio.post(
+    '/books/$bookId/reviews',
+    data: {
+      'rating': rating,
+      'comment': comment,
+    },
+  );
+}
+
+Future<List<BookModel>> getBookRecommendations(int bookId) async {
+  final response = await _dio.get(
+    '/books/$bookId/recommendations',
+  );
+
+  final books = response.data['data'] as List<dynamic>;
+
+  return books
+      .map(
+        (json) => BookModel.fromJson(
+          json as Map<String, dynamic>,
+        ),
+      )
+      .toList();
+}
   // Future<List<String>> getGenres() async {
   //   final result = await _dio.get('/genres');
 

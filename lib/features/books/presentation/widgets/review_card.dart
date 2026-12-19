@@ -1,117 +1,136 @@
-
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
-
-
 import '../../domain/entities/review.dart';
-
-import 'star_rating.dart';
 
 class ReviewCard extends StatelessWidget {
   const ReviewCard({
     super.key,
     required this.review,
-    this.onPhotosTap,
     this.fullText = false,
+    this.onTap,
+    this.onLongPress,
   });
 
   final Review review;
-  final VoidCallback? onPhotosTap;
   final bool fullText;
+  final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
+    final comment = review.comment?.trim() ?? '';
+
     return Material(
-      color: Colors.white,
+      color: colors.secondary,
       elevation: 1,
-      shadowColor: colors.onSurface.withValues(alpha: 0.2),
+      
+      shadowColor: Colors.black26,
       borderRadius: BorderRadius.circular(18),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => showReviewDetailsDialog(context, review),
-        onLongPress: () {
-          HapticFeedback.mediumImpact();
-          showReviewActions(context, review);
-        },
+        onTap: onTap,
+        onLongPress: onLongPress,
         child: Padding(
-          padding: const EdgeInsets.all(14),
+          padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              // Name and date.
+              // Avatar, name and rating.
               Row(
                 children: [
-                  const SizedBox(width: 8),
-                  Expanded(
+                  CircleAvatar(
+                    radius: 21,
+                    backgroundColor: colors.primaryContainer,
+                    foregroundColor: colors.onPrimaryContainer,
                     child: Text(
-                      review.author.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: textTheme.titleSmall?.copyWith(
-                        color: colors.onSurface,
-                        fontWeight: FontWeight.w700,
+                      review.userName.trim().isNotEmpty
+                          ? review.userName.trim()[0].toUpperCase()
+                          : '?',
+                      style: textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
-                  Text(
-                    _shortDate(review.createdAt),
-                    style: textTheme.bodySmall?.copyWith(
-                      color: colors.onSurface.withValues(alpha: 0.6),
-                    ),
-                  ),
-                ],
-              ),
 
-              const SizedBox(height: 8),
+                  const SizedBox(width: 10),
 
-              // Review text and photo stack.
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        StarRating(
-                          rating: review.rating.toDouble(),
-                          size: 16,
-                        ),
-                        const SizedBox(height: 6),
                         Text(
-                          review.text,
-                          maxLines: 4,
-                          overflow: fullText
-                              ? TextOverflow.visible
-                              : TextOverflow.ellipsis,
-                          style: textTheme.bodyMedium?.copyWith(
+                          review.userName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: textTheme.titleSmall?.copyWith(
                             color: colors.onSurface,
-                            height: 1.35,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
+
+                        if (review.createdAt != null)
+                          Text(
+                            DateFormat(
+                              'MMM d, yyyy',
+                              Localizations.localeOf(context)
+                                  .toLanguageTag(),
+                            ).format(review.createdAt!),
+                            style: textTheme.bodySmall?.copyWith(
+                              color: colors.onSurfaceVariant,
+                            ),
+                          ),
                       ],
+                    ),
+                  ),
+
+                  const SizedBox(width: 8),
+
+                  Icon(
+                    Icons.star_rounded,
+                    color: Colors.amber.shade700,
+                    size: 22,
+                  ),
+
+                  const SizedBox(width: 4),
+
+                  Text(
+                    review.rating.toString(),
+                    style: textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: colors.onSurface,
                     ),
                   ),
                 ],
               ),
+
+              if (comment.isNotEmpty) ...[
+                const SizedBox(height: 14),
+
+                Text(
+                  comment,
+                  maxLines: fullText ? null : 3,
+                  overflow: fullText
+                      ? TextOverflow.visible
+                      : TextOverflow.ellipsis,
+                  style: textTheme.bodyMedium?.copyWith(
+                    color: colors.onSurface,
+                    height: 1.4,
+                  ),
+                ),
+              ],
             ],
           ),
         ),
       ),
     );
   }
-
-  // Date formatting.
-  static String _shortDate(DateTime date) {
-    return DateFormat('MMM d').format(date);
-  }
 }
 
-/// The last card of the carousel.
 class SeeAllReviewsCard extends StatelessWidget {
   const SeeAllReviewsCard({
     super.key,
@@ -125,6 +144,7 @@ class SeeAllReviewsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
 
     return Material(
       color: colors.primary,
@@ -135,16 +155,26 @@ class SeeAllReviewsCard extends StatelessWidget {
         child: Center(
           child: Padding(
             padding: const EdgeInsets.all(16),
-            child: Text(
-              total > 0
-                  ? 'See all $total reviews  →'
-                  : 'See all reviews  →',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: colors.onPrimary,
-                fontWeight: FontWeight.w700,
-                fontSize: 16,
-              ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.rate_review_outlined,
+                  color: colors.onPrimary,
+                  size: 30,
+                ),
+
+                const SizedBox(height: 8),
+
+                Text(
+                  'See all reviews ($total)',
+                  textAlign: TextAlign.center,
+                  style: textTheme.titleSmall?.copyWith(
+                    color: colors.onPrimary,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
             ),
           ),
         ),

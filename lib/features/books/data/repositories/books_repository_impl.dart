@@ -1,4 +1,3 @@
-
 import '../../domain/entities/book.dart';
 import '../../domain/entities/books_filters.dart';
 import '../../domain/entities/books_page.dart';
@@ -23,9 +22,7 @@ class BooksRepositoryImpl implements BooksRepository {
       filters: filters,
     );
 
-    final books = result.data
-        .map((bookModel) => bookModel.toEntity())
-        .toList();
+    final books = result.data.map((bookModel) => bookModel.toEntity()).toList();
 
     return BooksPage(
       books: books,
@@ -34,23 +31,39 @@ class BooksRepositoryImpl implements BooksRepository {
       total: result.meta.total,
       perPage: result.meta.perPage,
     );
-}
+  }
 
   @override
   Future<Book> getBookById(int id) async {
     final result = await _remoteDataSource.getBookById(id);
+
     return result.toEntity();
   }
+
   @override
-Future<List<Review>> getReviewsByBookId(int bookId) async {
-  final result = await _remoteDataSource.getReviewsByBookId(bookId);
+  Future<List<Review>> getReviewsByBookId(int bookId) async {
+    final result = await _remoteDataSource.getReviewsByBookId(bookId);
 
-  return result.map((review) => review.toEntity()).toList();
-}
+    return result.map((review) => review.toEntity()).toList();
+  }
 
-  // @override
-  // Future<List<String>> getGenres() async {
-  //   final result = await _remoteDataSource.getGenres();
-  //   return result;
-  // }
+  @override
+  Future<void> createReview({
+    required int bookId,
+    required int rating,
+    required String comment,
+  }) async {
+    await _remoteDataSource.createReview(
+      bookId: bookId,
+      rating: rating,
+      comment: comment,
+    );
+  }
+
+  @override
+  Future<List<Book>> getBookRecommendations(int bookId) async {
+    final result = await _remoteDataSource.getBookRecommendations(bookId);
+
+    return result.map((book) => book.toEntity()).toList();
+  }
 }

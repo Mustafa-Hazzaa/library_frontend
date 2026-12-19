@@ -7,8 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/constants/enums.dart';
 import '../../core/widgets/main_shell.dart';
 import '../../core/widgets/placeholder_screen.dart';
-import '../../features/auth/presentation/auth_provider.dart';
-
+import '../../features/auth/domain/entities/auth_state.dart';
 
 import '../../features/auth/presentation/screens/auth_book_screen.dart';
 import '../../features/books/domain/entities/book.dart';
@@ -19,14 +18,14 @@ GoRouter createRouter({
   required AuthState Function() readAuth,
 }) {
   return GoRouter(
-    initialLocation: '/splash',
+    initialLocation: '/',
     refreshListenable: refresh,
 
     redirect: (context, state) {
       final auth = readAuth();
       final path = state.uri.path;
 
-      final isSplash = path == '/splash';
+      final isSplash = path == '/';
 
       final isPublic = const [
         '/login',
@@ -36,7 +35,7 @@ GoRouter createRouter({
 
       switch (auth.status) {
         case AuthStatus.unknown:
-          return isSplash ? null : '/splash';
+          return isSplash ? null : '/';
 
         case AuthStatus.unauthenticated:
           if (isPublic) return null;
