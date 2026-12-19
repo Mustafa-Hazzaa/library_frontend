@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:library_frontend/l10n/app_localizations.dart'; // adjust to your package name
+import 'package:library_frontend/l10n/generated/app_localizations.dart'; // adjust to your package name
 
 import '../../data/bill.dart';
 

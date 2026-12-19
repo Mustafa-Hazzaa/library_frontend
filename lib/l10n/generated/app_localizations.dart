@@ -364,6 +364,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bill Books'**
   String get billBookTitle;
+
+  /// No description provided for @billFlipUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip up'**
+  String get billFlipUp;
+
+  /// No description provided for @billStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get billStatusPending;
+
+  /// No description provided for @billStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get billStatusCancelled;
+
+  /// No description provided for @billStatusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get billStatusApproved;
+
+  /// No description provided for @billStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get billStatusRejected;
+
+  /// No description provided for @billStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get billStatusFailed;
+
+  /// No description provided for @billStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get billStatusCompleted;
+
+  /// No description provided for @billStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get billStatusActive;
+
+  /// No description provided for @billUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get billUsername;
 }
 
 class _AppLocalizationsDelegate

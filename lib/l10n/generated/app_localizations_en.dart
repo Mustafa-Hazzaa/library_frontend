@@ -168,4 +168,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get billBookTitle => 'Bill Books';
+
+  @override
+  String get billFlipUp => 'Flip up';
+
+  @override
+  String get billStatusPending => 'Pending';
+
+  @override
+  String get billStatusCancelled => 'Cancelled';
+
+  @override
+  String get billStatusApproved => 'Approved';
+
+  @override
+  String get billStatusRejected => 'Rejected';
+
+  @override
+  String get billStatusFailed => 'Failed';
+
+  @override
+  String get billStatusCompleted => 'Completed';
+
+  @override
+  String get billStatusActive => 'Active';
+
+  @override
+  String get billUsername => 'Username';
 }
