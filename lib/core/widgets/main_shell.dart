@@ -31,7 +31,7 @@ class _MainShellState extends State<MainShell> {
       indicatorColor: cs.secondaryContainer.withValues(alpha: 0.9),
       dragIndicatorColor: cs.secondaryContainer.withValues(alpha: 0.3),
       lensScale: 1.08,
-      lensOverflow: 2,
+      lensOverflow: 10,
       lensIconScale: 1.12,
 
       iconColor: cs.onSurfaceVariant,
@@ -60,6 +60,7 @@ class _MainShellState extends State<MainShell> {
         ),
 
         appBar: AppBar(
+          title: Text(context.l10n.appTitle,style: Theme.of(context).textTheme.titleLarge),
           actions: [
             IconButton(
               icon: const Icon(Icons.shopping_cart_outlined),
@@ -83,7 +84,7 @@ class _MainShellState extends State<MainShell> {
             LiquidGlassNavItem(
               icon: CupertinoIcons.house,
               activeIcon: CupertinoIcons.house_fill,
-              label: context.l10n.book,
+              label: context.l10n.books(1),
             ),
             LiquidGlassNavItem(
               icon: CupertinoIcons.archivebox,

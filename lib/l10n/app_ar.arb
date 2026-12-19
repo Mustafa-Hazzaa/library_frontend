@@ -1,8 +1,15 @@
 {
   "@@locale": "ar",
-  "appTitle": "مدير المكتبة",
+  "appTitle": "لباب ",
   "home": "الرئيسية",
-  "book": "كتب",
+  "books": "{count, plural, =0{كتب} =1{كتاب} =2{كتابان} few{كتب} many{كتابًا} other{كتاب}}",
+  "@books": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "booksTab": "الكتب",
   "orders": "الطلبات",
   "profile": "الملف الشخصي",
@@ -60,5 +67,43 @@
   "billStatusFailed": "فشلت",
   "billStatusCompleted": "مكتملة",
   "billStatusActive": "نشطة",
-  "billUsername": "اسم المستخدم"
+  "billUsername": "اسم المستخدم",
+  "orderId": "رقم الطلب",
+  "orderDate": "تاريخ الطلب",
+  "address": "العنوان",
+  "pricePerBookPerDay": "السعر / الكتاب / اليوم",
+  "rentalDays": "أيام الإيجار",
+  "orderItems": "الطلبات",
+  "days": "{count, plural, =0{أيام} =1{يوم} =2{يومان} few{أيام} many{يومًا} other{يوم}}",
+  "stampPending": "قيد الانتظار",
+  "stampCancelled": "ملغاة",
+  "stampApproved": "موافق عليها",
+  "stampRejected": "مرفوضة",
+  "stampFailed": "فشلت",
+  "stampCompleted": "مكتملة",
+  "stampActive": "نشطة",
+  "total":"الإجمالي",
+  "totalAmount":"المبلغ الإجمالي",
+  "orderStatus": "حالة الطلب",
+  "bookStatus": "حالة الكتاب",
+  "all": "الكل",
+  "itemPending": "قيد الانتظار",
+  "itemReturned": "تم الإرجاع",
+  "itemOverdue": "متأخر",
+  "itemBorrowed": "مُستعار",
+  "thanks": "شكراً لك لاختيار لباب",
+  "reviewsTitle": "التقييمات",
+"couldNotLoadReviews": "تعذر تحميل التقييمات.",
+"noReviewsYet": "لا توجد تقييمات بعد.",
+"reviewFormComingSoon": "نموذج التقييم قريباً.",
+"writeReview": "أضف تقييماً",
+"seeAll": "عرض الكل",
+"reviewCount": "{count, plural, =0{لا توجد تقييمات} =1{تقييم واحد} =2{تقييمان} few{{count} تقييمات} many{{count} تقييماً} other{{count} تقييم}}",
+"@reviewCount": {
+  "placeholders": {
+    "count": {
+      "type": "int"
+    }
+  }
+}
 }

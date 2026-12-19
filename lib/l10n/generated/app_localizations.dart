@@ -98,7 +98,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Library Manager'**
+  /// **'Lubab'**
   String get appTitle;
 
   /// No description provided for @home.
@@ -107,11 +107,11 @@ abstract class AppLocalizations {
   /// **'Home'**
   String get home;
 
-  /// No description provided for @book.
+  /// No description provided for @books.
   ///
   /// In en, this message translates to:
-  /// **'Books'**
-  String get book;
+  /// **'{count, plural, =0{books} =1{book} =2{books} other{books}}'**
+  String books(int count);
 
   /// No description provided for @booksTab.
   ///
@@ -418,6 +418,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Username'**
   String get billUsername;
+
+  /// No description provided for @orderId.
+  ///
+  /// In en, this message translates to:
+  /// **'Order ID'**
+  String get orderId;
+
+  /// No description provided for @orderDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Date'**
+  String get orderDate;
+
+  /// No description provided for @address.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get address;
+
+  /// No description provided for @pricePerBookPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Price / book / day'**
+  String get pricePerBookPerDay;
+
+  /// No description provided for @rentalDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Rental days'**
+  String get rentalDays;
+
+  /// No description provided for @orderItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Order items'**
+  String get orderItems;
+
+  /// No description provided for @days.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{days} =1{day} =2{days} other{days}}'**
+  String days(num count);
+
+  /// No description provided for @stampPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get stampPending;
+
+  /// No description provided for @stampCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get stampCancelled;
+
+  /// No description provided for @stampApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get stampApproved;
+
+  /// No description provided for @stampRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get stampRejected;
+
+  /// No description provided for @stampFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get stampFailed;
+
+  /// No description provided for @stampCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get stampCompleted;
+
+  /// No description provided for @stampActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get stampActive;
+
+  /// No description provided for @total.
+  ///
+  /// In en, this message translates to:
+  /// **'total'**
+  String get total;
+
+  /// No description provided for @totalAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Amount'**
+  String get totalAmount;
+
+  /// No description provided for @orderStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Order status'**
+  String get orderStatus;
+
+  /// No description provided for @bookStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Book status'**
+  String get bookStatus;
+
+  /// No description provided for @all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all;
+
+  /// No description provided for @itemPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get itemPending;
+
+  /// No description provided for @itemReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned'**
+  String get itemReturned;
+
+  /// No description provided for @itemOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get itemOverdue;
+
+  /// No description provided for @itemBorrowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrowed'**
+  String get itemBorrowed;
+
+  /// No description provided for @thanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for choosing Lubab'**
+  String get thanks;
+
+  /// No description provided for @reviewsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get reviewsTitle;
+
+  /// No description provided for @couldNotLoadReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load reviews.'**
+  String get couldNotLoadReviews;
+
+  /// No description provided for @noReviewsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet.'**
+  String get noReviewsYet;
+
+  /// No description provided for @reviewFormComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Review form coming soon.'**
+  String get reviewFormComingSoon;
+
+  /// No description provided for @writeReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a Review'**
+  String get writeReview;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get seeAll;
+
+  /// No description provided for @reviewCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No reviews} =1{1 review} other{{count} reviews}}'**
+  String reviewCount(int count);
 }
 
 class _AppLocalizationsDelegate

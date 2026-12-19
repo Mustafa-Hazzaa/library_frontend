@@ -1,9 +1,48 @@
+
 import 'package:material_ui/material_ui.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../core/constants/app_colors.dart';
 
 class AppTheme {
-  AppTheme._(); // private constructor: nobody can create an AppTheme object
+  AppTheme._();
+
+  static TextTheme _textTheme(Brightness brightness) {
+    final base = GoogleFonts.interTextTheme(
+      ThemeData(brightness: brightness).textTheme,
+    );
+
+    return base.copyWith(
+      displayLarge: GoogleFonts.lora(
+        textStyle: base.displayLarge,
+        fontWeight: FontWeight.bold,
+      ),
+      displayMedium: GoogleFonts.lora(
+        textStyle: base.displayMedium,
+        fontWeight: FontWeight.bold,
+      ),
+      displaySmall: GoogleFonts.lora(
+        textStyle: base.displaySmall,
+        fontWeight: FontWeight.bold,
+      ),
+      headlineLarge: GoogleFonts.lora(
+        textStyle: base.headlineLarge,
+        fontWeight: FontWeight.bold,
+      ),
+      headlineMedium: GoogleFonts.lora(
+        textStyle: base.headlineMedium,
+        fontWeight: FontWeight.bold,
+      ),
+      headlineSmall: GoogleFonts.lora(
+        textStyle: base.headlineSmall,
+        fontWeight: FontWeight.bold,
+      ),
+      titleLarge: GoogleFonts.lora(
+        textStyle: base.titleLarge,
+        fontWeight: FontWeight.bold,
+      ),
+    );
+  }
 
   static final light = ThemeData(
     useMaterial3: true,
@@ -25,6 +64,7 @@ class AppTheme {
       outlineVariant: Color(0xFFBFD3D9),
     ),
     scaffoldBackgroundColor: const Color(0xFFF4F7F7),
+    textTheme: _textTheme(Brightness.light),
   );
 
   static final dark = ThemeData(
@@ -47,5 +87,6 @@ class AppTheme {
       outlineVariant: Color(0xFF34464C),
     ),
     scaffoldBackgroundColor: const Color(0xFF0C1214),
+    textTheme: _textTheme(Brightness.dark),
   );
 }

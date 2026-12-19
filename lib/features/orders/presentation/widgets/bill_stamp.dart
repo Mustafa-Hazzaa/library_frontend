@@ -1,74 +1,70 @@
-import 'package:flutter/material.dart';
+import 'dart:math' as math;
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:library_frontend/l10n/generated/app_localizations.dart'; // adjust to your package name
 
-import '../../data/bill.dart';
-
-// One colour per status. The SVG is a single-colour shape, and we paint it
-// with this colour (colorFilter below), so the text and the frame always match.
-// You can swap these for your AppcColors values.
-const _stampColors = {
-  BillStatus.pending: Color(0xFF8A5200),
-  BillStatus.cancelled: Color(0xFF5B6270),
-  BillStatus.approved: Color(0xFF00717A),
-  BillStatus.rejected: Color(0xFFB3261E),
-  BillStatus.failed: Color(0xFF7A1F4D),
-  BillStatus.completed: Color(0xFF1E6B45),
-  BillStatus.active: Color(0xFF0081A7),
-};
+import '../../../../core/constants/enums.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 
 class BillStamp extends StatelessWidget {
-  const BillStamp({super.key, required this.status});
+  const BillStamp({
+    super.key,
+    required this.status,
+    this.width = 220,
+    this.angle = -6,
+  });
 
-  final BillStatus status;
-
-  // The stamp WORD comes from the ARB files, never from the SVG.
-  String _label(AppLocalizations l10n) => switch (status) {
-        BillStatus.pending => l10n.billStampPending,
-        BillStatus.cancelled => l10n.billStampCancelled,
-        BillStatus.approved => l10n.billStampApproved,
-        BillStatus.rejected => l10n.billStampRejected,
-        BillStatus.failed => l10n.billStampFailed,
-        BillStatus.completed => l10n.billStampCompleted,
-        BillStatus.active => l10n.billStampActive,
-      };
+  final OrderStatus status;
+  final double width;
+  final double angle;
 
   @override
   Widget build(BuildContext context) {
-    final color = _stampColors[status]!;
-    final label = _label(AppLocalizations.of(context)!);
+    final l10n = AppLocalizations.of(context)!;
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
 
     return Transform.rotate(
-      angle: -0.12, // a stamp is never perfectly straight
+      angle: angle * math.pi / 180,
       child: SizedBox(
-        width: 180,
-        height: 72, // same 2.5 : 1 shape as the SVG
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            SvgPicture.asset(
-              'assets/stamps/stamp_${status.name}.svg',
-              colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 34),
-              child: Center(
-                // FittedBox shrinks long translations instead of overflowing.
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    label,
-                    style: TextStyle(
-                      color: color,
-                      fontSize: 22,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 2,
+        width: width,
+        child: AspectRatio(
+          aspectRatio: 360 / 140,
+          child: FittedBox(
+            child: SizedBox(
+              width: 360,
+              height: 140,
+              child: Stack(
+                children: [
+                  // box + icon, drawn exactly as in the SVG
+                  SvgPicture.asset(
+                    'assets/icons/stamp_${status.name}.svg',
+                    width: 360,
+                    height: 140,
+                  ),
+                  // translated word, placed where the SVG text used to be
+                  Positioned(
+                    left: 120,
+                    top: 0,
+                    width: 230,
+                    height: 140,
+                    child: Center(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          status.label(l10n),
+                          style: TextStyle(
+                            color: status.color,
+                            fontSize: 55,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: isArabic ? 0 : 2,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
-                ),
+                ],
               ),
             ),
-          ],
+          ),
         ),
       ),
     );

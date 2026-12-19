@@ -33,46 +33,48 @@ class BookCard extends StatelessWidget {
                           borderRadius: BorderRadius.circular(5),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.25
-                              ),
+                              color: Colors.black.withValues(alpha: 0.25),
                               blurRadius: 7,
                               offset: const Offset(4, 4),
                             ),
                           ],
                         ),
                         clipBehavior: Clip.antiAlias,
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            if (book.coverImageUrl != null &&
-                                book.coverImageUrl!.isNotEmpty)
-                              CachedNetworkImage(
-                                imageUrl: book.coverImageUrl!,
-                                fit: BoxFit.cover,
-                                placeholder: (_, _) =>
-                                    const _CoverPlaceholder(),
-                                errorWidget: (_, _, _) =>
-                                    const _CoverPlaceholder(),
-                              )
-                            else
-                              const _CoverPlaceholder(),
-                            Positioned(
-                              left: 0,
-                              top: 0,
-                              bottom: 0,
-                              width: 11,
-                              child: DecoratedBox(
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    colors: [
-                                      Colors.black.withValues(alpha: 0.45),
-                                      Colors.transparent,
-                                    ],
+                        child: Hero(
+                          tag: 'book-cover-${book.id}',
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              if (book.coverImageUrl != null &&
+                                  book.coverImageUrl!.isNotEmpty)
+                                CachedNetworkImage(
+                                  imageUrl: book.coverImageUrl!,
+                                  fit: BoxFit.cover,
+                                  placeholder: (_, _) =>
+                                      const _CoverPlaceholder(),
+                                  errorWidget: (_, _, _) =>
+                                      const _CoverPlaceholder(),
+                                )
+                              else
+                                const _CoverPlaceholder(),
+                              Positioned(
+                                left: 0,
+                                top: 0,
+                                bottom: 0,
+                                width: 11,
+                                child: DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      colors: [
+                                        Colors.black.withValues(alpha: 0.45),
+                                        Colors.transparent,
+                                      ],
+                                    ),
                                   ),
                                 ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ],
@@ -85,8 +87,9 @@ class BookCard extends StatelessWidget {
                   book.title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.titleSmall
-                      ?.copyWith(fontWeight: FontWeight.w600),
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
                 ),
 
                 const SizedBox(height: 3),
@@ -95,16 +98,12 @@ class BookCard extends StatelessWidget {
                   book.author,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodySmall
-                      ?.copyWith(color: Colors.grey.shade600),
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Colors.grey.shade600,
+                      ),
                 ),
 
                 const SizedBox(height: 6),
-
-                // Text(
-                //   book.available ? context.l10n.available : context.l10n.unavailable,
-                //   style: Theme.of(context).textTheme.labelSmall,
-                // ),
               ],
             ),
           ),

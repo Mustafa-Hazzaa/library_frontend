@@ -10,13 +10,25 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appTitle => 'مدير المكتبة';
+  String get appTitle => 'لباب ';
 
   @override
   String get home => 'الرئيسية';
 
   @override
-  String get book => 'كتب';
+  String books(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'كتاب',
+      many: 'كتابًا',
+      few: 'كتب',
+      two: 'كتابان',
+      one: 'كتاب',
+      zero: 'كتب',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get booksTab => 'الكتب';
@@ -198,4 +210,121 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get billUsername => 'اسم المستخدم';
+
+  @override
+  String get orderId => 'رقم الطلب';
+
+  @override
+  String get orderDate => 'تاريخ الطلب';
+
+  @override
+  String get address => 'العنوان';
+
+  @override
+  String get pricePerBookPerDay => 'السعر / الكتاب / اليوم';
+
+  @override
+  String get rentalDays => 'أيام الإيجار';
+
+  @override
+  String get orderItems => 'الطلبات';
+
+  @override
+  String days(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'يوم',
+      many: 'يومًا',
+      few: 'أيام',
+      two: 'يومان',
+      one: 'يوم',
+      zero: 'أيام',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stampPending => 'قيد الانتظار';
+
+  @override
+  String get stampCancelled => 'ملغاة';
+
+  @override
+  String get stampApproved => 'موافق عليها';
+
+  @override
+  String get stampRejected => 'مرفوضة';
+
+  @override
+  String get stampFailed => 'فشلت';
+
+  @override
+  String get stampCompleted => 'مكتملة';
+
+  @override
+  String get stampActive => 'نشطة';
+
+  @override
+  String get total => 'الإجمالي';
+
+  @override
+  String get totalAmount => 'المبلغ الإجمالي';
+
+  @override
+  String get orderStatus => 'حالة الطلب';
+
+  @override
+  String get bookStatus => 'حالة الكتاب';
+
+  @override
+  String get all => 'الكل';
+
+  @override
+  String get itemPending => 'قيد الانتظار';
+
+  @override
+  String get itemReturned => 'تم الإرجاع';
+
+  @override
+  String get itemOverdue => 'متأخر';
+
+  @override
+  String get itemBorrowed => 'مُستعار';
+
+  @override
+  String get thanks => 'شكراً لك لاختيار لباب';
+
+  @override
+  String get reviewsTitle => 'التقييمات';
+
+  @override
+  String get couldNotLoadReviews => 'تعذر تحميل التقييمات.';
+
+  @override
+  String get noReviewsYet => 'لا توجد تقييمات بعد.';
+
+  @override
+  String get reviewFormComingSoon => 'نموذج التقييم قريباً.';
+
+  @override
+  String get writeReview => 'أضف تقييماً';
+
+  @override
+  String get seeAll => 'عرض الكل';
+
+  @override
+  String reviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تقييم',
+      many: '$count تقييماً',
+      few: '$count تقييمات',
+      two: 'تقييمان',
+      one: 'تقييم واحد',
+      zero: 'لا توجد تقييمات',
+    );
+    return '$_temp0';
+  }
 }

@@ -10,13 +10,23 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Library Manager';
+  String get appTitle => 'Lubab';
 
   @override
   String get home => 'Home';
 
   @override
-  String get book => 'Books';
+  String books(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'books',
+      two: 'books',
+      one: 'book',
+      zero: 'books',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get booksTab => 'Books';
@@ -195,4 +205,116 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get billUsername => 'Username';
+
+  @override
+  String get orderId => 'Order ID';
+
+  @override
+  String get orderDate => 'Order Date';
+
+  @override
+  String get address => 'Address';
+
+  @override
+  String get pricePerBookPerDay => 'Price / book / day';
+
+  @override
+  String get rentalDays => 'Rental days';
+
+  @override
+  String get orderItems => 'Order items';
+
+  @override
+  String days(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days',
+      two: 'days',
+      one: 'day',
+      zero: 'days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stampPending => 'Pending';
+
+  @override
+  String get stampCancelled => 'Cancelled';
+
+  @override
+  String get stampApproved => 'Approved';
+
+  @override
+  String get stampRejected => 'Rejected';
+
+  @override
+  String get stampFailed => 'Failed';
+
+  @override
+  String get stampCompleted => 'Completed';
+
+  @override
+  String get stampActive => 'Active';
+
+  @override
+  String get total => 'total';
+
+  @override
+  String get totalAmount => 'Total Amount';
+
+  @override
+  String get orderStatus => 'Order status';
+
+  @override
+  String get bookStatus => 'Book status';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get itemPending => 'Pending';
+
+  @override
+  String get itemReturned => 'Returned';
+
+  @override
+  String get itemOverdue => 'Overdue';
+
+  @override
+  String get itemBorrowed => 'Borrowed';
+
+  @override
+  String get thanks => 'Thank you for choosing Lubab';
+
+  @override
+  String get reviewsTitle => 'Reviews';
+
+  @override
+  String get couldNotLoadReviews => 'Couldn\'t load reviews.';
+
+  @override
+  String get noReviewsYet => 'No reviews yet.';
+
+  @override
+  String get reviewFormComingSoon => 'Review form coming soon.';
+
+  @override
+  String get writeReview => 'Write a Review';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String reviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reviews',
+      one: '1 review',
+      zero: 'No reviews',
+    );
+    return '$_temp0';
+  }
 }

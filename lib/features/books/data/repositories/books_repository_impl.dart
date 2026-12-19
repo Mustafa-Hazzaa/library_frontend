@@ -2,6 +2,7 @@
 import '../../domain/entities/book.dart';
 import '../../domain/entities/books_filters.dart';
 import '../../domain/entities/books_page.dart';
+import '../../domain/entities/review.dart';
 import '../../domain/repositories/books_repository.dart';
 import '../data_source/books_remote_data_source.dart';
 
@@ -40,6 +41,12 @@ class BooksRepositoryImpl implements BooksRepository {
     final result = await _remoteDataSource.getBookById(id);
     return result.toEntity();
   }
+  @override
+Future<List<Review>> getReviewsByBookId(int bookId) async {
+  final result = await _remoteDataSource.getReviewsByBookId(bookId);
+
+  return result.map((review) => review.toEntity()).toList();
+}
 
   // @override
   // Future<List<String>> getGenres() async {
