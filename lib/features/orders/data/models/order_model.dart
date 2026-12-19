@@ -17,6 +17,8 @@ part 'order_model.g.dart';
       required double totalAmount,
       @JsonKey(name : "borrowed_at")
       required String borrowedAt,
+      @JsonKey(name : "is_paid")
+      required bool isPaid,
       required double dailyRate,
       @JsonKey(name: 'order_items')
       required List<OrderItemModel> orderItems,
@@ -34,6 +36,7 @@ part 'order_model.g.dart';
         dailyRate: dailyRate,
         totalAmount: totalAmount,
         address: address,
+        isPaid: isPaid,
         items: orderItems.map((item) => item.toEntity()).toList(),
       );
   }

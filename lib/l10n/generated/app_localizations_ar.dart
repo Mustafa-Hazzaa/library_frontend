@@ -351,4 +351,237 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chooseAvatarTitle => 'اختر صورتك';
+
+  @override
+  String get noOrdersFound => 'لم يتم العثور على طلبات';
+
+  @override
+  String get timeToRead => 'حان وقت القراءة!';
+
+  @override
+  String get book => 'كتب';
+
+  @override
+  String get authBrandName => 'لباب';
+
+  @override
+  String get authBrandTagline => 'مكتبتك في جيبك';
+
+  @override
+  String get authCoverSubtitle => 'المكتبة';
+
+  @override
+  String get authCoverTap => 'اضغط للفتح';
+
+  @override
+  String get authCoverSemantics => 'افتح الكتاب';
+
+  @override
+  String get authBack => 'رجوع';
+
+  @override
+  String get authWelcomeBack => 'أهلاً بعودتك.';
+
+  @override
+  String get authWelcomeBackSub => 'أكمل من حيث توقفت.';
+
+  @override
+  String get authIdLabel => 'رقم بطاقة المكتبة أو البريد الإلكتروني';
+
+  @override
+  String get authPasswordLabel => 'كلمة المرور';
+
+  @override
+  String get authPasswordHint => 'كلمة المرور الخاصة بك';
+
+  @override
+  String get authPasswordHint8 => '8 أحرف على الأقل';
+
+  @override
+  String get authShowPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get authHidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get authForgotPassword => 'نسيت كلمة المرور؟';
+
+  @override
+  String get authOpenShelf => 'افتح رفّي';
+
+  @override
+  String get authOrContinueWith => 'أو تابع باستخدام';
+
+  @override
+  String get authCardScan => 'البطاقة';
+
+  @override
+  String get authScannerSoon => 'ماسح البطاقة قريباً';
+
+  @override
+  String get authNewHere => 'جديد هنا؟';
+
+  @override
+  String get authCreateAccount => 'أنشئ حساباً';
+
+  @override
+  String get authGetCardTitle => 'احصل على بطاقة المكتبة.';
+
+  @override
+  String get authFullNameLabel => 'الاسم الكامل';
+
+  @override
+  String get authFullNameHint => 'اسمك الكامل';
+
+  @override
+  String get authEmailLabel => 'البريد الإلكتروني';
+
+  @override
+  String get authJoiningAs => 'أنضم بصفتي';
+
+  @override
+  String get authMemberStudent => 'طالب';
+
+  @override
+  String get authMemberStaff => 'موظف';
+
+  @override
+  String get authMemberGuest => 'زائر';
+
+  @override
+  String get authGetCardButton => 'احصل على بطاقتي';
+
+  @override
+  String get authOrSignUpWith => 'أو سجّل باستخدام';
+
+  @override
+  String get authAlreadyMember => 'لديك حساب بالفعل؟';
+
+  @override
+  String get authLogIn => 'تسجيل الدخول';
+
+  @override
+  String get authCardHeader => 'بطاقة المكتبة';
+
+  @override
+  String get authCardNamePlaceholder => 'اسمك هنا';
+
+  @override
+  String get authCardSince => 'عضو منذ اليوم';
+
+  @override
+  String get authForgotTitle => 'ضاع مكانك؟';
+
+  @override
+  String get authForgotSub =>
+      'أدخل بريدك الإلكتروني وسنرسل لك فاصلة كتاب لتعود إلى حسابك.';
+
+  @override
+  String get authSendReset => 'أرسل رابط الاستعادة';
+
+  @override
+  String get authRememberedIt => 'تذكّرتها؟';
+
+  @override
+  String get authBackToLogin => 'العودة إلى تسجيل الدخول';
+
+  @override
+  String get authTapPlane => 'اضغط على الطائرة';
+
+  @override
+  String get authPlaneSemantics => 'ارمِ الطائرة الورقية';
+
+  @override
+  String get authCodeTitle => 'تحقّق من بريدك.';
+
+  @override
+  String get authCodeSub =>
+      'أرسلنا رمزاً من 6 أرقام إلى بريدك الإلكتروني. أدخله أدناه.';
+
+  @override
+  String get authVerify => 'تحقّق من الرمز';
+
+  @override
+  String get authDidntGet => 'لم يصلك؟';
+
+  @override
+  String get authResend => 'أعد إرسال الرمز';
+
+  @override
+  String get authTapMailbox => 'اضغط على صندوق البريد';
+
+  @override
+  String get authMailboxSemantics => 'افتح صندوق البريد';
+
+  @override
+  String get authNewPassTitle => 'اكتب فصلاً جديداً.';
+
+  @override
+  String get authNewPassSub => 'اختر كلمة مرور لم تستخدمها من قبل.';
+
+  @override
+  String get authNewPasswordLabel => 'كلمة المرور الجديدة';
+
+  @override
+  String get authConfirmLabel => 'تأكيد كلمة المرور';
+
+  @override
+  String get authConfirmHint => 'اكتبها مرة أخرى';
+
+  @override
+  String get authSavePassword => 'احفظ كلمة المرور';
+
+  @override
+  String get authNewChapterTag => 'فصل جديد';
+
+  @override
+  String get authStrength0 => 'ابدأ بكتابة كلمة المرور الجديدة.';
+
+  @override
+  String get authStrength1 => 'ضعيفة. اجعلها أطول.';
+
+  @override
+  String get authStrength2 => 'تتحسّن. اخلط الأحرف الكبيرة والصغيرة.';
+
+  @override
+  String get authStrength3 => 'قوية. أضف رمزاً لتصبح مثالية.';
+
+  @override
+  String get authStrength4 => 'ممتازة.';
+
+  @override
+  String get authDoneTitle => 'أصبحت جاهزاً.';
+
+  @override
+  String get authDoneSub => 'رفّك بانتظارك. سجّل الدخول لتكمل من حيث توقفت.';
+
+  @override
+  String get authShelfReady => 'رفّك جاهز';
+
+  @override
+  String get authErrorInvalidCredentials =>
+      'تحقق من رقم البطاقة أو البريد الإلكتروني وكلمة المرور.';
+
+  @override
+  String get authErrorEnterName => 'الرجاء إدخال اسمك.';
+
+  @override
+  String get authErrorInvalidEmail => 'أدخل بريداً إلكترونياً صالحاً.';
+
+  @override
+  String get authErrorWeakPassword => 'كلمة المرور تحتاج إلى 8 أحرف على الأقل.';
+
+  @override
+  String get authErrorEnterDigits => 'أدخل الأرقام الستة كاملة.';
+
+  @override
+  String get authErrorMismatch => 'كلمتا المرور غير متطابقتين.';
+
+  @override
+  String get authErrorGeneric => 'حدث خطأ ما. حاول مرة أخرى.';
+
+  @override
+  String ratingOutOfFive(String rating) {
+    return 'التقييم $rating من 5 نجوم';
+  }
 }

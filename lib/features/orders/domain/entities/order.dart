@@ -10,6 +10,7 @@ Order({
     required this.dailyRate,
     required this.items,
     required this.address,
+    required this.isPaid,
   });
 
   final int id;
@@ -20,4 +21,5 @@ Order({
   final double dailyRate;
   final String status;
   final String address;
+  final bool isPaid;
 }

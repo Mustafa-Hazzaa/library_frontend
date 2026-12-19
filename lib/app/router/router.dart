@@ -4,25 +4,29 @@ import 'package:library_frontend/features/profile/presentation/screens/setting_s
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/constants/enums.dart';
 import '../../core/widgets/main_shell.dart';
+import '../../core/widgets/placeholder_screen.dart';
 import '../../features/auth/presentation/auth_provider.dart';
 
-import 'package:library_frontend/features/cart/presentation/screens/cart_screen.dart';
 
+import '../../features/auth/presentation/screens/auth_book_screen.dart';
 import '../../features/books/domain/entities/book.dart';
 import '../../features/books/presentation/screens/book_details_screen.dart';
-
+final ordersNavigatorKey = GlobalKey<NavigatorState>();
 GoRouter createRouter({
   required Listenable refresh,
   required AuthState Function() readAuth,
 }) {
   return GoRouter(
-    initialLocation: '/',
+    initialLocation: '/splash',
     refreshListenable: refresh,
 
     redirect: (context, state) {
       final auth = readAuth();
       final path = state.uri.path;
+
+      final isSplash = path == '/splash';
 
       final isPublic = const [
         '/login',
@@ -32,15 +36,15 @@ GoRouter createRouter({
 
       switch (auth.status) {
         case AuthStatus.unknown:
-          return null;
+          return isSplash ? null : '/splash';
 
         case AuthStatus.unauthenticated:
           if (isPublic) return null;
-
+          if (isSplash) return '/login';
           return '/login?from=${Uri.encodeComponent(state.uri.toString())}';
 
         case AuthStatus.authenticated:
-          if (isPublic) {
+          if (isSplash || isPublic) {
             return state.uri.queryParameters['from'] ?? '/';
           }
 
@@ -48,6 +52,20 @@ GoRouter createRouter({
       }
     },
     routes: [
+
+      //Auth
+      GoRoute(path: '/login', builder: (c, s) => const AuthBookScreen()),
+      GoRoute(
+        path: '/register',
+        builder: (c, s) => const AuthBookScreen(initialPage: BookPage.signUp),
+      ),
+      GoRoute(
+        path: '/forgot-password',
+        builder: (c, s) => const AuthBookScreen(initialPage: BookPage.forgot),
+      ),
+
+
+      //tab bar
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             MainShell(navigationShell: navigationShell),
@@ -62,10 +80,11 @@ GoRouter createRouter({
           ),
 
           StatefulShellBranch(
+            navigatorKey: ordersNavigatorKey,
             routes: [
               GoRoute(
                 path: '/orders',
-                builder: (context, state) =>  OrdersScreen(),
+                builder: (context, state) => OrdersScreen(),
               ),
             ],
           ),
@@ -81,7 +100,7 @@ GoRouter createRouter({
         ],
       ),
 
-      GoRoute(path: '/cart', builder: (c, s) => const CartScreen()),
+      GoRoute(path: '/cart', builder: (c, s) => PlaceholderScreen()),
       GoRoute(
         path: '/book/:id',
         builder: (c, s) {

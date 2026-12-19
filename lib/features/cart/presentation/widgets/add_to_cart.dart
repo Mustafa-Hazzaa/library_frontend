@@ -1,8 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:library_frontend/features/books/domain/entities/book.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../providers/cart_provider.dart' show cartProvider;
  
-import 'package:library__frontend/features/cart/presentation/providers/cart_provider.dart';
 
 void addToCart(BuildContext context, WidgetRef ref, Book book) {
   final cart = ref.read(cartProvider.notifier);

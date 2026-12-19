@@ -1,44 +1,35 @@
-
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/constants/app_colors.dart';
-import '../../../../core/widgets/l10n.dart';
-import '../../domain/entities/book.dart';
-import '../../domain/entities/review.dart';
-import '../providers/book_reviews_provider.dart';
+import '../../application/destination_providers.dart';
+import '../../domain/entities/destination.dart';
+import '../widgets/rating_summary.dart';
+import '../widgets/review_card.dart';
 
-Future<void> openReviewsPage(
-  BuildContext context,
-  Book book,
-) {
+Future<void> openReviewsPage(BuildContext context, Destination destination) {
   return Navigator.of(context).push(
     MaterialPageRoute<void>(
-      builder: (_) => ReviewsPage(book: book),
+      builder: (_) => ReviewsPage(destination: destination),
     ),
   );
 }
 
 class ReviewsPage extends ConsumerWidget {
-  const ReviewsPage({
-    super.key,
-    required this.book,
-    this.onWriteReview,
-  });
+  const ReviewsPage({super.key, required this.destination, this.onWriteReview});
 
-  final Book book;
+  final Destination destination;
   final VoidCallback? onWriteReview;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final reviewsAsync = ref.watch(bookReviewsProvider(book.id));
     final colors = Theme.of(context).colorScheme;
+    final reviewsAsync = ref.watch(destinationReviewsProvider(destination.id));
 
     return Scaffold(
-      backgroundColor: AppcColors.lightYellow,
+      backgroundColor: colors.surface,
       appBar: AppBar(
-        title: Text(context.l10n.reviewsTitle),
-        backgroundColor: AppcColors.lightYellow,
+        title: const Text('Reviews'),
+        backgroundColor: colors.surface,
         foregroundColor: colors.onSurface,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
@@ -46,79 +37,65 @@ class ReviewsPage extends ConsumerWidget {
       body: Stack(
         children: [
           reviewsAsync.when(
-            loading: () => const Center(
-              child: CircularProgressIndicator(),
-            ),
-            error: (_, _) => Center(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (_, __) => Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(context.l10n.couldNotLoadReviews),
+                  const Text('Could not load reviews'),
                   TextButton(
-                    onPressed: () {
-                      ref.invalidate(
-                        bookReviewsProvider(book.id),
-                      );
-                    },
-                    child: Text(context.l10n.retry),
+                    onPressed: () => ref.invalidate(
+                      destinationReviewsProvider(destination.id),
+                    ),
+                    child: const Text('Try again'),
                   ),
                 ],
               ),
             ),
             data: (reviews) {
               if (reviews.isEmpty) {
-                return Center(
+                return const Center(
                   child: Text(
-                    context.l10n.noReviewsYet,
+                    'No reviews yet.\nBe the first to write one.',
                     textAlign: TextAlign.center,
                   ),
                 );
               }
 
               return ListView.separated(
-                padding: const EdgeInsets.fromLTRB(
-                  20,
-                  8,
-                  20,
-                  110,
-                ),
+                // Bottom padding leaves room for the pinned button.
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 110),
                 itemCount: reviews.length + 1,
-                separatorBuilder: (_, _) =>
-                    const SizedBox(height: 12),
-                itemBuilder: (context, index) {
-                  if (index == 0) {
+                separatorBuilder: (_, __) => const SizedBox(height: 12),
+                itemBuilder: (context, i) {
+                  if (i == 0) {
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 8),
-                      child: _RatingSummary(
-                        rating: book.averageRating,
-                        reviewCount: reviews.length,
+                      child: RatingSummary(
+                        rating: destination.rating,
+                        reviewCount: destination.reviewCount,
+                        breakdown: destination.ratingBreakdown,
                       ),
                     );
                   }
-
-                  return _ReviewCard(
-                    review: reviews[index - 1],
-                  );
+                  return ReviewCard(review: reviews[i - 1], fullText: true);
                 },
               );
             },
           ),
 
-          PositionedDirectional(
-            start: 0,
-            end: 0,
+          // The button stays pinned at the bottom.
+          Positioned(
+            left: 0,
+            right: 0,
             bottom: 0,
             child: _WriteReviewBar(
               onPressed: onWriteReview ??
-                  () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(
-                          context.l10n.reviewFormComingSoon,
+                  () => ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('The review form comes next'),
                         ),
                       ),
-                    );
-                  },
             ),
           ),
         ],
@@ -127,152 +104,8 @@ class ReviewsPage extends ConsumerWidget {
   }
 }
 
-class _RatingSummary extends StatelessWidget {
-  const _RatingSummary({
-    required this.rating,
-    required this.reviewCount,
-  });
-
-  final double rating;
-  final int reviewCount;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Card(
-      color: AppcColors.softApricot,
-      elevation: 0,
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Row(
-          children: [
-            Column(
-              children: [
-                Text(
-                  rating.toStringAsFixed(1),
-                  style: theme.textTheme.headlineLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                Row(
-                  children: List.generate(
-                    5,
-                    (index) => Icon(
-                      index < rating.round()
-                          ? Icons.star_rounded
-                          : Icons.star_outline_rounded,
-                      color: AppcColors.vibrantCoral,
-                      size: 18,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(width: 20),
-            Expanded(
-              child: Text(
-                context.l10n.reviewCount(reviewCount),
-                style: theme.textTheme.bodyMedium,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _ReviewCard extends StatelessWidget {
-  const _ReviewCard({
-    required this.review,
-  });
-
-  final Review review;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Card(
-      color: AppcColors.softApricot,
-      elevation: 0,
-      margin: EdgeInsets.zero,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                CircleAvatar(
-                  backgroundColor: AppcColors.cerulean,
-                  foregroundColor: Colors.white,
-                  child: Text(
-                    review.userName.isEmpty
-                        ? '?'
-                        : review.userName[0].toUpperCase(),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    review.userName,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-                const Icon(
-                  Icons.star_rounded,
-                  color: AppcColors.vibrantCoral,
-                  size: 20,
-                ),
-                const SizedBox(width: 4),
-                Text(
-                  '${review.rating}/5',
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
-            ),
-            if (review.comment != null &&
-                review.comment!.trim().isNotEmpty) ...[
-              const SizedBox(height: 12),
-              Text(
-                review.comment!,
-                style: theme.textTheme.bodyMedium,
-              ),
-            ],
-            if (review.createdAt != null) ...[
-              const SizedBox(height: 10),
-              Text(
-                _formatDate(review.createdAt!),
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: Colors.black54,
-                ),
-              ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-
-  String _formatDate(DateTime date) {
-    final localDate = date.toLocal();
-
-    return '${localDate.day.toString().padLeft(2, '0')}/'
-        '${localDate.month.toString().padLeft(2, '0')}/'
-        '${localDate.year}';
-  }
-}
-
 class _WriteReviewBar extends StatelessWidget {
-  const _WriteReviewBar({
-    required this.onPressed,
-  });
+  const _WriteReviewBar({required this.onPressed});
 
   final VoidCallback onPressed;
 
@@ -281,14 +114,12 @@ class _WriteReviewBar extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
 
     return DecoratedBox(
+      // A fade so reviews slide softly under the button.
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [
-            AppcColors.lightYellow.withValues(alpha: 0),
-            AppcColors.lightYellow,
-          ],
+          colors: [colors.surface.withValues(alpha: 0), colors.surface],
           stops: const [0, 0.35],
         ),
       ),
@@ -296,25 +127,28 @@ class _WriteReviewBar extends StatelessWidget {
         top: false,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 28, 20, 16),
-          child: Center(
-            child: FilledButton.icon(
-              onPressed: onPressed,
-              icon: const Icon(Icons.edit_outlined),
-              label: Text(context.l10n.writeReview),
-              style: FilledButton.styleFrom(
-                backgroundColor: colors.secondary,
-                foregroundColor: colors.onSecondary,
-                shape: const StadiumBorder(),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 26,
-                  vertical: 14,
-                ),
-                textStyle: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              FilledButton.icon(
+                onPressed: onPressed,
+                icon: const Icon(Icons.edit_outlined),
+                label: const Text('Write a review'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: colors.secondary, // adventure orange
+                  foregroundColor: colors.onSecondary,
+                  shape: const StadiumBorder(),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 26,
+                    vertical: 14,
+                  ),
+                  textStyle: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
-            ),
+            ],
           ),
         ),
       ),

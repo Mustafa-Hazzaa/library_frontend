@@ -53,4 +53,4 @@ final class OrdersRepositoryProvider
   }
 }
 
-String _$ordersRepositoryHash() => r'e5db19048df9c7dfe8957e95796d2a6dc78c5ee0';
+String _$ordersRepositoryHash() => r'5bd17e55f5e36d19a80ae7d409bed920daf34662';

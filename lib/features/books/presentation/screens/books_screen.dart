@@ -29,26 +29,18 @@ class _BooksScreenState extends ConsumerState<BooksScreen>
     duration: const Duration(milliseconds: 380),
     reverseDuration: const Duration(milliseconds: 220),
   );
-  static const Book _demoBook = Book(
-    id: 999,
-    title: 'The Alchemist',
-    author: 'Paulo Coelho',
-    description: 'A shepherd boy travels in search of treasure and discovers the importance of following his dreacccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccreacccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccms.',
-    genre: 'Fiction',
-    available: true,
-    publicationYear: 1988,
-    averageRating: 4.8,
-    coverImageUrl: "https://m.media-amazon.com/images/I/617lxveUjYL._AC_UF1000,1000_QL80_.jpg",
-  );
 
   @override
   void initState() {
     super.initState();
-    _scrollController.addListener(_onScroll);
+
     Future.microtask(() {
-      if (!mounted) return;
-      ref.read(booksProvider.notifier).loadBooks();
+      if (ref.read(booksProvider).books.isEmpty) {
+        ref.read(booksProvider.notifier).loadBooks();
+      }
     });
+
+    _scrollController.addListener(_onScroll);
   }
 
   void _onScroll() {
@@ -137,17 +129,12 @@ class _BooksScreenState extends ConsumerState<BooksScreen>
 
             Expanded(
               child: BooksContent(
-                state: state.copyWith(
-                  books: [_demoBook],
-                  isLoading: false,
-                  errorMessage: null,
-                ),
+                state: state,
                 scrollController: _scrollController,
                 onRetry: notifier.loadBooks,
                 onRetryLoadMore: notifier.loadMore,
-                onBookTap: (book) {
-                  context.push('/book/${book.id}', extra: book);
-                },
+                onBookTap: (book) =>
+                    context.push('/book/${book.id}', extra: book),
               ),
             ),
           ],

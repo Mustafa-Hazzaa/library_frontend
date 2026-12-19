@@ -13,6 +13,7 @@ _OrderModel _$OrderModelFromJson(Map<String, dynamic> json) => _OrderModel(
   status: json['status'] as String,
   totalAmount: (json['totalAmount'] as num).toDouble(),
   borrowedAt: json['borrowed_at'] as String,
+  isPaid: json['is_paid'] as bool,
   dailyRate: (json['dailyRate'] as num).toDouble(),
   orderItems: (json['order_items'] as List<dynamic>)
       .map((e) => OrderItemModel.fromJson(e as Map<String, dynamic>))
@@ -27,6 +28,7 @@ Map<String, dynamic> _$OrderModelToJson(_OrderModel instance) =>
       'status': instance.status,
       'totalAmount': instance.totalAmount,
       'borrowed_at': instance.borrowedAt,
+      'is_paid': instance.isPaid,
       'dailyRate': instance.dailyRate,
       'order_items': instance.orderItems,
     };
