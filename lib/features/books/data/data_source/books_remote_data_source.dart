@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import '../../domain/entities/books_filters.dart';
 import '../models/book_model.dart';
 import '../models/books_response_model.dart';
+import '../models/review_model.dart';
 
 class BooksRemoteDataSource {
   BooksRemoteDataSource({required this._dio});
@@ -34,7 +35,21 @@ class BooksRemoteDataSource {
 
     return BookModel.fromJson(result.data);
   }
+Future<List<ReviewModel>> getReviewsByBookId(int bookId) async {
+  final response = await _dio.get(
+    '/books/$bookId/reviews',
+  );
 
+  final reviews = response.data as List<dynamic>;
+
+  return reviews
+      .map(
+        (json) => ReviewModel.fromJson(
+          json as Map<String, dynamic>,
+        ),
+      )
+      .toList();
+}
   // Future<List<String>> getGenres() async {
   //   final result = await _dio.get('/genres');
 

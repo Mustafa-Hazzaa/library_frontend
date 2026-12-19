@@ -90,4 +90,20 @@
   "itemPending": "قيد الانتظار",
   "itemReturned": "تم الإرجاع",
   "itemOverdue": "متأخر",
-  "itemBorrowed": "مُستعار"}
+  "itemBorrowed": "مُستعار",
+  "thanks": "شكراً لك لاختيار لباب",
+  "reviewsTitle": "التقييمات",
+"couldNotLoadReviews": "تعذر تحميل التقييمات.",
+"noReviewsYet": "لا توجد تقييمات بعد.",
+"reviewFormComingSoon": "نموذج التقييم قريباً.",
+"writeReview": "أضف تقييماً",
+"seeAll": "عرض الكل",
+"reviewCount": "{count, plural, =0{لا توجد تقييمات} =1{تقييم واحد} =2{تقييمان} few{{count} تقييمات} many{{count} تقييماً} other{{count} تقييم}}",
+"@reviewCount": {
+  "placeholders": {
+    "count": {
+      "type": "int"
+    }
+  }
+}
+}

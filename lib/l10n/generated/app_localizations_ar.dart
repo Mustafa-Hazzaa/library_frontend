@@ -291,4 +291,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get itemBorrowed => 'مُستعار';
+
+  @override
+  String get thanks => 'شكراً لك لاختيار لباب';
+
+  @override
+  String get reviewsTitle => 'التقييمات';
+
+  @override
+  String get couldNotLoadReviews => 'تعذر تحميل التقييمات.';
+
+  @override
+  String get noReviewsYet => 'لا توجد تقييمات بعد.';
+
+  @override
+  String get reviewFormComingSoon => 'نموذج التقييم قريباً.';
+
+  @override
+  String get writeReview => 'أضف تقييماً';
+
+  @override
+  String get seeAll => 'عرض الكل';
+
+  @override
+  String reviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تقييم',
+      many: '$count تقييماً',
+      few: '$count تقييمات',
+      two: 'تقييمان',
+      one: 'تقييم واحد',
+      zero: 'لا توجد تقييمات',
+    );
+    return '$_temp0';
+  }
 }

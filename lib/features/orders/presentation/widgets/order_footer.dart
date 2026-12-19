@@ -17,7 +17,7 @@ class OrderFooter extends StatelessWidget {
     final text = Theme.of(context).textTheme;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 0),
       decoration: BoxDecoration(
         color: const Color(0xFFF0E8D6),
         border: Border(
@@ -45,7 +45,6 @@ class OrderFooter extends StatelessWidget {
 
             Container(width: 1, height: 95, color: const Color(0xFFD8C9AE)),
 
-            const SizedBox(width: 18),
 
             Expanded(
               flex: 2,
@@ -79,7 +78,7 @@ class OrderFooter extends StatelessWidget {
                   const SizedBox(height: 4),
 
                   Text(
-                    'Thank you for choosing Lubab',
+                    context.l10n.thanks,
                     textAlign: TextAlign.end,
                     style: text.bodySmall?.copyWith(color: _muted),
                   ),

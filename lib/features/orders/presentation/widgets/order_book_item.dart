@@ -12,8 +12,6 @@ class OrderBookItem extends StatelessWidget {
 
   static const _ink = Color(0xFF29352F);
   static const _muted = Color(0xFF817967);
-  static const _green = Color(0xFF557B59);
-  static const _red = Color(0xFFB65C50);
   static const _line = Color(0xFFD9D0BD);
 
   @override
@@ -21,8 +19,10 @@ class OrderBookItem extends StatelessWidget {
     final text = Theme.of(context).textTheme;
 
     final bookDetails = item.book;
-
-    final statusColor = bookDetails.available ? _green : _red;
+    final status = ItemStatus.values.firstWhere(
+      (e) => e.name == item.status.toLowerCase(),
+      orElse: () => ItemStatus.pending,
+    );
 
     return Column(
       children: [
@@ -83,15 +83,8 @@ class OrderBookItem extends StatelessWidget {
                     Row(
                       children: [
                         Text(
-                          item.status,
-                          style: text.bodySmall?.copyWith(
-                            color: ItemStatus.values
-                                .firstWhere(
-                                  (e) => e.name == item.status.toLowerCase(),
-                                  orElse: () => ItemStatus.pending,
-                                )
-                                .color,
-                          ),
+                          status.label(context.l10n),
+                          style: text.bodyMedium?.copyWith(color: status.color),
                         ),
                       ],
                     ),

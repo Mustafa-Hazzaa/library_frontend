@@ -1,3 +1,4 @@
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/widgets/l10n.dart';
@@ -36,15 +37,17 @@ class OrderHeader extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
-                        context.l10n.orderDate,
-                        style: text.bodyMedium?.copyWith(color: _muted),
-                      ),
                       Icon(
                         Icons.calendar_month_rounded,
                         size: 16,
                         color: _muted,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        context.l10n.orderDate,
+                        style: text.bodyMedium?.copyWith(color: _muted),
                       ),
                     ],
                   ),
@@ -65,26 +68,48 @@ class OrderHeader extends StatelessWidget {
           const SizedBox(height: 8),
 
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                '${context.l10n.orderId}: # ${order.id}',
-                style: text.bodySmall?.copyWith(
-                  color: _muted,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
               Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.location_on_rounded, size: 16, color: _muted),
+                  Icon(
+                    Icons.receipt_long_outlined,
+                    size: 16,
+                    color: _muted,
+                  ),
                   const SizedBox(width: 4),
-                  Expanded(
-                    child: Text(
-                      order.address,
-                      style: text.bodySmall?.copyWith(color: _muted),
+                  Text(
+                    '${context.l10n.orderId}: # ${order.id}',
+                    style: text.bodySmall?.copyWith(
+                      color: _muted,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ],
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.location_on_rounded,
+                      size: 16,
+                      color: _muted,
+                    ),
+                    const SizedBox(width: 4),
+                    Flexible(
+                      child: Text(
+                        order.address,
+                        style: text.bodySmall?.copyWith(color: _muted),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.end,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),

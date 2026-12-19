@@ -1,6 +1,7 @@
 import '../entities/book.dart';
 import '../entities/books_filters.dart';
 import '../entities/books_page.dart';
+import '../entities/review.dart';
 
 abstract class BooksRepository {
   Future<BooksPage> getBooks({
@@ -10,6 +11,7 @@ abstract class BooksRepository {
   });
 
   Future<Book> getBookById(int id);
+  Future<List<Review>> getReviewsByBookId(int bookId);
 
   // Future<List<String>> getGenres();
 

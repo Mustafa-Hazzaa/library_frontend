@@ -82,13 +82,28 @@
   "stampFailed": "Failed",
   "stampCompleted": "Completed",
   "stampActive": "Active",
-  "total":"total",
-  "totalAmount":"Total Amount",
+  "total": "total",
+  "totalAmount": "Total Amount",
   "orderStatus": "Order status",
   "bookStatus": "Book status",
   "all": "All",
   "itemPending": "Pending",
   "itemReturned": "Returned",
   "itemOverdue": "Overdue",
-  "itemBorrowed": "Borrowed"
+  "itemBorrowed": "Borrowed",
+  "thanks": "Thank you for choosing Lubab",
+  "reviewsTitle": "Reviews",
+  "couldNotLoadReviews": "Couldn't load reviews.",
+  "noReviewsYet": "No reviews yet.",
+  "reviewFormComingSoon": "Review form coming soon.",
+  "writeReview": "Write a Review",
+  "seeAll": "See all",
+  "reviewCount": "{count, plural, =0{No reviews} =1{1 review} other{{count} reviews}}",
+  "@reviewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

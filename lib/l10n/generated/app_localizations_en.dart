@@ -284,4 +284,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get itemBorrowed => 'Borrowed';
+
+  @override
+  String get thanks => 'Thank you for choosing Lubab';
+
+  @override
+  String get reviewsTitle => 'Reviews';
+
+  @override
+  String get couldNotLoadReviews => 'Couldn\'t load reviews.';
+
+  @override
+  String get noReviewsYet => 'No reviews yet.';
+
+  @override
+  String get reviewFormComingSoon => 'Review form coming soon.';
+
+  @override
+  String get writeReview => 'Write a Review';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String reviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reviews',
+      one: '1 review',
+      zero: 'No reviews',
+    );
+    return '$_temp0';
+  }
 }

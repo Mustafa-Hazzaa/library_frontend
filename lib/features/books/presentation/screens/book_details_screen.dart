@@ -2,17 +2,18 @@ import 'dart:ui';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/widgets/l10n.dart';
 import '../../domain/entities/book.dart';
+import '../../domain/entities/review.dart';
+import '../providers/book_reviews_provider.dart';
+import 'reviews_screen.dart';
 
 class BookDetailsScreen extends StatefulWidget {
-  const BookDetailsScreen({
-    super.key,
-    required this.book,
-  });
+  const BookDetailsScreen({super.key, required this.book});
 
   final Book book;
 
@@ -27,24 +28,6 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
   static const int _overviewCollapsedLines = 4;
 
   bool _isOverviewExpanded = false;
-
-  final List<Map<String, dynamic>> _reviews = [
-    {
-      'name': 'Ahmed',
-      'rating': 5.0,
-      'comment': 'Amazing book! I really enjoyed reading it.',
-    },
-    {
-      'name': 'Sara',
-      'rating': 4.5,
-      'comment': 'A beautiful story with a meaningful message.',
-    },
-    {
-      'name': 'Omar',
-      'rating': 4.0,
-      'comment': 'Definitely worth reading. Highly recommended!',
-    },
-  ];
 
   final List<Book> _recommendedBooks = [
     Book(
@@ -88,8 +71,7 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
   String _coverUrl(String? url) {
     if (url == null || url.isEmpty) return '';
 
-    if (url.contains('covers.openlibrary.org') &&
-        !url.contains('default=')) {
+    if (url.contains('covers.openlibrary.org') && !url.contains('default=')) {
       return url.contains('?') ? '$url&default=false' : '$url?default=false';
     }
 
@@ -100,19 +82,97 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
     return CachedNetworkImage(
       imageUrl: _coverUrl(url),
       fit: fit,
-      placeholder: (_, _) => const ColoredBox(
-        color: Colors.black12,
-      ),
+      placeholder: (_, _) => const ColoredBox(color: Colors.black12),
       errorWidget: (_, _, _) => const ColoredBox(
         color: Colors.black12,
         child: Center(
-          child: Icon(
-            Icons.menu_book,
-            size: 36,
-            color: Colors.black38,
-          ),
+          child: Icon(Icons.menu_book, size: 36, color: Colors.black38),
         ),
       ),
+    );
+  }
+
+  Widget _buildReviews(BuildContext context) {
+    final theme = Theme.of(context);
+    final book = widget.book;
+
+    return Consumer(
+      builder: (context, ref, _) {
+        final reviewsAsync = ref.watch(bookReviewsProvider(book.id));
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 28, 20, 12),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    context.l10n.customerReviews,
+                    style: theme.textTheme.titleLarge,
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      openReviewsPage(context, book);
+                    },
+                    child: Text(context.l10n.seeAll),
+                  ),
+                ],
+              ),
+            ),
+            reviewsAsync.when(
+              loading: () => const SizedBox(
+                height: 150,
+                child: Center(child: CircularProgressIndicator()),
+              ),
+              error: (error, stackTrace) => SizedBox(
+                height: 150,
+                child: Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(context.l10n.couldNotLoadReviews),
+                      TextButton(
+                        onPressed: () {
+                          ref.invalidate(bookReviewsProvider(book.id));
+                        },
+                        child: Text(context.l10n.retry),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              data: (reviews) {
+                if (reviews.isEmpty) {
+                  return SizedBox(
+                    height: 120,
+                    child: Center(child: Text(context.l10n.noReviewsYet)),
+                  );
+                }
+
+                return CarouselSlider(
+                  options: CarouselOptions(
+                    height: 150,
+                    viewportFraction: 0.8,
+                    enlargeCenterPage: true,
+                    enlargeFactor: 0.2,
+                    enableInfiniteScroll: reviews.length > 1,
+                    autoPlay: reviews.length > 1,
+                    autoPlayInterval: const Duration(seconds: 4),
+                    autoPlayAnimationDuration: const Duration(
+                      milliseconds: 800,
+                    ),
+                  ),
+                  items: reviews.map((review) {
+                    return _ReviewCard(review: review);
+                  }).toList(),
+                );
+              },
+            ),
+          ],
+        );
+      },
     );
   }
 
@@ -143,10 +203,7 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
                     children: [
                       ClipRect(
                         child: ImageFiltered(
-                          imageFilter: ImageFilter.blur(
-                            sigmaX: 14,
-                            sigmaY: 14,
-                          ),
+                          imageFilter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
                           child: _coverImage(book.coverImageUrl),
                         ),
                       ),
@@ -184,9 +241,12 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
                             ),
                             child: AspectRatio(
                               aspectRatio: 2 / 3,
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(8),
-                                child: _coverImage(book.coverImageUrl),
+                              child: Hero(
+                                tag: 'book-cover-${book.id}',
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: _coverImage(book.coverImageUrl),
+                                ),
                               ),
                             ),
                           ),
@@ -197,8 +257,9 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
                         left: 8,
                         child: IconButton(
                           style: IconButton.styleFrom(
-                            backgroundColor:
-                                Colors.black.withValues(alpha: 0.35),
+                            backgroundColor: Colors.black.withValues(
+                              alpha: 0.35,
+                            ),
                             foregroundColor: Colors.white,
                           ),
                           icon: const Icon(Icons.arrow_back),
@@ -251,6 +312,8 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
               ],
             ),
             const SizedBox(height: _titleCardHeight / 2 + 24),
+
+            // Overview
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Column(
@@ -295,8 +358,7 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
                               style: TextButton.styleFrom(
                                 padding: EdgeInsets.zero,
                                 minimumSize: const Size(0, 36),
-                                tapTargetSize:
-                                    MaterialTapTargetSize.shrinkWrap,
+                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                               ),
                               onPressed: () {
                                 setState(() {
@@ -316,66 +378,11 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
                 ],
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 28, 20, 12),
-              child: Text(
-                context.l10n.customerReviews,
-                style: theme.textTheme.titleLarge,
-              ),
-            ),
-            CarouselSlider(
-              options: CarouselOptions(
-                height: 150,
-                viewportFraction: 0.8,
-                enlargeCenterPage: true,
-                enlargeFactor: 0.2,
-                enableInfiniteScroll: true,
-                autoPlay: true,
-                autoPlayInterval: const Duration(seconds: 4),
-                autoPlayAnimationDuration: const Duration(milliseconds: 800),
-              ),
-              items: _reviews.map((review) {
-                return Card(
-                  margin: const EdgeInsets.symmetric(horizontal: 6),
-                  color: AppcColors.softApricot,
-                  elevation: 0,
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              review['name'],
-                              style: theme.textTheme.titleMedium,
-                            ),
-                            Row(
-                              children: [
-                                const Icon(
-                                  Icons.star,
-                                  color: AppcColors.vibrantCoral,
-                                  size: 18,
-                                ),
-                                const SizedBox(width: 4),
-                                Text('${review['rating']}'),
-                              ],
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          review['comment'],
-                          maxLines: 3,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              }).toList(),
-            ),
+
+            // API-backed customer reviews
+            _buildReviews(context),
+
+            // Recommendations
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 28, 20, 12),
               child: Text(
@@ -388,8 +395,8 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
                 height: 230,
                 viewportFraction: 0.45,
                 enlargeCenterPage: false,
-                enableInfiniteScroll: true,
-                autoPlay: true,
+                enableInfiniteScroll: recommendations.length > 1,
+                autoPlay: recommendations.length > 1,
                 autoPlayInterval: const Duration(seconds: 4),
                 autoPlayAnimationDuration: const Duration(milliseconds: 800),
               ),
@@ -438,9 +445,7 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
           decoration: BoxDecoration(
             color: AppcColors.lightYellow,
             border: Border(
-              top: BorderSide(
-                color: Colors.black.withValues(alpha: 0.08),
-              ),
+              top: BorderSide(color: Colors.black.withValues(alpha: 0.08)),
             ),
           ),
           child: SizedBox(
@@ -455,6 +460,64 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
               child: Text(context.l10n.addToCart),
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ReviewCard extends StatelessWidget {
+  const _ReviewCard({required this.review});
+
+  final Review review;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Card(
+      margin: const EdgeInsets.symmetric(horizontal: 6),
+      color: AppcColors.softApricot,
+      elevation: 0,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Text(
+                    review.userName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleMedium,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Row(
+                  children: [
+                    const Icon(
+                      Icons.star,
+                      color: AppcColors.vibrantCoral,
+                      size: 18,
+                    ),
+                    const SizedBox(width: 4),
+                    Text('${review.rating}/5'),
+                  ],
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Expanded(
+              child: Text(
+                review.comment?.isNotEmpty == true ? review.comment! : '—',
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
         ),
       ),
     );
