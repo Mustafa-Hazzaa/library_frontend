@@ -14,4 +14,5 @@ class User {
   final String? phoneNumber;
   final String? address;
   final DateTime? birthDate;
+
 }

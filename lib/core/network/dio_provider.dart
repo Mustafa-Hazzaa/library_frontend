@@ -1,9 +1,11 @@
 
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+import 'package:library_frontend/core/storage/token_storage.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'dio_provider.g.dart';
+
 
 @Riverpod(keepAlive: true)
 Dio dio(Ref ref) {
@@ -23,6 +25,17 @@ Dio dio(Ref ref) {
       },
     ),
   );
+  final tokens = ref.watch(tokenStorageProvider);
+  dio.interceptors.add(InterceptorsWrapper(
+    onRequest: (options, handler) async{
+        final token = await tokens.read();
+        if (token != null) {
+          options.headers['Authorization'] = 'Bearer $token';
+        }
+      return handler.next(options);
+    },
+  ));
+
 
   if (kDebugMode) {
     dio.interceptors.add(

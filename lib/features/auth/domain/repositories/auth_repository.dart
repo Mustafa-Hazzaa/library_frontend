@@ -8,7 +8,6 @@ abstract class AuthRepository {
     required String name,
     required String email,
     required String password,
-    required MemberType type,
   });
 
   Future<void> sendResetLink(String email);

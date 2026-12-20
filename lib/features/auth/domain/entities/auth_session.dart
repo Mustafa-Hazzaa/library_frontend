@@ -1,5 +1,7 @@
 
 
+import 'package:library_frontend/features/auth/domain/entities/auth_types.dart';
+
 import 'user.dart';
 
 class AuthSession {
@@ -12,4 +14,6 @@ class AuthSession {
   final String role;
   final String? token;
   final User user;
+
+  bool get isAdmin => role == MemberType.admin.name;
 }

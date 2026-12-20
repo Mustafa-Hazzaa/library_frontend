@@ -10,6 +10,6 @@ part 'books_remote_data_source_provider.g.dart';
 BooksRemoteDataSource booksRemoteDataSource(Ref ref) {
   final dio = ref.watch(dioProvider);
 
-  return BooksRemoteDataSource(dio: dio);
-  // return FakeBooksRemoteDataSource(dio: dio);
+  // return BooksRemoteDataSource(dio: dio);
+  return FakeBooksRemoteDataSource(dio: dio);
 }

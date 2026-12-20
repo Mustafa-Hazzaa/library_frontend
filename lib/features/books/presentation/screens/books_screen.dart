@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:library_frontend/features/books/presentation/widgets/books_filter.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../domain/entities/book.dart';
 import '../../domain/entities/books_filters.dart';
 import '../providers/books_notifier.dart';
 import '../widgets/active_genre_filter.dart';

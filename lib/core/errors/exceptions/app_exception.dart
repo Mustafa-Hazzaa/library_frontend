@@ -36,3 +36,11 @@ class UnknownException extends AppException {
     super.message = 'An unexpected error occurred.',
   });
 }
+
+class ValidationException extends AppException {
+  const ValidationException({
+    super.message = 'Some fields are invalid.',
+    this.fieldErrors = const {},
+  });
+  final Map<String, String> fieldErrors;
+}
