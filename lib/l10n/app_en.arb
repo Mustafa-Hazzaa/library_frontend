@@ -106,6 +106,15 @@
       }
     }
   },
+  "profilePhone": "Phone",
+  "profileBirthDate": "Birth date",
+  "profileNotSet": "Not set",
+  "favoriteBooks": "Favorite books",
+  "lubabPayBalance": "Lubab pay balance",
+  "chooseAvatar": "Choose your avatar",
+  "save": "Save",
+  "chooseAvatarTitle": "Choose your avatar",
+  "save": "Save",
   "noOrdersFound": "No orders were found",
   "timeToRead": "It's time to read!",
   "@@locale": "en",
@@ -204,3 +213,4 @@
     }
   }
 }
+

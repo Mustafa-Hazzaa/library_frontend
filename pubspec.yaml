@@ -88,6 +88,7 @@ flutter:
   assets:
     - assets/images/
     - assets/icons/
+    - assets/avatars/
 
 flutter_native_splash:
   color: "#1B120E"
