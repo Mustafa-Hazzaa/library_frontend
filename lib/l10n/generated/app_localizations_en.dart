@@ -319,6 +319,30 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get profilePhone => 'Phone';
+
+  @override
+  String get profileBirthDate => 'Birth date';
+
+  @override
+  String get profileNotSet => 'Not set';
+
+  @override
+  String get favoriteBooks => 'Favorite books';
+
+  @override
+  String get lubabPayBalance => 'Lubab pay balance';
+
+  @override
+  String get chooseAvatar => 'Choose your avatar';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get chooseAvatarTitle => 'Choose your avatar';
+
+  @override
   String get noOrdersFound => 'No orders were found';
 
   @override

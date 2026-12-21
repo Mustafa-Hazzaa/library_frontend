@@ -188,5 +188,14 @@
         "type": "String"
       }
     }
-  }
+  },
+  "profilePhone": "رقم الهاتف",
+  "profileBirthDate": "تاريخ الميلاد",
+  "profileNotSet": "غير محدد",
+  "favoriteBooks": "الكتب المفضلة",
+  "lubabPayBalance": "رصيد لباب باي",
+  "chooseAvatar": "اختر صورتك",
+  "save": "حفظ",
+  "chooseAvatarTitle": "اختر صورتك",
+  "save": "حفظ"
 }
