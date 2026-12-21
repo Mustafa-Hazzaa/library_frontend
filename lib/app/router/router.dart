@@ -22,33 +22,34 @@ GoRouter createRouter({
     refreshListenable: refresh,
 
     redirect: (context, state) {
-      final auth = readAuth();
-      final path = state.uri.path;
+      return null;
+      // final auth = readAuth();
+      // final path = state.uri.path;
 
-      final isSplash = path == '/';
+      // final isSplash = path == '/';
 
-      final isPublic = const [
-        '/login',
-        '/register',
-        '/forgot-password',
-      ].contains(path);
+      // final isPublic = const [
+      //   '/login',
+      //   '/register',
+      //   '/forgot-password',
+      // ].contains(path);
 
-      switch (auth.status) {
-        case AuthStatus.unknown:
-          return isSplash ? null : '/';
+      // switch (auth.status) {
+      //   case AuthStatus.unknown:
+      //     return isSplash ? null : '/';
 
-        case AuthStatus.unauthenticated:
-          if (isPublic) return null;
-          if (isSplash) return '/login';
-          return '/login?from=${Uri.encodeComponent(state.uri.toString())}';
+      //   case AuthStatus.unauthenticated:
+      //     if (isPublic) return null;
+      //     if (isSplash) return '/login';
+      //     return '/login?from=${Uri.encodeComponent(state.uri.toString())}';
 
-        case AuthStatus.authenticated:
-          if (isSplash || isPublic) {
-            return state.uri.queryParameters['from'] ?? '/';
-          }
+      //   case AuthStatus.authenticated:
+      //     if (isSplash || isPublic) {
+      //       return state.uri.queryParameters['from'] ?? '/';
+      //     }
 
-          return null;
-      }
+      //     return null;
+      // }
     },
     routes: [
 
