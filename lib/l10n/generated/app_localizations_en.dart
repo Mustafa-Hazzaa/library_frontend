@@ -575,4 +575,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String ratingOutOfFive(String rating) {
     return 'Rating $rating out of 5 stars';
   }
+
+  @override
+  String get passwordsDoNotMatch => 'Passwords do not match';
+
+  @override
+  String get authConfirmPasswordLabel => 'Confirm password';
+
+  @override
+  String get authConfirmPasswordHint => 'Enter your password again';
+
+  @override
+  String get authPhoneNumberLabel => 'Phone number';
+
+  @override
+  String get enterYourAddress => 'Enter your address';
+
+  @override
+  String get birthDate => 'Birth date';
+
+  @override
+  String get birthDateIsRequired => 'Birth date is required';
+
+  @override
+  String get nameOnlyLetters => 'Name must contain only letters';
+
+  @override
+  String get invalidPhoneNumber =>
+      'Phone number must start with 09 and contain 10 digits';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get authBirthDateHint => 'Select your birth date';
 }

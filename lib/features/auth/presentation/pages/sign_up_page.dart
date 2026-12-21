@@ -1,22 +1,23 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-import 'package:library_frontend/features/auth/presentation/theme/book_theme.dart';
-import 'package:library_frontend/features/auth/presentation/widgets/book_hero_frame.dart';
-import 'package:library_frontend/features/auth/presentation/widgets/book_text_field.dart';
-import 'package:library_frontend/features/auth/presentation/widgets/book_or_divider.dart';
-import 'package:library_frontend/features/auth/presentation/widgets/book_paper_page.dart';
-import 'package:library_frontend/features/auth/presentation/widgets/book_button.dart';
-import 'package:library_frontend/features/auth/presentation/widgets/book_social_button.dart';
-import 'package:library_frontend/features/auth/domain/entities/auth_types.dart';
-import 'package:library_frontend/features/auth/presentation/providers/auth_controller.dart';
-import 'package:library_frontend/features/auth/presentation/book/book_page.dart';
-import 'package:library_frontend/features/auth/presentation/book/book_scope.dart';
-import 'package:library_frontend/features/auth/presentation/heroes/cards_hero.dart';
 import 'package:library_frontend/core/widgets/l10n.dart';
-import 'package:library_frontend/features/auth/presentation/providers/auth_result.dart';
 
 import '../../../../core/constants/enums.dart';
+import '../../../../core/validation/app_validators.dart';
+import '../../../../core/widgets/book_date_field.dart';
+import '../../domain/entities/auth_types.dart';
+import '../book/book_scope.dart';
+import '../heroes/cards_hero.dart';
+import '../providers/auth_controller.dart';
+import '../providers/auth_result.dart';
+import '../theme/book_theme.dart';
+import '../widgets/book_button.dart';
+import '../widgets/book_hero_frame.dart';
+import '../widgets/book_or_divider.dart';
+import '../widgets/book_paper_page.dart';
+import '../widgets/google_button.dart';
+import '../widgets/book_text_field.dart';
 
 class SignUpPage extends ConsumerStatefulWidget {
   const SignUpPage({super.key});
@@ -26,36 +27,64 @@ class SignUpPage extends ConsumerStatefulWidget {
 }
 
 class _SignUpPageState extends ConsumerState<SignUpPage> {
+  final _formKey = GlobalKey<FormBuilderState>();
+
   final _name = TextEditingController();
-  final _email = TextEditingController();
   final _password = TextEditingController();
-  MemberType _type = MemberType.student;
+
   AuthError? _error;
 
   @override
   void initState() {
     super.initState();
-    // Redraw the card while the person types their name.
+
     _name.addListener(() => setState(() {}));
   }
 
   @override
   void dispose() {
     _name.dispose();
-    _email.dispose();
     _password.dispose();
     super.dispose();
   }
 
+  Future<void> _register() async {
+    final form = _formKey.currentState;
+
+    if (form == null || !form.saveAndValidate()) {
+      return;
+    }
+
+    final values = form.value;
+
+    final auth = ref.read(authControllerProvider.notifier);
+
+    await _done(
+      auth.register(
+        name: (values['name'] as String).trim(),
+        email: (values['email'] as String).trim(),
+        password: values['password'] as String,
+        passwordConfirmation: values['password_confirmation'] as String,
+        phoneNumber: (values['phone_number'] as String).trim(),
+        birthDate: values['birth_date'] as DateTime,
+        address: (values['address'] as String?)?.trim(),
+      ),
+    );
+  }
+
   Future<void> _done(Future<AuthError?> job) async {
     final error = await job;
+
     if (!mounted) return;
+
     if (error != null) {
       setState(() => _error = error);
       return;
     }
+
     setState(() => _error = null);
-    BookScope.of(context).goTo(BookPage.done);
+
+    BookScope.of(context).goTo(BookPage.code);
   }
 
   @override
@@ -63,7 +92,6 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
     final busy = ref.watch(authControllerProvider);
     final auth = ref.read(authControllerProvider.notifier);
     final nav = BookScope.of(context);
-    final l10n = context.l10n;
 
     return BookPaperPage(
       hero: BookHeroFrame(
@@ -72,155 +100,165 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
         child: CardsHero(name: _name.text),
       ),
       children: [
-        Text(l10n.authGetCardTitle, style: BookText.serif()),
+        Text(context.l10n.authGetCardTitle, style: BookText.serif()),
+
         const SizedBox(height: 20),
-        BookTextField(
-          label: l10n.authFullNameLabel,
-          hint: l10n.authFullNameHint,
-          icon: Icons.person_outline,
-          controller: _name,
-          textInputAction: TextInputAction.next,
-        ),
-        const SizedBox(height: 14),
-        BookTextField(
-          label: l10n.authEmailLabel,
-          hint: 'you@example.com',
-          icon: Icons.mail_outline,
-          controller: _email,
-          keyboardType: TextInputType.emailAddress,
-          textInputAction: TextInputAction.next,
-        ),
-        const SizedBox(height: 14),
-        BookTextField(
-          label: l10n.authPasswordLabel,
-          hint: l10n.authPasswordHint8,
-          icon: Icons.lock_outline,
-          controller: _password,
-          obscure: true,
-        ),
-        const SizedBox(height: 14),
-        Text(l10n.authJoiningAs,
-            style: BookText.sans(
-                size: 13,
-                color: const Color(0xFF3F362B),
-                weight: FontWeight.w500)),
-        const SizedBox(height: 6),
-        Row(
-          children: [
-            for (final t in MemberType.values) ...[
-              Expanded(
-                child: _TypeChoice(
-                  label: switch (t) {
-                    MemberType.student => l10n.authMemberStudent,
-                    MemberType.admin => l10n.authMemberStaff,
-                  },
-                  selected: _type == t,
-                  onTap: () => setState(() => _type = t),
-                ),
+
+        FormBuilder(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Full name
+              BookTextField(
+                name: 'name',
+                label: context.l10n.authFullNameLabel,
+                hint: context.l10n.authFullNameHint,
+                icon: Icons.person_outline,
+                controller: _name,
+                validator: AppValidators.fullName(),
               ),
-              if (t != MemberType.values.last) const SizedBox(width: 8),
+
+              const SizedBox(height: 14),
+
+              // Email
+              BookTextField(
+                name: 'email',
+                label: context.l10n.authEmailLabel,
+                hint: 'you@example.com',
+                icon: Icons.email_outlined,
+                keyboardType: TextInputType.emailAddress,
+                validator: AppValidators.email(),
+              ),
+
+              const SizedBox(height: 14),
+
+              // Password
+              BookTextField(
+                name: 'password',
+                label: context.l10n.authPasswordLabel,
+                hint: context.l10n.authPasswordHint8,
+                icon: Icons.lock_outline,
+                controller: _password,
+                obscure: true,
+                validator: AppValidators.password(),
+              ),
+
+              const SizedBox(height: 14),
+
+              // Confirm password
+              BookTextField(
+                name: 'password_confirmation',
+                label: context.l10n.authConfirmPasswordLabel,
+                hint: context.l10n.authConfirmPasswordHint,
+                icon: Icons.lock_outline,
+                obscure: true,
+                validator: (value) {
+                  return AppValidators.confirmPassword(_password.text)(value);
+                },
+              ),
+
+              const SizedBox(height: 14),
+
+              // Phone number
+              BookTextField(
+                name: 'phone_number',
+                label: context.l10n.authPhoneNumberLabel,
+                hint: '09xxxxxxxx',
+                icon: Icons.phone_outlined,
+                keyboardType: TextInputType.phone,
+                validator: AppValidators.phoneNumber(),
+              ),
+
+              const SizedBox(height: 14),
+
+              BookDateField(
+                name: 'birth_date',
+                label: context.l10n.birthDate,
+                validator: AppValidators.birthDate(),
+              ),
+
+              const SizedBox(height: 14),
+
+              // Address
+              BookTextField(
+                name: 'address',
+                label: context.l10n.address,
+                hint: context.l10n.enterYourAddress,
+                icon: Icons.location_on_outlined,
+                validator: AppValidators.address(),
+              ),
             ],
-          ],
+          ),
         ),
+
         const SizedBox(height: 14),
+
         if (_error != null) ...[
-          Text(_error!.resolve(l10n),
-              style: BookText.sans(size: 13, color: BookColors.terracotta)),
+          Text(
+            _error!.resolve(context.l10n),
+            style: BookText.sans(size: 13, color: BookColors.terracotta),
+          ),
           const SizedBox(height: 10),
         ],
+
         BookButton(
-          label: l10n.authGetCardButton,
+          label: context.l10n.authGetCardButton,
           loading: busy,
-          onPressed: () => _done(auth.register(
-            name: _name.text.trim(),
-            email: _email.text.trim(),
-            password: _password.text,
-            type: _type,
-          )),
+          onPressed: _register,
         ),
+
         const SizedBox(height: 14),
-        BookOrDivider(l10n.authOrSignUpWith),
+
+        BookOrDivider(context.l10n.authOrSignUpWith),
+
         const SizedBox(height: 14),
+
         Row(
           children: [
             Expanded(
               child: BookSocialButton(
-                icon: const Icon(Icons.g_mobiledata, size: 30),
-                label: 'Google',
+                icon: Image.asset(
+                  'assets/icons/google-logo-48.png',
+                  width: 20,
+                  height: 20,
+                ),
+                label: context.l10n.continueWithGoogle,
                 onPressed: busy
                     ? null
-                    : () =>
-                        _done(auth
+                    : () => _done(
+                        auth
                             .signInWithProvider(SocialProvider.google)
-                            .then((r) => r.error)),
+                            .then((r) => r.error),
+                      ),
               ),
             ),
             const SizedBox(width: 10),
-            Expanded(
-              child: BookSocialButton(
-                icon: const Icon(Icons.apple, size: 22),
-                label: 'Apple',
-                onPressed: busy
-                    ? null
-                    : () =>
-                        _done(auth
-                            .signInWithProvider(SocialProvider.apple)
-                            .then((r) => r.error)),
-              ),
-            ),
           ],
         ),
-        const SizedBox(height: 14),
+
+
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(l10n.authAlreadyMember, style: BookText.sans(size: 14)),
+            Text(
+              context.l10n.authAlreadyMember,
+              style: BookText.sans(size: 14),
+            ),
             TextButton(
               onPressed: () => nav.goTo(BookPage.login),
-              child: Text(l10n.authLogIn,
-                  style: BookText.sans(
-                      size: 14,
-                      color: BookColors.terracotta,
-                      weight: FontWeight.w600)),
+              child: Text(
+                context.l10n.authLogIn,
+                style: BookText.sans(
+                  size: 14,
+                  color: BookColors.terracotta,
+                  weight: FontWeight.w600,
+                ),
+              ),
             ),
           ],
         ),
       ],
-    );
-  }
-}
-
-class _TypeChoice extends StatelessWidget {
-  const _TypeChoice(
-      {required this.label, required this.selected, required this.onTap});
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      selected: selected,
-      child: GestureDetector(
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          height: 44,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: selected ? BookColors.ink : BookColors.paperLight,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-                color: selected ? BookColors.ink : BookColors.border, width: 1.5),
-          ),
-          child: Text(label,
-              style: BookText.sans(
-                  size: 14,
-                  color: selected ? BookColors.paper : BookColors.ink,
-                  weight: FontWeight.w500)),
-        ),
-      ),
     );
   }
 }

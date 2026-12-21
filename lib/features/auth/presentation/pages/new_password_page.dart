@@ -7,12 +7,10 @@ import 'package:library_frontend/features/auth/presentation/widgets/book_text_fi
 import 'package:library_frontend/features/auth/presentation/widgets/book_paper_page.dart';
 import 'package:library_frontend/features/auth/presentation/widgets/book_button.dart';
 import 'package:library_frontend/features/auth/presentation/providers/auth_controller.dart';
-import 'package:library_frontend/features/auth/presentation/book/book_page.dart';
 import 'package:library_frontend/features/auth/presentation/book/book_scope.dart';
 import 'package:library_frontend/features/auth/presentation/heroes/quill_hero.dart';
 import 'package:library_frontend/core/widgets/l10n.dart';
 import 'package:library_frontend/features/auth/presentation/providers/auth_result.dart';
-import 'package:library_frontend/features/auth/domain/entities/auth_types.dart' hide AuthErrorCode;
 import 'package:library_frontend/l10n/generated/app_localizations.dart';
 
 import '../../../../core/constants/enums.dart';
@@ -99,6 +97,7 @@ class _NewPasswordPageState extends ConsumerState<NewPasswordPage> {
             style: BookText.sans(height: 1.4)),
         const SizedBox(height: 20),
         BookTextField(
+          name: "new_password",
           label: l10n.authNewPasswordLabel,
           hint: l10n.authPasswordHint8,
           icon: Icons.lock_outline,
@@ -128,6 +127,7 @@ class _NewPasswordPageState extends ConsumerState<NewPasswordPage> {
         Text(_scoreText(l10n), style: BookText.sans(size: 12)),
         const SizedBox(height: 14),
         BookTextField(
+          name: "confirm_password",
           label: l10n.authConfirmLabel,
           hint: l10n.authConfirmHint,
           icon: Icons.lock_outline,

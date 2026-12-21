@@ -4,7 +4,6 @@ import 'package:library_frontend/features/auth/presentation/theme/book_theme.dar
 import 'package:library_frontend/features/auth/presentation/widgets/book_hero_frame.dart';
 import 'package:library_frontend/features/auth/presentation/widgets/book_paper_page.dart';
 import 'package:library_frontend/features/auth/presentation/widgets/book_button.dart';
-import 'package:library_frontend/features/auth/presentation/book/book_page.dart';
 import 'package:library_frontend/features/auth/presentation/book/book_scope.dart';
 import 'package:library_frontend/features/auth/presentation/heroes/shelf_done_hero.dart';
 import 'package:library_frontend/core/widgets/l10n.dart';

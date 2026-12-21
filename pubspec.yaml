@@ -60,6 +60,9 @@ dependencies:
   flutter_local_notifications: ^23.2.0
   flutter_rating_bar: ^5.0.0
   flutter_secure_storage: ^11.2.0
+  flutter_form_builder: ^11.0.0
+  form_builder_validators: ^11.3.0
+  audioplayers: ^6.8.1
 
 dev_dependencies:
   flutter_test:
@@ -89,6 +92,7 @@ flutter:
     - assets/images/
     - assets/icons/
     - assets/avatars/
+    - assets/sounds/
 
 flutter_native_splash:
   color: "#1B120E"

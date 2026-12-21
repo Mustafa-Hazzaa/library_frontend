@@ -1,39 +1,19 @@
+import 'package:library_frontend/features/auth/domain/entities/user.dart';
+
+import '../../../../core/errors/exceptions/app_exception.dart';
 import '../../domain/entities/auth_session.dart';
 import '../../domain/entities/auth_types.dart';
-import '../../domain/entities/user.dart';
-import '../../domain/exceptions/auth_exception.dart';
 import '../../domain/repositories/auth_repository.dart';
 
-class FakeAuthRepository implements AuthRepository {
-  Future<void> _wait() =>
-      Future<void>.delayed(const Duration(milliseconds: 700));
+class FakeAuthRepositoryImpl implements AuthRepository {
+  FakeAuthRepositoryImpl();
 
-  User get _fakeUser => User(
-    id: 1,
-    name: 'Test User',
-    email: 'test@gmail.com',
-    phoneNumber: '0999999999',
-    birthDate: DateTime(2003, 5, 12),
-    address: 'Damascus',
-  );
+  User? _user;
+  String? _password;
+  bool _codeVerified = false;
 
-  @override
-  Future<AuthSession> signIn({
-    required String id,
-    required String password,
-  }) async {
-    await _wait();
-
-    if (id.isEmpty || password.length < 6) {
-      throw AuthException(AuthErrorCode.invalidCredentials);
-    }
-
-    // Type "admin" in the id field to test the admin flow
-    final role = id.toLowerCase().contains('admin')
-        ? MemberType.admin
-        : MemberType.student;
-
-    return AuthSession(role: role.name, user: _fakeUser);
+  Future<void> _delay() async {
+    await Future.delayed(const Duration(milliseconds: 700));
   }
 
   @override
@@ -46,43 +26,116 @@ class FakeAuthRepository implements AuthRepository {
     required DateTime birthDate,
     String? address,
   }) async {
-    await _wait();
+    await _delay();
 
-    if (name.isEmpty) throw AuthException(AuthErrorCode.enterName);
-    if (!email.contains('@')) throw AuthException(AuthErrorCode.invalidEmail);
-    if (password.length < 8) throw AuthException(AuthErrorCode.weakPassword);
     if (password != passwordConfirmation) {
-      throw AuthException(AuthErrorCode.passwordMismatch);
+      throw const UnknownException(
+        message: 'Passwords do not match.',
+      );
     }
+
+    _user = User(
+      id: 1,
+      name: name,
+      email: email,
+      phoneNumber: phoneNumber,
+      birthDate: birthDate,
+      address: address,
+
+    );
+
+    _password = password;
+  }
+
+  @override
+  Future<AuthSession> signIn({
+    required String id,
+    required String password,
+  }) async {
+    await _delay();
+
+    final user = _user ?? _defaultUser;
+    final expectedPassword = _password ?? '12345678';
+
+    if ((id != user.email && id != user.phoneNumber) ||
+        password != expectedPassword) {
+      throw const UnknownException(
+        message: 'Invalid email or password.',
+      );
+    }
+
+    _user = user;
+
+    return AuthSession(
+      role: user.role.name,
+      token: 'fake_token',
+      user: user,
+    );
+  }
+
+  @override
+  Future<User> getCurrentUser() async {
+    await _delay();
+
+    return _user ?? _defaultUser;
   }
 
   @override
   Future<void> sendResetLink(String email) async {
-    await _wait();
-    if (!email.contains('@')) throw AuthException(AuthErrorCode.invalidEmail);
+    await _delay();
+
+    _codeVerified = false;
   }
 
   @override
   Future<void> verifyCode(String code) async {
-    await _wait();
-    if (code.length != 6) throw AuthException(AuthErrorCode.enterAllDigits);
+    await _delay();
+
+    if (code != '123456') {
+      throw const UnknownException(
+        message: 'Invalid verification code.',
+      );
+    }
+
+    _codeVerified = true;
   }
 
   @override
   Future<void> setNewPassword(String password) async {
-    await _wait();
-    if (password.length < 8) throw AuthException(AuthErrorCode.weakPassword);
+    await _delay();
+
+    if (!_codeVerified) {
+      throw const UnknownException(
+        message: 'Please verify the code first.',
+      );
+    }
+
+    _password = password;
+    _codeVerified = false;
   }
 
   @override
-  Future<AuthSession> signInWithProvider(SocialProvider provider) async {
-    await _wait();
-    return AuthSession(role: MemberType.student.name, user: _fakeUser);
+  Future<AuthSession> signInWithProvider(
+    SocialProvider provider,
+  ) async {
+    await _delay();
+
+    final user = _user ?? _defaultUser;
+
+    _user = user;
+
+    return AuthSession(
+      token: 'fake_token',
+      user: user,
+    );
   }
 
-  @override
-  Future<User> getCurrentUser() {
-    // TODO: implement getCurrentUser
-    throw UnimplementedError();
-  }
+  User get _defaultUser => User(
+        id: 1,
+        name: 'Test User',
+        email: 'test@gmail.com',
+        phoneNumber: '0999999999',
+        birthDate: DateTime(2003, 5, 12),
+        address: 'Damascus',
+      );
 }

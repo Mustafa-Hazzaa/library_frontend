@@ -44,11 +44,14 @@ class AuthController extends _$AuthController {
     required String name,
     required String email,
     required String password,
-    required MemberType type,
+    required String passwordConfirmation,
+    required String phoneNumber,
+    required DateTime birthDate,
+    String? address,
   }) async {
     final result = await _run((r) async {
       await r.register(
-          name: name, email: email, password: password, passwordConfirmation: password, phoneNumber: '', birthDate: DateTime.now());
+          name: name, email: email, password: password, passwordConfirmation: passwordConfirmation, phoneNumber: phoneNumber, birthDate: birthDate, address: address);
       return null;
     });
     return result.error;

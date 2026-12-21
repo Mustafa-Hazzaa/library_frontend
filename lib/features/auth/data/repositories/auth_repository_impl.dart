@@ -9,7 +9,7 @@ import '../../domain/repositories/auth_repository.dart';
 import '../data_source/auth_remote_data_source.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
-  const AuthRepositoryImpl({required this._remote});
+  const AuthRepositoryImpl({required this._remote,});
 
   final AuthRemoteDataSource _remote;
 

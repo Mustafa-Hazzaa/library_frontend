@@ -7,10 +7,9 @@ import 'package:library_frontend/features/auth/presentation/widgets/book_text_fi
 import 'package:library_frontend/features/auth/presentation/widgets/book_or_divider.dart';
 import 'package:library_frontend/features/auth/presentation/widgets/book_paper_page.dart';
 import 'package:library_frontend/features/auth/presentation/widgets/book_button.dart';
-import 'package:library_frontend/features/auth/presentation/widgets/book_social_button.dart';
+import 'package:library_frontend/features/auth/presentation/widgets/google_button.dart';
 import 'package:library_frontend/features/auth/domain/entities/auth_types.dart';
 import 'package:library_frontend/features/auth/presentation/providers/auth_controller.dart';
-import 'package:library_frontend/features/auth/presentation/book/book_page.dart';
 import 'package:library_frontend/features/auth/presentation/book/book_scope.dart';
 import 'package:library_frontend/features/auth/presentation/heroes/shelf_hero.dart';
 import 'package:library_frontend/core/widgets/l10n.dart';
@@ -88,9 +87,11 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           controller: _id,
           keyboardType: TextInputType.emailAddress,
           textInputAction: TextInputAction.next,
+          name: "email",
         ),
         const SizedBox(height: 14),
         BookTextField(
+          name: "password",
           label: l10n.authPasswordLabel,
           hint: l10n.authPasswordHint,
           icon: Icons.lock_outline,
@@ -102,23 +103,29 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           alignment: Alignment.centerRight,
           child: TextButton(
             onPressed: () => nav.goTo(BookPage.forgot),
-            child: Text(l10n.authForgotPassword,
-                style: BookText.sans(
-                    size: 14,
-                    color: BookColors.terracotta,
-                    weight: FontWeight.w600)),
+            child: Text(
+              l10n.authForgotPassword,
+              style: BookText.sans(
+                size: 14,
+                color: BookColors.terracotta,
+                weight: FontWeight.w600,
+              ),
+            ),
           ),
         ),
         if (_error != null) ...[
-          Text(_error!.resolve(l10n),
-              style: BookText.sans(size: 13, color: BookColors.terracotta)),
+          Text(
+            _error!.resolve(l10n),
+            style: BookText.sans(size: 13, color: BookColors.terracotta),
+          ),
           const SizedBox(height: 10),
         ],
         BookButton(
           label: l10n.authOpenShelf,
           loading: busy,
           onPressed: () => _finish(
-              auth.signIn(id: _id.text.trim(), password: _password.text)),
+            auth.signIn(id: _id.text.trim(), password: _password.text),
+          ),
         ),
         const SizedBox(height: 14),
         BookOrDivider(l10n.authOrContinueWith),
@@ -127,49 +134,35 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           children: [
             Expanded(
               child: BookSocialButton(
-                icon: const Icon(Icons.g_mobiledata, size: 30),
-                label: 'Google',
+                icon: Image.asset(
+                  'assets/icons/google-logo-48.png',
+                  width: 20,
+                  height: 20,
+                ),
+                label: context.l10n.continueWithGoogle,
                 onPressed: busy
                     ? null
                     : () => _finish(
-                        auth.signInWithProvider(SocialProvider.google)),
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: BookSocialButton(
-                icon: const Icon(Icons.apple, size: 22),
-                label: 'Apple',
-                onPressed: busy
-                    ? null
-                    : () =>
-                        _finish(auth.signInWithProvider(SocialProvider.apple)),
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: BookSocialButton(
-                icon: const Icon(Icons.qr_code_scanner, size: 20),
-                label: l10n.authCardScan,
-                onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(l10n.authScannerSoon)),
-                ),
+                        auth.signInWithProvider(SocialProvider.google),
+                      ),
               ),
             ),
           ],
         ),
-        const SizedBox(height: 14),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(l10n.authNewHere, style: BookText.sans(size: 14)),
             TextButton(
               onPressed: () => nav.goTo(BookPage.signUp),
-              child: Text(l10n.authCreateAccount,
-                  style: BookText.sans(
-                      size: 14,
-                      color: BookColors.terracotta,
-                      weight: FontWeight.w600)),
+              child: Text(
+                l10n.authCreateAccount,
+                style: BookText.sans(
+                  size: 14,
+                  color: BookColors.terracotta,
+                  weight: FontWeight.w600,
+                ),
+              ),
             ),
           ],
         ),

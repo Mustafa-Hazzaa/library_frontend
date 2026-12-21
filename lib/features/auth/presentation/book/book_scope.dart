@@ -4,7 +4,6 @@ import 'package:flutter/widgets.dart';
 import '../../../../core/constants/enums.dart';
 import 'package:library_frontend/features/auth/domain/entities/auth_session.dart';
 
-/// What a page inside the book can ask the book to do.
 class BookNavigator {
   const BookNavigator({
     required this.goTo,
@@ -12,19 +11,14 @@ class BookNavigator {
     required this.currentPage,
   });
 
-  /// Turn the pages until [BookPage] is showing.
   final void Function(BookPage page) goTo;
 
-  /// Play "the book leaves the shelf and opens" and then open the session.
-  /// [spineRect] is where the book sits on the shelf (global coordinates).
-  /// The session is opened when the animation reaches the cover.
+
   final Future<void> Function(Rect spineRect, AuthSession session) enterApp;
 
-  /// The page that is open right now (changes after a flip ends).
   final ValueListenable<BookPage> currentPage;
 }
 
-/// Lets any page find the BookNavigator with BookScope.of(context).
 class BookScope extends InheritedWidget {
   const BookScope({super.key, required this.navigator, required super.child});
 

@@ -15,9 +15,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/enums.dart';
 
-/// The whole authentication flow, shown as ONE book.
-/// Routes: /login (cover), /register (opens on sign up),
-/// /forgot-password (opens on forgot password).
 class AuthBookScreen extends ConsumerWidget {
   const AuthBookScreen({super.key, this.initialPage = BookPage.cover});
 
@@ -42,7 +39,6 @@ class AuthBookScreen extends ConsumerWidget {
         body: BookStack(
           initialPage: initialPage,
           pageBuilder: _page,
-          // The animation itself lives in BookEnterOverlay (above the router).
           onEnterApp: (Rect spine, AuthSession session) async {
             ref.read(bookEntryProvider.notifier).start(spine, session);
           },

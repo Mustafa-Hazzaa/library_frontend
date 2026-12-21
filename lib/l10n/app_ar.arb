@@ -197,5 +197,15 @@
   "chooseAvatar": "اختر صورتك",
   "save": "حفظ",
   "chooseAvatarTitle": "اختر صورتك",
-  "save": "حفظ"
+  "passwordsDoNotMatch": "كلمتا المرور غير متطابقتين",
+  "authConfirmPasswordLabel": "تأكيد كلمة المرور",
+  "authConfirmPasswordHint": "أدخل كلمة المرور مرة أخرى",
+  "authPhoneNumberLabel": "رقم الهاتف",
+  "enterYourAddress" : "أدخل عنوانك",
+  "birthDate" : "تاريخ الميلاد",
+  "birthDateIsRequired" : "تاريخ الميلاد مطلوب",
+  "nameOnlyLetters": "يجب أن يحتوي الاسم على أحرف فقط",
+  "invalidPhoneNumber": "يجب أن يبدأ رقم الهاتف بـ 09 ويتكون من 10 أرقام",
+  "continueWithGoogle": "تابع باستخدام Google",
+  "authBirthDateHint": "اختر تاريخ ميلادك"
 }

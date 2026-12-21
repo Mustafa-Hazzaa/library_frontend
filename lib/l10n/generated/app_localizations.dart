@@ -1108,6 +1108,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rating {rating} out of 5 stars'**
   String ratingOutOfFive(String rating);
+
+  /// No description provided for @passwordsDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get passwordsDoNotMatch;
+
+  /// No description provided for @authConfirmPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get authConfirmPasswordLabel;
+
+  /// No description provided for @authConfirmPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password again'**
+  String get authConfirmPasswordHint;
+
+  /// No description provided for @authPhoneNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get authPhoneNumberLabel;
+
+  /// No description provided for @enterYourAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your address'**
+  String get enterYourAddress;
+
+  /// No description provided for @birthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth date'**
+  String get birthDate;
+
+  /// No description provided for @birthDateIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth date is required'**
+  String get birthDateIsRequired;
+
+  /// No description provided for @nameOnlyLetters.
+  ///
+  /// In en, this message translates to:
+  /// **'Name must contain only letters'**
+  String get nameOnlyLetters;
+
+  /// No description provided for @invalidPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number must start with 09 and contain 10 digits'**
+  String get invalidPhoneNumber;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @authBirthDateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your birth date'**
+  String get authBirthDateHint;
 }
 
 class _AppLocalizationsDelegate

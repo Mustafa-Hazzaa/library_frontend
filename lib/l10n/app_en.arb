@@ -211,6 +211,18 @@
         "type": "String"
       }
     }
-  }
+  },
+  "passwordsDoNotMatch": "Passwords do not match",
+  "authConfirmPasswordLabel": "Confirm password",
+  "authConfirmPasswordHint": "Enter your password again",
+  "authPhoneNumberLabel": "Phone number",
+  "enterYourAddress" : "Enter your address",
+  "birthDate" : "Birth date",
+  "birthDateIsRequired": "Birth date is required",
+    "nameOnlyLetters": "Name must contain only letters",
+  "invalidPhoneNumber": "Phone number must start with 09 and contain 10 digits",
+  "continueWithGoogle": "Continue with Google",
+  "authBirthDateHint": "Select your birth date"
+  
 }
 

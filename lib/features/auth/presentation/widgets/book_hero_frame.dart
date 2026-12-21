@@ -30,14 +30,13 @@ class BookHeroFrame extends StatelessWidget {
         child: Stack(
           children: [
             SizedBox(
-              width: double.infinity, // take the full screen width
+              width: double.infinity,
               child: FittedBox(
                 fit: BoxFit.fitWidth,
                 alignment: Alignment.topCenter,
                 child: SizedBox(
                   width: 390,
                   height: designHeight,
-                  // the pictures are drawn left to right in every language
                   child: Directionality(
                     textDirection: TextDirection.ltr,
                     child: child,

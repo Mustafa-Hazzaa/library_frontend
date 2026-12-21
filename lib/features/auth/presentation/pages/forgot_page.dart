@@ -7,7 +7,6 @@ import 'package:library_frontend/features/auth/presentation/widgets/book_text_fi
 import 'package:library_frontend/features/auth/presentation/widgets/book_paper_page.dart';
 import 'package:library_frontend/features/auth/presentation/widgets/book_button.dart';
 import 'package:library_frontend/features/auth/presentation/providers/auth_controller.dart';
-import 'package:library_frontend/features/auth/presentation/book/book_page.dart';
 import 'package:library_frontend/features/auth/presentation/book/book_scope.dart';
 import 'package:library_frontend/features/auth/presentation/book/page_feedback.dart';
 import 'package:library_frontend/features/auth/presentation/heroes/plane_hero.dart';
@@ -94,6 +93,7 @@ class _ForgotPageState extends ConsumerState<ForgotPage>
             style: BookText.sans(height: 1.4)),
         const SizedBox(height: 20),
         BookTextField(
+          name: "email",
           label: l10n.authEmailLabel,
           hint: 'you@example.com',
           icon: Icons.mail_outline,

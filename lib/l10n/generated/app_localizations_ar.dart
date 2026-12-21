@@ -584,4 +584,38 @@ class AppLocalizationsAr extends AppLocalizations {
   String ratingOutOfFive(String rating) {
     return 'التقييم $rating من 5 نجوم';
   }
+
+  @override
+  String get passwordsDoNotMatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String get authConfirmPasswordLabel => 'تأكيد كلمة المرور';
+
+  @override
+  String get authConfirmPasswordHint => 'أدخل كلمة المرور مرة أخرى';
+
+  @override
+  String get authPhoneNumberLabel => 'رقم الهاتف';
+
+  @override
+  String get enterYourAddress => 'أدخل عنوانك';
+
+  @override
+  String get birthDate => 'تاريخ الميلاد';
+
+  @override
+  String get birthDateIsRequired => 'تاريخ الميلاد مطلوب';
+
+  @override
+  String get nameOnlyLetters => 'يجب أن يحتوي الاسم على أحرف فقط';
+
+  @override
+  String get invalidPhoneNumber =>
+      'يجب أن يبدأ رقم الهاتف بـ 09 ويتكون من 10 أرقام';
+
+  @override
+  String get continueWithGoogle => 'تابع باستخدام Google';
+
+  @override
+  String get authBirthDateHint => 'اختر تاريخ ميلادك';
 }
