@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:library_frontend/features/auth/presentation/auth_provider.dart';
+import 'package:library_frontend/features/auth/presentation/providers/auth_provider.dart';
 import 'package:library_frontend/features/auth/presentation/providers/book_entry_provider.dart';
 import 'package:library_frontend/features/auth/presentation/widgets/entering_book.dart';
 import 'package:material_ui/material_ui.dart';

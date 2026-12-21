@@ -8,21 +8,12 @@ part of 'auth_controller.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Runs the requests of the auth book. State = "is a request running?".
-/// It does NOT open the session: the book animation does that (see
-/// BookEnterOverlay) by calling AuthNotifier.startSession.
 
 @ProviderFor(AuthController)
 final authControllerProvider = AuthControllerProvider._();
 
-/// Runs the requests of the auth book. State = "is a request running?".
-/// It does NOT open the session: the book animation does that (see
-/// BookEnterOverlay) by calling AuthNotifier.startSession.
 final class AuthControllerProvider
     extends $NotifierProvider<AuthController, bool> {
-  /// Runs the requests of the auth book. State = "is a request running?".
-  /// It does NOT open the session: the book animation does that (see
-  /// BookEnterOverlay) by calling AuthNotifier.startSession.
   AuthControllerProvider._()
     : super(
         from: null,
@@ -51,10 +42,6 @@ final class AuthControllerProvider
 }
 
 String _$authControllerHash() => r'f697d485c058a18a346ffe60ccef9570f694edf2';
-
-/// Runs the requests of the auth book. State = "is a request running?".
-/// It does NOT open the session: the book animation does that (see
-/// BookEnterOverlay) by calling AuthNotifier.startSession.
 
 abstract class _$AuthController extends $Notifier<bool> {
   bool build();

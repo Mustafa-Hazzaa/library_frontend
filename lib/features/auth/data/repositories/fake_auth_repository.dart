@@ -79,4 +79,10 @@ class FakeAuthRepository implements AuthRepository {
     await _wait();
     return AuthSession(role: MemberType.student.name, user: _fakeUser);
   }
+
+  @override
+  Future<User> getCurrentUser() {
+    // TODO: implement getCurrentUser
+    throw UnimplementedError();
+  }
 }

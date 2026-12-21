@@ -10,9 +10,7 @@ import 'auth_result.dart';
 
 part 'auth_controller.g.dart';
 
-/// Runs the requests of the auth book. State = "is a request running?".
-/// It does NOT open the session: the book animation does that (see
-/// BookEnterOverlay) by calling AuthNotifier.startSession.
+
 @riverpod
 class AuthController extends _$AuthController {
   @override
@@ -50,7 +48,7 @@ class AuthController extends _$AuthController {
   }) async {
     final result = await _run((r) async {
       await r.register(
-          name: name, email: email, password: password, type: type);
+          name: name, email: email, password: password, passwordConfirmation: password, phoneNumber: '', birthDate: DateTime.now());
       return null;
     });
     return result.error;
