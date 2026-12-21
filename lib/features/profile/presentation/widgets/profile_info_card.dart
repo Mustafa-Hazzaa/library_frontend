@@ -39,6 +39,7 @@ class ProfileInfoCard extends StatelessWidget {
             icon: Icons.cake_outlined,
             label: context.l10n.profileBirthDate,
             value: birthDate == null
+                ? null
                 : DateFormat.yMMMd(locale).format(birthDate),
           ),
           divider,
