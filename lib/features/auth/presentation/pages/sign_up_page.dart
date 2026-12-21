@@ -121,6 +121,18 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
 
               const SizedBox(height: 14),
 
+                            // Phone number
+              BookTextField(
+                name: 'phone_number',
+                label: context.l10n.authPhoneNumberLabel,
+                hint: '09xxxxxxxx',
+                icon: Icons.phone_outlined,
+                keyboardType: TextInputType.phone,
+                validator: AppValidators.phoneNumber(),
+              ),
+
+               const SizedBox(height: 14),
+
               // Email
               BookTextField(
                 name: 'email',
@@ -156,18 +168,6 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                 validator: (value) {
                   return AppValidators.confirmPassword(_password.text)(value);
                 },
-              ),
-
-              const SizedBox(height: 14),
-
-              // Phone number
-              BookTextField(
-                name: 'phone_number',
-                label: context.l10n.authPhoneNumberLabel,
-                hint: '09xxxxxxxx',
-                icon: Icons.phone_outlined,
-                keyboardType: TextInputType.phone,
-                validator: AppValidators.phoneNumber(),
               ),
 
               const SizedBox(height: 14),

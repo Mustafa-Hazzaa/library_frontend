@@ -896,7 +896,7 @@ abstract class AppLocalizations {
   /// No description provided for @authForgotSub.
   ///
   /// In en, this message translates to:
-  /// **'Enter your email and we will send you a bookmark to get back in.'**
+  /// **'Enter your phone number and we will send you a bookmark to get back in.'**
   String get authForgotSub;
 
   /// No description provided for @authSendReset.
@@ -938,8 +938,8 @@ abstract class AppLocalizations {
   /// No description provided for @authCodeSub.
   ///
   /// In en, this message translates to:
-  /// **'We sent a 6-digit code to your email. Enter it below.'**
-  String get authCodeSub;
+  /// **'We sent a 6-digit code to your phone number {phoneNumber}. Enter it below.'**
+  String authCodeSub(String phoneNumber);
 
   /// No description provided for @authVerify.
   ///
@@ -1174,6 +1174,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select your birth date'**
   String get authBirthDateHint;
+
+  /// No description provided for @authBackToRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to registration'**
+  String get authBackToRegister;
+
+  /// No description provided for @authCodeSubPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a verification code to '**
+  String get authCodeSubPrefix;
 }
 
 class _AppLocalizationsDelegate

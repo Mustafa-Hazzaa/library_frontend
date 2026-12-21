@@ -27,7 +27,6 @@ class _DonePageState extends State<DonePage>
   void didChangeDependencies() {
     super.didChangeDependencies();
     final nav = BookScope.of(context);
-    final l10n = context.l10n;
     if (!identical(nav, _nav)) {
       _nav?.currentPage.removeListener(_onPageChanged);
       _nav = nav;

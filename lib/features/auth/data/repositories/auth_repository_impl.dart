@@ -12,9 +12,8 @@ class AuthRepositoryImpl implements AuthRepository {
   const AuthRepositoryImpl({required this._remote,});
 
   final AuthRemoteDataSource _remote;
-
 @override
-Future<void> register({
+Future<User> register({
   required String name,
   required String email,
   required String password,
@@ -24,7 +23,7 @@ Future<void> register({
   String? address,
 }) async {
   try {
-    await _remote.register(
+    return await _remote.register(
       name: name,
       email: email,
       password: password,
@@ -48,12 +47,14 @@ Future<void> register({
     }
   }
 
-  @override
-  Future<void> sendResetLink(String email) => throw _notAvailable();
-
-  @override
-  Future<void> verifyCode(String code) => throw _notAvailable();
-
+@override
+Future<String> verifyCode(String otp, String phoneNumber) async {
+  try {
+    return await _remote.verifyCode(otp, phoneNumber);
+  } on DioException catch (e) {
+    throw ErrorMapper.fromDioException(e);
+  }
+}
   @override
   Future<void> setNewPassword(String password) => throw _notAvailable();
 
@@ -66,6 +67,12 @@ Future<void> register({
 
   @override
   Future<AuthSession> signIn({required String id, required String password}) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<void> sendResetLink(String email) {
+    // TODO: implement sendResetLink
     throw UnimplementedError();
   }
 }

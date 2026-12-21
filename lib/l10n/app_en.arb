@@ -169,14 +169,21 @@
   "authCardNamePlaceholder": "Your name here",
   "authCardSince": "Member since today",
   "authForgotTitle": "Lost your place?",
-  "authForgotSub": "Enter your email and we will send you a bookmark to get back in.",
+  "authForgotSub": "Enter your phone number and we will send you a bookmark to get back in.",
   "authSendReset": "Send reset link",
   "authRememberedIt": "Remembered it?",
   "authBackToLogin": "Back to log in",
   "authTapPlane": "TAP THE PLANE",
   "authPlaneSemantics": "Toss the paper plane",
   "authCodeTitle": "Check your inbox.",
-  "authCodeSub": "We sent a 6-digit code to your email. Enter it below.",
+  "authCodeSub": "We sent a 6-digit code to your phone number {phoneNumber}. Enter it below.",
+  "@authCodeSub": {
+    "placeholders": {
+      "phoneNumber": {
+        "type": "String"
+      }
+    }
+  },
   "authVerify": "Verify code",
   "authDidntGet": "Did not get it?",
   "authResend": "Resend code",
@@ -204,7 +211,7 @@
   "authErrorEnterDigits": "Enter all 6 digits.",
   "authErrorMismatch": "The two passwords do not match.",
   "authErrorGeneric": "Something went wrong. Please try again.",
-    "ratingOutOfFive": "Rating {rating} out of 5 stars",
+  "ratingOutOfFive": "Rating {rating} out of 5 stars",
   "@ratingOutOfFive": {
     "placeholders": {
       "rating": {
@@ -216,13 +223,13 @@
   "authConfirmPasswordLabel": "Confirm password",
   "authConfirmPasswordHint": "Enter your password again",
   "authPhoneNumberLabel": "Phone number",
-  "enterYourAddress" : "Enter your address",
-  "birthDate" : "Birth date",
+  "enterYourAddress": "Enter your address",
+  "birthDate": "Birth date",
   "birthDateIsRequired": "Birth date is required",
-    "nameOnlyLetters": "Name must contain only letters",
+  "nameOnlyLetters": "Name must contain only letters",
   "invalidPhoneNumber": "Phone number must start with 09 and contain 10 digits",
   "continueWithGoogle": "Continue with Google",
-  "authBirthDateHint": "Select your birth date"
-  
+  "authBirthDateHint": "Select your birth date",
+  "authBackToRegister": "Back to registration",
+  "authCodeSubPrefix": "We sent a verification code to "
 }
-

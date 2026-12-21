@@ -464,7 +464,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authForgotSub =>
-      'Enter your email and we will send you a bookmark to get back in.';
+      'Enter your phone number and we will send you a bookmark to get back in.';
 
   @override
   String get authSendReset => 'Send reset link';
@@ -485,8 +485,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authCodeTitle => 'Check your inbox.';
 
   @override
-  String get authCodeSub =>
-      'We sent a 6-digit code to your email. Enter it below.';
+  String authCodeSub(String phoneNumber) {
+    return 'We sent a 6-digit code to your phone number $phoneNumber. Enter it below.';
+  }
 
   @override
   String get authVerify => 'Verify code';
@@ -609,4 +610,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authBirthDateHint => 'Select your birth date';
+
+  @override
+  String get authBackToRegister => 'Back to registration';
+
+  @override
+  String get authCodeSubPrefix => 'We sent a verification code to ';
 }

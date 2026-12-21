@@ -41,7 +41,11 @@ class BookDateField extends StatelessWidget {
           name: name,
           inputType: InputType.date,
           firstDate: DateTime(1900),
-          lastDate: DateTime(DateTime.now().year-12),
+          lastDate: DateTime(
+            DateTime.now().year - 12,
+            DateTime.now().month,
+            DateTime.now().day,
+          ),
           validator: validator,
 
           autovalidateMode: AutovalidateMode.onUserInteraction,

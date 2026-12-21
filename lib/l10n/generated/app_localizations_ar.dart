@@ -495,8 +495,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authCodeTitle => 'تحقّق من بريدك.';
 
   @override
-  String get authCodeSub =>
-      'أرسلنا رمزاً من 6 أرقام إلى بريدك الإلكتروني. أدخله أدناه.';
+  String authCodeSub(String phoneNumber) {
+    return 'أرسلنا رمزًا مكونًا من 6 أرقام إلى رقم هاتفك $phoneNumber. أدخله أدناه.';
+  }
 
   @override
   String get authVerify => 'تحقّق من الرمز';
@@ -618,4 +619,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authBirthDateHint => 'اختر تاريخ ميلادك';
+
+  @override
+  String get authBackToRegister => 'العودة إلى التسجيل';
+
+  @override
+  String get authCodeSubPrefix => 'أرسلنا رمز التحقق إلى ';
 }

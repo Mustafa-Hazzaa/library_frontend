@@ -5,7 +5,7 @@ import '../entities/user.dart';
 abstract class AuthRepository {
   Future<AuthSession> signIn({required String id, required String password});
 
-Future<void> register({
+Future<User> register({
   required String name,
   required String email,
   required String password,
@@ -15,13 +15,13 @@ Future<void> register({
   String? address,
 });
 
-  Future<void> sendResetLink(String email);
-
-  Future<void> verifyCode(String code);
+  Future<String> verifyCode(String otp, String phoneNumber);
 
   Future<void> setNewPassword(String password);
 
   Future<User> getCurrentUser();
 
   Future<AuthSession> signInWithProvider(SocialProvider provider);
+
+  Future<void> sendResetLink(String email) async {}
 }

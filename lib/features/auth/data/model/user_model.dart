@@ -14,8 +14,8 @@ abstract class UserModel with _$UserModel {
     required String name,
     required String email,
     required String? address,
-    @JsonKey(name: 'phone_number') required String? phoneNumber,
-    @JsonKey(name: 'birth_date') required DateTime? birthDate,
+    @JsonKey(name: 'phone_number') required String phoneNumber,
+    @JsonKey(name: 'birth_date') required DateTime birthDate,
   }) = _UserModel;
 
   factory UserModel.fromJson(Map<String, dynamic> json) =>

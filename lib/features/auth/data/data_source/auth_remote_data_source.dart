@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:library_frontend/features/auth/domain/entities/user.dart';
 
 import '../model/user_model.dart';
 
@@ -6,34 +7,45 @@ class AuthRemoteDataSource {
   const AuthRemoteDataSource({required this._dio});
   final Dio _dio;
 
- Future<void> register({
-  required String name,
-  required String email,
-  required String password,
-  required String passwordConfirmation,
-  required String phoneNumber,
-  required DateTime birthDate,
-  String? address,
-}) async {
-  await _dio.post(
-    'register',
-    data: {
-      'name': name,
-      'email': email,
-      'password': password,
-      'password_confirmation': passwordConfirmation,
-      'phone_number': phoneNumber,
-      'birth_date': birthDate.toIso8601String(),
-      'address': address,
-    },
-  );
-}
+  Future<User> register({
+    required String name,
+    required String email,
+    required String password,
+    required String passwordConfirmation,
+    required String phoneNumber,
+    required DateTime birthDate,
+    String? address,
+  }) async {
+    final response = await _dio.post(
+      'register',
+      data: {
+        'name': name,
+        'email': email,
+        'password': password,
+        'password_confirmation': passwordConfirmation,
+        'phone_number': phoneNumber,
+        'birth_date': birthDate.toIso8601String(),
+        'address': address,
+      },
+    );
 
+    final userModel = UserModel.fromJson(response.data['user']);
 
-Future<UserModel> getCurrentUser() async {
-  final response = await _dio.get('profile');
+    return userModel.toEntity();
+  }
 
-  return UserModel.fromJson(response.data);
-}
+  Future<UserModel> getCurrentUser() async {
+    final response = await _dio.get('user');
 
+    return UserModel.fromJson(response.data);
+  }
+
+  Future<String> verifyCode(String otp, String phoneNumber) async {
+    final response = await _dio.post(
+      'verify-otp',
+      data: {'otp': otp, 'phone_number': phoneNumber},
+    );
+
+    return response.data['token'];
+  }
 }

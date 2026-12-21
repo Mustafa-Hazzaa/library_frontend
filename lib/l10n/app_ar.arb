@@ -153,7 +153,7 @@
   "authTapPlane": "اضغط على الطائرة",
   "authPlaneSemantics": "ارمِ الطائرة الورقية",
   "authCodeTitle": "تحقّق من بريدك.",
-  "authCodeSub": "أرسلنا رمزاً من 6 أرقام إلى بريدك الإلكتروني. أدخله أدناه.",
+  "authCodeSub": "أرسلنا رمزًا مكونًا من 6 أرقام إلى رقم هاتفك {phoneNumber}. أدخله أدناه.",
   "authVerify": "تحقّق من الرمز",
   "authDidntGet": "لم يصلك؟",
   "authResend": "أعد إرسال الرمز",
@@ -207,5 +207,7 @@
   "nameOnlyLetters": "يجب أن يحتوي الاسم على أحرف فقط",
   "invalidPhoneNumber": "يجب أن يبدأ رقم الهاتف بـ 09 ويتكون من 10 أرقام",
   "continueWithGoogle": "تابع باستخدام Google",
-  "authBirthDateHint": "اختر تاريخ ميلادك"
+  "authBirthDateHint": "اختر تاريخ ميلادك",
+  "authBackToRegister": "العودة إلى التسجيل",
+  "authCodeSubPrefix": "أرسلنا رمز التحقق إلى "
 }

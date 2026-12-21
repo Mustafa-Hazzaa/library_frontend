@@ -1,23 +1,51 @@
-import 'package:library_frontend/features/auth/domain/entities/user.dart';
 
-import '../../../../core/errors/exceptions/app_exception.dart';
 import '../../domain/entities/auth_session.dart';
 import '../../domain/entities/auth_types.dart';
+import '../../domain/entities/user.dart';
+import '../../domain/exceptions/auth_exception.dart';
 import '../../domain/repositories/auth_repository.dart';
 
-class FakeAuthRepositoryImpl implements AuthRepository {
-  FakeAuthRepositoryImpl();
+class FakeAuthRepository implements AuthRepository {
+  User? _currentUser;
 
-  User? _user;
-  String? _password;
-  bool _codeVerified = false;
+  Future<void> _wait() =>
+      Future<void>.delayed(const Duration(milliseconds: 700));
 
-  Future<void> _delay() async {
-    await Future.delayed(const Duration(milliseconds: 700));
+  User get _fakeUser => const User(
+        id: 1,
+        name: 'Test User',
+        email: 'test@gmail.com',
+        phoneNumber: '0999999999',
+        birthDate: null,
+        address: 'Damascus',
+      );
+
+  @override
+  Future<AuthSession> signIn({
+    required String id,
+    required String password,
+  }) async {
+    await _wait();
+
+    if (id.isEmpty || password.length < 6) {
+      throw AuthException(AuthErrorCode.invalidCredentials);
+    }
+
+    final role = id.toLowerCase().contains('admin')
+        ? MemberType.admin
+        : MemberType.student;
+
+    _currentUser = _fakeUser;
+
+    return AuthSession(
+      role: role.name,
+      token: 'fake_token',
+      user: _currentUser!,
+    );
   }
 
   @override
-  Future<void> register({
+  Future<User> register({
     required String name,
     required String email,
     required String password,
@@ -26,116 +54,85 @@ class FakeAuthRepositoryImpl implements AuthRepository {
     required DateTime birthDate,
     String? address,
   }) async {
-    await _delay();
+    await _wait();
 
-    if (password != passwordConfirmation) {
-      throw const UnknownException(
-        message: 'Passwords do not match.',
-      );
+    if (name.isEmpty) {
+      throw AuthException(AuthErrorCode.enterName);
     }
 
-    _user = User(
+    if (!email.contains('@')) {
+      throw AuthException(AuthErrorCode.invalidEmail);
+    }
+
+    if (password.length < 8) {
+      throw AuthException(AuthErrorCode.weakPassword);
+    }
+
+    if (password != passwordConfirmation) {
+      throw AuthException(AuthErrorCode.passwordMismatch);
+    }
+
+    // Create the unverified user.
+    _currentUser = User(
       id: 1,
       name: name,
       email: email,
       phoneNumber: phoneNumber,
       birthDate: birthDate,
       address: address,
-
     );
 
-    _password = password;
-  }
-
-  @override
-  Future<AuthSession> signIn({
-    required String id,
-    required String password,
-  }) async {
-    await _delay();
-
-    final user = _user ?? _defaultUser;
-    final expectedPassword = _password ?? '12345678';
-
-    if ((id != user.email && id != user.phoneNumber) ||
-        password != expectedPassword) {
-      throw const UnknownException(
-        message: 'Invalid email or password.',
-      );
-    }
-
-    _user = user;
-
-    return AuthSession(
-      role: user.role.name,
-      token: 'fake_token',
-      user: user,
-    );
-  }
-
-  @override
-  Future<User> getCurrentUser() async {
-    await _delay();
-
-    return _user ?? _defaultUser;
+    return _currentUser!;
   }
 
   @override
   Future<void> sendResetLink(String email) async {
-    await _delay();
+    await _wait();
 
-    _codeVerified = false;
-  }
-
-  @override
-  Future<void> verifyCode(String code) async {
-    await _delay();
-
-    if (code != '123456') {
-      throw const UnknownException(
-        message: 'Invalid verification code.',
-      );
+    if (!email.contains('@')) {
+      throw AuthException(AuthErrorCode.invalidEmail);
     }
-
-    _codeVerified = true;
   }
+
+@override
+Future<String> verifyCode(String otp, String phoneNumber) async {
+  await _wait();
+
+  if (otp.length != 6) {
+    throw AuthException(AuthErrorCode.enterAllDigits);
+  }
+
+  return 'fake_token';
+}
 
   @override
   Future<void> setNewPassword(String password) async {
-    await _delay();
+    await _wait();
 
-    if (!_codeVerified) {
-      throw const UnknownException(
-        message: 'Please verify the code first.',
-      );
+    if (password.length < 8) {
+      throw AuthException(AuthErrorCode.weakPassword);
     }
-
-    _password = password;
-    _codeVerified = false;
   }
 
   @override
   Future<AuthSession> signInWithProvider(
     SocialProvider provider,
   ) async {
-    await _delay();
+    await _wait();
 
-    final user = _user ?? _defaultUser;
-
-    _user = user;
+    _currentUser = _fakeUser;
 
     return AuthSession(
-      token: 'fake_token',
-      user: user,
+      role: MemberType.student.name,
+      token: 'fake_social_token',
+      user: _currentUser!,
     );
   }
 
-  User get _defaultUser => User(
-        id: 1,
-        name: 'Test User',
-        email: 'test@gmail.com',
-        phoneNumber: '0999999999',
-        birthDate: DateTime(2003, 5, 12),
-        address: 'Damascus',
-      );
+  @override
+  Future<User> getCurrentUser() async {
+    await _wait();
+
+    return _currentUser ?? _fakeUser;
+  }
 }
