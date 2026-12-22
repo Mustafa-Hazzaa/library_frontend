@@ -13,6 +13,8 @@ import '../providers/book_reviews_provider.dart';
 import '../widgets/review_card.dart';
 import 'reviews_screen.dart';
 
+import '../../../cart/presentation/widgets/add_to_cart.dart';
+
 class BookDetailsScreen extends ConsumerStatefulWidget {
   const BookDetailsScreen({
     super.key,
@@ -566,7 +568,7 @@ class _BookDetailsScreenState
                 backgroundColor: AppcColors.cerulean,
                 foregroundColor: Colors.white,
               ),
-              onPressed: () {},
+              onPressed: () => addToCart(context, ref, widget.book),
               child: Text(context.l10n.addToCart),
             ),
           ),

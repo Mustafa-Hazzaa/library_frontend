@@ -18,4 +18,10 @@ class Profile {
   final String address;
   final int avatarIndex;
   final double balance;
+
+  Profile copyWith({double? balance}) => Profile(
+      id: id, name: name, email: email, phone: phone,
+      birthDate: birthDate, address: address,
+      avatarIndex: avatarIndex, balance: balance ?? this.balance,
+    );
 }

@@ -12,6 +12,10 @@ import '../../features/auth/domain/entities/auth_state.dart';
 import '../../features/auth/presentation/screens/auth_book_screen.dart';
 import '../../features/books/domain/entities/book.dart';
 import '../../features/books/presentation/screens/book_details_screen.dart';
+
+import '../../features/cart/presentation/screens/cart_screen.dart';
+
+
 final ordersNavigatorKey = GlobalKey<NavigatorState>();
 GoRouter createRouter({
   required Listenable refresh,
@@ -100,7 +104,7 @@ GoRouter createRouter({
         ],
       ),
 
-      GoRoute(path: '/cart', builder: (c, s) => PlaceholderScreen()),
+      GoRoute(path: '/cart', builder: (c, s) => const CartScreen()),
       GoRoute(
         path: '/book/:id',
         builder: (c, s) {

@@ -9,7 +9,7 @@ const _defaultDays = 7;
 class OrderSheet extends StatefulWidget {
   const OrderSheet({super.key, required this.books});
  
-  final List<Book> books; 
+  final List<Book> books;
  
   @override
   State<OrderSheet> createState() => _OrderSheetState();
@@ -17,13 +17,18 @@ class OrderSheet extends StatefulWidget {
  
 class _OrderSheetState extends State<OrderSheet> {
   final _locationController = TextEditingController();
-  PaymentMethod _payment = PaymentMethod.shamCash;
-
+  PaymentMethod _payment = PaymentMethod.cash;
+ 
   late final Map<int, int> _days = {
     for (final book in widget.books) book.id: _defaultDays,
   };
  
   bool get _canConfirm => _locationController.text.trim().isNotEmpty;
+
+  double get _total => widget.books.fold<double>(
+        0,
+        (sum, book) => sum + _days[book.id]! * book.price,
+      );
  
   @override
   void dispose() {
@@ -44,6 +49,7 @@ class _OrderSheetState extends State<OrderSheet> {
               bookId: book.id,
               title: book.title,
               days: _days[book.id]!,
+              pricePerDay: book.price,
             ),
         ],
       ),
@@ -74,7 +80,7 @@ class _OrderSheetState extends State<OrderSheet> {
               style: text.bodySmall,
             ),
             const SizedBox(height: 12),
-
+ 
             for (final book in widget.books)
               ListTile(
                 contentPadding: EdgeInsets.zero,
@@ -110,16 +116,33 @@ class _OrderSheetState extends State<OrderSheet> {
                   icon: Icon(Icons.payments_outlined),
                 ),
                 ButtonSegment(
-                  value: PaymentMethod.shamCash,
-                  label: Text('Sham Cash'),
-                  icon: Icon(Icons.credit_card),
+                  value: PaymentMethod.wallet,
+                  label: Text('Lubab Pay'),
+                  icon: Icon(Icons.account_balance_wallet_outlined),
                 ),
               ],
               selected: {_payment},
               onSelectionChanged: (s) => setState(() => _payment = s.first),
             ),
-            const SizedBox(height: 24),
+            if (_payment == PaymentMethod.wallet)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  'Your wallet balance is checked in the next step.',
+                  style: text.bodySmall,
+                ),
+              ),
+            const SizedBox(height: 16),
 
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('Total', style: text.titleMedium),
+                Text('\$${_total.toStringAsFixed(2)}', style: text.titleMedium),
+              ],
+            ),
+            const SizedBox(height: 16),
+ 
             SizedBox(
               width: double.infinity,
               child: FilledButton(
