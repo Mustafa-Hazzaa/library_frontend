@@ -1,5 +1,6 @@
 import 'package:library_frontend/features/books/presentation/screens/books_screen.dart';
 import 'package:library_frontend/features/orders/presentation/screens/orders_screen.dart';
+import 'package:library_frontend/features/profile/presentation/screens/profile_screen.dart';
 import 'package:library_frontend/features/profile/presentation/screens/setting_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
@@ -97,19 +98,20 @@ GoRouter createRouter({
             routes: [
               GoRoute(
                 path: '/profile',
-                builder: (context, state) => const SettingScreen(),
+               builder: (context, state) => const ProfileScreen(),
               ),
             ],
           ),
         ],
       ),
 
-      GoRoute(path: '/cart', builder: (c, s) => const CartScreen()),
+     GoRoute(path: '/cart', builder: (c, s) => const CartScreen()),
+     GoRoute(path: '/settings', builder: (c, s) => const SettingScreen()),
       GoRoute(
         path: '/book/:id',
         builder: (c, s) {
           final book = s.extra as Book;
-          return BookDetailsScreen(book: book);
+          return BookDetailsScreen(book: book,isAdmin: true);
         },
       ),
     ],

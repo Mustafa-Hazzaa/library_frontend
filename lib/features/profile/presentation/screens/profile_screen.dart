@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:library_frontend/features/profile/presentation/screens/avatar_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -112,11 +113,7 @@ class _ProfileContent extends StatelessWidget {
                   iconBackground: scheme.secondaryContainer,
                   iconColor: scheme.onSecondaryContainer,
                   title: context.l10n.settingsTitle,
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const SettingScreen(),
-                    ),
-                  ),
+                 onTap: () => context.push('/settings'),
                 ),
                 divider,
                 ProfileMenuTile(

@@ -3,7 +3,7 @@ import 'package:dio/dio.dart';
 import '../models/profile_model.dart';
 
 class ProfileRemoteDataSource {
-  const ProfileRemoteDataSource({required Dio dio}) : _dio = dio;
+  const ProfileRemoteDataSource({required this._dio});
 
   final Dio _dio;
 

@@ -25,25 +25,26 @@ class ProfileAvatar extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          Container(
-            width: size,
-            height: size,
-            clipBehavior: Clip.antiAlias,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: scheme.secondaryContainer,
-              border: Border.all(color: Colors.white, width: 4),
-            ),
-            child: Image.asset(
-              avatarAsset(avatarIndex),
-              fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => Icon(
+         Container(
+  width: size,
+  height: size,
+  padding: const EdgeInsets.all(4),
+  decoration: const BoxDecoration(
+    shape: BoxShape.circle,
+    color: Colors.white,
+  ),
+  child: ClipOval(
+    child: Image.asset(
+      avatarAsset(avatarIndex),
+      fit: BoxFit.cover,
+      errorBuilder: (_, _, _) =>Icon(
                 Icons.person_rounded,
                 size: size * 0.5,
                 color: scheme.primary,
               ),
             ),
-          ),
+          )
+         ),
           if (onEdit != null)
             PositionedDirectional(
               end: -2,
