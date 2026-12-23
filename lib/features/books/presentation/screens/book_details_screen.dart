@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:library_frontend/features/books/presentation/screens/book_form_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/app_colors.dart';
@@ -19,9 +20,11 @@ class BookDetailsScreen extends ConsumerStatefulWidget {
   const BookDetailsScreen({
     super.key,
     required this.book,
+    this.isAdmin = false,
   });
 
   final Book book;
+  final bool isAdmin;
 
   @override
   ConsumerState<BookDetailsScreen> createState() =>
@@ -36,6 +39,7 @@ class _BookDetailsScreenState
   static const int _overviewCollapsedLines = 4;
 
   bool _isOverviewExpanded = false;
+  bool _isDeleting = false;
 
   // Book cover
   String _coverUrl(String? url) {
@@ -73,6 +77,121 @@ class _BookDetailsScreenState
       ),
     );
   }
+
+
+ Future<void> _handleEdit() async {
+  final result = await Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (_) => BookFormScreen(book: widget.book),
+    ),
+  );
+
+  if (result == null || !mounted) return;
+
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(content: Text('Updated: ${result['title']}')),
+  );
+}
+
+
+Future<void> _handleDelete() async {
+  if (_isDeleting) return;
+
+  final confirmed = await showDialog<bool>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: const Text('Delete Book'),
+      content: Text('Are you sure you want to delete "${widget.book.title}"?'),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(dialogContext, false),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          style: FilledButton.styleFrom(
+            backgroundColor: const Color(0xFFC62828),
+            foregroundColor: Colors.white,
+          ),
+          onPressed: () => Navigator.pop(dialogContext, true),
+          child: const Text('Delete'),
+        ),
+      ],
+    ),
+  );
+
+  if (confirmed != true || !mounted) return;
+
+  setState(() => _isDeleting = true);
+  try {
+    if (!mounted) return;
+    Navigator.of(context).pop(true);
+  } finally {
+    if (mounted) {
+      setState(() => _isDeleting = false);
+    }
+  }
+}
+
+Widget _buildBottomBar() {
+  if (!widget.isAdmin) {
+    return SizedBox(
+      width: double.infinity,
+      height: 52,
+      child: FilledButton(
+        style: FilledButton.styleFrom(
+          backgroundColor: AppcColors.cerulean,
+          foregroundColor: Colors.white,
+        ),
+        onPressed: () => addToCart(context, ref, widget.book),
+        child: Text(context.l10n.addToCart),
+      ),
+    );
+  }
+
+  return Row(
+    children: [
+      Expanded(
+        child: SizedBox(
+          height: 52,
+          child: FilledButton.icon(
+            style: FilledButton.styleFrom(
+              backgroundColor: AppcColors.cerulean,
+              foregroundColor: Colors.white,
+            ),
+            onPressed: _isDeleting ? null : _handleEdit,
+            icon: const Icon(Icons.edit_outlined, size: 20),
+            label: const Text('Edit Book'),
+          ),
+        ),
+      ),
+      const SizedBox(width: 12),
+      Expanded(
+        child: SizedBox(
+          height: 52,
+          child: FilledButton.icon(
+            style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xFFC62828),
+              foregroundColor: Colors.white,
+            ),
+            onPressed: _isDeleting ? null : _handleDelete,
+            icon: _isDeleting
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Colors.white,
+                    ),
+                  )
+                : const Icon(Icons.delete_outline, size: 20),
+            label: const Text('Delete Book'),
+          ),
+        ),
+      ),
+    ],
+  );
+}
 
   // Customer reviews
   Widget _buildReviews() {
@@ -560,18 +679,7 @@ class _BookDetailsScreenState
               ),
             ),
           ),
-          child: SizedBox(
-            width: double.infinity,
-            height: 52,
-            child: FilledButton(
-              style: FilledButton.styleFrom(
-                backgroundColor: AppcColors.cerulean,
-                foregroundColor: Colors.white,
-              ),
-              onPressed: () => addToCart(context, ref, widget.book),
-              child: Text(context.l10n.addToCart),
-            ),
-          ),
+          child: _buildBottomBar(),
         ),
       ),
     );
