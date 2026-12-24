@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
+import 'package:library_frontend/features/auth/presentation/providers/auth_notifier.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../features/auth/presentation/providers/auth_provider.dart';
 import 'router.dart';
 
 part 'router_provider.g.dart';

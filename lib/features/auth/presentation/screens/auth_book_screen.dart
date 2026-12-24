@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:library_frontend/features/auth/domain/entities/auth_session.dart';
+import 'package:library_frontend/features/auth/domain/entities/auth_state.dart';
+import 'package:library_frontend/features/auth/domain/entities/user.dart';
 import 'package:library_frontend/features/auth/presentation/book/book_stack.dart';
 import 'package:library_frontend/features/auth/presentation/pages/code_page.dart';
 import 'package:library_frontend/features/auth/presentation/pages/cover_page.dart';
@@ -21,14 +22,14 @@ class AuthBookScreen extends ConsumerWidget {
   final BookPage initialPage;
 
   Widget _page(BookPage page) => switch (page) {
-        BookPage.cover => const CoverPage(),
-        BookPage.login => const LoginPage(),
-        BookPage.signUp => const SignUpPage(),
-        BookPage.forgot => const ForgotPage(),
-        BookPage.code => const CodePage(),
-        BookPage.newPassword => const NewPasswordPage(),
-        BookPage.done => const DonePage(),
-      };
+    BookPage.cover => const CoverPage(),
+    BookPage.login => const LoginPage(),
+    BookPage.signUp => const SignUpPage(),
+    BookPage.forgot => const ForgotPage(),
+    BookPage.code => const CodePage(),
+    BookPage.newPassword => const NewPasswordPage(),
+    BookPage.done => const DonePage(),
+  };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -39,8 +40,8 @@ class AuthBookScreen extends ConsumerWidget {
         body: BookStack(
           initialPage: initialPage,
           pageBuilder: _page,
-          onEnterApp: (Rect spine, AuthSession session) async {
-            ref.read(bookEntryProvider.notifier).start(spine, session);
+          onEnterApp: (Rect spine, User user) async {
+            ref.read(bookEntryProvider.notifier).start(spine, user);
           },
         ),
       ),

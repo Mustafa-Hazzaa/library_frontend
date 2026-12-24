@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:library_frontend/features/auth/domain/entities/auth_types.dart';
 
 import '../../domain/entities/user.dart';
 
@@ -14,6 +15,7 @@ abstract class UserModel with _$UserModel {
     required String name,
     required String email,
     required String? address,
+    String? role,
     @JsonKey(name: 'phone_number') required String phoneNumber,
     @JsonKey(name: 'birth_date') required DateTime birthDate,
   }) = _UserModel;
@@ -29,6 +31,9 @@ abstract class UserModel with _$UserModel {
       address: address,
       phoneNumber: phoneNumber,
       birthDate: birthDate,
+      role:
+          MemberType.values.asNameMap()[role?.trim().toLowerCase()] ??
+          MemberType.user,
     );
   }
 }

@@ -1,18 +1,14 @@
+import 'package:library_frontend/features/auth/domain/entities/auth_state.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../../core/errors/error_mapper.dart';
 import '../../../../core/errors/exceptions/app_exception.dart';
-import '../../../../core/storage/token_storage.dart';
 import '../../data/repositories/auth_repository_provider.dart';
-import '../../domain/entities/auth_session.dart';
 import '../../domain/entities/auth_types.dart';
 import '../../domain/exceptions/auth_exception.dart';
 import '../../domain/repositories/auth_repository.dart';
 import 'auth_result.dart';
-import 'current_user_provider.dart';
 
 part 'auth_controller.g.dart';
-
 
 @Riverpod(keepAlive: true)
 class AuthController extends _$AuthController {
@@ -20,12 +16,12 @@ class AuthController extends _$AuthController {
   bool build() => false;
 
   Future<AuthResult> _run(
-    Future<AuthSession?> Function(AuthRepository repository) job,
+    Future<AuthState?> Function(AuthRepository repository) job,
   ) async {
     state = true;
     try {
-      final session = await job(ref.read(authRepositoryProvider));
-      return AuthResult(session: session);
+      await job(ref.read(authRepositoryProvider));
+      return AuthResult();
     } on AuthException catch (e) {
       return AuthResult(error: AuthError.code(e.code));
     } on AppException catch (e) {
@@ -37,39 +33,60 @@ class AuthController extends _$AuthController {
     }
   }
 
-  Future<AuthResult> signIn({required String id, required String password}) =>
-      _run((r) => r.signIn(id: id, password: password));
+  Future<AuthResult> signIn({
+    required String phoneNumber,
+    required String password,
+  }) {
+    // TODO: implement getCurrentSession
+    throw UnimplementedError();
+
+    // {
+    //   return _run((repository) async {
+    //     final session = await repository.signIn(
+    //       phoneNumber: phoneNumber,
+    //       password: password,
+    //     );
+
+    //     ref.read(currentUserProvider.notifier).setUser(
+    //       session.user,
+    //     );
+
+    //     ref.read(authProvider.notifier).startSession(
+    //       session,
+    //     );
+
+    //     return session;
+    //   });
+  }
 
   Future<AuthResult> signInWithProvider(SocialProvider provider) =>
       _run((r) => r.signInWithProvider(provider));
 
-Future<AuthError?> register({
-  required String name,
-  required String email,
-  required String password,
-  required String passwordConfirmation,
-  required String phoneNumber,
-  required DateTime birthDate,
-  String? address,
-}) async {
-  final result = await _run((r) async {
-    final user = await r.register(
-      name: name,
-      email: email,
-      password: password,
-      passwordConfirmation: passwordConfirmation,
-      phoneNumber: phoneNumber,
-      birthDate: birthDate,
-      address: address,
-    );
+  Future<AuthError?> register({
+    required String name,
+    required String email,
+    required String password,
+    required String passwordConfirmation,
+    required String phoneNumber,
+    required DateTime birthDate,
+    String? address,
+  }) async {
+    final result = await _run((r) async {
+      final user = await r.register(
+        name: name,
+        email: email,
+        password: password,
+        passwordConfirmation: passwordConfirmation,
+        phoneNumber: phoneNumber,
+        birthDate: birthDate,
+        address: address,
+      );
 
-    ref.read(currentUserProvider.notifier).setUser(user);
+      return null;
+    });
 
-    return null;
-  });
-
-  return result.error;
-}
+    return result.error;
+  }
 
   Future<AuthError?> sendResetLink(String email) async {
     final result = await _run((r) async {
@@ -79,32 +96,42 @@ Future<AuthError?> register({
     return result.error;
   }
 
-Future<AuthError?> verifyCode(
-  String otp,
-  String phoneNumber,
-) async {
-  try {
-    state = true;
+  Future<AuthError?> verifyCode(String otp, String phoneNumber) async {
+    // try {
+    //   state = true;
 
-    final token = await ref
-        .read(authRepositoryProvider)
-        .verifyCode(otp, phoneNumber);
+    //   final token = await ref
+    //       .read(authRepositoryProvider)
+    //       .verifyCode(otp, phoneNumber);
 
-    await ref.read(tokenStorageProvider).save(token);
+    //   final storage = ref.read(tokenStorageProvider);
 
-    final user = await ref.read(currentUserProvider);
+    //   await storage.save(token);
 
-    await ref.read(tokenStorageProvider).saveRole(user.role.name);
+    //   final session = await ref
+    //       .read(authRepositoryProvider)
+    //       .getCurrentSession();
 
-    ref.read(currentUserProvider.notifier).setUser(user);
+    //   await storage.saveRole(session.role);
 
-    return null;
-  } catch (e) {
-    return ErrorMapper.fromException(e);
-  } finally {
-    state = false;
+    //   ref.read(currentUserProvider.notifier).setUser(session.user);
+
+    //   ref
+    //       .read(authProvider.notifier)
+    //       .startSession(
+    //         AuthSession(user: session.user, role: session.role, token: token),
+    //       );
+
+    //   return null;
+    // } catch (e) {
+    //   // Keep your existing error handling here.
+    //   rethrow;
+    // } finally {
+    //   state = false;
+    // }
+    // TODO: implement getCurrentSession
+    throw UnimplementedError();
   }
-}
 
   Future<AuthError?> setNewPassword(String password) async {
     final result = await _run((r) async {

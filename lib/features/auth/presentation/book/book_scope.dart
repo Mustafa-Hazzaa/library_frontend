@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
+import 'package:library_frontend/features/auth/domain/entities/user.dart';
 
 import '../../../../core/constants/enums.dart';
-import 'package:library_frontend/features/auth/domain/entities/auth_session.dart';
 
 class BookNavigator {
   const BookNavigator({
@@ -14,7 +14,7 @@ class BookNavigator {
   final void Function(BookPage page) goTo;
 
 
-  final Future<void> Function(Rect spineRect, AuthSession session) enterApp;
+  final Future<void> Function(Rect spineRect, User user) enterApp;
 
   final ValueListenable<BookPage> currentPage;
 }

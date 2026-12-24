@@ -6,7 +6,6 @@ import 'package:library_frontend/features/auth/presentation/widgets/book_hero_fr
 import 'package:library_frontend/features/auth/presentation/widgets/book_text_field.dart';
 import 'package:library_frontend/features/auth/presentation/widgets/book_or_divider.dart';
 import 'package:library_frontend/features/auth/presentation/widgets/book_paper_page.dart';
-import 'package:library_frontend/features/auth/presentation/widgets/book_button.dart';
 import 'package:library_frontend/features/auth/presentation/widgets/google_button.dart';
 import 'package:library_frontend/features/auth/domain/entities/auth_types.dart';
 import 'package:library_frontend/features/auth/presentation/providers/auth_controller.dart';
@@ -50,17 +49,19 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   Future<void> _finish(Future<AuthResult> job) async {
     final result = await job;
     if (!mounted) return;
-    final session = result.session;
-    if (result.error != null || session == null) {
+    final user = result.user;
+
+    if (result.error != null || user == null) {
       setState(() => _error = result.error);
       return;
     }
+
     setState(() {
       _error = null;
-      _spineHidden = true; // the shelf now has a gap
+      _spineHidden = true;
     });
-    // The book animation (BookEnterOverlay) opens the session when it ends.
-    await BookScope.of(context).enterApp(_spineRect(), session);
+
+    await BookScope.of(context).enterApp(_spineRect(), user);
   }
 
   @override
@@ -120,13 +121,13 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           ),
           const SizedBox(height: 10),
         ],
-        BookButton(
-          label: l10n.authOpenShelf,
-          loading: busy,
-          onPressed: () => _finish(
-            auth.signIn(id: _id.text.trim(), password: _password.text),
-          ),
-        ),
+        // BookButton(
+        //   label: l10n.authOpenShelf,
+        //   loading: busy,
+        //   onPressed: () => _finish(
+        //     // auth.signIn(id: _id.text.trim(), password: _password.text),
+        //   ),
+        // ),
         const SizedBox(height: 14),
         BookOrDivider(l10n.authOrContinueWith),
         const SizedBox(height: 14),

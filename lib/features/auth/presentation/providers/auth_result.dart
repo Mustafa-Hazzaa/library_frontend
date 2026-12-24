@@ -1,6 +1,6 @@
 import '../../../../l10n/generated/app_localizations.dart';
-import '../../domain/entities/auth_session.dart';
 import '../../domain/entities/auth_types.dart';
+import '../../domain/entities/user.dart';
 
 /// An error that can be shown in the user's language.
 class AuthError {
@@ -23,8 +23,11 @@ class AuthError {
 
 /// Result of a log in: either an error or a session.
 class AuthResult {
-  const AuthResult({this.error, this.session});
+  const AuthResult({
+    this.user,
+    this.error,
+  });
 
+  final User? user;
   final AuthError? error;
-  final AuthSession? session;
 }

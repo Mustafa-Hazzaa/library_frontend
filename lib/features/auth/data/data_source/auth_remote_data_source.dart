@@ -1,13 +1,11 @@
 import 'package:dio/dio.dart';
-import 'package:library_frontend/features/auth/domain/entities/user.dart';
-
 import '../model/user_model.dart';
 
 class AuthRemoteDataSource {
   const AuthRemoteDataSource({required this._dio});
   final Dio _dio;
 
-  Future<User> register({
+  Future<UserModel> register({
     required String name,
     required String email,
     required String password,
@@ -29,9 +27,7 @@ class AuthRemoteDataSource {
       },
     );
 
-    final userModel = UserModel.fromJson(response.data['user']);
-
-    return userModel.toEntity();
+    return UserModel.fromJson(response.data['user']);
   }
 
   Future<UserModel> getCurrentUser() async {
@@ -48,4 +44,19 @@ class AuthRemoteDataSource {
 
     return response.data['token'];
   }
+
+// Future<AuthSessionModel> signIn({
+//   required String phoneNumber,
+//   required String password,
+// }) async {
+//   final response = await _dio.post(
+//     'login',
+//     data: {
+//       'phone_number': phoneNumber,
+//       'password': password,
+//     },
+//   );
+
+//   return AuthSessionModel.fromJson(response.data);
+// }
 }

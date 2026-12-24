@@ -11,6 +11,7 @@ _UserModel _$UserModelFromJson(Map<String, dynamic> json) => _UserModel(
   name: json['name'] as String,
   email: json['email'] as String,
   address: json['address'] as String?,
+  role: json['role'] as String?,
   phoneNumber: json['phone_number'] as String,
   birthDate: DateTime.parse(json['birth_date'] as String),
 );
@@ -21,6 +22,7 @@ Map<String, dynamic> _$UserModelToJson(_UserModel instance) =>
       'name': instance.name,
       'email': instance.email,
       'address': instance.address,
+      'role': instance.role,
       'phone_number': instance.phoneNumber,
       'birth_date': instance.birthDate.toIso8601String(),
     };

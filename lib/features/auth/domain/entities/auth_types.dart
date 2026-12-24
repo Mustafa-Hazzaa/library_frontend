@@ -1,6 +1,6 @@
-enum SocialProvider { google, apple }
+enum SocialProvider { google }
 
-enum MemberType { student, admin }
+enum MemberType { user, admin }
 
 enum AuthErrorCode {
   invalidCredentials,

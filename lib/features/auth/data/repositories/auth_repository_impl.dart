@@ -1,10 +1,13 @@
 import 'package:dio/dio.dart';
+import 'package:library_frontend/features/auth/data/model/user_model.dart';
+import 'package:library_frontend/features/auth/domain/entities/auth_state.dart';
+import 'package:library_frontend/features/auth/domain/entities/auth_types.dart';
 import 'package:library_frontend/features/auth/domain/entities/user.dart';
 
 import '../../../../core/errors/error_mapper.dart';
-import '../../../../core/errors/exceptions/app_exception.dart';
-import '../../domain/entities/auth_session.dart';
-import '../../domain/entities/auth_types.dart';
+// import '../../../../core/errors/exceptions/app_exception.dart';
+// import '../../domain/entities/auth_session.dart';
+// import '../../domain/entities/auth_types.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../data_source/auth_remote_data_source.dart';
 
@@ -23,7 +26,7 @@ Future<User> register({
   String? address,
 }) async {
   try {
-    return await _remote.register(
+    final UserModel user = await _remote.register(
       name: name,
       email: email,
       password: password,
@@ -32,42 +35,17 @@ Future<User> register({
       birthDate: birthDate,
       address: address,
     );
+
+    return user.toEntity();
   } on DioException catch (e) {
     throw ErrorMapper.fromDioException(e);
   }
 }
 
   @override
-  Future<User> getCurrentUser() async {
-    try {
-      final userModel = await _remote.getCurrentUser();
+  Future<User> getCurrentUser() async{
+      final UserModel userModel =await _remote.getCurrentUser();
       return userModel.toEntity();
-    } on DioException catch (e) {
-      throw ErrorMapper.fromDioException(e);
-    }
-  }
-
-@override
-Future<String> verifyCode(String otp, String phoneNumber) async {
-  try {
-    return await _remote.verifyCode(otp, phoneNumber);
-  } on DioException catch (e) {
-    throw ErrorMapper.fromDioException(e);
-  }
-}
-  @override
-  Future<void> setNewPassword(String password) => throw _notAvailable();
-
-  @override
-  Future<AuthSession> signInWithProvider(SocialProvider provider) =>
-      throw _notAvailable();
-
-  UnknownException _notAvailable() =>
-      const UnknownException(message: 'This feature is not available yet.');
-
-  @override
-  Future<AuthSession> signIn({required String id, required String password}) {
-    throw UnimplementedError();
   }
 
   @override
@@ -75,4 +53,30 @@ Future<String> verifyCode(String otp, String phoneNumber) async {
     // TODO: implement sendResetLink
     throw UnimplementedError();
   }
+
+  @override
+  Future<void> setNewPassword(String password) {
+    // TODO: implement setNewPassword
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<AuthState> signIn({required String phoneNumber, required String password}) {
+    // TODO: implement signIn
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<AuthState> signInWithProvider(SocialProvider provider) {
+    // TODO: implement signInWithProvider
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<String> verifyCode(String otp, String phoneNumber) {
+    // TODO: implement verifyCode
+    throw UnimplementedError();
+  }
+
+
 }

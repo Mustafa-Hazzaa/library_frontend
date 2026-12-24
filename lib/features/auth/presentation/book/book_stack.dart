@@ -1,4 +1,4 @@
-import 'package:library_frontend/features/auth/domain/entities/auth_session.dart';
+import 'package:library_frontend/features/auth/domain/entities/user.dart';
 import 'package:library_frontend/features/auth/presentation/book/book_scope.dart';
 import 'package:library_frontend/features/auth/presentation/book/page_feedback.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,7 +16,7 @@ class BookStack extends StatefulWidget {
 
   final Widget Function(BookPage page) pageBuilder;
 
-  final Future<void> Function(Rect spineRect, AuthSession session) onEnterApp;
+  final Future<void> Function(Rect spineRect, User user ) onEnterApp;
 
   final BookPage initialPage;
 
@@ -35,7 +35,7 @@ class _BookStackState extends State<BookStack> {
 
   late final BookNavigator _navigator = BookNavigator(
     goTo: goTo,
-    enterApp: (rect, session) => widget.onEnterApp(rect, session),
+    enterApp: (rect, user) => widget.onEnterApp(rect, user),
     currentPage: _page,
   );
 

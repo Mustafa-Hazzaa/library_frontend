@@ -1,3 +1,4 @@
+import 'package:library_frontend/features/auth/presentation/providers/auth_notifier.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -13,7 +14,6 @@ import 'package:library_frontend/core/widgets/l10n.dart';
 import 'package:library_frontend/features/auth/presentation/providers/auth_result.dart';
 
 import '../../../../core/constants/enums.dart';
-import '../providers/current_user_provider.dart';
 
 class CodePage extends ConsumerStatefulWidget {
   const CodePage({super.key});
@@ -26,22 +26,6 @@ class _CodePageState extends ConsumerState<CodePage> {
   AuthError? _error;
 
 Future<void> _verify() async {
-  final user = ref.read(currentUserProvider);
-
-  if (user == null) return;
-
-  final error = await ref
-      .read(authControllerProvider.notifier)
-      .verifyCode(_code, user.phoneNumber);
-
-  if (!mounted) return;
-
-  if (error != null) {
-    setState(() => _error = error);
-    return;
-  }
-
-  setState(() => _error = null);
 
   BookScope.of(context).goTo(BookPage.newPassword);
 }
@@ -49,7 +33,7 @@ Future<void> _verify() async {
   @override
   Widget build(BuildContext context) {
     final busy = ref.watch(authControllerProvider);
-    final user = ref.watch(currentUserProvider);
+    final user = ref.watch(authProvider.select((state) => state.user));
     final nav = BookScope.of(context);
 
     return BookPaperPage(

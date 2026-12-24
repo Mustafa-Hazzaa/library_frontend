@@ -1,0 +1,65 @@
+import 'dart:async';
+
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import '../../../../core/constants/enums.dart';
+import '../../../../core/storage/token_storage.dart';
+import '../../data/repositories/auth_repository_provider.dart';
+import '../../domain/entities/auth_state.dart';
+import '../../domain/entities/user.dart';
+
+part 'auth_notifier.g.dart';
+
+@Riverpod(keepAlive: true)
+class AuthNotifier extends _$AuthNotifier {
+  @override
+  AuthState build() {
+    Future.microtask(_restoreSession);
+
+    return const AuthState(
+      status: AuthStatus.unknown,
+    );
+  }
+
+  Future<void> _restoreSession() async {
+    final storage = ref.read(tokenStorageProvider);
+    final token = await storage.read();
+
+    if (token == null || token.isEmpty) {
+      state = const AuthState(
+        status: AuthStatus.unauthenticated,
+      );
+      return;
+    }
+
+    try {
+      final user = await ref
+          .read(authRepositoryProvider)
+          .getCurrentUser();
+
+      state = AuthState(
+        status: AuthStatus.authenticated,
+        user: user,
+      );
+    } catch (e) {
+      state = const AuthState(
+        status: AuthStatus.unauthenticated,
+      );
+    }
+  }
+
+  void startSession(User user) {
+    state = AuthState(
+      status: AuthStatus.authenticated,
+      user: user,
+    );
+  }
+
+  Future<void> logout() async {
+    await ref.read(tokenStorageProvider).clear();
+
+    state = const AuthState(
+      status: AuthStatus.unauthenticated,
+    );
+  }
+}

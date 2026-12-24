@@ -1,19 +1,23 @@
-import '../entities/auth_session.dart';
+import 'package:library_frontend/features/auth/domain/entities/auth_state.dart';
+
 import '../entities/auth_types.dart';
 import '../entities/user.dart';
 
 abstract class AuthRepository {
-  Future<AuthSession> signIn({required String id, required String password});
+  Future<User> register({
+    required String name,
+    required String email,
+    required String password,
+    required String passwordConfirmation,
+    required String phoneNumber,
+    required DateTime birthDate,
+    String? address,
+  });
 
-Future<User> register({
-  required String name,
-  required String email,
-  required String password,
-  required String passwordConfirmation,
-  required String phoneNumber,
-  required DateTime birthDate,
-  String? address,
-});
+  Future<AuthState> signIn({
+    required String phoneNumber,
+    required String password,
+  });
 
   Future<String> verifyCode(String otp, String phoneNumber);
 
@@ -21,7 +25,7 @@ Future<User> register({
 
   Future<User> getCurrentUser();
 
-  Future<AuthSession> signInWithProvider(SocialProvider provider);
+  Future<AuthState> signInWithProvider(SocialProvider provider);
 
   Future<void> sendResetLink(String email) async {}
 }
