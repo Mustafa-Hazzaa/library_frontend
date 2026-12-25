@@ -628,4 +628,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get missingPhoneNumber => 'يرجى تقديم رقم هاتفك لتلقي رمز التحقق.';
+
+  @override
+  String get authCompleteTitle => 'أكمل ملفك الشخصي';
+
+  @override
+  String get authCompleteSub => 'املأ المعلومات المطلوبة لإكمال ملفك الشخصي.';
+
+  @override
+  String get authCompleteButton => 'أكمل الملف الشخصي';
 }

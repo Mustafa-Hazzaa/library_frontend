@@ -620,4 +620,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get missingPhoneNumber =>
       'Please provide your phone number to receive the verification code.';
+
+  @override
+  String get authCompleteTitle => 'Complete your profile';
+
+  @override
+  String get authCompleteSub =>
+      'Fill in the required information to complete your profile.';
+
+  @override
+  String get authCompleteButton => 'Complete Profile';
 }

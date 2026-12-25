@@ -11,24 +11,20 @@ class AuthError {
   final String? message;
 
   String resolve(AppLocalizations l10n) => switch (code) {
-        AuthErrorCode.invalidCredentials => l10n.authErrorInvalidCredentials,
-        AuthErrorCode.enterName => l10n.authErrorEnterName,
-        AuthErrorCode.invalidEmail => l10n.authErrorInvalidEmail,
-        AuthErrorCode.weakPassword => l10n.authErrorWeakPassword,
-        AuthErrorCode.enterAllDigits => l10n.authErrorEnterDigits,
-        AuthErrorCode.passwordMismatch => l10n.authErrorMismatch,
-        null => message ?? l10n.authErrorGeneric,
-    // TODO: Handle this case.
-    AuthErrorCode.missingPhoneNumber => throw UnimplementedError(),
-      };
+    AuthErrorCode.invalidCredentials => l10n.authErrorInvalidCredentials,
+    AuthErrorCode.enterName => l10n.authErrorEnterName,
+    AuthErrorCode.invalidEmail => l10n.authErrorInvalidEmail,
+    AuthErrorCode.weakPassword => l10n.authErrorWeakPassword,
+    AuthErrorCode.enterAllDigits => l10n.authErrorEnterDigits,
+    AuthErrorCode.passwordMismatch => l10n.authErrorMismatch,
+    AuthErrorCode.missingPhoneNumber => l10n.missingPhoneNumber,
+    null => message ?? l10n.authErrorGeneric,
+  };
 }
 
 /// Result of a log in: either an error or a session.
 class AuthResult {
-  const AuthResult({
-    this.user,
-    this.error,
-  });
+  const AuthResult({this.user, this.error});
 
   final User? user;
   final AuthError? error;

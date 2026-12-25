@@ -143,7 +143,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 onPressed: busy
                     ? null
                     : () => _finish(
-                        auth.signInWithProvider(SocialProvider.google),
+                        auth.signInWithGoogle(),
                       ),
               ),
             ),

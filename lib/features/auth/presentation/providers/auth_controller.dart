@@ -39,6 +39,19 @@ class AuthController extends _$AuthController {
     }
   }
 
+  Future<User> _startSession(AuthRepository r, String token) async {
+    final storage = ref.read(tokenStorageProvider);
+    await storage.save(token);
+    try {
+      final user = await r.getCurrentUser();
+      ref.read(authProvider.notifier).startSession(user);
+      return user;
+    } catch (_) {
+      await storage.clear();
+      rethrow;
+    }
+  }
+
   Future<AuthResult> signIn({
     required String phoneNumber,
     required String password,
@@ -65,8 +78,11 @@ class AuthController extends _$AuthController {
     //   });
   }
 
-  Future<AuthResult> signInWithProvider(SocialProvider provider) =>
-      _run((r) => r.signInWithProvider(provider));
+  Future<AuthResult> signInWithGoogle() =>
+      _run((r) async {
+        final token = await r.signInWithGoogle();
+        return token == null ? null : _startSession(r, token);
+      });
 
   Future<AuthError?> register({
     required String name,
@@ -78,7 +94,7 @@ class AuthController extends _$AuthController {
     String? address,
   }) async {
     final result = await _run((r) async {
-       _registeredPhoneNumber = await r.register(
+      _registeredPhoneNumber = await r.register(
         name: name,
         email: email,
         password: password,
@@ -102,37 +118,22 @@ class AuthController extends _$AuthController {
     return result.error;
   }
 
-Future<AuthError?> verifyCode(String otp) async {
-  final result = await _run((r) async {
-    final phoneNumber = _registeredPhoneNumber;
+  Future<AuthError?> verifyCode(String otp) async {
+    final result = await _run((r) async {
+      final phoneNumber = _registeredPhoneNumber;
 
-    if (phoneNumber == null) {
-      throw  AuthException(
-        throw AuthException(AuthErrorCode.missingPhoneNumber)
-      );
-    }
+      if (phoneNumber == null) {
+        throw AuthException(AuthErrorCode.missingPhoneNumber);
+      }
 
-    final token = await r.verifyCode(otp, phoneNumber);
-
-    final storage = ref.read(tokenStorageProvider);
-    await storage.save(token);
-
-    try {
-      final user = await r.getCurrentUser();
-
-      ref.read(authProvider.notifier).startSession(user);
-
+      final token = await r.verifyCode(otp, phoneNumber);
+      final user = await _startSession(r, token);
       _registeredPhoneNumber = null;
-
       return user;
-    } catch (_) {
-      await storage.clear();
-      rethrow;
-    }
-  });
+    });
 
-  return result.error;
-}
+    return result.error;
+  }
 
   Future<AuthError?> setNewPassword(String password) async {
     final result = await _run((r) async {

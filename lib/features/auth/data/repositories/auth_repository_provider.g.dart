@@ -48,4 +48,4 @@ final class AuthRepositoryProvider
   }
 }
 
-String _$authRepositoryHash() => r'549a48aee6e3af3cee0468d36196022851f8e66b';
+String _$authRepositoryHash() => r'94df5cbe9f665701b60dd5f4d011f2e5a641a356';

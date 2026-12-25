@@ -25,7 +25,7 @@ abstract class AuthRepository {
 
   Future<User> getCurrentUser();
 
-  Future<User> signInWithProvider(SocialProvider provider);
+  Future<String?> signInWithGoogle();
 
   Future<void> sendResetLink(String email) async {}
 }

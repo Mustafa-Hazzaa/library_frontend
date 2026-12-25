@@ -232,5 +232,8 @@
   "authBirthDateHint": "Select your birth date",
   "authBackToRegister": "Back to registration",
   "authCodeSubPrefix": "We sent a verification code to ",
-  "missingPhoneNumber": "Please provide your phone number to receive the verification code."
+  "missingPhoneNumber": "Please provide your phone number to receive the verification code.",
+  "authCompleteTitle": "Complete your profile",
+  "authCompleteSub": "Fill in the required information to complete your profile.",
+  "authCompleteButton": "Complete Profile"
 }

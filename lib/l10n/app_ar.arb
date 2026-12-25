@@ -210,5 +210,8 @@
   "authBirthDateHint": "اختر تاريخ ميلادك",
   "authBackToRegister": "العودة إلى التسجيل",
   "authCodeSubPrefix": "أرسلنا رمز التحقق إلى ",
-  "missingPhoneNumber": "يرجى تقديم رقم هاتفك لتلقي رمز التحقق."
+  "missingPhoneNumber": "يرجى تقديم رقم هاتفك لتلقي رمز التحقق.",
+  "authCompleteTitle": "أكمل ملفك الشخصي",
+  "authCompleteSub": "املأ المعلومات المطلوبة لإكمال ملفك الشخصي.",
+  "authCompleteButton": "أكمل الملف الشخصي"
 }

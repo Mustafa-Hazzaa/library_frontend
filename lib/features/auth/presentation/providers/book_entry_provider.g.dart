@@ -41,7 +41,7 @@ final class BookEntryNotifierProvider
   }
 }
 
-String _$bookEntryNotifierHash() => r'68e38d4555339ece6ebb1a641c26c87fa920fa4e';
+String _$bookEntryNotifierHash() => r'e8491f8a38a69f6c7f503d592740f805fa9cbe96';
 
 abstract class _$BookEntryNotifier extends $Notifier<BookEntryData?> {
   BookEntryData? build();

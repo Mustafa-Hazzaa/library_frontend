@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+
 import '../model/user_model.dart';
 
 class AuthRemoteDataSource {
@@ -45,18 +46,22 @@ class AuthRemoteDataSource {
     return response.data['token'];
   }
 
-// Future<AuthSessionModel> signIn({
-//   required String phoneNumber,
-//   required String password,
-// }) async {
-//   final response = await _dio.post(
-//     'login',
-//     data: {
-//       'phone_number': phoneNumber,
-//       'password': password,
-//     },
-//   );
+  Future<String> signInWithGoogle(String idToken) async {
+    final res = await _dio.post('auth/google', data: {'id_token': idToken});
+    return res.data['token'];
+  }
+  // Future<AuthSessionModel> signIn({
+  //   required String phoneNumber,
+  //   required String password,
+  // }) async {
+  //   final response = await _dio.post(
+  //     'login',
+  //     data: {
+  //       'phone_number': phoneNumber,
+  //       'password': password,
+  //     },
+  //   );
 
-//   return AuthSessionModel.fromJson(response.data);
-// }
+  //   return AuthSessionModel.fromJson(response.data);
+  // }
 }

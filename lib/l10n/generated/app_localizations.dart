@@ -1192,6 +1192,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please provide your phone number to receive the verification code.'**
   String get missingPhoneNumber;
+
+  /// No description provided for @authCompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your profile'**
+  String get authCompleteTitle;
+
+  /// No description provided for @authCompleteSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the required information to complete your profile.'**
+  String get authCompleteSub;
+
+  /// No description provided for @authCompleteButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete Profile'**
+  String get authCompleteButton;
 }
 
 class _AppLocalizationsDelegate

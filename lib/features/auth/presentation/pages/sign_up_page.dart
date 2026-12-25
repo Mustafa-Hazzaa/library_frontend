@@ -227,7 +227,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                     ? null
                     : () => _done(
                         auth
-                            .signInWithProvider(SocialProvider.google)
+                            .signInWithGoogle()
                             .then((r) => r.error),
                       ),
               ),
