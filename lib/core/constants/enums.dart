@@ -47,7 +47,11 @@ enum AuthErrorCode {
   weakPassword,
   enterAllDigits,
   passwordMismatch,
-  missingPhoneNumber
+  missingPhoneNumber,
+  invalidPhoneNumber,
+  invalidBirthDate,
+  wrongCode,
+  codeExpired
 }
 
 enum BookPage { cover, login, signUp, forgot, code, newPassword, done }

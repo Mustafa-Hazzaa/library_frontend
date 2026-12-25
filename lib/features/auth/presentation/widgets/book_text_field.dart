@@ -16,6 +16,7 @@ class BookTextField extends StatefulWidget {
     this.keyboardType,
     this.textInputAction,
     this.validator,
+    this.autofillHints,
   });
 
   final String name;
@@ -27,6 +28,7 @@ class BookTextField extends StatefulWidget {
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
   final String? Function(String?)? validator;
+  final Iterable<String>? autofillHints;
 
   @override
   State<BookTextField> createState() => _BookTextFieldState();
@@ -35,14 +37,10 @@ class BookTextField extends StatefulWidget {
 class _BookTextFieldState extends State<BookTextField> {
   late bool _hidden = widget.obscure;
 
-  OutlineInputBorder _border(Color color, double width) =>
-      OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide(
-          color: color,
-          width: width,
-        ),
-      );
+  OutlineInputBorder _border(Color color, double width) => OutlineInputBorder(
+    borderRadius: BorderRadius.circular(14),
+    borderSide: BorderSide(color: color, width: width),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -61,41 +59,31 @@ class _BookTextFieldState extends State<BookTextField> {
         const SizedBox(height: 6),
 
         FormBuilderTextField(
+          autofillHints: widget.autofillHints,
+
           name: widget.name,
           controller: widget.controller,
           validator: widget.validator,
 
-          autovalidateMode:
-              AutovalidateMode.onUnfocus,
+          autovalidateMode: AutovalidateMode.onUnfocus,
 
           obscureText: _hidden,
           keyboardType: widget.keyboardType,
           textInputAction: widget.textInputAction,
 
-          style: BookText.sans(
-            size: 15,
-            color: BookColors.ink,
-          ),
+          style: BookText.sans(size: 15, color: BookColors.ink),
 
           decoration: InputDecoration(
             hintText: widget.hint,
 
-            hintStyle: BookText.sans(
-              size: 15,
-              color: const Color(0xFF7A6F60),
-            ),
+            hintStyle: BookText.sans(size: 15, color: const Color(0xFF7A6F60)),
 
             filled: true,
             fillColor: BookColors.paperLight,
 
-            contentPadding:
-                const EdgeInsets.symmetric(vertical: 14),
+            contentPadding: const EdgeInsets.symmetric(vertical: 14),
 
-            prefixIcon: Icon(
-              widget.icon,
-              size: 20,
-              color: BookColors.muted,
-            ),
+            prefixIcon: Icon(widget.icon, size: 20, color: BookColors.muted),
 
             suffixIcon: widget.obscure
                 ? IconButton(
@@ -124,10 +112,7 @@ class _BookTextFieldState extends State<BookTextField> {
             errorBorder: _border(Colors.red, 1.5),
             focusedErrorBorder: _border(Colors.red, 2),
 
-            errorStyle: BookText.sans(
-              size: 12,
-              color: Colors.red,
-            ),
+            errorStyle: BookText.sans(size: 12, color: Colors.red),
           ),
         ),
       ],

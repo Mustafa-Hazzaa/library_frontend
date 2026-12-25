@@ -32,7 +32,6 @@ GoRouter createRouter({
         '/register',
         '/forgot-password',
       ].contains(path);
-      final from = state.uri.queryParameters['from'];
 
       switch (auth.status) {
         case AuthStatus.unknown:

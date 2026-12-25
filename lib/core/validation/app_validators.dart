@@ -1,64 +1,96 @@
+import 'package:flutter/widgets.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 
+import '../widgets/l10n.dart';
+
 class AppValidators {
-  static String? Function(String?) fullName() {
+  static String? Function(String?) fullName(BuildContext context) {
+    final l10n = context.l10n;
+
     return FormBuilderValidators.compose([
-      FormBuilderValidators.required(),
-      FormBuilderValidators.maxLength(50),
+      FormBuilderValidators.required(errorText: l10n.validationRequired),
+      FormBuilderValidators.maxLength(
+        50,
+        errorText: l10n.validationMaxLength(50),
+      ),
       FormBuilderValidators.match(
         RegExp(r'^[a-zA-Z\u0600-\u06FF\s]+$'),
-        errorText: 'Name must contain only letters',
+        errorText: l10n.validationNameLetters,
       ),
     ]);
   }
 
-  static String? Function(String?) email() {
+  static String? Function(String?) email(BuildContext context) {
+    final l10n = context.l10n;
+
     return FormBuilderValidators.compose([
-      FormBuilderValidators.required(),
-      FormBuilderValidators.email(),
-      FormBuilderValidators.maxLength(255),
+      FormBuilderValidators.required(errorText: l10n.validationRequired),
+      FormBuilderValidators.email(errorText: l10n.validationEmail),
+      FormBuilderValidators.maxLength(
+        255,
+        errorText: l10n.validationMaxLength(255),
+      ),
     ]);
   }
 
-  static String? Function(String?) password() {
+  static String? Function(String?) password(BuildContext context) {
+    final l10n = context.l10n;
+
     return FormBuilderValidators.compose([
-      FormBuilderValidators.required(),
+      FormBuilderValidators.required(errorText: l10n.validationRequired),
       FormBuilderValidators.minLength(8),
+      FormBuilderValidators.match(
+        RegExp(r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s]).+$'),
+      ),
     ]);
   }
 
-  static String? Function(String?) phoneNumber() {
+  static String? Function(String?) phoneNumber(BuildContext context) {
+    final l10n = context.l10n;
+
     return FormBuilderValidators.compose([
-      FormBuilderValidators.required(),
-      FormBuilderValidators.maxLength(15),
+      FormBuilderValidators.required(errorText: l10n.validationRequired),
+      FormBuilderValidators.maxLength(
+        15,
+        errorText: l10n.validationMaxLength(15),
+      ),
       FormBuilderValidators.match(
         RegExp(r'^09\d{8}$'),
-        errorText: 'Enter a valid phone number starting with 09',
+        errorText: l10n.validationPhone,
       ),
     ]);
   }
 
-  static String? Function(String?) address() {
-    return FormBuilderValidators.maxLength(255);
+  static String? Function(String?) address(BuildContext context) {
+    return FormBuilderValidators.maxLength(
+      255,
+      errorText: context.l10n.validationMaxLength(255),
+    );
   }
 
-  static String? Function(String?) confirmPassword(String password) {
+  static String? Function(String?) confirmPassword(
+    BuildContext context,
+    String password,
+  ) {
+    final l10n = context.l10n;
+
     return FormBuilderValidators.compose([
-      FormBuilderValidators.required(),
+      FormBuilderValidators.required(errorText: l10n.validationRequired),
       (value) {
         if (value != password) {
-          return 'Passwords do not match';
+          return l10n.validationPasswordMismatch;
         }
-
         return null;
       },
     ]);
   }
 
-  static String? Function(DateTime?) birthDate() {
+  static String? Function(DateTime?) birthDate(BuildContext context) {
+    final l10n = context.l10n;
+
     return (value) {
       if (value == null) {
-        return 'Birth date is required';
+        return l10n.validationBirthDate;
       }
       return null;
     };

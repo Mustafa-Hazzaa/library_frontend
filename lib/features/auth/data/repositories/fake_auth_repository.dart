@@ -12,10 +12,10 @@ class FakeAuthRepository implements AuthRepository {
   FakeAuthRepository(this._tokens);
 
   // ---- test switches: change, then hot restart ----
-  static const useRealGoogle = true;  // false = no Google setup needed
-  static const failGoogle = false;    // Google login fails
-  static const failSession = false;   // fetching the user says "expired"
-  static const failSignOut = false;   // logout request fails
+  static const useRealGoogle = true; // false = no Google setup needed
+  static const failGoogle = false; // Google login fails
+  static const failSession = false; // fetching the user says "expired"
+  static const failSignOut = false; // logout request fails
 
   static const _storage = FlutterSecureStorage();
   static const _doneKey = 'fake_google_done';
@@ -24,8 +24,8 @@ class FakeAuthRepository implements AuthRepository {
   User? _user;
   Future<void>? _googleInit;
 
-  Future<void> _initGoogle() => _googleInit ??=
-      GoogleSignIn.instance.initialize(serverClientId: 'YOUR_WEB_CLIENT_ID');
+  Future<void> _initGoogle() => _googleInit ??= GoogleSignIn.instance
+      .initialize(serverClientId: 'YOUR_WEB_CLIENT_ID');
 
   Future<void> _wait() => Future.delayed(const Duration(milliseconds: 700));
 
@@ -41,19 +41,19 @@ class FakeAuthRepository implements AuthRepository {
   void _checkOtp(String otp) {
     if (otp.startsWith('9')) throw const ServerException();
     if (!otp.startsWith('1')) {
-      throw ValidationException(message: 'Wrong code', fieldErrors: {});
+      throw AuthException(AuthErrorCode.wrongCode);
     }
   }
 
   User _makeUser({String? phone, DateTime? birthDate, String? address}) => User(
-        id: 1,
-        name: 'Test User',
-        email: 'test@gmail.com',
-        phoneNumber: phone,
-        birthDate: birthDate,
-        address: address,
-        role: MemberType.user,
-      );
+    id: 1,
+    name: 'Test User',
+    email: 'test@gmail.com',
+    phoneNumber: phone,
+    birthDate: birthDate,
+    address: address,
+    role: MemberType.user,
+  );
 
   User get _fullUser =>
       _makeUser(phone: '0999999999', birthDate: DateTime(2004));

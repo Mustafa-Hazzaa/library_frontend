@@ -47,6 +47,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   /// Runs a login job; on success the book leaves the shelf.
   Future<void> _finish(Future<AuthResult> job) async {
+    FocusScope.of(context).unfocus();
     final result = await job;
     if (!mounted) return;
     final user = result.user;

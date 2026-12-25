@@ -1,13 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-
-import 'package:library_frontend/features/auth/presentation/theme/book_theme.dart';
 import 'package:library_frontend/features/auth/presentation/book/page_feedback.dart';
-import 'package:library_frontend/core/widgets/l10n.dart';
 
-/// Check your inbox picture: a little house at night with a mailbox.
-/// Tap the mailbox: the door opens, the flag drops, letters are inside.
 class MailboxHero extends StatefulWidget {
   const MailboxHero({super.key});
 
@@ -17,25 +12,26 @@ class MailboxHero extends StatefulWidget {
 
 class _MailboxHeroState extends State<MailboxHero>
     with TickerProviderStateMixin {
-  late final AnimationController _smoke = AnimationController(
-      vsync: this, duration: const Duration(seconds: 3))
-    ..repeat();
-  late final AnimationController _wave = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 1600))
-    ..repeat(reverse: true);
   late final AnimationController _open = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 500));
+    vsync: this,
+    duration: const Duration(milliseconds: 550),
+  );
+
+  late final AnimationController _float = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 2),
+  )..repeat(reverse: true);
 
   @override
   void dispose() {
-    _smoke.dispose();
-    _wave.dispose();
     _open.dispose();
+    _float.dispose();
     super.dispose();
   }
 
   void _toggle() {
     PageFeedback.tick();
+
     if (_open.isForwardOrCompleted) {
       _open.reverse();
     } else {
@@ -45,185 +41,234 @@ class _MailboxHeroState extends State<MailboxHero>
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        Positioned.fill(
-          child: CustomPaint(
-            painter: _HousePainter(smoke: _smoke, wave: _wave, open: _open),
-          ),
-        ),
-        // Invisible tap area on top of the mailbox.
-        Positioned(
-          left: 262,
-          top: 90,
-          width: 112,
-          height: 130,
-          child: Semantics(
-            button: true,
-            label: context.l10n.authMailboxSemantics,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: _toggle,
+    return SizedBox(
+      height: 250,
+      width: double.infinity,
+      child: Center(
+        child: GestureDetector(
+          onTap: _toggle,
+          child: SizedBox(
+            width: 220,
+            height: 220,
+            child: CustomPaint(
+              painter: _MailboxPainter(open: _open, floating: _float),
             ),
           ),
         ),
-      ],
+      ),
     );
   }
 }
 
-class _HousePainter extends CustomPainter {
-  _HousePainter({required this.smoke, required this.wave, required this.open})
-      : super(repaint: Listenable.merge([smoke, wave, open]));
+class _MailboxPainter extends CustomPainter {
+  _MailboxPainter({required this.open, required this.floating})
+    : super(repaint: Listenable.merge([open, floating]));
 
-  final Animation<double> smoke;
-  final Animation<double> wave;
   final Animation<double> open;
+  final Animation<double> floating;
 
-  Paint _fill(Color c) => Paint()..color = c;
+  static const gold = Color(0xFFD8B46A);
+  static const darkGold = Color(0xFF92703D);
+  static const teal = Color(0xFF327D79);
+  static const darkTeal = Color(0xFF20534F);
+  static const cream = Color(0xFFFFF1D5);
+  static const red = Color(0xFFC76850);
 
-  Path _arch(double x0, double x1, double rx, double ry) => Path()
-    ..moveTo(x0, 196)
-    ..lineTo(x0, 172)
-    ..arcToPoint(Offset(x1, 172), radius: Radius.elliptical(rx, ry))
-    ..lineTo(x1, 196)
-    ..close();
+  Paint _paint(Color color) => Paint()
+    ..color = color
+    ..isAntiAlias = true;
 
-  void _envelope(Canvas c, Rect r, double degrees, Offset pivot, Color fill,
-      Color stroke,
-      {bool seal = false}) {
-    c.save();
-    c.translate(pivot.dx, pivot.dy);
-    c.rotate(degrees * math.pi / 180);
-    c.translate(-pivot.dx, -pivot.dy);
-    final rr = RRect.fromRectAndRadius(r, const Radius.circular(2));
-    c.drawRRect(rr, _fill(fill));
-    final line = Paint()
-      ..color = stroke
+  void _envelope(Canvas canvas, Rect rect) {
+    final shape = RRect.fromRectAndRadius(rect, const Radius.circular(4));
+
+    canvas.drawRRect(shape, _paint(cream));
+
+    final outline = Paint()
+      ..color = darkGold
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1;
-    c.drawRRect(rr, line);
-    final tip = Offset(r.center.dx, r.top + r.height * 0.55);
-    c.drawPath(
-        Path()
-          ..moveTo(r.left, r.top)
-          ..lineTo(tip.dx, tip.dy)
-          ..lineTo(r.right, r.top),
-        line);
-    if (seal) c.drawCircle(tip, 3.5, _fill(BookColors.terracotta));
-    c.restore();
+      ..strokeWidth = 1.2;
+
+    canvas.drawRRect(shape, outline);
+
+    canvas.drawPath(
+      Path()
+        ..moveTo(rect.left, rect.top)
+        ..lineTo(rect.center.dx, rect.center.dy + 3)
+        ..lineTo(rect.right, rect.top),
+      outline,
+    );
+
+    canvas.drawCircle(
+      Offset(rect.center.dx, rect.center.dy + 3),
+      4,
+      _paint(red),
+    );
   }
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.scale(size.width / 390);
-    final o = Curves.easeOut.transform(open.value);
+    canvas.scale(size.width / 220);
 
-    // Stars
-    for (final p in const [
-      Offset(40, 40),
-      Offset(330, 36),
-      Offset(250, 60),
-      Offset(90, 70),
-      Offset(360, 90),
-    ]) {
-      canvas.drawCircle(p, 1.5, _fill(BookColors.goldBright));
-    }
-    // Ground and path
-    canvas.drawRect(const Rect.fromLTWH(0, 236, 390, 54), _fill(const Color(0xFF14202E)));
+    final t = Curves.easeInOut.transform(open.value);
+    final bob = math.sin(floating.value * math.pi) * 3;
+
+    // Soft shadow.
+    canvas.drawOval(
+      const Rect.fromLTWH(40, 200, 140, 10),
+      _paint(Colors.black.withValues(alpha: 0.12)),
+    );
+
+    canvas.save();
+    canvas.translate(0, -bob);
+
+    // Wooden post.
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTWH(101, 144, 18, 59),
+        const Radius.circular(5),
+      ),
+      _paint(darkGold),
+    );
+
+    canvas.drawRect(const Rect.fromLTWH(105, 150, 5, 48), _paint(gold));
+
+    // Mailbox side.
+    final side = Path()
+      ..moveTo(68, 61)
+      ..lineTo(145, 43)
+      ..cubicTo(180, 39, 193, 64, 193, 89)
+      ..lineTo(193, 140)
+      ..lineTo(111, 163)
+      ..lineTo(68, 140)
+      ..close();
+
     canvas.drawPath(
-        Path()
-          ..moveTo(96, 236)
-          ..lineTo(126, 236)
-          ..lineTo(150, 290)
-          ..lineTo(72, 290)
-          ..close(),
-        _fill(const Color(0xFF2C3A4E)));
-    // Chimney smoke (two puffs, half a cycle apart)
-    for (final phase in const [0.0, 0.5]) {
-      final u = (smoke.value + phase) % 1;
-      canvas.drawCircle(
-        Offset(157 + 14 * u, 76 - 40 * u),
-        6 * (0.6 + 0.9 * u),
-        _fill(const Color(0xFF3A4A62).withValues(alpha: 0.7 * (1 - u))),
-      );
-    }
-    // House
-    canvas.drawRect(const Rect.fromLTWH(150, 86, 14, 30), _fill(BookColors.plum));
-    canvas.drawRect(const Rect.fromLTWH(36, 130, 150, 106), _fill(BookColors.cream));
-    canvas.drawPath(
-        Path()
-          ..moveTo(24, 132)
-          ..lineTo(111, 76)
-          ..lineTo(198, 132)
-          ..close(),
-        _fill(BookColors.terracotta));
-    canvas.drawRRect(
-        RRect.fromRectAndRadius(
-            const Rect.fromLTWH(96, 176, 30, 60), const Radius.circular(3)),
-        _fill(BookColors.teal));
-    canvas.drawCircle(const Offset(118, 208), 2.4, _fill(BookColors.goldBright));
-    final glow = 0.85 + 0.15 * math.sin(smoke.value * 2 * math.pi);
-    final window = _fill(BookColors.goldBright.withValues(alpha: glow));
-    canvas.drawRRect(
-        RRect.fromRectAndRadius(
-            const Rect.fromLTWH(52, 152, 28, 28), const Radius.circular(2)),
-        window);
-    canvas.drawRRect(
-        RRect.fromRectAndRadius(
-            const Rect.fromLTWH(142, 152, 28, 28), const Radius.circular(2)),
-        window);
-    final bar = Paint()
-      ..color = const Color(0xFFB49A5A)
-      ..strokeWidth = 1.5;
-    for (final x in const [66.0, 156.0]) {
-      canvas.drawLine(Offset(x, 152), Offset(x, 180), bar);
-    }
-    canvas.drawLine(const Offset(52, 166), const Offset(80, 166), bar);
-    canvas.drawLine(const Offset(142, 166), const Offset(170, 166), bar);
+      side,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF69A7A0), teal, darkTeal],
+        ).createShader(const Rect.fromLTWH(68, 40, 125, 125)),
+    );
 
-    // Mailbox: post and body
-    canvas.drawRect(const Rect.fromLTWH(300, 196, 8, 42), _fill(BookColors.shelf));
-    canvas.drawPath(_arch(268, 340, 36, 24), _fill(BookColors.blue));
-    final inside = _arch(274, 334, 30, 18);
-    canvas.drawPath(inside, _fill(const Color(0xFF0E1722)));
+    // Front arch.
+    final front = Path()
+      ..moveTo(32, 142)
+      ..lineTo(32, 91)
+      ..cubicTo(32, 51, 112, 51, 112, 91)
+      ..lineTo(112, 160)
+      ..close();
 
-    // Letters inside - they appear when the door opens
-    final a = ((open.value - 0.4) / 0.6).clamp(0.0, 1.0);
-    if (a > 0) {
+    canvas.drawPath(front, _paint(teal));
+
+    // Golden frame.
+    final opening = Path()
+      ..moveTo(39, 139)
+      ..lineTo(39, 92)
+      ..cubicTo(39, 61, 105, 61, 105, 92)
+      ..lineTo(105, 153)
+      ..close();
+
+    canvas.drawPath(opening, _paint(gold));
+
+    // Dark interior.
+    final inside = Path()
+      ..moveTo(44, 136)
+      ..lineTo(44, 93)
+      ..cubicTo(44, 68, 100, 68, 100, 93)
+      ..lineTo(100, 147)
+      ..close();
+
+    canvas.drawPath(inside, _paint(darkTeal));
+
+    // Letters revealed when opened.
+    if (t > 0) {
       canvas.save();
       canvas.clipPath(inside);
-      canvas.translate(0, 10 * (1 - a));
-      _envelope(canvas, const Rect.fromLTWH(278, 166, 46, 30), -8,
-          const Offset(296, 190), const Color(0xFFE8DCC3), const Color(0xFFB9AB90));
-      _envelope(canvas, const Rect.fromLTWH(290, 160, 46, 34), 6,
-          const Offset(310, 190), BookColors.paper, const Color(0xFFC9BFAE),
-          seal: true);
-      _envelope(canvas, const Rect.fromLTWH(284, 176, 44, 26), -3,
-          const Offset(300, 190), const Color(0xFFFBF6EA), const Color(0xFFC9BFAE));
+
+      final envelopes = [
+        const Rect.fromLTWH(38, 76, 43, 30),
+        const Rect.fromLTWH(61, 78, 45, 31),
+        const Rect.fromLTWH(43, 88, 42, 30),
+        const Rect.fromLTWH(58, 95, 46, 32),
+        const Rect.fromLTWH(37, 102, 45, 32),
+        const Rect.fromLTWH(51, 110, 47, 33),
+        const Rect.fromLTWH(39, 121, 44, 30),
+        const Rect.fromLTWH(62, 126, 43, 29),
+      ];
+
+      for (final envelope in envelopes) {
+        _envelope(canvas, envelope);
+      }
+
       canvas.restore();
     }
 
-    // Door: shrinks sideways towards its hinge (x = 274)
+    // Animated door.
     canvas.save();
-    canvas.translate(274, 0);
-    canvas.scale(1 - 0.88 * o, 1);
-    canvas.translate(-274, 0);
-    canvas.drawPath(_arch(274, 334, 30, 18), _fill(const Color(0xFF7F93C9)));
-    canvas.drawCircle(const Offset(324, 182), 2.6, _fill(BookColors.ink));
+    canvas.translate(44, 0);
+    canvas.scale(1 - t * 0.94, 1);
+    canvas.translate(-44, 0);
+
+    canvas.drawPath(
+      inside,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF79B5AB), teal],
+        ).createShader(const Rect.fromLTWH(44, 70, 56, 80)),
+    );
+
+    // Door handle.
+    canvas.drawCircle(const Offset(90, 119), 5, _paint(darkGold));
+
+    canvas.drawCircle(const Offset(89, 117), 3, _paint(gold));
+
     canvas.restore();
 
-    // Flag: waves while closed, drops when opened
-    final angle = (70 * open.value) + (-9 * wave.value) * (1 - open.value);
+    // Flag.
     canvas.save();
-    canvas.translate(342, 192);
-    canvas.rotate(angle * math.pi / 180);
-    canvas.translate(-342, -192);
-    canvas.drawRect(const Rect.fromLTWH(342, 150, 3, 42), _fill(const Color(0xFFD9D2C2)));
-    canvas.drawRect(const Rect.fromLTWH(345, 150, 22, 14), _fill(BookColors.terracotta));
+    canvas.translate(155, 117);
+    canvas.rotate(t * 1.15);
+    canvas.translate(-155, -117);
+
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTWH(153, 74, 4, 45),
+        const Radius.circular(2),
+      ),
+      _paint(gold),
+    );
+
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTWH(156, 74, 24, 16),
+        const Radius.circular(3),
+      ),
+      _paint(red),
+    );
+
+    canvas.restore();
+
+    // Flag hinge.
+    canvas.drawCircle(const Offset(155, 117), 5, _paint(gold));
+
+    // Decorative side trim.
+    canvas.drawLine(
+      const Offset(117, 151),
+      const Offset(187, 132),
+      Paint()
+        ..color = gold
+        ..strokeWidth = 2,
+    );
+
     canvas.restore();
   }
 
   @override
-  bool shouldRepaint(covariant _HousePainter oldDelegate) => false;
+  bool shouldRepaint(covariant _MailboxPainter oldDelegate) {
+    return oldDelegate.open != open || oldDelegate.floating != floating;
+  }
 }

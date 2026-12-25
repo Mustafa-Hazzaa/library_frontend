@@ -1,13 +1,14 @@
-import 'package:library_frontend/features/auth/domain/entities/user.dart';
-import 'package:library_frontend/features/auth/presentation/providers/auth_notifier.dart';
+import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/constants/enums.dart';
 import '../../../../core/errors/exceptions/app_exception.dart';
 import '../../../../core/storage/token_storage.dart';
 import '../../data/repositories/auth_repository_provider.dart';
+import '../../domain/entities/user.dart';
 import '../../domain/exceptions/auth_exception.dart';
 import '../../domain/repositories/auth_repository.dart';
+import 'auth_notifier.dart';
 import 'auth_result.dart';
 
 part 'auth_controller.g.dart';
@@ -15,14 +16,14 @@ part 'auth_controller.g.dart';
 @Riverpod(keepAlive: true)
 class AuthController extends _$AuthController {
   @override
-  bool build() => false;
+  bool build() => false; // true while a request is running
 
-  bool _resetting = false;
-  String? _resetToken;
-  bool get isResetting => _resetting;
   String? _registeredPhoneNumber;
+  String? _resetToken;
+  bool _resetting = false;
 
   String? get registeredPhoneNumber => _registeredPhoneNumber;
+  bool get isResetting => _resetting;
 
   Future<AuthResult> _run(
     Future<User?> Function(AuthRepository repository) job,
@@ -35,7 +36,8 @@ class AuthController extends _$AuthController {
       return AuthResult(error: AuthError.code(e.code));
     } on AppException catch (e) {
       return AuthResult(error: AuthError.message(e.message));
-    } catch (_) {
+    } catch (e, s) {
+      debugPrint('AUTH ERROR: $e\n$s');
       return const AuthResult(error: AuthError.message(null));
     } finally {
       state = false;
@@ -48,10 +50,10 @@ class AuthController extends _$AuthController {
     bool animate = false,
   }) async {
     final storage = ref.read(tokenStorageProvider);
-
     await storage.save(token);
     try {
       final user = await r.getCurrentUser();
+      // with animation, the overlay starts the session behind the cover
       if (!animate || user.needsSetup) {
         ref.read(authProvider.notifier).startSession(user);
       }
@@ -62,18 +64,20 @@ class AuthController extends _$AuthController {
     }
   }
 
-  Future<AuthResult> signIn({required String phone, required String password}) {
-    return _run((repository) async {
-      final session = await repository.signIn(phone, password);
+  Future<AuthResult> signIn({
+    required String phone,
+    required String password,
+  }) =>
+      _run((r) async =>
+          _startSession(r, await r.signIn(phone, password), animate: true));
 
-      return _startSession(repository, session, animate: true);
-    });
-  }
-
-  Future<AuthResult> signInWithGoogle({bool animate = false}) => _run((r) async {
-    final token = await r.signInWithGoogle();
-    return token == null ? null : _startSession(r, token,animate: animate);
-  });
+  Future<AuthResult> signInWithGoogle({bool animate = false}) =>
+      _run((r) async {
+        final token = await r.signInWithGoogle();
+        return token == null
+            ? null // cancelled
+            : _startSession(r, token, animate: animate);
+      });
 
   Future<AuthError?> register({
     required String name,
@@ -85,6 +89,7 @@ class AuthController extends _$AuthController {
     String? address,
   }) async {
     final result = await _run((r) async {
+      _resetting = false;
       _registeredPhoneNumber = await r.register(
         name: name,
         email: email,
@@ -94,10 +99,8 @@ class AuthController extends _$AuthController {
         birthDate: birthDate,
         address: address,
       );
-
       return null;
     });
-
     return result.error;
   }
 
@@ -137,9 +140,9 @@ class AuthController extends _$AuthController {
 
   Future<AuthError?> completeProfile(
     String phone,
-    DateTime birthDate,
-    String address,
-  ) async {
+    DateTime birthDate, [
+    String? address,
+  ]) async {
     final result = await _run((r) async {
       await r.completeProfile(phone, birthDate, address);
       final user = await r.getCurrentUser();
@@ -149,9 +152,15 @@ class AuthController extends _$AuthController {
     return result.error;
   }
 
-  Future<void> signOut() async {
-    final repository = ref.read(authRepositoryProvider);
-    await repository.signOut();
-    ref.read(authProvider.notifier).endSession();
+  Future<AuthError?> resendCode() async {
+    final result = await _run((r) async {
+      final phone = _registeredPhoneNumber;
+      if (phone == null) {
+        throw AuthException(AuthErrorCode.missingPhoneNumber);
+      }
+      await r.sendResetCode(phone);
+      return null;
+    });
+    return result.error;
   }
 }

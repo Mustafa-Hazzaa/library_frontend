@@ -16,7 +16,7 @@ class BookStack extends StatefulWidget {
 
   final Widget Function(BookPage page) pageBuilder;
 
-  final Future<void> Function(Rect spineRect, User user ) onEnterApp;
+  final Future<void> Function(Rect spineRect, User user) onEnterApp;
 
   final BookPage initialPage;
 
@@ -25,6 +25,7 @@ class BookStack extends StatefulWidget {
 }
 
 class _BookStackState extends State<BookStack> {
+  final _formReset = ValueNotifier<int>(0);
   static const Duration _duration = Duration(milliseconds: 800);
 
   late final PageTurnController _controller = PageTurnController(
@@ -37,6 +38,7 @@ class _BookStackState extends State<BookStack> {
     goTo: goTo,
     enterApp: (rect, user) => widget.onEnterApp(rect, user),
     currentPage: _page,
+    formReset: _formReset,
   );
 
   late final Map<BookPage, Widget> _pages = {
@@ -73,40 +75,51 @@ class _BookStackState extends State<BookStack> {
   void dispose() {
     _controller.dispose();
     _page.dispose();
+    _formReset.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return BookScope(
-      navigator: _navigator,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          return SizedBox(
-            width: constraints.maxWidth,
-            height: constraints.maxHeight,
-            child: ClipRect(
-              child: PageTurnView.builder(
-                controller: _controller,
-                itemCount: BookPage.values.length,
-                itemBuilder: (context, index) {
-                  return _pages[BookPage.values[index]]!;
-                },
-                edge: PageTurnEdge.left,
-                drag: null,
-                preloadPages: BookPage.values.length,
-                duration: _duration,
-                curve: Curves.easeInOutCubic,
-                onTurnStart: (_) => PageFeedback.tick(),
-                style: const PageTurnStyle(
-                  backgroundColor: Color(0xFFFBF6EA),
-                  shadowOpacity: 0.6,
-                  shadowBlurRadius: 24,
+    return ValueListenableBuilder<BookPage>(
+      valueListenable: _page,
+      builder: (context, page, child) => PopScope(
+        canPop: page == BookPage.login,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) goTo(BookPage.login);
+        },
+        child: child!,
+      ),
+      child: BookScope(
+        navigator: _navigator,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return SizedBox(
+              width: constraints.maxWidth,
+              height: constraints.maxHeight,
+              child: ClipRect(
+                child: PageTurnView.builder(
+                  controller: _controller,
+                  itemCount: BookPage.values.length,
+                  itemBuilder: (context, index) {
+                    return _pages[BookPage.values[index]]!;
+                  },
+                  edge: PageTurnEdge.left,
+                  drag: null,
+                  preloadPages: BookPage.values.length,
+                  duration: _duration,
+                  curve: Curves.easeInOutCubic,
+                  onTurnStart: (_) => PageFeedback.tick(),
+                  style: const PageTurnStyle(
+                    backgroundColor: Color(0xFFFBF6EA),
+                    shadowOpacity: 0.6,
+                    shadowBlurRadius: 24,
+                  ),
                 ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

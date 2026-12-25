@@ -1,4 +1,5 @@
-import 'package:library_frontend/features/auth/presentation/providers/auth_notifier.dart';
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -17,6 +18,7 @@ import '../../../../core/constants/enums.dart';
 
 class CodePage extends ConsumerStatefulWidget {
   const CodePage({super.key});
+
   @override
   ConsumerState<CodePage> createState() => _CodePageState();
 }
@@ -25,7 +27,70 @@ class _CodePageState extends ConsumerState<CodePage> {
   String _code = '';
   AuthError? _error;
 
+  BookNavigator? _nav;
+  int _codeResetKey = 0;
+
+  static const int _cooldownSeconds = 60;
+
+  Timer? _timer;
+  int _remainingSeconds = _cooldownSeconds;
+
+  @override
+  void initState() {
+    super.initState();
+    _startCooldown();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    final nav = BookScope.of(context);
+
+    if (!identical(_nav, nav)) {
+      _nav?.formReset.removeListener(_resetForm);
+      _nav = nav;
+      nav.formReset.addListener(_resetForm);
+    }
+  }
+
+  void _resetForm() {
+    _timer?.cancel();
+
+    setState(() {
+      _code = '';
+      _error = null;
+      _remainingSeconds = _cooldownSeconds;
+      _codeResetKey++;
+    });
+  }
+
+  void _startCooldown() {
+    _timer?.cancel();
+
+    setState(() {
+      _remainingSeconds = _cooldownSeconds;
+    });
+
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted) {
+        timer.cancel();
+        return;
+      }
+
+      setState(() {
+        _remainingSeconds--;
+      });
+
+      if (_remainingSeconds <= 0) {
+        timer.cancel();
+      }
+    });
+  }
+
   Future<void> _verify() async {
+    FocusScope.of(context).unfocus();
+
     final error = await ref
         .read(authControllerProvider.notifier)
         .verifyCode(_code);
@@ -38,66 +103,116 @@ class _CodePageState extends ConsumerState<CodePage> {
     }
 
     setState(() => _error = null);
+
     if (ref.read(authControllerProvider.notifier).isResetting) {
       BookScope.of(context).goTo(BookPage.newPassword);
+      return;
     }
-    BookScope.of(context).goTo(BookPage.newPassword);
+
+    // Continue your registration flow here.
+  }
+
+  Future<void> _resend() async {
+    if (_remainingSeconds > 0) return;
+
+    _startCooldown();
+
+    final error = await ref.read(authControllerProvider.notifier).resendCode();
+
+    if (!mounted) return;
+
+    if (error != null) {
+      _timer?.cancel();
+
+      setState(() {
+        _remainingSeconds = 0;
+        _error = error;
+      });
+
+      return;
+    }
+
+    setState(() {
+      _error = null;
+    });
+  }
+
+  @override
+  void dispose() {
+    _nav?.formReset.removeListener(_resetForm);
+    _timer?.cancel();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final busy = ref.watch(authControllerProvider);
-    final user = ref.watch(authProvider.select((state) => state.user));
+
+    final phone = ref
+        .read(authControllerProvider.notifier)
+        .registeredPhoneNumber;
+
     final nav = BookScope.of(context);
 
     return BookPaperPage(
       hero: BookHeroFrame(
-        designHeight: 290,
-        tag: context.l10n.authTapMailbox,
+        designHeight: 250,
         child: const MailboxHero(),
+        onBack: () {
+          nav.resetForms();
+          nav.goTo(BookPage.login);
+        },
       ),
       children: [
         Text(context.l10n.authCodeTitle, style: BookText.serif()),
         const SizedBox(height: 6),
+
         Text.rich(
           TextSpan(
+            style: BookText.sans(size: 14, height: 1.4),
             children: [
+              TextSpan(text: '${context.l10n.authCodeSubPrefix} '),
               TextSpan(
-                text: context.l10n.authCodeSubPrefix,
-                style: BookText.sans(height: 1.4),
-              ),
-              TextSpan(
-                text: user?.phoneNumber ?? "",
-                style: BookText.sans(
-                  height: 1.4,
-                  color: BookColors.terracotta,
-                  weight: FontWeight.w600,
+                text: '\u2066${phone ?? ''}\u2069',
+                style: const TextStyle(
+                  color: Color(0xFF17524F),
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ],
           ),
+          textDirection: Directionality.of(context),
         ),
-        const SizedBox(height: 8),
-        Center(
-          child: TextButton.icon(
-            onPressed: () => nav.goTo(BookPage.signUp),
-            icon: const Icon(Icons.arrow_back),
-            label: Text(
-              context.l10n.authBackToRegister,
-              style: BookText.sans(
-                size: 14,
-                color: BookColors.terracotta,
-                weight: FontWeight.w600,
-              ),
+
+        TextButton(
+          onPressed: () => nav.goTo(BookPage.forgot),
+          child: Text(
+            context.l10n.authWrongNumber,
+            textDirection: Localizations.localeOf(context).languageCode == 'ar'
+                ? TextDirection.rtl
+                : TextDirection.ltr,
+            style: BookText.sans(
+              size: 14,
+              color: BookColors.terracotta,
+              weight: FontWeight.w600,
             ),
           ),
         ),
+
         const SizedBox(height: 20),
+
         Directionality(
-          textDirection: TextDirection.ltr, // digits always run left to right
-          child: CodeBoxes(onChanged: (value) => _code = value),
+          textDirection: TextDirection.ltr,
+          child: AutofillGroup(
+            child: CodeBoxes(
+              key: ValueKey(_codeResetKey),
+              onChanged: (value) => _code = value,
+            ),
+          ),
         ),
+
         const SizedBox(height: 14),
+
         if (_error != null) ...[
           Text(
             _error!.resolve(context.l10n),
@@ -105,23 +220,30 @@ class _CodePageState extends ConsumerState<CodePage> {
           ),
           const SizedBox(height: 10),
         ],
+
         BookButton(
           label: context.l10n.authVerify,
           loading: busy,
           onPressed: _verify,
         ),
+
         const SizedBox(height: 14),
+
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(context.l10n.authDidntGet, style: BookText.sans(size: 14)),
             TextButton(
-              onPressed: () => nav.goTo(BookPage.forgot),
+              onPressed: _remainingSeconds > 0 || busy ? null : _resend,
               child: Text(
-                context.l10n.authResend,
+                _remainingSeconds > 0
+                    ? '${context.l10n.authResend} ($_remainingSeconds)'
+                    : context.l10n.authResend,
                 style: BookText.sans(
                   size: 14,
-                  color: BookColors.terracotta,
+                  color: _remainingSeconds > 0
+                      ? Colors.grey
+                      : BookColors.terracotta,
                   weight: FontWeight.w600,
                 ),
               ),

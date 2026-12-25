@@ -22,7 +22,7 @@ class BookEntryNotifier extends _$BookEntryNotifier {
   BookEntryData? build() => null;
 
   void start(Rect spine, User user) {
-    if (state != null) return; // already playing
+    if (state != null) return;
     state = BookEntryData(spine: spine, user: user);
   }
 

@@ -35,7 +35,6 @@ class _BookEnterOverlayState extends ConsumerState<BookEnterOverlay>
   Future<void> _play(BookEntryData entry) async {
     setState(() => _spine = entry.spine);
 
-    // Part 1: leave the shelf and cover the screen.
     await _controller.animateTo(
       0.6,
       duration: const Duration(milliseconds: 1500),
@@ -43,13 +42,10 @@ class _BookEnterOverlayState extends ConsumerState<BookEnterOverlay>
     );
     if (!mounted) return;
 
-    // The screen is covered: open the session. The router redirects to the
-    // app and builds it behind the cover.
     ref.read(authProvider.notifier).startSession(entry.user);
     await Future<void>.delayed(const Duration(milliseconds: 250));
     if (!mounted) return;
 
-    // Part 2: the cover opens.
     await _controller.animateTo(
       1,
       duration: const Duration(milliseconds: 1000),

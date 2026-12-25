@@ -386,7 +386,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authWelcomeBackSub => 'أكمل من حيث توقفت.';
 
   @override
-  String get authIdLabel => 'رقم بطاقة المكتبة أو البريد الإلكتروني';
+  String get authIdLabel => 'رقم الهاتف';
 
   @override
   String get authPasswordLabel => 'كلمة المرور';
@@ -621,7 +621,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authBirthDateHint => 'اختر تاريخ ميلادك';
 
   @override
-  String get authBackToRegister => 'العودة إلى التسجيل';
+  String get authWrongNumber => 'رقم خاطئ؟';
 
   @override
   String get authCodeSubPrefix => 'أرسلنا رمز التحقق إلى ';
@@ -637,4 +637,49 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authCompleteButton => 'أكمل الملف الشخصي';
+
+  @override
+  String get validationRequired => 'هذا الحقل مطلوب';
+
+  @override
+  String get validationNameLetters => 'يجب أن يحتوي الاسم على حروف فقط';
+
+  @override
+  String get validationEmail => 'أدخل بريدًا إلكترونيًا صحيحًا';
+
+  @override
+  String get validationPhone => 'أدخل رقم هاتف صحيحًا يبدأ بـ 09';
+
+  @override
+  String get validationPasswordMismatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String get validationBirthDate => 'تاريخ الميلاد مطلوب';
+
+  @override
+  String validationMaxLength(int length) {
+    return 'الحد الأقصى $length حرفًا';
+  }
+
+  @override
+  String validationMinLength(int length) {
+    return 'الحد الأدنى $length أحرف';
+  }
+
+  @override
+  String get wrongCode => 'الرمز الذي أدخلته غير صحيح. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get codeExpired => 'انتهت صلاحية الرمز. يرجى طلب رمز جديد.';
+
+  @override
+  String get authErrorWrongCode =>
+      'The code you entered is incorrect. Please try again.';
+
+  @override
+  String get authErrorCodeExpired =>
+      'The code has expired. Please request a new one.';
+
+  @override
+  String get authInvalidBirthDate => 'تاريخ الميلاد غير صحيح.';
 }

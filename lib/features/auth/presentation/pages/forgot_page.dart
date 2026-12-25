@@ -1,3 +1,5 @@
+import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:library_frontend/core/validation/app_validators.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -25,44 +27,96 @@ class ForgotPage extends ConsumerStatefulWidget {
 class _ForgotPageState extends ConsumerState<ForgotPage>
     with TickerProviderStateMixin {
   final _phone = TextEditingController();
+  final _formKey = GlobalKey<FormBuilderState>();
+
   AuthError? _error;
+  BookNavigator? _nav;
 
   late final AnimationController _flight = AnimationController(
-      vsync: this, duration: const Duration(seconds: 5))
-    ..repeat(reverse: true);
+    vsync: this,
+    duration: const Duration(seconds: 5),
+  )..repeat(reverse: true);
+
   late final AnimationController _loop = AnimationController(
-      vsync: this, duration: const Duration(seconds: 1));
+    vsync: this,
+    duration: const Duration(seconds: 1),
+  );
+
   late final AnimationController _away = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 650));
+    vsync: this,
+    duration: const Duration(milliseconds: 650),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    final nav = BookScope.of(context);
+
+    if (!identical(_nav, nav)) {
+      _nav?.formReset.removeListener(_resetForm);
+      _nav = nav;
+      nav.formReset.addListener(_resetForm);
+    }
+  }
+
+  void _resetForm() {
+    _formKey.currentState?.reset();
+    _phone.clear();
+
+    _loop.reset();
+    _away.reset();
+
+    setState(() {
+      _error = null;
+    });
+  }
 
   @override
   void dispose() {
+    _nav?.formReset.removeListener(_resetForm);
+
     _phone.dispose();
     _flight.dispose();
     _loop.dispose();
     _away.dispose();
+
     super.dispose();
   }
 
   void _tossPlane() {
     if (_loop.isAnimating || _away.isAnimating) return;
+
     PageFeedback.tick();
     _loop.forward(from: 0);
   }
 
   Future<void> _send() async {
+    FocusScope.of(context).unfocus();
+
+    if (!(_formKey.currentState?.saveAndValidate() ?? false)) {
+      return;
+    }
+
     final error = await ref
         .read(authControllerProvider.notifier)
         .sendResetCode(_phone.text.trim());
+
     if (!mounted) return;
+
     if (error != null) {
       setState(() => _error = error);
       return;
     }
+
     setState(() => _error = null);
+
     await _away.forward();
+
     if (!mounted) return;
+
     BookScope.of(context).goTo(BookPage.code);
+
     Future<void>.delayed(const Duration(milliseconds: 1400), () {
       if (mounted) _away.reset();
     });
@@ -74,55 +128,57 @@ class _ForgotPageState extends ConsumerState<ForgotPage>
     final nav = BookScope.of(context);
     final l10n = context.l10n;
 
-    return BookPaperPage(
-      hero: BookHeroFrame(
-        designHeight: 290,
-        tag: l10n.authTapPlane,
-        onBack: () => nav.goTo(BookPage.login),
-        child: PlaneHero(
-          flight: _flight,
-          loop: _loop,
-          away: _away,
-          onTapPlane: _tossPlane,
+    return FormBuilder(
+      key: _formKey,
+      child: BookPaperPage(
+        hero: BookHeroFrame(
+          designHeight: 250,
+          onBack: () => nav.goTo(BookPage.login),
+          child: PlaneHero(
+            flight: _flight,
+            loop: _loop,
+            away: _away,
+            onTapPlane: _tossPlane,
+          ),
         ),
-      ),
-      children: [
-        Text(l10n.authForgotTitle, style: BookText.serif()),
-        const SizedBox(height: 6),
-        Text(l10n.authForgotSub,
-            style: BookText.sans(height: 1.4)),
-        const SizedBox(height: 20),
-        BookTextField(
-          name: "phone",
-          label: l10n.authPhoneNumberLabel,
-          hint: '09xxxxxxxx',
-          icon: Icons.phone_outlined,
-          controller: _phone,
-          keyboardType: TextInputType.phone,
-        ),
-        const SizedBox(height: 14),
-        if (_error != null) ...[
-          Text(_error!.resolve(l10n),
-              style: BookText.sans(size: 13, color: BookColors.terracotta)),
-          const SizedBox(height: 10),
-        ],
-        BookButton(label: l10n.authSendReset, loading: busy, onPressed: _send),
-        const SizedBox(height: 14),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(l10n.authRememberedIt, style: BookText.sans(size: 14)),
-            TextButton(
-              onPressed: () => nav.goTo(BookPage.login),
-              child: Text(l10n.authBackToLogin,
-                  style: BookText.sans(
-                      size: 14,
-                      color: BookColors.terracotta,
-                      weight: FontWeight.w600)),
+        children: [
+          Text(
+            l10n.authForgotTitle,
+            style: BookText.serif(),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            l10n.authForgotSub,
+            style: BookText.sans(height: 1.4),
+          ),
+          const SizedBox(height: 20),
+          BookTextField(
+            name: 'phone',
+            label: l10n.authPhoneNumberLabel,
+            hint: '09xxxxxxxx',
+            icon: Icons.phone_outlined,
+            controller: _phone,
+            keyboardType: TextInputType.phone,
+            validator: AppValidators.phoneNumber(context),
+          ),
+          const SizedBox(height: 14),
+          if (_error != null) ...[
+            Text(
+              _error!.resolve(l10n),
+              style: BookText.sans(
+                size: 13,
+                color: BookColors.terracotta,
+              ),
             ),
+            const SizedBox(height: 10),
           ],
-        ),
-      ],
+          BookButton(
+            label: l10n.authSendReset,
+            loading: busy,
+            onPressed: _send,
+          ),
+        ],
+      ),
     );
   }
 }

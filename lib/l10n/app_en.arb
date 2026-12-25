@@ -230,10 +230,37 @@
   "invalidPhoneNumber": "Phone number must start with 09 and contain 10 digits",
   "continueWithGoogle": "Continue with Google",
   "authBirthDateHint": "Select your birth date",
-  "authBackToRegister": "Back to registration",
+  "authWrongNumber": "Wrong number?",
   "authCodeSubPrefix": "We sent a verification code to ",
   "missingPhoneNumber": "Please provide your phone number to receive the verification code.",
   "authCompleteTitle": "Complete your profile",
   "authCompleteSub": "Fill in the required information to complete your profile.",
-  "authCompleteButton": "Complete Profile"
+  "authCompleteButton": "Complete Profile",
+  "validationRequired": "This field is required",
+  "validationNameLetters": "Name must contain only letters",
+  "validationEmail": "Enter a valid email address",
+  "validationPhone": "Enter a valid phone number starting with 09",
+  "validationPasswordMismatch": "Passwords do not match",
+  "validationBirthDate": "Birth date is required",
+  "validationMaxLength": "Maximum {length} characters",
+  "@validationMaxLength": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "validationMinLength": "Minimum {length} characters",
+  "@validationMinLength": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "wrongCode": "Wrong code",
+  "codeExpired": "Code expired",
+  "authErrorWrongCode": "The code you entered is incorrect. Please try again.",
+  "authErrorCodeExpired": "The code has expired. Please request a new one.",
+  "authInvalidBirthDate": "Invalid birth date"
 }

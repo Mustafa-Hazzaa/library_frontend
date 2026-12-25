@@ -25,7 +25,7 @@ abstract class AuthRepository {
   Future<void> completeProfile(
     String phone,
     DateTime birthDate,
-    String address,
+    String? address,
   );
 
   Future<void> signOut();

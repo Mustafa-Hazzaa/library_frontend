@@ -5,13 +5,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:library_frontend/features/auth/presentation/pages/cover_page.dart';
 import 'package:library_frontend/features/auth/presentation/theme/book_theme.dart';
 
-/// After a good log in: the book slides off the shelf, grows into a cover
-/// that fills the screen, then the cover swings open on the real app
-/// (the router has already moved to it, underneath).
-///
-/// [animation] runs 0 -> 1 over 2.5 seconds:
-///   0.00 - 0.60  the book leaves the shelf and grows (three steps)
-///   0.60 - 1.00  the cover opens
 class EnteringBook extends StatelessWidget {
   const EnteringBook({super.key, required this.animation, required this.spine});
 
@@ -25,9 +18,10 @@ class EnteringBook extends StatelessWidget {
       builder: (context, _) {
         final size = MediaQuery.sizeOf(context);
         final t = animation.value;
-        final g = (t / 0.6).clamp(0.0, 1.0); // growing progress
-        final o = Curves.easeInOutCubic
-            .transform(((t - 0.6) / 0.4).clamp(0.0, 1.0)); // opening progress
+        final g = (t / 0.6).clamp(0.0, 1.0);
+        final o = Curves.easeInOutCubic.transform(
+          ((t - 0.6) / 0.4).clamp(0.0, 1.0),
+        );
 
         final pulled = spine.shift(const Offset(0, -46));
         final card = Rect.fromCenter(
@@ -57,22 +51,27 @@ class EnteringBook extends StatelessWidget {
 
         return Stack(
           fit: StackFit.expand,
+          clipBehavior: Clip.none,
           children: [
-            // After 90 degrees the cover's back would show: stop drawing it.
-            if (o < 0.54)
-              Positioned.fromRect(
-                rect: rect,
-                child: Transform.rotate(
-                  angle: tilt,
-                  child: Transform(
-                    alignment: Alignment.centerLeft,
-                    transform: Matrix4.identity()
-                      ..setEntry(3, 2, 0.0007)
-                      ..rotateY(-math.pi * 0.933 * o),
-                    child: _BookFace(grow: g),
-                  ),
+            Positioned.fromRect(
+              rect: rect,
+              child: Transform.rotate(
+                angle: tilt,
+                child: Transform(
+                  alignment: Alignment.centerLeft,
+                  transform: Matrix4.identity()
+                    ..setEntry(3, 2, -0.0015)
+                    ..rotateY(-math.pi * o),
+                  child: o < 0.5
+                      ? _BookFace(grow: g)
+                      : Transform(
+                          alignment: Alignment.center,
+                          transform: Matrix4.rotationY(math.pi),
+                          child: Container(color: BookColors.teal),
+                        ),
                 ),
               ),
+            ),
           ],
         );
       },
@@ -116,7 +115,10 @@ class _BookFace extends StatelessWidget {
                 child: FittedBox(
                   fit: BoxFit.cover,
                   child: const SizedBox(
-                      width: 390, height: 844, child: CoverArt()),
+                    width: 390,
+                    height: 844,
+                    child: CoverArt(),
+                  ),
                 ),
               ),
             ),

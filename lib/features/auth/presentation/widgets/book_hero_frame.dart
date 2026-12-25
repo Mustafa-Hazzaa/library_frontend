@@ -1,3 +1,4 @@
+import 'package:library_frontend/features/auth/presentation/widgets/book_language_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:library_frontend/features/auth/presentation/theme/book_theme.dart';
@@ -12,13 +13,11 @@ class BookHeroFrame extends StatelessWidget {
     required this.designHeight,
     required this.child,
     this.onBack,
-    this.tag,
   });
 
   final double designHeight;
   final Widget child;
   final VoidCallback? onBack;
-  final String? tag;
 
   @override
   Widget build(BuildContext context) {
@@ -44,6 +43,9 @@ class BookHeroFrame extends StatelessWidget {
                 ),
               ),
             ),
+
+            const Positioned(right: 0, top: 0, child: BookLanguageButton()),
+
             if (onBack != null)
               Positioned(
                 left: 4,
@@ -51,23 +53,7 @@ class BookHeroFrame extends StatelessWidget {
                 child: IconButton(
                   tooltip: context.l10n.authBack,
                   onPressed: onBack,
-                  icon: const Icon(Icons.chevron_left,
-                      color: BookColors.paper, size: 32),
-                ),
-              ),
-            if (tag != null)
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 14,
-                child: Text(
-                  tag!,
-                  textAlign: TextAlign.center,
-                  style: BookText.sans(
-                      size: 11,
-                      color: const Color(0xFFC9BFAE),
-                      weight: FontWeight.w600,
-                      letterSpacing: BookText.tracking(context, 3)),
+                  icon: BackButtonIcon(),
                 ),
               ),
           ],

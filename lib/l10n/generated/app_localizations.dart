@@ -722,7 +722,7 @@ abstract class AppLocalizations {
   /// No description provided for @authIdLabel.
   ///
   /// In en, this message translates to:
-  /// **'Library card number or email'**
+  /// **'phone number'**
   String get authIdLabel;
 
   /// No description provided for @authPasswordLabel.
@@ -1064,7 +1064,7 @@ abstract class AppLocalizations {
   /// No description provided for @authErrorInvalidCredentials.
   ///
   /// In en, this message translates to:
-  /// **'Check your card number or email and password.'**
+  /// **'Check your phoneNumber and password.'**
   String get authErrorInvalidCredentials;
 
   /// No description provided for @authErrorEnterName.
@@ -1175,11 +1175,11 @@ abstract class AppLocalizations {
   /// **'Select your birth date'**
   String get authBirthDateHint;
 
-  /// No description provided for @authBackToRegister.
+  /// No description provided for @authWrongNumber.
   ///
   /// In en, this message translates to:
-  /// **'Back to registration'**
-  String get authBackToRegister;
+  /// **'Wrong number?'**
+  String get authWrongNumber;
 
   /// No description provided for @authCodeSubPrefix.
   ///
@@ -1210,6 +1210,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Complete Profile'**
   String get authCompleteButton;
+
+  /// No description provided for @validationRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required'**
+  String get validationRequired;
+
+  /// No description provided for @validationNameLetters.
+  ///
+  /// In en, this message translates to:
+  /// **'Name must contain only letters'**
+  String get validationNameLetters;
+
+  /// No description provided for @validationEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get validationEmail;
+
+  /// No description provided for @validationPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid phone number starting with 09'**
+  String get validationPhone;
+
+  /// No description provided for @validationPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get validationPasswordMismatch;
+
+  /// No description provided for @validationBirthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth date is required'**
+  String get validationBirthDate;
+
+  /// No description provided for @validationMaxLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum {length} characters'**
+  String validationMaxLength(int length);
+
+  /// No description provided for @validationMinLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum {length} characters'**
+  String validationMinLength(int length);
+
+  /// No description provided for @wrongCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong code'**
+  String get wrongCode;
+
+  /// No description provided for @codeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Code expired'**
+  String get codeExpired;
+
+  /// No description provided for @authErrorWrongCode.
+  ///
+  /// In en, this message translates to:
+  /// **'The code you entered is incorrect. Please try again.'**
+  String get authErrorWrongCode;
+
+  /// No description provided for @authErrorCodeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The code has expired. Please request a new one.'**
+  String get authErrorCodeExpired;
+
+  /// No description provided for @authInvalidBirthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid birth date'**
+  String get authInvalidBirthDate;
 }
 
 class _AppLocalizationsDelegate

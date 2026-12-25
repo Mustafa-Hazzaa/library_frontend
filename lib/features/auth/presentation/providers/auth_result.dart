@@ -18,6 +18,11 @@ class AuthError {
     AuthErrorCode.enterAllDigits => l10n.authErrorEnterDigits,
     AuthErrorCode.passwordMismatch => l10n.authErrorMismatch,
     AuthErrorCode.missingPhoneNumber => l10n.missingPhoneNumber,
+    AuthErrorCode.invalidPhoneNumber => l10n.invalidPhoneNumber,
+    AuthErrorCode.invalidBirthDate => l10n.authInvalidBirthDate,
+    AuthErrorCode.wrongCode => l10n.wrongCode,
+    AuthErrorCode.codeExpired => l10n.codeExpired,
+    
     null => message ?? l10n.authErrorGeneric,
   };
 }

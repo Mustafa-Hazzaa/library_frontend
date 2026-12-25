@@ -23,19 +23,22 @@ class _State extends ConsumerState<CompleteProfilePage> {
   final _formKey = GlobalKey<FormBuilderState>();
   AuthError? _error;
 
-  Future<void> _save() async {
-    final form = _formKey.currentState!;
-    if (!form.saveAndValidate()) return;
+Future<void> _save() async {
+  final form = _formKey.currentState!;
+  if (!form.saveAndValidate()) return;
 
-    final error = await ref
-        .read(authControllerProvider.notifier)
-        .completeProfile(
-          (form.value['phone_number'] as String).trim(),
-          form.value['birth_date'] as DateTime,
-          form.value['address'] as String,
-        );
-    if (mounted) setState(() => _error = error);
-  }
+  final address = (form.value['address'] as String?)?.trim();
+
+  final error = await ref
+      .read(authControllerProvider.notifier)
+      .completeProfile(
+        (form.value['phone_number'] as String).trim(),
+        form.value['birth_date'] as DateTime,
+        address == null || address.isEmpty ? null : address,
+      );
+
+  if (mounted) setState(() => _error = error);
+}
 
   @override
   Widget build(BuildContext context) {
@@ -57,13 +60,13 @@ class _State extends ConsumerState<CompleteProfilePage> {
                   hint: '09xxxxxxxx',
                   icon: Icons.phone_outlined,
                   keyboardType: TextInputType.phone,
-                  validator: AppValidators.phoneNumber(),
+                  validator: AppValidators.phoneNumber(context),
                 ),
                 const SizedBox(height: 14),
                 BookDateField(
                   name: 'birth_date',
                   label: l10n.birthDate,
-                  validator: AppValidators.birthDate(),
+                  validator: AppValidators.birthDate(context),
                 ),
                 SizedBox(height: 14),
                 BookTextField(
@@ -71,7 +74,7 @@ class _State extends ConsumerState<CompleteProfilePage> {
                   label: context.l10n.address,
                   hint: context.l10n.enterYourAddress,
                   icon: Icons.location_on_outlined,
-                  validator: AppValidators.address(),
+                  validator: AppValidators.address(context),
                 ),
               ],
             ),

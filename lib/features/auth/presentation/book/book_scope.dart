@@ -9,18 +9,28 @@ class BookNavigator {
     required this.goTo,
     required this.enterApp,
     required this.currentPage,
+    required this.formReset,
   });
 
   final void Function(BookPage page) goTo;
 
-
   final Future<void> Function(Rect spineRect, User user) enterApp;
 
   final ValueListenable<BookPage> currentPage;
+
+  final ValueNotifier<int> formReset;
+
+  void resetForms() {
+    formReset.value++;
+  }
 }
 
 class BookScope extends InheritedWidget {
-  const BookScope({super.key, required this.navigator, required super.child});
+  const BookScope({
+    super.key,
+    required this.navigator,
+    required super.child,
+  });
 
   final BookNavigator navigator;
 
@@ -31,5 +41,6 @@ class BookScope extends InheritedWidget {
   }
 
   @override
-  bool updateShouldNotify(BookScope oldWidget) => navigator != oldWidget.navigator;
+  bool updateShouldNotify(BookScope oldWidget) =>
+      navigator != oldWidget.navigator;
 }

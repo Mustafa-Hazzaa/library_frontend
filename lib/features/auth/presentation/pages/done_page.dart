@@ -20,7 +20,9 @@ class DonePage extends StatefulWidget {
 class _DonePageState extends State<DonePage>
     with SingleTickerProviderStateMixin {
   late final AnimationController _t = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 1400));
+    vsync: this,
+    duration: const Duration(milliseconds: 1400),
+  );
   BookNavigator? _nav;
 
   @override
@@ -34,7 +36,6 @@ class _DonePageState extends State<DonePage>
     }
   }
 
-  /// Play the "new book lands on the shelf" animation each time this page opens.
   void _onPageChanged() {
     if (_nav!.currentPage.value == BookPage.done) {
       _t.forward(from: 0);
@@ -54,20 +55,18 @@ class _DonePageState extends State<DonePage>
   Widget build(BuildContext context) {
     final nav = BookScope.of(context);
     return BookPaperPage(
-      hero: BookHeroFrame(
-        designHeight: 290,
-        tag: context.l10n.authShelfReady,
-        child: ShelfDoneHero(t: _t),
-      ),
+      hero: BookHeroFrame(designHeight: 290, child: ShelfDoneHero(t: _t)),
       children: [
         Text(context.l10n.authDoneTitle, style: BookText.serif()),
         const SizedBox(height: 6),
-        Text(context.l10n.authDoneSub,
-            style: BookText.sans(height: 1.4)),
+        Text(context.l10n.authDoneSub, style: BookText.sans(height: 1.4)),
         const SizedBox(height: 20),
         BookButton(
           label: context.l10n.authBackToLogin,
-          onPressed: () => nav.goTo(BookPage.login),
+          onPressed: () {
+            nav.resetForms();
+            nav.goTo(BookPage.login);
+          },
         ),
       ],
     );

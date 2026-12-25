@@ -376,7 +376,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authWelcomeBackSub => 'Pick up where you left off.';
 
   @override
-  String get authIdLabel => 'Library card number or email';
+  String get authIdLabel => 'phone number';
 
   @override
   String get authPasswordLabel => 'Password';
@@ -552,7 +552,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authErrorInvalidCredentials =>
-      'Check your card number or email and password.';
+      'Check your phoneNumber and password.';
 
   @override
   String get authErrorEnterName => 'Please enter your name.';
@@ -612,7 +612,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authBirthDateHint => 'Select your birth date';
 
   @override
-  String get authBackToRegister => 'Back to registration';
+  String get authWrongNumber => 'Wrong number?';
 
   @override
   String get authCodeSubPrefix => 'We sent a verification code to ';
@@ -630,4 +630,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authCompleteButton => 'Complete Profile';
+
+  @override
+  String get validationRequired => 'This field is required';
+
+  @override
+  String get validationNameLetters => 'Name must contain only letters';
+
+  @override
+  String get validationEmail => 'Enter a valid email address';
+
+  @override
+  String get validationPhone => 'Enter a valid phone number starting with 09';
+
+  @override
+  String get validationPasswordMismatch => 'Passwords do not match';
+
+  @override
+  String get validationBirthDate => 'Birth date is required';
+
+  @override
+  String validationMaxLength(int length) {
+    return 'Maximum $length characters';
+  }
+
+  @override
+  String validationMinLength(int length) {
+    return 'Minimum $length characters';
+  }
+
+  @override
+  String get wrongCode => 'Wrong code';
+
+  @override
+  String get codeExpired => 'Code expired';
+
+  @override
+  String get authErrorWrongCode =>
+      'The code you entered is incorrect. Please try again.';
+
+  @override
+  String get authErrorCodeExpired =>
+      'The code has expired. Please request a new one.';
+
+  @override
+  String get authInvalidBirthDate => 'Invalid birth date';
 }
