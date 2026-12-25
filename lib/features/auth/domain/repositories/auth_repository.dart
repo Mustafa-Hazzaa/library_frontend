@@ -14,20 +14,20 @@ abstract class AuthRepository {
     String? address,
   });
 
-  Future<AuthState> signIn({
-    required String phoneNumber,
-    required String password,
-  });
-
   Future<String> verifyCode(String otp, String phoneNumber);
-
-  Future<void> setNewPassword(String password);
 
   Future<User> getCurrentUser();
 
   Future<String?> signInWithGoogle();
 
-  Future<void> sendResetLink(String email) async {}
+  Future<String> signIn(String phone, String password);
+  Future<void> sendResetCode(String phone);
+  Future<String> verifyResetCode(String otp, String phone);
+  Future<void> resetPassword(String resetToken, String password);
 
-  Future<void> completeProfile(String phone, DateTime birthDate,String address);
+  Future<void> completeProfile(
+    String phone,
+    DateTime birthDate,
+    String address,
+  );
 }

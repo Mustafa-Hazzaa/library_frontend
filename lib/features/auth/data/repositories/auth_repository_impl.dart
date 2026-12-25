@@ -1,17 +1,26 @@
 import 'package:dio/dio.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:library_frontend/features/auth/domain/entities/auth_state.dart';
 import 'package:library_frontend/features/auth/domain/entities/user.dart';
 
 import '../../../../core/errors/error_mapper.dart';
-
 import '../../domain/repositories/auth_repository.dart';
 import '../data_source/auth_remote_data_source.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
   AuthRepositoryImpl({required this._remote});
-  Future<void>? _googleInit;
+
   final AuthRemoteDataSource _remote;
+  Future<void>? _googleInit;
+
+  /// Runs a request and turns Dio errors into app errors.
+  Future<T> _guard<T>(Future<T> Function() job) async {
+    try {
+      return await job();
+    } on DioException catch (e) {
+      throw ErrorMapper.fromDioException(e);
+    }
+  }
+
   @override
   Future<String> register({
     required String name,
@@ -21,86 +30,61 @@ class AuthRepositoryImpl implements AuthRepository {
     required String phoneNumber,
     required DateTime birthDate,
     String? address,
-  }) async {
-    try {
-      final String registeredPhoneNumber = await _remote.register(
-        name: name,
-        email: email,
-        password: password,
-        passwordConfirmation: passwordConfirmation,
-        phoneNumber: phoneNumber,
-        birthDate: birthDate,
-        address: address,
-      );
-
-      return registeredPhoneNumber;
-    } on DioException catch (e) {
-      throw ErrorMapper.fromDioException(e);
-    }
-  }
+  }) =>
+      _guard(() => _remote.register(
+            name: name,
+            email: email,
+            password: password,
+            passwordConfirmation: passwordConfirmation,
+            phoneNumber: phoneNumber,
+            birthDate: birthDate,
+            address: address,
+          ));
 
   @override
-  Future<User> getCurrentUser() async {
-    try {
-      final user = await _remote.getCurrentUser();
-      return user.toEntity();
-    } on DioException catch (e) {
-      throw ErrorMapper.fromDioException(e);
-    }
-  }
+  Future<User> getCurrentUser() =>
+      _guard(() async => (await _remote.getCurrentUser()).toEntity());
 
   @override
-  Future<void> sendResetLink(String email) {
-    // TODO: implement sendResetLink
-    throw UnimplementedError();
-  }
+  Future<String> signIn(String phone, String password) =>
+      _guard(() => _remote.signIn(phone, password));
 
   @override
-  Future<void> setNewPassword(String password) {
-    // TODO: implement setNewPassword
-    throw UnimplementedError();
-  }
+  Future<String?> signInWithGoogle() => _guard(() async {
+        try {
+          await (_googleInit ??= GoogleSignIn.instance.initialize(
+            serverClientId: 'ID',
+          ));
+          final account = await GoogleSignIn.instance.authenticate();
+          return await _remote
+              .signInWithGoogle(account.authentication.idToken!);
+        } on GoogleSignInException catch (e) {
+          if (e.code == GoogleSignInExceptionCode.canceled) return null;
+          rethrow;
+        }
+      });
 
   @override
-  Future<AuthState> signIn({
-    required String phoneNumber,
-    required String password,
-  }) {
-    // TODO: implement signIn
-    throw UnimplementedError();
-  }
+  Future<String> verifyCode(String otp, String phoneNumber) =>
+      _guard(() => _remote.verifyCode(otp, phoneNumber));
 
   @override
-  Future<String?> signInWithGoogle() async {
-    try {
-      await (_googleInit ??= GoogleSignIn.instance.initialize(
-        serverClientId: 'ID',
-      ));
-      final account = await GoogleSignIn.instance.authenticate();
-      return await _remote.signInWithGoogle(account.authentication.idToken!);
-    } on GoogleSignInException catch (e) {
-      if (e.code == GoogleSignInExceptionCode.canceled) return null;
-      rethrow;
-    } on DioException catch (e) {
-      throw ErrorMapper.fromDioException(e);
-    }
-  }
+  Future<void> sendResetCode(String phone) =>
+      _guard(() => _remote.sendResetCode(phone));
 
   @override
-  Future<String> verifyCode(String otp, String phoneNumber) async {
-    try {
-      return await _remote.verifyCode(otp, phoneNumber);
-    } on DioException catch (e) {
-      throw ErrorMapper.fromDioException(e);
-    }
-  }
+  Future<String> verifyResetCode(String otp, String phone) =>
+      _guard(() => _remote.verifyResetCode(otp, phone));
 
   @override
-  Future<void> completeProfile(String phone, DateTime birthDate,address) async {
-    try {
-      await _remote.completeProfile(phone, birthDate,address);
-    } on DioException catch (e) {
-      throw ErrorMapper.fromDioException(e);
-    }
-  }
+  Future<void> resetPassword(String resetToken, String password) =>
+      _guard(() => _remote.resetPassword(resetToken, password));
+
+  @override
+  Future<void> completeProfile(
+    String phone,
+    DateTime birthDate,
+    String? address,
+  ) =>
+      _guard(() => _remote.completeProfile(phone, birthDate, address));
 }

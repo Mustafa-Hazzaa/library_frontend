@@ -51,23 +51,44 @@ class AuthRemoteDataSource {
     return res.data['token'];
   }
 
-  Future<void> completeProfile(String phone, DateTime birthDate,String address) => _dio.post(
-      'complete-profile',
-      data: {'phone_number': phone, 'birth_date': birthDate.toIso8601String(),"address":address},
+  Future<void> completeProfile(
+    String phone,
+    DateTime birthDate,
+    String? address,
+  ) => _dio.post(
+    'complete-profile',
+    data: {
+      'phone_number': phone,
+      'birth_date': birthDate.toIso8601String(),
+      "address": address,
+    },
+  );
+
+  Future<String> signIn(String phone, String password) async {
+    final res = await _dio.post(
+      'login',
+      data: {'phone_number': phone, 'password': password},
     );
+    return res.data['token'];
+  }
 
-  // Future<AuthSessionModel> signIn({
-  //   required String phoneNumber,
-  //   required String password,
-  // }) async {
-  //   final response = await _dio.post(
-  //     'login',
-  //     data: {
-  //       'phone_number': phoneNumber,
-  //       'password': password,
-  //     },
-  //   );
+  Future<void> sendResetCode(String phone) =>
+      _dio.post('forgot-password', data: {'phone_number': phone});
 
-  //   return AuthSessionModel.fromJson(response.data);
-  // }
+  Future<String> verifyResetCode(String otp, String phone) async {
+    final res = await _dio.post(
+      'verify-reset-otp',
+      data: {'otp': otp, 'phone_number': phone},
+    );
+    return res.data['reset_token'];
+  }
+
+  Future<void> resetPassword(String resetToken, String password) => _dio.post(
+    'reset-password',
+    data: {
+      'reset_token': resetToken,
+      'password': password,
+      'password_confirmation': password,
+    },
+  );
 }

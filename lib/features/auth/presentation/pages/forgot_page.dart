@@ -24,7 +24,7 @@ class ForgotPage extends ConsumerStatefulWidget {
 
 class _ForgotPageState extends ConsumerState<ForgotPage>
     with TickerProviderStateMixin {
-  final _email = TextEditingController();
+  final _phone = TextEditingController();
   AuthError? _error;
 
   late final AnimationController _flight = AnimationController(
@@ -37,7 +37,7 @@ class _ForgotPageState extends ConsumerState<ForgotPage>
 
   @override
   void dispose() {
-    _email.dispose();
+    _phone.dispose();
     _flight.dispose();
     _loop.dispose();
     _away.dispose();
@@ -53,18 +53,18 @@ class _ForgotPageState extends ConsumerState<ForgotPage>
   Future<void> _send() async {
     final error = await ref
         .read(authControllerProvider.notifier)
-        .sendResetLink(_email.text.trim());
+        .sendResetCode(_phone.text.trim());
     if (!mounted) return;
     if (error != null) {
       setState(() => _error = error);
       return;
     }
     setState(() => _error = null);
-    await _away.forward(); // the plane flies off with the message
+    await _away.forward();
     if (!mounted) return;
     BookScope.of(context).goTo(BookPage.code);
     Future<void>.delayed(const Duration(milliseconds: 1400), () {
-      if (mounted) _away.reset(); // bring the plane back for next time
+      if (mounted) _away.reset();
     });
   }
 
@@ -93,12 +93,12 @@ class _ForgotPageState extends ConsumerState<ForgotPage>
             style: BookText.sans(height: 1.4)),
         const SizedBox(height: 20),
         BookTextField(
-          name: "email",
-          label: l10n.authEmailLabel,
-          hint: 'you@example.com',
-          icon: Icons.mail_outline,
-          controller: _email,
-          keyboardType: TextInputType.emailAddress,
+          name: "phone",
+          label: l10n.authPhoneNumberLabel,
+          hint: '09xxxxxxxx',
+          icon: Icons.phone_outlined,
+          controller: _phone,
+          keyboardType: TextInputType.phone,
         ),
         const SizedBox(height: 14),
         if (_error != null) ...[

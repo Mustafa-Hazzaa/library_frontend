@@ -17,6 +17,9 @@ class AuthController extends _$AuthController {
   @override
   bool build() => false;
 
+  bool _resetting = false;
+  String? _resetToken;
+  bool get isResetting => _resetting;
   String? _registeredPhoneNumber;
 
   String? get registeredPhoneNumber => _registeredPhoneNumber;
@@ -52,30 +55,12 @@ class AuthController extends _$AuthController {
     }
   }
 
-  Future<AuthResult> signIn({
-    required String phoneNumber,
-    required String password,
-  }) {
-    // TODO: implement getCurrentSession
-    throw UnimplementedError();
+  Future<AuthResult> signIn({required String phone, required String password}) {
+    return _run((repository) async {
+      final session = await repository.signIn(phone, password);
 
-    // {
-    //   return _run((repository) async {
-    //     final session = await repository.signIn(
-    //       phoneNumber: phoneNumber,
-    //       password: password,
-    //     );
-
-    //     ref.read(currentUserProvider.notifier).setUser(
-    //       session.user,
-    //     );
-
-    //     ref.read(authProvider.notifier).startSession(
-    //       session,
-    //     );
-
-    //     return session;
-    //   });
+      return _startSession(repository, session);
+    });
   }
 
   Future<AuthResult> signInWithGoogle() => _run((r) async {
@@ -109,9 +94,11 @@ class AuthController extends _$AuthController {
     return result.error;
   }
 
-  Future<AuthError?> sendResetLink(String email) async {
+  Future<AuthError?> sendResetCode(String phone) async {
     final result = await _run((r) async {
-      await r.sendResetLink(email);
+      await r.sendResetCode(phone);
+      _registeredPhoneNumber = phone;
+      _resetting = true;
       return null;
     });
     return result.error;
@@ -119,32 +106,35 @@ class AuthController extends _$AuthController {
 
   Future<AuthError?> verifyCode(String otp) async {
     final result = await _run((r) async {
-      final phoneNumber = _registeredPhoneNumber;
-
-      if (phoneNumber == null) {
+      final phone = _registeredPhoneNumber;
+      if (phone == null) {
         throw AuthException(AuthErrorCode.missingPhoneNumber);
       }
-
-      final token = await r.verifyCode(otp, phoneNumber);
-      final user = await _startSession(r, token);
-      _registeredPhoneNumber = null;
-      return user;
+      if (_resetting) {
+        _resetToken = await r.verifyResetCode(otp, phone);
+        return null;
+      }
+      return _startSession(r, await r.verifyCode(otp, phone));
     });
-
     return result.error;
   }
 
   Future<AuthError?> setNewPassword(String password) async {
     final result = await _run((r) async {
-      await r.setNewPassword(password);
+      await r.resetPassword(_resetToken!, password);
+      _resetToken = null;
       return null;
     });
     return result.error;
   }
 
-  Future<AuthError?> completeProfile(String phone, DateTime birthDate,String address) async {
+  Future<AuthError?> completeProfile(
+    String phone,
+    DateTime birthDate,
+    String address,
+  ) async {
     final result = await _run((r) async {
-      await r.completeProfile(phone, birthDate,address);
+      await r.completeProfile(phone, birthDate, address);
       final user = await r.getCurrentUser();
       ref.read(authProvider.notifier).startSession(user);
       return user;

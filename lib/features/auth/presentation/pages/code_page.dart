@@ -25,23 +25,24 @@ class _CodePageState extends ConsumerState<CodePage> {
   String _code = '';
   AuthError? _error;
 
-Future<void> _verify() async {
+  Future<void> _verify() async {
+    final error = await ref
+        .read(authControllerProvider.notifier)
+        .verifyCode(_code);
 
-  final error = await ref
-      .read(authControllerProvider.notifier)
-      .verifyCode(_code);
+    if (!mounted) return;
 
-  if (!mounted) return;
+    if (error != null) {
+      setState(() => _error = error);
+      return;
+    }
 
-  if (error != null) {
-    setState(() => _error = error);
-    return;
+    setState(() => _error = null);
+    if (ref.read(authControllerProvider.notifier).isResetting) {
+      BookScope.of(context).goTo(BookPage.newPassword);
+    }
+    BookScope.of(context).goTo(BookPage.newPassword);
   }
-
-  setState(() => _error = null);
-
-  BookScope.of(context).goTo(BookPage.newPassword);
-}
 
   @override
   Widget build(BuildContext context) {

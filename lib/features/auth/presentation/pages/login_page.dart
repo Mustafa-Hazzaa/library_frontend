@@ -12,7 +12,9 @@ import 'package:library_frontend/features/auth/presentation/book/book_scope.dart
 import 'package:library_frontend/features/auth/presentation/heroes/shelf_hero.dart';
 import 'package:library_frontend/core/widgets/l10n.dart';
 import 'package:library_frontend/features/auth/presentation/providers/auth_result.dart';
+
 import '../../../../core/constants/enums.dart';
+import '../widgets/book_button.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
@@ -22,7 +24,7 @@ class LoginPage extends ConsumerStatefulWidget {
 }
 
 class _LoginPageState extends ConsumerState<LoginPage> {
-  final _id = TextEditingController();
+  final _phone = TextEditingController();
   final _password = TextEditingController();
   final _spineKey = GlobalKey(); // lets us find the book that will drop
   bool _spineHidden = false;
@@ -30,7 +32,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   @override
   void dispose() {
-    _id.dispose();
+    _phone.dispose();
     _password.dispose();
     super.dispose();
   }
@@ -81,12 +83,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         const SizedBox(height: 20),
         BookTextField(
           label: l10n.authIdLabel,
-          hint: 'LIB-0000-0000',
-          icon: Icons.mail_outline,
-          controller: _id,
-          keyboardType: TextInputType.emailAddress,
+          hint: '09xxxxxxxx',
+          icon: Icons.phone_outlined,
+          controller: _phone,
+          keyboardType: TextInputType.phone,
           textInputAction: TextInputAction.next,
-          name: "email",
+          name: "phone",
         ),
         const SizedBox(height: 14),
         BookTextField(
@@ -119,13 +121,13 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           ),
           const SizedBox(height: 10),
         ],
-        // BookButton(
-        //   label: l10n.authOpenShelf,
-        //   loading: busy,
-        //   onPressed: () => _finish(
-        //     // auth.signIn(id: _id.text.trim(), password: _password.text),
-        //   ),
-        // ),
+        BookButton(
+          label: l10n.authOpenShelf,
+          loading: busy,
+          onPressed: () => _finish(
+            auth.signIn(phone: _phone.text.trim(), password: _password.text),
+          ),
+        ),
         const SizedBox(height: 14),
         BookOrDivider(l10n.authOrContinueWith),
         const SizedBox(height: 14),
@@ -139,11 +141,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   height: 20,
                 ),
                 label: context.l10n.continueWithGoogle,
-                onPressed: busy
-                    ? null
-                    : () => _finish(
-                        auth.signInWithGoogle(),
-                      ),
+                onPressed: busy ? null : () => _finish(auth.signInWithGoogle()),
               ),
             ),
           ],
