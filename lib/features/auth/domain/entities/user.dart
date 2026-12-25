@@ -1,4 +1,5 @@
-import 'package:library_frontend/features/auth/domain/entities/auth_types.dart';
+
+import '../../../../core/constants/enums.dart';
 
 class User {
   const User({

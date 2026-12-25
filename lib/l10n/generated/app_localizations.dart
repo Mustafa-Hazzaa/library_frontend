@@ -1186,6 +1186,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We sent a verification code to '**
   String get authCodeSubPrefix;
+
+  /// No description provided for @missingPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Please provide your phone number to receive the verification code.'**
+  String get missingPhoneNumber;
 }
 
 class _AppLocalizationsDelegate

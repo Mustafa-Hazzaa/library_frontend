@@ -1,6 +1,5 @@
 import 'dart:ui';
 
-import 'package:library_frontend/features/auth/domain/entities/auth_state.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../domain/entities/user.dart';

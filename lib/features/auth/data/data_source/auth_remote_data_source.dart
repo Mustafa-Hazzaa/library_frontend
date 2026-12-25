@@ -5,7 +5,7 @@ class AuthRemoteDataSource {
   const AuthRemoteDataSource({required this._dio});
   final Dio _dio;
 
-  Future<UserModel> register({
+  Future<String> register({
     required String name,
     required String email,
     required String password,
@@ -27,7 +27,7 @@ class AuthRemoteDataSource {
       },
     );
 
-    return UserModel.fromJson(response.data['user']);
+    return response.data['phone_number'];
   }
 
   Future<UserModel> getCurrentUser() async {

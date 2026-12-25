@@ -1,9 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:library_frontend/features/auth/data/model/user_model.dart';
 import 'package:library_frontend/features/auth/domain/entities/auth_state.dart';
-import 'package:library_frontend/features/auth/domain/entities/auth_types.dart';
 import 'package:library_frontend/features/auth/domain/entities/user.dart';
+import 'package:library_frontend/features/auth/presentation/providers/auth_notifier.dart';
 
+import '../../../../core/constants/enums.dart';
 import '../../../../core/errors/error_mapper.dart';
 // import '../../../../core/errors/exceptions/app_exception.dart';
 // import '../../domain/entities/auth_session.dart';
@@ -16,7 +17,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
   final AuthRemoteDataSource _remote;
 @override
-Future<User> register({
+Future<String> register({
   required String name,
   required String email,
   required String password,
@@ -26,7 +27,7 @@ Future<User> register({
   String? address,
 }) async {
   try {
-    final UserModel user = await _remote.register(
+    final String registeredPhoneNumber = await _remote.register(
       name: name,
       email: email,
       password: password,
@@ -36,17 +37,21 @@ Future<User> register({
       address: address,
     );
 
-    return user.toEntity();
+    return registeredPhoneNumber;
   } on DioException catch (e) {
     throw ErrorMapper.fromDioException(e);
   }
 }
 
-  @override
-  Future<User> getCurrentUser() async{
-      final UserModel userModel =await _remote.getCurrentUser();
-      return userModel.toEntity();
+@override
+Future<User> getCurrentUser() async {
+  try {
+    final user = await _remote.getCurrentUser();
+    return user.toEntity();
+  } on DioException catch (e) {
+    throw ErrorMapper.fromDioException(e);
   }
+}
 
   @override
   Future<void> sendResetLink(String email) {
@@ -67,16 +72,19 @@ Future<User> register({
   }
 
   @override
-  Future<AuthState> signInWithProvider(SocialProvider provider) {
+  Future<User> signInWithProvider(SocialProvider provider) {
     // TODO: implement signInWithProvider
     throw UnimplementedError();
   }
 
-  @override
-  Future<String> verifyCode(String otp, String phoneNumber) {
-    // TODO: implement verifyCode
-    throw UnimplementedError();
+@override
+Future<String> verifyCode(String otp, String phoneNumber) async {
+  try {
+    return await _remote.verifyCode(otp, phoneNumber);
+  } on DioException catch (e) {
+    throw ErrorMapper.fromDioException(e);
   }
+}
 
 
 }

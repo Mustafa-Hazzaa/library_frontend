@@ -1,5 +1,4 @@
 import '../../../../core/constants/enums.dart';
-import 'auth_types.dart';
 import 'user.dart';
 
 class AuthState {

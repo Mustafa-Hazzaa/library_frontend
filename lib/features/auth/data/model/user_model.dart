@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:library_frontend/features/auth/domain/entities/auth_types.dart';
 
+import '../../../../core/constants/enums.dart';
 import '../../domain/entities/user.dart';
 
 part 'user_model.freezed.dart';

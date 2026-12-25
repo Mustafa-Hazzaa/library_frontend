@@ -209,5 +209,6 @@
   "continueWithGoogle": "تابع باستخدام Google",
   "authBirthDateHint": "اختر تاريخ ميلادك",
   "authBackToRegister": "العودة إلى التسجيل",
-  "authCodeSubPrefix": "أرسلنا رمز التحقق إلى "
+  "authCodeSubPrefix": "أرسلنا رمز التحقق إلى ",
+  "missingPhoneNumber": "يرجى تقديم رقم هاتفك لتلقي رمز التحقق."
 }

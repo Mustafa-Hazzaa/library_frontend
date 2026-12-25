@@ -1,6 +1,5 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:library_frontend/features/auth/domain/entities/auth_state.dart';
 import 'package:library_frontend/features/auth/domain/entities/user.dart';
 import 'package:library_frontend/features/auth/presentation/book/book_stack.dart';
 import 'package:library_frontend/features/auth/presentation/pages/code_page.dart';

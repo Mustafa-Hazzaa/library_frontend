@@ -47,6 +47,7 @@ enum AuthErrorCode {
   weakPassword,
   enterAllDigits,
   passwordMismatch,
+  missingPhoneNumber
 }
 
 enum BookPage { cover, login, signUp, forgot, code, newPassword, done }
@@ -55,3 +56,8 @@ enum AuthStatus {
   authenticated,
   unauthenticated,
 }
+
+
+enum SocialProvider { google }
+
+enum MemberType { user, admin }

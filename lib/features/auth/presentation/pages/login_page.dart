@@ -7,14 +7,13 @@ import 'package:library_frontend/features/auth/presentation/widgets/book_text_fi
 import 'package:library_frontend/features/auth/presentation/widgets/book_or_divider.dart';
 import 'package:library_frontend/features/auth/presentation/widgets/book_paper_page.dart';
 import 'package:library_frontend/features/auth/presentation/widgets/google_button.dart';
-import 'package:library_frontend/features/auth/domain/entities/auth_types.dart';
 import 'package:library_frontend/features/auth/presentation/providers/auth_controller.dart';
 import 'package:library_frontend/features/auth/presentation/book/book_scope.dart';
 import 'package:library_frontend/features/auth/presentation/heroes/shelf_hero.dart';
 import 'package:library_frontend/core/widgets/l10n.dart';
 import 'package:library_frontend/features/auth/presentation/providers/auth_result.dart';
 
-import '../../../../core/constants/enums.dart' show BookPage;
+import '../../../../core/constants/enums.dart' show BookPage, SocialProvider;
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});

@@ -1,9 +1,11 @@
-import 'package:library_frontend/features/auth/domain/entities/auth_state.dart';
+import 'package:library_frontend/features/auth/domain/entities/user.dart';
+import 'package:library_frontend/features/auth/presentation/providers/auth_notifier.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../../core/constants/enums.dart';
 import '../../../../core/errors/exceptions/app_exception.dart';
+import '../../../../core/storage/token_storage.dart';
 import '../../data/repositories/auth_repository_provider.dart';
-import '../../domain/entities/auth_types.dart';
 import '../../domain/exceptions/auth_exception.dart';
 import '../../domain/repositories/auth_repository.dart';
 import 'auth_result.dart';
@@ -15,13 +17,17 @@ class AuthController extends _$AuthController {
   @override
   bool build() => false;
 
+  String? _registeredPhoneNumber;
+
+  String? get registeredPhoneNumber => _registeredPhoneNumber;
+
   Future<AuthResult> _run(
-    Future<AuthState?> Function(AuthRepository repository) job,
+    Future<User?> Function(AuthRepository repository) job,
   ) async {
     state = true;
     try {
-      await job(ref.read(authRepositoryProvider));
-      return AuthResult();
+      final user = await job(ref.read(authRepositoryProvider));
+      return AuthResult(user: user);
     } on AuthException catch (e) {
       return AuthResult(error: AuthError.code(e.code));
     } on AppException catch (e) {
@@ -72,7 +78,7 @@ class AuthController extends _$AuthController {
     String? address,
   }) async {
     final result = await _run((r) async {
-      final user = await r.register(
+       _registeredPhoneNumber = await r.register(
         name: name,
         email: email,
         password: password,
@@ -96,42 +102,37 @@ class AuthController extends _$AuthController {
     return result.error;
   }
 
-  Future<AuthError?> verifyCode(String otp, String phoneNumber) async {
-    // try {
-    //   state = true;
+Future<AuthError?> verifyCode(String otp) async {
+  final result = await _run((r) async {
+    final phoneNumber = _registeredPhoneNumber;
 
-    //   final token = await ref
-    //       .read(authRepositoryProvider)
-    //       .verifyCode(otp, phoneNumber);
+    if (phoneNumber == null) {
+      throw  AuthException(
+        throw AuthException(AuthErrorCode.missingPhoneNumber)
+      );
+    }
 
-    //   final storage = ref.read(tokenStorageProvider);
+    final token = await r.verifyCode(otp, phoneNumber);
 
-    //   await storage.save(token);
+    final storage = ref.read(tokenStorageProvider);
+    await storage.save(token);
 
-    //   final session = await ref
-    //       .read(authRepositoryProvider)
-    //       .getCurrentSession();
+    try {
+      final user = await r.getCurrentUser();
 
-    //   await storage.saveRole(session.role);
+      ref.read(authProvider.notifier).startSession(user);
 
-    //   ref.read(currentUserProvider.notifier).setUser(session.user);
+      _registeredPhoneNumber = null;
 
-    //   ref
-    //       .read(authProvider.notifier)
-    //       .startSession(
-    //         AuthSession(user: session.user, role: session.role, token: token),
-    //       );
+      return user;
+    } catch (_) {
+      await storage.clear();
+      rethrow;
+    }
+  });
 
-    //   return null;
-    // } catch (e) {
-    //   // Keep your existing error handling here.
-    //   rethrow;
-    // } finally {
-    //   state = false;
-    // }
-    // TODO: implement getCurrentSession
-    throw UnimplementedError();
-  }
+  return result.error;
+}
 
   Future<AuthError?> setNewPassword(String password) async {
     final result = await _run((r) async {

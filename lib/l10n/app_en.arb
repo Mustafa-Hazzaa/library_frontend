@@ -231,5 +231,6 @@
   "continueWithGoogle": "Continue with Google",
   "authBirthDateHint": "Select your birth date",
   "authBackToRegister": "Back to registration",
-  "authCodeSubPrefix": "We sent a verification code to "
+  "authCodeSubPrefix": "We sent a verification code to ",
+  "missingPhoneNumber": "Please provide your phone number to receive the verification code."
 }

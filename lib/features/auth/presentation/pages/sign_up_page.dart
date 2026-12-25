@@ -6,7 +6,6 @@ import 'package:library_frontend/core/widgets/l10n.dart';
 import '../../../../core/constants/enums.dart';
 import '../../../../core/validation/app_validators.dart';
 import '../../../../core/widgets/book_date_field.dart';
-import '../../domain/entities/auth_types.dart';
 import '../book/book_scope.dart';
 import '../heroes/cards_hero.dart';
 import '../providers/auth_controller.dart';

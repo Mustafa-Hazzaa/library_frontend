@@ -616,4 +616,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authCodeSubPrefix => 'We sent a verification code to ';
+
+  @override
+  String get missingPhoneNumber =>
+      'Please provide your phone number to receive the verification code.';
 }

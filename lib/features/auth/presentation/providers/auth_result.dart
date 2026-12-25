@@ -1,5 +1,5 @@
+import '../../../../core/constants/enums.dart';
 import '../../../../l10n/generated/app_localizations.dart';
-import '../../domain/entities/auth_types.dart';
 import '../../domain/entities/user.dart';
 
 /// An error that can be shown in the user's language.
@@ -18,6 +18,8 @@ class AuthError {
         AuthErrorCode.enterAllDigits => l10n.authErrorEnterDigits,
         AuthErrorCode.passwordMismatch => l10n.authErrorMismatch,
         null => message ?? l10n.authErrorGeneric,
+    // TODO: Handle this case.
+    AuthErrorCode.missingPhoneNumber => throw UnimplementedError(),
       };
 }
 

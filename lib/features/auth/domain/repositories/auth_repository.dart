@@ -1,10 +1,10 @@
 import 'package:library_frontend/features/auth/domain/entities/auth_state.dart';
 
-import '../entities/auth_types.dart';
+import '../../../../core/constants/enums.dart';
 import '../entities/user.dart';
 
 abstract class AuthRepository {
-  Future<User> register({
+  Future<String> register({
     required String name,
     required String email,
     required String password,
@@ -25,7 +25,7 @@ abstract class AuthRepository {
 
   Future<User> getCurrentUser();
 
-  Future<AuthState> signInWithProvider(SocialProvider provider);
+  Future<User> signInWithProvider(SocialProvider provider);
 
   Future<void> sendResetLink(String email) async {}
 }

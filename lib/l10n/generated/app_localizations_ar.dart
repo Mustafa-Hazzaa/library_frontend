@@ -625,4 +625,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authCodeSubPrefix => 'أرسلنا رمز التحقق إلى ';
+
+  @override
+  String get missingPhoneNumber => 'يرجى تقديم رقم هاتفك لتلقي رمز التحقق.';
 }

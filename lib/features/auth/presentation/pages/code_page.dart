@@ -27,6 +27,19 @@ class _CodePageState extends ConsumerState<CodePage> {
 
 Future<void> _verify() async {
 
+  final error = await ref
+      .read(authControllerProvider.notifier)
+      .verifyCode(_code);
+
+  if (!mounted) return;
+
+  if (error != null) {
+    setState(() => _error = error);
+    return;
+  }
+
+  setState(() => _error = null);
+
   BookScope.of(context).goTo(BookPage.newPassword);
 }
 
