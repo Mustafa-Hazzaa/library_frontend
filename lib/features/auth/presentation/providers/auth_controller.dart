@@ -16,33 +16,66 @@ part 'auth_controller.g.dart';
 @Riverpod(keepAlive: true)
 class AuthController extends _$AuthController {
   @override
-  bool build() => false; // true while a request is running
+  bool build() => false;
+
+  // ==========================
+  // FLOW STATE
+  // ==========================
 
   String? _registeredPhoneNumber;
   String? _resetToken;
-  bool _resetting = false;
+  String? _googleRegistrationToken;
+
+  OtpPurpose _otpPurpose = OtpPurpose.register;
 
   String? get registeredPhoneNumber => _registeredPhoneNumber;
-  bool get isResetting => _resetting;
+  String? get resetToken => _resetToken;
+
+  String? get googleRegistrationToken =>
+      _googleRegistrationToken;
+
+  OtpPurpose get otpPurpose => _otpPurpose;
+
+  bool get isResetting =>
+      _otpPurpose == OtpPurpose.resetPassword;
+
+  // ==========================
+  // REQUEST HANDLER
+  // ==========================
 
   Future<AuthResult> _run(
     Future<User?> Function(AuthRepository repository) job,
   ) async {
     state = true;
+
     try {
-      final user = await job(ref.read(authRepositoryProvider));
+      final user = await job(
+        ref.read(authRepositoryProvider),
+      );
+
       return AuthResult(user: user);
     } on AuthException catch (e) {
-      return AuthResult(error: AuthError.code(e.code));
+      return AuthResult(
+        error: AuthError.code(e.code),
+      );
     } on AppException catch (e) {
-      return AuthResult(error: AuthError.message(e.message));
+      return AuthResult(
+        error: AuthError.message(e.message),
+      );
     } catch (e, s) {
       debugPrint('AUTH ERROR: $e\n$s');
-      return const AuthResult(error: AuthError.message(null));
+
+      return const AuthResult(
+        error: AuthError.message(null),
+      );
     } finally {
       state = false;
     }
   }
+
+  // ==========================
+  // SESSION
+  // ==========================
 
   Future<User> _startSession(
     AuthRepository r,
@@ -50,13 +83,16 @@ class AuthController extends _$AuthController {
     bool animate = false,
   }) async {
     final storage = ref.read(tokenStorageProvider);
+
     await storage.save(token);
+
     try {
       final user = await r.getCurrentUser();
-      // with animation, the overlay starts the session behind the cover
+
       if (!animate || user.needsSetup) {
         ref.read(authProvider.notifier).startSession(user);
       }
+
       return user;
     } catch (_) {
       await storage.clear();
@@ -64,20 +100,28 @@ class AuthController extends _$AuthController {
     }
   }
 
+  // ==========================
+  // LOGIN
+  // ==========================
+
   Future<AuthResult> signIn({
     required String phone,
     required String password,
-  }) =>
-      _run((r) async =>
-          _startSession(r, await r.signIn(phone, password), animate: true));
+  }) {
+    return _run((r) async {
+      final token = await r.signIn(phone, password);
 
-  Future<AuthResult> signInWithGoogle({bool animate = false}) =>
-      _run((r) async {
-        final token = await r.signInWithGoogle();
-        return token == null
-            ? null // cancelled
-            : _startSession(r, token, animate: animate);
-      });
+      return _startSession(
+        r,
+        token,
+        animate: true,
+      );
+    });
+  }
+
+  // ==========================
+  // REGISTER
+  // ==========================
 
   Future<AuthError?> register({
     required String name,
@@ -89,8 +133,7 @@ class AuthController extends _$AuthController {
     String? address,
   }) async {
     final result = await _run((r) async {
-      _resetting = false;
-      _registeredPhoneNumber = await r.register(
+      final phone = await r.register(
         name: name,
         email: email,
         password: password,
@@ -99,44 +142,169 @@ class AuthController extends _$AuthController {
         birthDate: birthDate,
         address: address,
       );
+
+      _registeredPhoneNumber = phone;
+      _otpPurpose = OtpPurpose.register;
+
+      _resetToken = null;
+      _googleRegistrationToken = null;
+
       return null;
     });
+
     return result.error;
   }
+
+  // ==========================
+  // GOOGLE LOGIN
+  // ==========================
+
+  Future<AuthResult> signInWithGoogle({
+    bool animate = false,
+  }) {
+    return _run((r) async {
+      final token = await r.signInWithGoogle();
+
+      if (token == null) {
+        return null;
+      }
+
+      return _startSession(
+        r,
+        token,
+        animate: animate,
+      );
+    });
+  }
+
+  // ==========================
+  // GOOGLE REGISTRATION
+  // ==========================
+
+  void startGoogleOtp(String phone) {
+    _registeredPhoneNumber = phone;
+    _otpPurpose = OtpPurpose.google;
+
+    _resetToken = null;
+    _googleRegistrationToken = null;
+  }
+
+  // ==========================
+  // FORGOT PASSWORD
+  // ==========================
 
   Future<AuthError?> sendResetCode(String phone) async {
     final result = await _run((r) async {
       await r.sendResetCode(phone);
+
       _registeredPhoneNumber = phone;
-      _resetting = true;
+      _otpPurpose = OtpPurpose.resetPassword;
+
+      _resetToken = null;
+      _googleRegistrationToken = null;
+
       return null;
     });
+
     return result.error;
   }
+
+  // ==========================
+  // VERIFY OTP
+  // ==========================
 
   Future<AuthError?> verifyCode(String otp) async {
     final result = await _run((r) async {
       final phone = _registeredPhoneNumber;
+
       if (phone == null) {
-        throw AuthException(AuthErrorCode.missingPhoneNumber);
+        throw AuthException(
+          AuthErrorCode.missingPhoneNumber,
+        );
       }
-      if (_resetting) {
-        _resetToken = await r.verifyResetCode(otp, phone);
-        return null;
+
+      switch (_otpPurpose) {
+        case OtpPurpose.register:
+          final token = await r.verifyCode(otp, phone);
+
+          return _startSession(r, token);
+
+        case OtpPurpose.google:
+          _googleRegistrationToken =
+              await r.verifyOtpForGoogle(otp, phone);
+
+          return null;
+
+        case OtpPurpose.resetPassword:
+          _resetToken = await r.verifyResetCode(
+            otp,
+            phone,
+          );
+
+          return null;
       }
-      return _startSession(r, await r.verifyCode(otp, phone));
     });
+
     return result.error;
   }
 
-  Future<AuthError?> setNewPassword(String password) async {
+  // ==========================
+  // RESEND OTP
+  // ==========================
+
+  Future<AuthError?> resendCode() async {
     final result = await _run((r) async {
-      await r.resetPassword(_resetToken!, password);
-      _resetToken = null;
+      final phone = _registeredPhoneNumber;
+
+      if (phone == null) {
+        throw AuthException(
+          AuthErrorCode.missingPhoneNumber,
+        );
+      }
+
+      switch (_otpPurpose) {
+        case OtpPurpose.register:
+        case OtpPurpose.google:
+          await r.resendOtp(phone);
+          break;
+
+        case OtpPurpose.resetPassword:
+          await r.sendResetCode(phone);
+          break;
+      }
+
       return null;
     });
+
     return result.error;
   }
+
+  // ==========================
+  // RESET PASSWORD
+  // ==========================
+
+  Future<AuthError?> setNewPassword(
+    String password,
+  ) async {
+    final result = await _run((r) async {
+      await r.resetPassword(
+        _resetToken!,
+        password,
+      );
+
+      _resetToken = null;
+      _registeredPhoneNumber = null;
+      _otpPurpose = OtpPurpose.register;
+
+      return null;
+    });
+
+    return result.error;
+  }
+
+  // ==========================
+  // COMPLETE GOOGLE PROFILE
+  // ==========================
 
   Future<AuthError?> completeProfile(
     String phone,
@@ -144,23 +312,23 @@ class AuthController extends _$AuthController {
     String? address,
   ]) async {
     final result = await _run((r) async {
-      await r.completeProfile(phone, birthDate, address);
+      await r.completeProfile(
+        phone,
+        birthDate,
+        address,
+      );
+
       final user = await r.getCurrentUser();
+
       ref.read(authProvider.notifier).startSession(user);
+
+      _googleRegistrationToken = null;
+      _registeredPhoneNumber = null;
+      _otpPurpose = OtpPurpose.register;
+
       return user;
     });
-    return result.error;
-  }
 
-  Future<AuthError?> resendCode() async {
-    final result = await _run((r) async {
-      final phone = _registeredPhoneNumber;
-      if (phone == null) {
-        throw AuthException(AuthErrorCode.missingPhoneNumber);
-      }
-      await r.sendResetCode(phone);
-      return null;
-    });
     return result.error;
   }
 }

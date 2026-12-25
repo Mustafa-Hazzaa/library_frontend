@@ -54,7 +54,7 @@ enum AuthErrorCode {
   codeExpired
 }
 
-enum BookPage { cover, login, signUp, forgot, code, newPassword, done }
+enum BookPage { cover, login, signUp, forgot, code, newPassword, done,googleCompleteProfile }
 enum AuthStatus {
   unknown,
   authenticated,
@@ -65,3 +65,9 @@ enum AuthStatus {
 enum SocialProvider { google }
 
 enum MemberType { user, admin }
+
+enum OtpPurpose {
+  register,
+  google,
+  resetPassword,
+}

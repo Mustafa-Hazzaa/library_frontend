@@ -14,6 +14,7 @@ import 'package:library_frontend/features/auth/presentation/theme/book_theme.dar
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/enums.dart';
+import '../pages/complete_profile_page.dart';
 
 class AuthBookScreen extends ConsumerWidget {
   const AuthBookScreen({super.key, this.initialPage = BookPage.cover});
@@ -28,6 +29,7 @@ class AuthBookScreen extends ConsumerWidget {
     BookPage.code => const CodePage(),
     BookPage.newPassword => const NewPasswordPage(),
     BookPage.done => const DonePage(),
+    BookPage.googleCompleteProfile => const CompleteProfilePage(),
   };
 
   @override

@@ -1,3 +1,5 @@
+import 'package:library_frontend/features/books/domain/entities/genre.dart';
+
 import '../../domain/entities/book.dart';
 import '../../domain/entities/books_filters.dart';
 import '../../domain/entities/books_page.dart';
@@ -65,5 +67,12 @@ class BooksRepositoryImpl implements BooksRepository {
     final result = await _remoteDataSource.getBookRecommendations(bookId);
 
     return result.map((book) => book.toEntity()).toList();
+  }
+
+  @override
+  Future<List<Genre>> getGenres() async {
+    final models = await _remoteDataSource.getGenres();
+
+    return models.map((model) => model.toEntity()).toList();
   }
 }

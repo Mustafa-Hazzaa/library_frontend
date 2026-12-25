@@ -55,7 +55,7 @@ $Res call({
 });
 
 
-
+$BooksFiltersCopyWith<$Res> get filters;
 
 }
 /// @nodoc
@@ -81,7 +81,16 @@ as BooksFilters,errorMessage: freezed == errorMessage ? _self.errorMessage : err
 as String?,
   ));
 }
-
+/// Create a copy of BooksState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$BooksFiltersCopyWith<$Res> get filters {
+  
+  return $BooksFiltersCopyWith<$Res>(_self.filters, (value) {
+    return _then(_self.copyWith(filters: value));
+  });
+}
 }
 
 
@@ -273,7 +282,7 @@ $Res call({
 });
 
 
-
+@override $BooksFiltersCopyWith<$Res> get filters;
 
 }
 /// @nodoc
@@ -300,7 +309,16 @@ as String?,
   ));
 }
 
-
+/// Create a copy of BooksState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$BooksFiltersCopyWith<$Res> get filters {
+  
+  return $BooksFiltersCopyWith<$Res>(_self.filters, (value) {
+    return _then(_self.copyWith(filters: value));
+  });
+}
 }
 
 // dart format on

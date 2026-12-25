@@ -1,10 +1,16 @@
 import 'package:dio/dio.dart';
 
+import '../model/google_auth_result.dart';
 import '../model/user_model.dart';
 
 class AuthRemoteDataSource {
-  const AuthRemoteDataSource({required this._dio});
+  const AuthRemoteDataSource({required Dio dio}) : _dio = dio;
+
   final Dio _dio;
+
+  // ==================================================
+  // REGISTER
+  // ==================================================
 
   Future<String> register({
     required String name,
@@ -31,11 +37,22 @@ class AuthRemoteDataSource {
     return response.data['phone_number'];
   }
 
-  Future<UserModel> getCurrentUser() async {
-    final response = await _dio.get('user');
+  // ==================================================
+  // LOGIN
+  // ==================================================
 
-    return UserModel.fromJson(response.data);
+  Future<String> signIn(String phone, String password) async {
+    final response = await _dio.post(
+      'login',
+      data: {'phone_number': phone, 'password': password},
+    );
+
+    return response.data['token'];
   }
+
+  // ==================================================
+  // REGISTER OTP
+  // ==================================================
 
   Future<String> verifyCode(String otp, String phoneNumber) async {
     final response = await _dio.post(
@@ -46,51 +63,112 @@ class AuthRemoteDataSource {
     return response.data['token'];
   }
 
-  Future<String> signInWithGoogle(String idToken) async {
-    final res = await _dio.post('auth/google', data: {'id_token': idToken});
-    return res.data['token'];
+  Future<void> reSendOtp(String phoneNumber) async {
+    await _dio.post('resend-otp', data: {'phone_number': phoneNumber});
   }
 
-  Future<void> completeProfile(
+  // ==================================================
+  // GOOGLE AUTHENTICATION
+  // ==================================================
+
+  Future<GoogleAuthResult> signInWithGoogle(String idToken) async {
+    final response = await _dio.post(
+      'auth/google',
+      data: {'id_token': idToken},
+    );
+
+    final data = response.data;
+
+    if (data['status'] == 'registration_required') {
+      return GoogleAuthResult.registrationRequired(message: data['message']);
+    }
+
+    return GoogleAuthResult.authenticated(
+      user: UserModel.fromJson(data['user']),
+      token: data['token'],
+    );
+  }
+
+  Future<GoogleAuthResult> verifyOtpForGoogle(String otp, String phone) async {
+    final response = await _dio.post(
+      'auth/google/verify-phone',
+      data: {'otp': otp, 'phone_number': phone},
+    );
+    final data = response.data;
+
+    return GoogleAuthResult.authenticated(
+      user: UserModel.fromJson(data['user']),
+      token: data['token'],
+    );
+  }
+
+  Future<void> reSendOtpForGoogle(String phoneNumber) async {
+    await _dio.post(
+      'auth/google/resend-otp',
+      data: {'phone_number': phoneNumber},
+    );
+  }
+
+  Future<void> completeProfileForGoogle(
+    String token,
     String phone,
     DateTime birthDate,
     String? address,
-  ) => _dio.post(
-    'complete-profile',
-    data: {
-      'phone_number': phone,
-      'birth_date': birthDate.toIso8601String(),
-      "address": address,
-    },
-  );
-
-  Future<String> signIn(String phone, String password) async {
-    final res = await _dio.post(
-      'login',
-      data: {'phone_number': phone, 'password': password},
+  ) async {
+    await _dio.post(
+      'auth/google/register',
+      data: {
+        'phone_number': phone,
+        'birth_date': birthDate.toIso8601String(),
+        'address': address,
+        'token': token,
+      },
     );
-    return res.data['token'];
   }
 
-  Future<void> sendResetCode(String phone) =>
-      _dio.post('forgot-password', data: {'phone_number': phone});
+  // ==================================================
+  // FORGOT PASSWORD
+  // ==================================================
+
+  Future<void> sendResetCode(String phone) async {
+    await _dio.post('forgot-password', data: {'phone_number': phone});
+  }
 
   Future<String> verifyResetCode(String otp, String phone) async {
-    final res = await _dio.post(
+    final response = await _dio.post(
       'verify-reset-otp',
       data: {'otp': otp, 'phone_number': phone},
     );
-    return res.data['reset_token'];
+
+    return response.data['reset_token'];
   }
 
-  Future<void> resetPassword(String resetToken, String password) => _dio.post(
-    'reset-password',
-    data: {
-      'reset_token': resetToken,
-      'password': password,
-      'password_confirmation': password,
-    },
-  );
+  Future<void> resetPassword(String resetToken, String password) async {
+    await _dio.post(
+      'reset-password',
+      data: {
+        'reset_token': resetToken,
+        'password': password,
+        'password_confirmation': password,
+      },
+    );
+  }
 
-  Future<void> signOut() => _dio.post('logout');
+  // ==================================================
+  // CURRENT USER
+  // ==================================================
+
+  Future<UserModel> getCurrentUser() async {
+    final response = await _dio.get('user');
+
+    return UserModel.fromJson(response.data);
+  }
+
+  // ==================================================
+  // LOGOUT
+  // ==================================================
+
+  Future<void> signOut() async {
+    await _dio.post('logout');
+  }
 }

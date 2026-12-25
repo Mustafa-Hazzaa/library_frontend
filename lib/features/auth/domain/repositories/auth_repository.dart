@@ -1,6 +1,8 @@
 import '../entities/user.dart';
+import '../../data/model/google_auth_result.dart';
 
 abstract class AuthRepository {
+  // Register
   Future<String> register({
     required String name,
     required String email,
@@ -11,22 +13,42 @@ abstract class AuthRepository {
     String? address,
   });
 
+  // Login
+  Future<String> signIn(String phone, String password);
+
+  // Register OTP
   Future<String> verifyCode(String otp, String phoneNumber);
 
-  Future<User> getCurrentUser();
+  Future<void> resendOtp(String phoneNumber);
 
-  Future<String?> signInWithGoogle();
+  // Google authentication
+  Future<GoogleAuthResult?> signInWithGoogle();
 
-  Future<String> signIn(String phone, String password);
-  Future<void> sendResetCode(String phone);
-  Future<String> verifyResetCode(String otp, String phone);
-  Future<void> resetPassword(String resetToken, String password);
+  Future<GoogleAuthResult> verifyOtpForGoogle(
+    String otp,
+    String phone,
+  );
 
   Future<void> completeProfile(
     String phone,
     DateTime birthDate,
     String? address,
+    String token,
   );
 
+  // Forgot password
+  Future<void> sendResetCode(String phone);
+
+  Future<String> verifyResetCode(String otp, String phone);
+
+  Future<void> resetPassword(
+    String resetToken,
+    String password,
+  );
+
+  // Current user
+  Future<User> getCurrentUser();
+
+  // Logout
   Future<void> signOut();
 }

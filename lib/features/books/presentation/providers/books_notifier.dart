@@ -9,7 +9,7 @@ import '../../domain/entities/book.dart';
 import '../../domain/entities/books_filters.dart';
 import '../../domain/entities/books_page.dart';
 import 'books_state.dart';
-// import 'genres_provider.dart';
+import 'genres_provider.dart';
 
 part 'books_notifier.g.dart';
 
@@ -22,7 +22,7 @@ class BooksNotifier extends _$BooksNotifier {
 
   @override
   BooksState build() {
-    // ref.read(genresProvider);
+    ref.read(genresProvider);
     ref.onDispose(() {
       _searchDebounce?.cancel();
       _requestId++;

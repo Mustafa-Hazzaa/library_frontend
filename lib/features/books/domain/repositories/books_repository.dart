@@ -1,3 +1,5 @@
+import 'package:library_frontend/features/books/domain/entities/genre.dart';
+
 import '../entities/book.dart';
 import '../entities/books_filters.dart';
 import '../entities/books_page.dart';
@@ -17,6 +19,7 @@ abstract class BooksRepository {
     required int rating,
     required String comment,
   });
-Future<List<Book>> getBookRecommendations(int bookId);
-  // Future<List<String>> getGenres();
+  Future<List<Book>> getBookRecommendations(int bookId);
+
+  Future<List<Genre>> getGenres();
 }
