@@ -675,4 +675,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authInvalidBirthDate => 'Invalid birth date';
+
+  @override
+  String get authNeedLowercase => 'Add a lowercase letter';
+
+  @override
+  String get authNeedUppercase => 'Add an uppercase letter';
+
+  @override
+  String get authNeedNumber => 'Add a number';
+
+  @override
+  String get authNeedSymbol => 'Add a symbol';
+
+  @override
+  String get authNeedLength => 'Use at least 8 characters';
 }

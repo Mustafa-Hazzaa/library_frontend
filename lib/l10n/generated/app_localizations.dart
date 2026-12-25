@@ -1288,6 +1288,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invalid birth date'**
   String get authInvalidBirthDate;
+
+  /// No description provided for @authNeedLowercase.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a lowercase letter'**
+  String get authNeedLowercase;
+
+  /// No description provided for @authNeedUppercase.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an uppercase letter'**
+  String get authNeedUppercase;
+
+  /// No description provided for @authNeedNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a number'**
+  String get authNeedNumber;
+
+  /// No description provided for @authNeedSymbol.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a symbol'**
+  String get authNeedSymbol;
+
+  /// No description provided for @authNeedLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters'**
+  String get authNeedLength;
 }
 
 class _AppLocalizationsDelegate

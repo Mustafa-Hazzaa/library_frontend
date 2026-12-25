@@ -26,6 +26,8 @@ class BookPasswordField extends StatelessWidget {
   final bool isNewPassword;
 
   int _getScore(String password) {
+    if (password.isEmpty) return 0;
+
     var score = 0;
 
     if (password.length >= 8) score++;
@@ -37,8 +39,13 @@ class BookPasswordField extends StatelessWidget {
 
     if (RegExp('[0-9]').hasMatch(password)) score++;
 
-    if (RegExp(r'[^A-Za-z0-9]').hasMatch(password)) score++;
+    // Same symbol rule as AppValidators.password.
+    if (RegExp(r'[^\w\s]').hasMatch(password)) score++;
 
+    // Too short to be accepted, so never rate it above level 2.
+    if (password.length < 8) return score.clamp(1, 2);
+
+    // At 8+ the length point is already counted, so score is at least 1.
     return score;
   }
 
@@ -69,11 +76,19 @@ class BookPasswordField extends StatelessWidget {
             builder: (context, value, child) {
               final score = _getScore(value.text);
 
-              final strengthText = switch (score) {
-                0 => l10n.authStrength0,
-                1 => l10n.authStrength1,
-                2 => l10n.authStrength2,
-                3 => l10n.authStrength3,
+              // The hint names the first rule still missing.
+              final password = value.text;
+              final strengthText = switch (password) {
+                '' => l10n.authStrength0,
+                _ when !RegExp('[a-z]').hasMatch(password) =>
+                  l10n.authNeedLowercase,
+                _ when !RegExp('[A-Z]').hasMatch(password) =>
+                  l10n.authNeedUppercase,
+                _ when !RegExp('[0-9]').hasMatch(password) =>
+                  l10n.authNeedNumber,
+                _ when !RegExp(r'[^\w\s]').hasMatch(password) =>
+                  l10n.authNeedSymbol,
+                _ when password.length < 8 => l10n.authNeedLength,
                 _ => l10n.authStrength4,
               };
 

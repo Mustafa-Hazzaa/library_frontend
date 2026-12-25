@@ -60,7 +60,10 @@ class _CodeBoxesState extends State<CodeBoxes> {
               opacity: 0,
               child: TextField(
                 controller: _controller,
+
                 focusNode: _focusNode,
+                enableInteractiveSelection: false,
+                showCursor: false,
 
                 keyboardType: TextInputType.number,
 

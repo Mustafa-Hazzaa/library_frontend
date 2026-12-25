@@ -224,5 +224,10 @@
   "validationMinLength": "الحد الأدنى {length} أحرف",
   "wrongCode": "الرمز الذي أدخلته غير صحيح. يرجى المحاولة مرة أخرى.",
   "codeExpired": "انتهت صلاحية الرمز. يرجى طلب رمز جديد.",
-  "authInvalidBirthDate": "تاريخ الميلاد غير صحيح."
+  "authInvalidBirthDate": "تاريخ الميلاد غير صحيح.",
+  "authNeedLowercase": "أضف حرفًا إنجليزيًا صغيرًا",
+  "authNeedUppercase": "أضف حرفًا إنجليزيًا كبيرًا",
+  "authNeedNumber": "أضف رقمًا",
+  "authNeedSymbol": "أضف رمزًا",
+  "authNeedLength": "استخدم 8 أحرف على الأقل"
 }

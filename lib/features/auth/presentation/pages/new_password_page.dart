@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -66,7 +67,7 @@ class _NewPasswordPageState extends ConsumerState<NewPasswordPage> {
       setState(() => _error = error);
       return;
     }
-
+    TextInput.finishAutofillContext();
     BookScope.of(context).goTo(BookPage.done);
   }
 

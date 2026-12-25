@@ -682,4 +682,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authInvalidBirthDate => 'تاريخ الميلاد غير صحيح.';
+
+  @override
+  String get authNeedLowercase => 'أضف حرفًا إنجليزيًا صغيرًا';
+
+  @override
+  String get authNeedUppercase => 'أضف حرفًا إنجليزيًا كبيرًا';
+
+  @override
+  String get authNeedNumber => 'أضف رقمًا';
+
+  @override
+  String get authNeedSymbol => 'أضف رمزًا';
+
+  @override
+  String get authNeedLength => 'استخدم 8 أحرف على الأقل';
 }

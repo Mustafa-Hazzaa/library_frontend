@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:library_frontend/core/widgets/l10n.dart';
@@ -62,15 +63,21 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
     final auth = ref.read(authControllerProvider.notifier);
 
     await _done(
-      auth.register(
-        name: (values['name'] as String).trim(),
-        email: (values['email'] as String).trim(),
-        password: values['password'] as String,
-        passwordConfirmation: values['password_confirmation'] as String,
-        phoneNumber: (values['phone_number'] as String).trim(),
-        birthDate: values['birth_date'] as DateTime,
-        address: address == null || address.isEmpty ? null : address,
-      ),
+      auth
+          .register(
+            name: (values['name'] as String).trim(),
+            email: (values['email'] as String).trim(),
+            password: values['password'] as String,
+            passwordConfirmation: values['password_confirmation'] as String,
+            phoneNumber: (values['phone_number'] as String).trim(),
+            birthDate: values['birth_date'] as DateTime,
+            address: address == null || address.isEmpty ? null : address,
+          )
+          .then((error) {
+            // Ask the password manager to save, only after a successful sign-up.
+            if (error == null) TextInput.finishAutofillContext();
+            return error;
+          }),
     );
   }
 
@@ -120,6 +127,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                   icon: Icons.person_outline,
                   controller: _name,
                   validator: AppValidators.fullName(context),
+                  autofillHints: const [AutofillHints.name],
                 ),
 
                 const SizedBox(height: 14),
@@ -132,6 +140,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                   icon: Icons.phone_outlined,
                   keyboardType: TextInputType.phone,
                   validator: AppValidators.phoneNumber(context),
+                  autofillHints: const [AutofillHints.telephoneNumber],
                 ),
 
                 const SizedBox(height: 14),
@@ -144,6 +153,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                   icon: Icons.email_outlined,
                   keyboardType: TextInputType.emailAddress,
                   validator: AppValidators.email(context),
+                  autofillHints: const [AutofillHints.email],
                 ),
 
                 const SizedBox(height: 14),
@@ -156,7 +166,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                   hint: context.l10n.authPasswordHint8,
                   textInputAction: TextInputAction.next,
                   showStrength: true,
-                  isNewPassword: false,
+                  isNewPassword: true,
                 ),
 
                 const SizedBox(height: 14),
@@ -168,6 +178,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                   hint: context.l10n.authConfirmPasswordHint,
                   icon: Icons.lock_outline,
                   obscure: true,
+                  autofillHints: const [AutofillHints.newPassword],
                   validator: (value) {
                     return AppValidators.confirmPassword(
                       context,

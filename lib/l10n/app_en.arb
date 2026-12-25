@@ -262,5 +262,10 @@
   "codeExpired": "Code expired",
   "authErrorWrongCode": "The code you entered is incorrect. Please try again.",
   "authErrorCodeExpired": "The code has expired. Please request a new one.",
-  "authInvalidBirthDate": "Invalid birth date"
+  "authInvalidBirthDate": "Invalid birth date",
+  "authNeedLowercase": "Add a lowercase letter",
+  "authNeedUppercase": "Add an uppercase letter",
+  "authNeedNumber": "Add a number",
+  "authNeedSymbol": "Add a symbol",
+  "authNeedLength": "Use at least 8 characters"
 }
