@@ -1,6 +1,5 @@
 import 'package:library_frontend/features/books/presentation/screens/books_screen.dart';
 import 'package:library_frontend/features/orders/presentation/screens/orders_screen.dart';
-import 'package:library_frontend/features/profile/presentation/screens/setting_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
@@ -13,6 +12,7 @@ import '../../features/auth/presentation/pages/complete_profile_page.dart';
 import '../../features/auth/presentation/screens/auth_book_screen.dart';
 import '../../features/books/domain/entities/book.dart';
 import '../../features/books/presentation/screens/book_details_screen.dart';
+import '../../features/profile/presentation/screens/profile_screen.dart';
 
 final ordersNavigatorKey = GlobalKey<NavigatorState>();
 GoRouter createRouter({
@@ -20,38 +20,33 @@ GoRouter createRouter({
   required AuthState Function() readAuth,
 }) {
   return GoRouter(
-    initialLocation: '/',
+    initialLocation: '/splash',
     refreshListenable: refresh,
 
     redirect: (context, state) {
       final auth = readAuth();
       final path = state.uri.path;
-
-      final isSplash = path == '/';
-
+      final isSplash = path == '/splash';
       final isPublic = const [
         '/login',
         '/register',
         '/forgot-password',
       ].contains(path);
+      final from = state.uri.queryParameters['from'];
 
       switch (auth.status) {
         case AuthStatus.unknown:
-          return isSplash ? null : '/';
+          return isSplash ? null : '/splash';
 
         case AuthStatus.unauthenticated:
-          if (isPublic) return null;
-          if (isSplash) return '/login';
-          return '/login?from=${Uri.encodeComponent(state.uri.toString())}';
+          return isPublic ? null : '/login';
 
         case AuthStatus.authenticated:
           final onSetup = path == '/complete-profile';
           if (auth.user!.needsSetup) {
             return onSetup ? null : '/complete-profile';
           }
-          if (isSplash || isPublic || onSetup) {
-            return state.uri.queryParameters['from'] ?? '/';
-          }
+          if (isSplash || isPublic || onSetup) return '/';
           return null;
       }
     },
@@ -70,6 +65,8 @@ GoRouter createRouter({
         path: '/complete-profile',
         builder: (c, s) => const CompleteProfilePage(),
       ),
+
+      GoRoute(path: '/splash', builder: (c, s) => const Scaffold()),
 
       //tab bar
       StatefulShellRoute.indexedStack(
@@ -99,7 +96,7 @@ GoRouter createRouter({
             routes: [
               GoRoute(
                 path: '/profile',
-                builder: (context, state) => const SettingScreen(),
+                builder: (context, state) => const ProfileScreen(),
               ),
             ],
           ),

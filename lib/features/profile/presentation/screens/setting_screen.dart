@@ -2,8 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:library_frontend/features/profile/presentation/widgets/language_selector.dart';
 import 'package:material_ui/material_ui.dart';
 
-
 import '../../../../core/widgets/l10n.dart';
+import '../../../auth/presentation/providers/auth_notifier.dart';
 
 class SettingScreen extends ConsumerWidget {
   const SettingScreen({super.key});
@@ -53,6 +53,11 @@ class SettingScreen extends ConsumerWidget {
                 ],
               ),
             ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.logout),
+            title: const Text('Log out'), // move to l10n
+            onTap: () => ref.read(authProvider.notifier).endSession(),
           ),
         ],
       ),

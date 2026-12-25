@@ -42,12 +42,19 @@ class AuthController extends _$AuthController {
     }
   }
 
-  Future<User> _startSession(AuthRepository r, String token) async {
+  Future<User> _startSession(
+    AuthRepository r,
+    String token, {
+    bool animate = false,
+  }) async {
     final storage = ref.read(tokenStorageProvider);
+
     await storage.save(token);
     try {
       final user = await r.getCurrentUser();
-      ref.read(authProvider.notifier).startSession(user);
+      if (!animate || user.needsSetup) {
+        ref.read(authProvider.notifier).startSession(user);
+      }
       return user;
     } catch (_) {
       await storage.clear();
@@ -59,13 +66,13 @@ class AuthController extends _$AuthController {
     return _run((repository) async {
       final session = await repository.signIn(phone, password);
 
-      return _startSession(repository, session);
+      return _startSession(repository, session, animate: true);
     });
   }
 
-  Future<AuthResult> signInWithGoogle() => _run((r) async {
+  Future<AuthResult> signInWithGoogle({bool animate = false}) => _run((r) async {
     final token = await r.signInWithGoogle();
-    return token == null ? null : _startSession(r, token);
+    return token == null ? null : _startSession(r, token,animate: animate);
   });
 
   Future<AuthError?> register({
@@ -140,5 +147,11 @@ class AuthController extends _$AuthController {
       return user;
     });
     return result.error;
+  }
+
+  Future<void> signOut() async {
+    final repository = ref.read(authRepositoryProvider);
+    await repository.signOut();
+    ref.read(authProvider.notifier).endSession();
   }
 }

@@ -55,11 +55,13 @@ class AuthNotifier extends _$AuthNotifier {
     );
   }
 
-  Future<void> logout() async {
+Future<void> endSession() async {
+  try {
+    await ref.read(authRepositoryProvider).signOut();
+  } catch (_) {
+  } finally {
     await ref.read(tokenStorageProvider).clear();
-
-    state = const AuthState(
-      status: AuthStatus.unauthenticated,
-    );
+    state = const AuthState(status: AuthStatus.unauthenticated);
   }
+}
 }

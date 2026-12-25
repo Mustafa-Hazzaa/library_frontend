@@ -61,6 +61,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       _spineHidden = true;
     });
 
+    if (user.needsSetup) return;
+
     await BookScope.of(context).enterApp(_spineRect(), user);
   }
 
@@ -141,7 +143,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   height: 20,
                 ),
                 label: context.l10n.continueWithGoogle,
-                onPressed: busy ? null : () => _finish(auth.signInWithGoogle()),
+                onPressed: busy
+                    ? null
+                    : () => _finish(auth.signInWithGoogle(animate: true)),
               ),
             ),
           ],

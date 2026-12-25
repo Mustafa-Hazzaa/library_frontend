@@ -1,6 +1,3 @@
-import 'package:library_frontend/features/auth/domain/entities/auth_state.dart';
-
-import '../../../../core/constants/enums.dart';
 import '../entities/user.dart';
 
 abstract class AuthRepository {
@@ -30,4 +27,6 @@ abstract class AuthRepository {
     DateTime birthDate,
     String address,
   );
+
+  Future<void> signOut();
 }

@@ -91,4 +91,6 @@ class AuthRemoteDataSource {
       'password_confirmation': password,
     },
   );
+
+  Future<void> signOut() => _dio.post('logout');
 }

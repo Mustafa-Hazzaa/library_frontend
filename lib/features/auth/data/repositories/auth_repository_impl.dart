@@ -11,8 +11,9 @@ class AuthRepositoryImpl implements AuthRepository {
 
   final AuthRemoteDataSource _remote;
   Future<void>? _googleInit;
+  Future<void> _initGoogle() =>
+      _googleInit ??= GoogleSignIn.instance.initialize(serverClientId: 'ID');
 
-  /// Runs a request and turns Dio errors into app errors.
   Future<T> _guard<T>(Future<T> Function() job) async {
     try {
       return await job();
@@ -30,16 +31,17 @@ class AuthRepositoryImpl implements AuthRepository {
     required String phoneNumber,
     required DateTime birthDate,
     String? address,
-  }) =>
-      _guard(() => _remote.register(
-            name: name,
-            email: email,
-            password: password,
-            passwordConfirmation: passwordConfirmation,
-            phoneNumber: phoneNumber,
-            birthDate: birthDate,
-            address: address,
-          ));
+  }) => _guard(
+    () => _remote.register(
+      name: name,
+      email: email,
+      password: password,
+      passwordConfirmation: passwordConfirmation,
+      phoneNumber: phoneNumber,
+      birthDate: birthDate,
+      address: address,
+    ),
+  );
 
   @override
   Future<User> getCurrentUser() =>
@@ -51,18 +53,15 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<String?> signInWithGoogle() => _guard(() async {
-        try {
-          await (_googleInit ??= GoogleSignIn.instance.initialize(
-            serverClientId: 'ID',
-          ));
-          final account = await GoogleSignIn.instance.authenticate();
-          return await _remote
-              .signInWithGoogle(account.authentication.idToken!);
-        } on GoogleSignInException catch (e) {
-          if (e.code == GoogleSignInExceptionCode.canceled) return null;
-          rethrow;
-        }
-      });
+    try {
+      await _initGoogle();
+      final account = await GoogleSignIn.instance.authenticate();
+      return await _remote.signInWithGoogle(account.authentication.idToken!);
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled) return null;
+      rethrow;
+    }
+  });
 
   @override
   Future<String> verifyCode(String otp, String phoneNumber) =>
@@ -85,6 +84,15 @@ class AuthRepositoryImpl implements AuthRepository {
     String phone,
     DateTime birthDate,
     String? address,
-  ) =>
-      _guard(() => _remote.completeProfile(phone, birthDate, address));
+  ) => _guard(() => _remote.completeProfile(phone, birthDate, address));
+
+  @override
+  Future<void> signOut() async {
+    try {
+      await _guard(() => _remote.signOut());
+    } finally {
+      await _initGoogle();
+      await GoogleSignIn.instance.signOut();
+    }
+  }
 }
