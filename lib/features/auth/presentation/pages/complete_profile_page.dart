@@ -27,12 +27,14 @@ class _State extends ConsumerState<CompleteProfilePage> {
     final form = _formKey.currentState!;
     if (!form.saveAndValidate()) return;
 
-    //  TODO: implement completeProfile
-    // final error = await ref.read(authControllerProvider.notifier).completeProfile(
-    //       (form.value['phone_number'] as String).trim(),
-    //       form.value['birth_date'] as DateTime,
-    //     );
-    // if (mounted) setState(() => _error = error);
+    final error = await ref
+        .read(authControllerProvider.notifier)
+        .completeProfile(
+          (form.value['phone_number'] as String).trim(),
+          form.value['birth_date'] as DateTime,
+          form.value['address'] as String,
+        );
+    if (mounted) setState(() => _error = error);
   }
 
   @override
@@ -62,6 +64,14 @@ class _State extends ConsumerState<CompleteProfilePage> {
                   name: 'birth_date',
                   label: l10n.birthDate,
                   validator: AppValidators.birthDate(),
+                ),
+                SizedBox(height: 14),
+                BookTextField(
+                  name: 'address',
+                  label: context.l10n.address,
+                  hint: context.l10n.enterYourAddress,
+                  icon: Icons.location_on_outlined,
+                  validator: AppValidators.address(),
                 ),
               ],
             ),

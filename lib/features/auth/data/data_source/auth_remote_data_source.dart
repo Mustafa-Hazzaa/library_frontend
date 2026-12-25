@@ -50,6 +50,12 @@ class AuthRemoteDataSource {
     final res = await _dio.post('auth/google', data: {'id_token': idToken});
     return res.data['token'];
   }
+
+  Future<void> completeProfile(String phone, DateTime birthDate,String address) => _dio.post(
+      'complete-profile',
+      data: {'phone_number': phone, 'birth_date': birthDate.toIso8601String(),"address":address},
+    );
+
   // Future<AuthSessionModel> signIn({
   //   required String phoneNumber,
   //   required String password,

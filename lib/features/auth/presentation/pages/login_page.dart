@@ -12,8 +12,7 @@ import 'package:library_frontend/features/auth/presentation/book/book_scope.dart
 import 'package:library_frontend/features/auth/presentation/heroes/shelf_hero.dart';
 import 'package:library_frontend/core/widgets/l10n.dart';
 import 'package:library_frontend/features/auth/presentation/providers/auth_result.dart';
-
-import '../../../../core/constants/enums.dart' show BookPage, SocialProvider;
+import '../../../../core/constants/enums.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});

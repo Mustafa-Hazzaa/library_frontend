@@ -78,11 +78,10 @@ class AuthController extends _$AuthController {
     //   });
   }
 
-  Future<AuthResult> signInWithGoogle() =>
-      _run((r) async {
-        final token = await r.signInWithGoogle();
-        return token == null ? null : _startSession(r, token);
-      });
+  Future<AuthResult> signInWithGoogle() => _run((r) async {
+    final token = await r.signInWithGoogle();
+    return token == null ? null : _startSession(r, token);
+  });
 
   Future<AuthError?> register({
     required String name,
@@ -139,6 +138,16 @@ class AuthController extends _$AuthController {
     final result = await _run((r) async {
       await r.setNewPassword(password);
       return null;
+    });
+    return result.error;
+  }
+
+  Future<AuthError?> completeProfile(String phone, DateTime birthDate,String address) async {
+    final result = await _run((r) async {
+      await r.completeProfile(phone, birthDate,address);
+      final user = await r.getCurrentUser();
+      ref.read(authProvider.notifier).startSession(user);
+      return user;
     });
     return result.error;
   }

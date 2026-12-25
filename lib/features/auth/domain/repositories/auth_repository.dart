@@ -28,4 +28,6 @@ abstract class AuthRepository {
   Future<String?> signInWithGoogle();
 
   Future<void> sendResetLink(String email) async {}
+
+  Future<void> completeProfile(String phone, DateTime birthDate,String address);
 }

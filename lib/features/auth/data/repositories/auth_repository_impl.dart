@@ -3,7 +3,6 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:library_frontend/features/auth/domain/entities/auth_state.dart';
 import 'package:library_frontend/features/auth/domain/entities/user.dart';
 
-import '../../../../core/constants/enums.dart';
 import '../../../../core/errors/error_mapper.dart';
 
 import '../../domain/repositories/auth_repository.dart';
@@ -91,6 +90,15 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<String> verifyCode(String otp, String phoneNumber) async {
     try {
       return await _remote.verifyCode(otp, phoneNumber);
+    } on DioException catch (e) {
+      throw ErrorMapper.fromDioException(e);
+    }
+  }
+
+  @override
+  Future<void> completeProfile(String phone, DateTime birthDate,address) async {
+    try {
+      await _remote.completeProfile(phone, birthDate,address);
     } on DioException catch (e) {
       throw ErrorMapper.fromDioException(e);
     }
