@@ -8,9 +8,7 @@ import '../data_source/auth_remote_data_source.dart';
 import '../model/google_auth_result.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
-  AuthRepositoryImpl({
-    required AuthRemoteDataSource remote,
-  }) : _remote = remote;
+  AuthRepositoryImpl({required this._remote});
 
   final AuthRemoteDataSource _remote;
 
@@ -21,9 +19,7 @@ class AuthRepositoryImpl implements AuthRepository {
   // ==========================
 
   Future<void> _initGoogle() =>
-      _googleInit ??= GoogleSignIn.instance.initialize(
-        serverClientId: 'ID',
-      );
+      _googleInit ??= GoogleSignIn.instance.initialize(serverClientId: 'ID');
 
   // ==========================
   // ERROR HANDLING
@@ -50,18 +46,17 @@ class AuthRepositoryImpl implements AuthRepository {
     required String phoneNumber,
     required DateTime birthDate,
     String? address,
-  }) =>
-      _guard(
-        () => _remote.register(
-          name: name,
-          email: email,
-          password: password,
-          passwordConfirmation: passwordConfirmation,
-          phoneNumber: phoneNumber,
-          birthDate: birthDate,
-          address: address,
-        ),
-      );
+  }) => _guard(
+    () => _remote.register(
+      name: name,
+      email: email,
+      password: password,
+      passwordConfirmation: passwordConfirmation,
+      phoneNumber: phoneNumber,
+      birthDate: birthDate,
+      address: address,
+    ),
+  );
 
   // ==========================
   // LOGIN
@@ -88,38 +83,31 @@ class AuthRepositoryImpl implements AuthRepository {
   // ==========================
 
   @override
-  Future<GoogleAuthResult?> signInWithGoogle() =>
-      _guard(() async {
-        try {
-          await _initGoogle();
+  Future<GoogleAuthResult?> signInWithGoogle() => _guard(() async {
+    try {
+      await _initGoogle();
 
-          final account =
-              await GoogleSignIn.instance.authenticate();
+      final account = await GoogleSignIn.instance.authenticate();
 
-          final idToken = account.authentication.idToken;
+      final idToken = account.authentication.idToken;
 
-          if (idToken == null) {
-            throw StateError('Google ID token is missing');
-          }
+      if (idToken == null) {
+        throw StateError('Google ID token is missing');
+      }
 
-          return await _remote.signInWithGoogle(idToken);
-        } on GoogleSignInException catch (e) {
-          if (e.code == GoogleSignInExceptionCode.canceled) {
-            return null;
-          }
+      return await _remote.signInWithGoogle(idToken);
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled) {
+        return null;
+      }
 
-          rethrow;
-        }
-      });
+      rethrow;
+    }
+  });
 
   @override
-  Future<GoogleAuthResult> verifyOtpForGoogle(
-    String otp,
-    String phone,
-  ) =>
-      _guard(
-        () => _remote.verifyOtpForGoogle(otp, phone),
-      );
+  Future<GoogleAuthResult> verifyOtpForGoogle(String otp, String phone) =>
+      _guard(() => _remote.verifyOtpForGoogle(otp, phone));
 
   @override
   Future<void> completeProfile(
@@ -127,15 +115,14 @@ class AuthRepositoryImpl implements AuthRepository {
     DateTime birthDate,
     String? address,
     String token,
-  ) =>
-      _guard(
-        () => _remote.completeProfileForGoogle(
-          token,
-          phone,
-          birthDate,
-          address,
-        ),
-      );
+  ) => _guard(
+    () => _remote.completeProfileForGoogle(token, phone, birthDate, address),
+  );
+
+  @override
+  Future<void> resendOtpForGoogle(String phoneNumber) {
+    return _guard(() => _remote.reSendOtpForGoogle(phoneNumber));
+  }
 
   // ==========================
   // FORGOT PASSWORD
@@ -146,31 +133,22 @@ class AuthRepositoryImpl implements AuthRepository {
       _guard(() => _remote.sendResetCode(phone));
 
   @override
-  Future<String> verifyResetCode(
-    String otp,
-    String phone,
-  ) =>
+  Future<String> verifyResetCode(String otp, String phone) =>
       _guard(() => _remote.verifyResetCode(otp, phone));
 
   @override
-  Future<void> resetPassword(
-    String resetToken,
-    String password,
-  ) =>
-      _guard(
-        () => _remote.resetPassword(resetToken, password),
-      );
+  Future<void> resetPassword(String resetToken, String password) =>
+      _guard(() => _remote.resetPassword(resetToken, password));
 
   // ==========================
   // CURRENT USER
   // ==========================
 
   @override
-  Future<User> getCurrentUser() =>
-      _guard(() async {
-        final model = await _remote.getCurrentUser();
-        return model.toEntity();
-      });
+  Future<User> getCurrentUser() => _guard(() async {
+    final model = await _remote.getCurrentUser();
+    return model.toEntity();
+  });
 
   // ==========================
   // LOGOUT
@@ -185,5 +163,4 @@ class AuthRepositoryImpl implements AuthRepository {
       await GoogleSignIn.instance.signOut();
     }
   }
-
 }
