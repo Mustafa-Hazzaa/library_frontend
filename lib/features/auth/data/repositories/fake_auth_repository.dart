@@ -26,6 +26,11 @@ class FakeAuthRepository implements AuthRepository {
   final TokenStorage _tokens;
 
   User? _user;
+
+  // Google sign-up in progress.
+  bool _googlePending = false;
+  DateTime? _pendingBirthDate;
+  String? _pendingAddress;
   Future<void>? _googleInit;
 
   // ── Google initialization ───────────────────────────
@@ -201,26 +206,54 @@ class FakeAuthRepository implements AuthRepository {
 
     // New Google user.
     _user = null;
+    _googlePending = true;
 
     return const GoogleAuthResult.registrationRequired(
       message: 'Please complete your registration.',
     );
   }
 
-  // ── Google registration OTP ───────────────────────────
+  // ── Google registration: 1. profile ──────────────────
+
+  @override
+  Future<void> completeProfile(
+    String phone,
+    DateTime birthDate,
+    String? address,
+  ) async {
+    await _wait();
+    _checkPhone(phone);
+
+    if (!_googlePending) {
+      throw const UnauthorizedException(message: 'Sign in with Google first');
+    }
+
+    _pendingBirthDate = birthDate;
+    _pendingAddress = address;
+  }
+
+  // ── Google registration: 2. OTP ──────────────────────
 
   @override
   Future<GoogleAuthResult> verifyOtpForGoogle(
     String otp,
-    String phoneNumber,
+    String phone,
   ) async {
     await _wait();
-    _checkPhone(phoneNumber);
+    _checkPhone(phone);
     _checkOtp(otp);
 
+    _user = _makeUser(
+      phone: phone,
+      birthDate: _pendingBirthDate,
+      address: _pendingAddress,
+    );
+    _googlePending = false;
+    await _storage.write(key: _doneKey, value: 'yes');
+
     return GoogleAuthResult.authenticated(
-      user: _toUserModel(_fullUser),
-      token: 'fake-google-registration-token',
+      user: _toUserModel(_user!),
+      token: 'fake-google',
     );
   }
 
@@ -232,33 +265,8 @@ class FakeAuthRepository implements AuthRepository {
     _checkPhone(phone);
   }
 
-  // ── Complete Google registration ─────────────────────
-
   @override
-  Future<void> completeProfile(
-    String phone,
-    DateTime birthDate,
-    String? address,
-    String token,
-  ) async {
-    await _wait();
-    _checkPhone(phone);
-
-    if (token != 'fake-google-registration-token') {
-      throw AuthException(AuthErrorCode.wrongCode);
-    }
-
-    _user = _makeUser(
-      phone: phone,
-      birthDate: birthDate,
-      address: address,
-    );
-
-    await _storage.write(
-      key: _doneKey,
-      value: 'yes',
-    );
-  }
+  Future<void> resendOtpForGoogle(String phone) => resendOtp(phone);
 
   // ── Current user ──────────────────────────────────────
 

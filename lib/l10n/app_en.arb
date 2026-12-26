@@ -267,5 +267,11 @@
   "authNeedUppercase": "Add an uppercase letter",
   "authNeedNumber": "Add a number",
   "authNeedSymbol": "Add a symbol",
-  "authNeedLength": "Use at least 8 characters"
+  "authNeedLength": "Use at least 8 characters",
+  "errorNetwork": "No internet connection.",
+  "errorServer": "A server error occurred.",
+  "errorUnauthorized": "You are not authorized.",
+  "errorNotFound": "Not found.",
+  "errorTooManyRequests": "Too many attempts. Please wait and try again.",
+  "validationPasswordStrength": "Use upper and lower case letters, a number and a symbol."
 }

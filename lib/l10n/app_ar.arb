@@ -229,5 +229,11 @@
   "authNeedUppercase": "أضف حرفًا إنجليزيًا كبيرًا",
   "authNeedNumber": "أضف رقمًا",
   "authNeedSymbol": "أضف رمزًا",
-  "authNeedLength": "استخدم 8 أحرف على الأقل"
+  "authNeedLength": "استخدم 8 أحرف على الأقل",
+  "errorNetwork": "لا يوجد اتصال بالإنترنت.",
+  "errorServer": "حدث خطأ في الخادم.",
+  "errorUnauthorized": "غير مصرح لك.",
+  "errorNotFound": "غير موجود.",
+  "errorTooManyRequests": "محاولات كثيرة. انتظر ثم حاول مجدداً.",
+  "validationPasswordStrength": "استخدم أحرفاً إنجليزية كبيرة وصغيرة ورقماً ورمزاً."
 }

@@ -690,4 +690,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authNeedLength => 'Use at least 8 characters';
+
+  @override
+  String get errorNetwork => 'No internet connection.';
+
+  @override
+  String get errorServer => 'A server error occurred.';
+
+  @override
+  String get errorUnauthorized => 'You are not authorized.';
+
+  @override
+  String get errorNotFound => 'Not found.';
+
+  @override
+  String get errorTooManyRequests =>
+      'Too many attempts. Please wait and try again.';
+
+  @override
+  String get validationPasswordStrength =>
+      'Use upper and lower case letters, a number and a symbol.';
 }

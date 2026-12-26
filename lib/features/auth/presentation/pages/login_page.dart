@@ -50,6 +50,13 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     FocusScope.of(context).unfocus();
     final result = await job;
     if (!mounted) return;
+
+    if (result.needsRegistration) {
+      setState(() => _error = null);
+      BookScope.of(context).goTo(BookPage.googleCompleteProfile);
+      return;
+    }
+
     final user = result.user;
 
     if (result.error != null || user == null) {

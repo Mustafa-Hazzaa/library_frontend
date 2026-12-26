@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
-import '../../../../core/errors/error_mapper.dart';
+import '../../../../core/errors/app_errors.dart';
 import '../../domain/entities/user.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../data_source/auth_remote_data_source.dart';
@@ -13,6 +13,7 @@ class AuthRepositoryImpl implements AuthRepository {
   final AuthRemoteDataSource _remote;
 
   Future<void>? _googleInit;
+  String? _googleIdToken;
 
   // ==========================
   // INITIALIZATION
@@ -95,6 +96,7 @@ class AuthRepositoryImpl implements AuthRepository {
         throw StateError('Google ID token is missing');
       }
 
+      _googleIdToken = idToken;
       return await _remote.signInWithGoogle(idToken);
     } on GoogleSignInException catch (e) {
       if (e.code == GoogleSignInExceptionCode.canceled) {
@@ -114,10 +116,11 @@ class AuthRepositoryImpl implements AuthRepository {
     String phone,
     DateTime birthDate,
     String? address,
-    String token,
-  ) => _guard(
-    () => _remote.completeProfileForGoogle(token, phone, birthDate, address),
-  );
+  ) => _guard(() {
+    final idToken = _googleIdToken;
+    if (idToken == null) throw StateError('Sign in with Google first.');
+    return _remote.completeProfileForGoogle(idToken, phone, birthDate, address);
+  });
 
   @override
   Future<void> resendOtpForGoogle(String phoneNumber) {

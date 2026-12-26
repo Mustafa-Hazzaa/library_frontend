@@ -38,9 +38,10 @@ class AppValidators {
 
     return FormBuilderValidators.compose([
       FormBuilderValidators.required(errorText: l10n.validationRequired),
-      FormBuilderValidators.minLength(8),
+      FormBuilderValidators.minLength(8, errorText: l10n.authErrorWeakPassword),
       FormBuilderValidators.match(
         RegExp(r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s]).+$'),
+        errorText: l10n.validationPasswordStrength,
       ),
     ]);
   }

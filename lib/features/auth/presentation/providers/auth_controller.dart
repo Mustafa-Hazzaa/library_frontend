@@ -25,14 +25,11 @@ class AuthController extends _$AuthController {
 
   String? _registeredPhoneNumber;
   String? _resetToken;
-  String? _googleRegistrationToken;
 
   OtpPurpose _otpPurpose = OtpPurpose.register;
 
   String? get registeredPhoneNumber => _registeredPhoneNumber;
   String? get resetToken => _resetToken;
-
-  String? get googleRegistrationToken => _googleRegistrationToken;
 
   OtpPurpose get otpPurpose => _otpPurpose;
 
@@ -51,14 +48,8 @@ class AuthController extends _$AuthController {
       final user = await job(ref.read(authRepositoryProvider));
 
       return AuthResult(user: user);
-    } on AuthException catch (e) {
-      return AuthResult(error: AuthError.code(e.code));
     } on AppException catch (e) {
-      return AuthResult(error: AuthError.message(e.message));
-    } catch (e, s) {
-      debugPrint('AUTH ERROR: $e\n$s');
-
-      return const AuthResult(error: AuthError.message(null));
+      return AuthResult(error: AppError(e.code, e.message));
     } finally {
       state = false;
     }
@@ -131,7 +122,6 @@ class AuthController extends _$AuthController {
       _otpPurpose = OtpPurpose.register;
 
       _resetToken = null;
-      _googleRegistrationToken = null;
 
       return null;
     });
@@ -143,22 +133,28 @@ class AuthController extends _$AuthController {
   // GOOGLE LOGIN
   // ==========================
 
-  Future<AuthResult> signInWithGoogle({bool animate = false}) {
-    return _run((r) async {
-      final result = await r.signInWithGoogle();
+  Future<AuthResult> signInWithGoogle({bool animate = false}) async {
+    var needsRegistration = false;
 
-      if (result == null) {
-        return null;
-      }
+    final result = await _run((r) async {
+      final google = await r.signInWithGoogle();
 
-      switch (result) {
+      switch (google) {
+        case null: // cancelled
+          return null;
         case GoogleAuthenticated():
-          return _startSession(r, result.token, animate: animate);
-
+          return _startSession(r, google.token, animate: animate);
         case GoogleRegistrationRequired():
+          needsRegistration = true;
           return null;
       }
     });
+
+    return AuthResult(
+      user: result.user,
+      error: result.error,
+      needsRegistration: needsRegistration,
+    );
   }
 
   // ==========================
@@ -170,7 +166,6 @@ class AuthController extends _$AuthController {
     _otpPurpose = OtpPurpose.google;
 
     _resetToken = null;
-    _googleRegistrationToken = null;
   }
 
   // ==========================
@@ -185,7 +180,6 @@ class AuthController extends _$AuthController {
       _otpPurpose = OtpPurpose.resetPassword;
 
       _resetToken = null;
-      _googleRegistrationToken = null;
 
       return null;
     });
@@ -216,8 +210,7 @@ class AuthController extends _$AuthController {
 
           switch (result) {
             case GoogleAuthenticated():
-              _googleRegistrationToken = result.token;
-              return null;
+              return _startSession(r, result.token);
 
             case GoogleRegistrationRequired():
               throw StateError('Google phone verification was not completed.');
@@ -247,8 +240,11 @@ class AuthController extends _$AuthController {
 
       switch (_otpPurpose) {
         case OtpPurpose.register:
-        case OtpPurpose.google:
           await r.resendOtp(phone);
+          break;
+
+        case OtpPurpose.google:
+          await r.resendOtpForGoogle(phone);
           break;
 
         case OtpPurpose.resetPassword:
@@ -290,21 +286,10 @@ class AuthController extends _$AuthController {
     String? address,
   ]) async {
     final result = await _run((r) async {
-      final token = _googleRegistrationToken;
+      await r.completeProfile(phone, birthDate, address);
+      startGoogleOtp(phone);
 
-      if (token == null) {
-        throw StateError('Google registration token is missing.');
-      }
-
-      await r.completeProfile(phone, birthDate, address, token);
-
-      final user = await _startSession(r, token);
-
-      _googleRegistrationToken = null;
-      _registeredPhoneNumber = null;
-      _otpPurpose = OtpPurpose.register;
-
-      return user;
+      return null;
     });
 
     return result.error;

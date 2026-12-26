@@ -81,6 +81,19 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
     );
   }
 
+  Future<void> _google() async {
+    final result = await ref
+        .read(authControllerProvider.notifier)
+        .signInWithGoogle();
+
+    if (!mounted) return;
+    setState(() => _error = result.error);
+
+    if (result.needsRegistration) {
+      BookScope.of(context).goTo(BookPage.googleCompleteProfile);
+    }
+  }
+
   Future<void> _done(Future<AuthError?> job) async {
     final error = await job;
 
@@ -99,7 +112,6 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
   @override
   Widget build(BuildContext context) {
     final busy = ref.watch(authControllerProvider);
-    final auth = ref.read(authControllerProvider.notifier);
     final nav = BookScope.of(context);
 
     return BookPaperPage(
@@ -242,9 +254,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                   height: 20,
                 ),
                 label: context.l10n.continueWithGoogle,
-                onPressed: busy
-                    ? null
-                    : () => _done(auth.signInWithGoogle().then((r) => r.error)),
+                onPressed: busy ? null : _google,
               ),
             ),
             const SizedBox(width: 10),

@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-
+export '../errors/app_errors.dart' show ErrorCode, AuthErrorCode;
 import '../../l10n/generated/app_localizations.dart';
 
 enum OrderStatus { pending, cancelled, approved, rejected, failed, completed, active }
@@ -40,25 +40,12 @@ extension ItemStatusX on ItemStatus {
   };
 }
 
-enum AuthErrorCode {
-  invalidCredentials,
-  enterName,
-  invalidEmail,
-  weakPassword,
-  enterAllDigits,
-  passwordMismatch,
-  missingPhoneNumber,
-  invalidPhoneNumber,
-  invalidBirthDate,
-  wrongCode,
-  codeExpired
-}
-
 enum BookPage { cover, login, signUp, forgot, code, newPassword, done,googleCompleteProfile }
 enum AuthStatus {
   unknown,
   authenticated,
   unauthenticated,
+  offline,
 }
 
 

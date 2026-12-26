@@ -218,7 +218,7 @@ class BooksNotifier extends _$BooksNotifier {
 
   String _getErrorMessage(Object error) {
     if (error is AppException) {
-      return error.message;
+       return error.message ?? error.code.name;
     }
 
     return 'Something went wrong. Please try again.';

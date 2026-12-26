@@ -36,24 +36,33 @@ class _CodePageState extends ConsumerState<CodePage> {
   Timer? _timer;
   int _remainingSeconds = _cooldownSeconds;
 
-  @override
-  void initState() {
-    super.initState();
-    _startCooldown();
+
+ @override
+void didChangeDependencies() {
+  super.didChangeDependencies();
+
+  final nav = BookScope.of(context);
+
+  if (!identical(_nav, nav)) {
+    _nav?.formReset.removeListener(_resetForm);
+    _nav?.currentPage.removeListener(_onPageChanged);
+    _nav = nav;
+    nav.formReset.addListener(_resetForm);
+    nav.currentPage.addListener(_onPageChanged);
   }
+}
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
+void _onPageChanged() {
+  if (_nav?.currentPage.value != BookPage.code) return;
 
-    final nav = BookScope.of(context);
+  setState(() {
+    _code = '';
+    _error = null;
+    _codeResetKey++;
+  });
 
-    if (!identical(_nav, nav)) {
-      _nav?.formReset.removeListener(_resetForm);
-      _nav = nav;
-      nav.formReset.addListener(_resetForm);
-    }
-  }
+  _startCooldown();
+}
 
   // ==========================
   // FORM RESET
@@ -127,11 +136,9 @@ class _CodePageState extends ConsumerState<CodePage> {
     final nav = BookScope.of(context);
 
     switch (purpose) {
+      // The session starts and the router leaves this screen.
       case OtpPurpose.register:
-        break;
-
       case OtpPurpose.google:
-        nav.goTo(BookPage.googleCompleteProfile);
         break;
 
       case OtpPurpose.resetPassword:
@@ -182,6 +189,7 @@ class _CodePageState extends ConsumerState<CodePage> {
   @override
   void dispose() {
     _nav?.formReset.removeListener(_resetForm);
+    _nav?.currentPage.removeListener(_onPageChanged);
     _timer?.cancel();
 
     super.dispose();

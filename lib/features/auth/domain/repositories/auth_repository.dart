@@ -35,7 +35,6 @@ abstract class AuthRepository {
     String phone,
     DateTime birthDate,
     String? address,
-    String token,
   );
 
   // Forgot password

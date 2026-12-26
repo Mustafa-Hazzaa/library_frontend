@@ -697,4 +697,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authNeedLength => 'استخدم 8 أحرف على الأقل';
+
+  @override
+  String get errorNetwork => 'لا يوجد اتصال بالإنترنت.';
+
+  @override
+  String get errorServer => 'حدث خطأ في الخادم.';
+
+  @override
+  String get errorUnauthorized => 'غير مصرح لك.';
+
+  @override
+  String get errorNotFound => 'غير موجود.';
+
+  @override
+  String get errorTooManyRequests => 'محاولات كثيرة. انتظر ثم حاول مجدداً.';
+
+  @override
+  String get validationPasswordStrength =>
+      'استخدم أحرفاً إنجليزية كبيرة وصغيرة ورقماً ورمزاً.';
 }

@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/validation/app_validators.dart';
 import '../../../../core/widgets/book_date_field.dart';
 import '../../../../core/widgets/l10n.dart';
+import '../../../../core/constants/enums.dart';
+import '../book/book_scope.dart';
 import '../providers/auth_controller.dart';
 import '../providers/auth_result.dart';
 import '../theme/book_theme.dart';
@@ -37,7 +39,9 @@ Future<void> _save() async {
         address == null || address.isEmpty ? null : address,
       );
 
-  if (mounted) setState(() => _error = error);
+  if (!mounted) return;
+  setState(() => _error = error);
+  if (error == null) BookScope.of(context).goTo(BookPage.code);
 }
 
   @override

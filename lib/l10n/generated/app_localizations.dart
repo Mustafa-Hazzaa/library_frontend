@@ -1318,6 +1318,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use at least 8 characters'**
   String get authNeedLength;
+
+  /// No description provided for @errorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection.'**
+  String get errorNetwork;
+
+  /// No description provided for @errorServer.
+  ///
+  /// In en, this message translates to:
+  /// **'A server error occurred.'**
+  String get errorServer;
+
+  /// No description provided for @errorUnauthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not authorized.'**
+  String get errorUnauthorized;
+
+  /// No description provided for @errorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found.'**
+  String get errorNotFound;
+
+  /// No description provided for @errorTooManyRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Please wait and try again.'**
+  String get errorTooManyRequests;
+
+  /// No description provided for @validationPasswordStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Use upper and lower case letters, a number and a symbol.'**
+  String get validationPasswordStrength;
 }
 
 class _AppLocalizationsDelegate

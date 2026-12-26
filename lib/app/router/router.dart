@@ -13,6 +13,7 @@ import '../../features/auth/presentation/screens/auth_book_screen.dart';
 import '../../features/books/domain/entities/book.dart';
 import '../../features/books/presentation/screens/book_details_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
+import 'splash_screen.dart';
 
 final ordersNavigatorKey = GlobalKey<NavigatorState>();
 GoRouter createRouter({
@@ -47,6 +48,8 @@ GoRouter createRouter({
           }
           if (isSplash || isPublic || onSetup) return '/';
           return null;
+        case AuthStatus.offline:
+          return isSplash ? null : '/splash';
       }
     },
     routes: [
@@ -64,6 +67,7 @@ GoRouter createRouter({
         path: '/complete-profile',
         builder: (c, s) => const CompleteProfilePage(),
       ),
+      GoRoute(path: '/splash', builder: (c, s) => const SplashScreen()),
 
       GoRoute(path: '/splash', builder: (c, s) => const Scaffold()),
 
