@@ -7,8 +7,6 @@ import '../validation/app_validators.dart';
 import 'address_picker_screen.dart';
 import 'l10n.dart';
 
-/// Optional address input: type it, or pick it on the map.
-/// Must be placed inside a [FormBuilder]; its value is saved as 'address'.
 class AddressField extends StatelessWidget {
   const AddressField({super.key});
 
@@ -27,17 +25,23 @@ class AddressField extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
 
-    return BookTextField(
-      name: 'address',
-      label: l10n.address,
-      hint: l10n.enterYourAddress,
-      icon: Icons.location_on_outlined,
-      validator: AppValidators.address(context),
-      suffix: IconButton(
-        tooltip: l10n.chooseOnMap,
-        icon: const Icon(Icons.map_outlined, color: BookColors.muted),
-        onPressed: () => _pick(context),
-      ),
+    return Column(
+      children: [
+        BookTextField(
+          name: 'address',
+          label: l10n.address,
+          hint: l10n.enterYourAddress,
+          icon: Icons.location_on_outlined,
+          validator: AppValidators.address(context),
+          suffix: IconButton(
+            tooltip: l10n.chooseOnMap,
+            icon: const Icon(Icons.map_outlined, color: BookColors.muted),
+            onPressed: () => _pick(context),
+          ),
+        ),
+        SizedBox(height: 4,),
+        Text(l10n.addressHelper, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: BookColors.muted)),
+      ],
     );
   }
 }

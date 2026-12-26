@@ -752,4 +752,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mapLoadFailed => 'تعذر تحميل الخريطة.';
+
+  @override
+  String get addressHelper =>
+      'اختر موقعك من الخريطة وأضف التفاصيل (رقم المبنى، الطابق، إلخ.)';
 }

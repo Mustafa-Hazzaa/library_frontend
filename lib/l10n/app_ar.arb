@@ -247,5 +247,6 @@
   "myLocation": "موقعي",
   "locationUnavailable": "تعذر تحديد موقعك. شغّل GPS واسمح بالوصول إلى الموقع.",
   "outsideDamascus": "أنت خارج دمشق.",
-  "mapLoadFailed": "تعذر تحميل الخريطة."
+  "mapLoadFailed": "تعذر تحميل الخريطة.",
+  "addressHelper": "اختر موقعك من الخريطة وأضف التفاصيل (رقم المبنى، الطابق، إلخ.)"
 }

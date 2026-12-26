@@ -1426,6 +1426,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t load the map.'**
   String get mapLoadFailed;
+
+  /// No description provided for @addressHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'pick you location from map and add details (bulding number floor etc.)'**
+  String get addressHelper;
 }
 
 class _AppLocalizationsDelegate

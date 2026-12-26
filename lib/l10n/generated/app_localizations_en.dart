@@ -752,4 +752,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapLoadFailed => 'Couldn\'t load the map.';
+
+  @override
+  String get addressHelper =>
+      'pick you location from map and add details (bulding number floor etc.)';
 }
