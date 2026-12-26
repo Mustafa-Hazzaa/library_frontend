@@ -575,4 +575,91 @@ class AppLocalizationsEn extends AppLocalizations {
   String ratingOutOfFive(String rating) {
     return 'Rating $rating out of 5 stars';
   }
+
+  @override
+  String get bookFormAddTitle => 'Add book';
+
+  @override
+  String get bookFormEditTitle => 'Edit book';
+
+  @override
+  String get bookFormCover => 'Cover';
+
+  @override
+  String get bookFormCoverHint => 'Optional image';
+
+  @override
+  String get bookFormDetails => 'Book details';
+
+  @override
+  String get bookFormInfo => 'Information';
+
+  @override
+  String get bookFormTitle => 'Title';
+
+  @override
+  String get bookFormDescription => 'Description';
+
+  @override
+  String get bookFormAuthor => 'Author';
+
+  @override
+  String get bookFormYear => 'Publication year (optional)';
+
+  @override
+  String get bookFormTotal => 'Total copies';
+
+  @override
+  String get bookFormAvailable => 'Available copies';
+
+  @override
+  String get bookFormSelectAuthor => 'Select author';
+
+  @override
+  String get bookFormSelectGenre => 'Select genre';
+
+  @override
+  String get bookFormSearch => 'Search';
+
+  @override
+  String get bookFormNoResults => 'No results';
+
+  @override
+  String bookFormAddAuthor(String name) {
+    return 'Add \"$name\" as a new author';
+  }
+
+  @override
+  String get bookFormRequired => 'This field is required';
+
+  @override
+  String get bookFormInvalidNumber => 'Enter a valid number';
+
+  @override
+  String get bookFormInvalidYear => 'Enter a valid year';
+
+  @override
+  String get bookFormAvailableMax => 'Cannot be more than total copies';
+
+  @override
+  String get bookFormImageTooLarge => 'The image is larger than 5 MB';
+
+  @override
+  String get bookFormAddButton => 'Add book';
+
+  @override
+  String get bookFormSaveChanges => 'Save changes';
+
+  @override
+  String get bookFormDelete => 'Delete';
+
+  @override
+  String get bookFormDeleteConfirm =>
+      'Delete this book? This cannot be undone.';
+
+  @override
+  String get bookFormCancel => 'Cancel';
+
+  @override
+  String get bookFormSaveFailed => 'Something went wrong. Please try again.';
 }

@@ -584,4 +584,90 @@ class AppLocalizationsAr extends AppLocalizations {
   String ratingOutOfFive(String rating) {
     return 'التقييم $rating من 5 نجوم';
   }
+
+  @override
+  String get bookFormAddTitle => 'إضافة كتاب';
+
+  @override
+  String get bookFormEditTitle => 'تعديل الكتاب';
+
+  @override
+  String get bookFormCover => 'الغلاف';
+
+  @override
+  String get bookFormCoverHint => 'صورة اختيارية، حتى 5 ميغابايت';
+
+  @override
+  String get bookFormDetails => 'تفاصيل الكتاب';
+
+  @override
+  String get bookFormInfo => 'المعلومات';
+
+  @override
+  String get bookFormTitle => 'العنوان';
+
+  @override
+  String get bookFormDescription => 'الوصف';
+
+  @override
+  String get bookFormAuthor => 'المؤلف';
+
+  @override
+  String get bookFormYear => 'سنة النشر (اختياري)';
+
+  @override
+  String get bookFormTotal => 'عدد النسخ الكلي';
+
+  @override
+  String get bookFormAvailable => 'عدد النسخ المتاحة';
+
+  @override
+  String get bookFormSelectAuthor => 'اختر المؤلف';
+
+  @override
+  String get bookFormSelectGenre => 'اختر النوع';
+
+  @override
+  String get bookFormSearch => 'بحث';
+
+  @override
+  String get bookFormNoResults => 'لا توجد نتائج';
+
+  @override
+  String bookFormAddAuthor(String name) {
+    return 'إضافة «$name» كمؤلف جديد';
+  }
+
+  @override
+  String get bookFormRequired => 'هذا الحقل مطلوب';
+
+  @override
+  String get bookFormInvalidNumber => 'أدخل رقماً صحيحاً';
+
+  @override
+  String get bookFormInvalidYear => 'أدخل سنة صحيحة';
+
+  @override
+  String get bookFormAvailableMax => 'لا يمكن أن يزيد عن العدد الكلي';
+
+  @override
+  String get bookFormImageTooLarge => 'حجم الصورة أكبر من 5 ميغابايت';
+
+  @override
+  String get bookFormAddButton => 'إضافة الكتاب';
+
+  @override
+  String get bookFormSaveChanges => 'حفظ التعديلات';
+
+  @override
+  String get bookFormDelete => 'حذف';
+
+  @override
+  String get bookFormDeleteConfirm => 'حذف هذا الكتاب؟ لا يمكن التراجع.';
+
+  @override
+  String get bookFormCancel => 'إلغاء';
+
+  @override
+  String get bookFormSaveFailed => 'حدث خطأ، حاول مرة أخرى.';
 }

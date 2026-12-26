@@ -1108,6 +1108,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rating {rating} out of 5 stars'**
   String ratingOutOfFive(String rating);
+
+  /// No description provided for @bookFormAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add book'**
+  String get bookFormAddTitle;
+
+  /// No description provided for @bookFormEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit book'**
+  String get bookFormEditTitle;
+
+  /// No description provided for @bookFormCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover'**
+  String get bookFormCover;
+
+  /// No description provided for @bookFormCoverHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional image'**
+  String get bookFormCoverHint;
+
+  /// No description provided for @bookFormDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Book details'**
+  String get bookFormDetails;
+
+  /// No description provided for @bookFormInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Information'**
+  String get bookFormInfo;
+
+  /// No description provided for @bookFormTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get bookFormTitle;
+
+  /// No description provided for @bookFormDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get bookFormDescription;
+
+  /// No description provided for @bookFormAuthor.
+  ///
+  /// In en, this message translates to:
+  /// **'Author'**
+  String get bookFormAuthor;
+
+  /// No description provided for @bookFormYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Publication year (optional)'**
+  String get bookFormYear;
+
+  /// No description provided for @bookFormTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total copies'**
+  String get bookFormTotal;
+
+  /// No description provided for @bookFormAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available copies'**
+  String get bookFormAvailable;
+
+  /// No description provided for @bookFormSelectAuthor.
+  ///
+  /// In en, this message translates to:
+  /// **'Select author'**
+  String get bookFormSelectAuthor;
+
+  /// No description provided for @bookFormSelectGenre.
+  ///
+  /// In en, this message translates to:
+  /// **'Select genre'**
+  String get bookFormSelectGenre;
+
+  /// No description provided for @bookFormSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get bookFormSearch;
+
+  /// No description provided for @bookFormNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No results'**
+  String get bookFormNoResults;
+
+  /// No description provided for @bookFormAddAuthor.
+  ///
+  /// In en, this message translates to:
+  /// **'Add \"{name}\" as a new author'**
+  String bookFormAddAuthor(String name);
+
+  /// No description provided for @bookFormRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required'**
+  String get bookFormRequired;
+
+  /// No description provided for @bookFormInvalidNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number'**
+  String get bookFormInvalidNumber;
+
+  /// No description provided for @bookFormInvalidYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid year'**
+  String get bookFormInvalidYear;
+
+  /// No description provided for @bookFormAvailableMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot be more than total copies'**
+  String get bookFormAvailableMax;
+
+  /// No description provided for @bookFormImageTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The image is larger than 5 MB'**
+  String get bookFormImageTooLarge;
+
+  /// No description provided for @bookFormAddButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add book'**
+  String get bookFormAddButton;
+
+  /// No description provided for @bookFormSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get bookFormSaveChanges;
+
+  /// No description provided for @bookFormDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get bookFormDelete;
+
+  /// No description provided for @bookFormDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this book? This cannot be undone.'**
+  String get bookFormDeleteConfirm;
+
+  /// No description provided for @bookFormCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get bookFormCancel;
+
+  /// No description provided for @bookFormSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get bookFormSaveFailed;
 }
 
 class _AppLocalizationsDelegate

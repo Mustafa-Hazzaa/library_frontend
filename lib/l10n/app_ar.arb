@@ -197,5 +197,38 @@
   "chooseAvatar": "اختر صورتك",
   "save": "حفظ",
   "chooseAvatarTitle": "اختر صورتك",
-  "save": "حفظ"
+  "save": "حفظ",
+    "bookFormAddTitle": "إضافة كتاب",
+  "bookFormEditTitle": "تعديل الكتاب",
+  "bookFormCover": "الغلاف",
+  "bookFormCoverHint": "صورة اختيارية، حتى 5 ميغابايت",
+  "bookFormDetails": "تفاصيل الكتاب",
+  "bookFormInfo": "المعلومات",
+  "bookFormTitle": "العنوان",
+  "bookFormDescription": "الوصف",
+  "bookFormAuthor": "المؤلف",
+  "bookFormYear": "سنة النشر (اختياري)",
+  "bookFormTotal": "عدد النسخ الكلي",
+  "bookFormAvailable": "عدد النسخ المتاحة",
+  "bookFormSelectAuthor": "اختر المؤلف",
+  "bookFormSelectGenre": "اختر النوع",
+  "bookFormSearch": "بحث",
+  "bookFormNoResults": "لا توجد نتائج",
+  "bookFormAddAuthor": "إضافة «{name}» كمؤلف جديد",
+  "@bookFormAddAuthor": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "bookFormRequired": "هذا الحقل مطلوب",
+  "bookFormInvalidNumber": "أدخل رقماً صحيحاً",
+  "bookFormInvalidYear": "أدخل سنة صحيحة",
+  "bookFormAvailableMax": "لا يمكن أن يزيد عن العدد الكلي",
+  "bookFormImageTooLarge": "حجم الصورة أكبر من 5 ميغابايت",
+  "bookFormAddButton": "إضافة الكتاب",
+  "bookFormSaveChanges": "حفظ التعديلات",
+  "bookFormDelete": "حذف",
+  "bookFormDeleteConfirm": "حذف هذا الكتاب؟ لا يمكن التراجع.",
+  "bookFormCancel": "إلغاء",
+  "bookFormSaveFailed": "حدث خطأ، حاول مرة أخرى."
 }

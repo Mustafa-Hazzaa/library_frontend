@@ -211,6 +211,39 @@
         "type": "String"
       }
     }
-  }
+  },
+    "bookFormAddTitle": "Add book",
+  "bookFormEditTitle": "Edit book",
+  "bookFormCover": "Cover",
+  "bookFormCoverHint": "Optional image",
+  "bookFormDetails": "Book details",
+  "bookFormInfo": "Information",
+  "bookFormTitle": "Title",
+  "bookFormDescription": "Description",
+  "bookFormAuthor": "Author",
+  "bookFormYear": "Publication year (optional)",
+  "bookFormTotal": "Total copies",
+  "bookFormAvailable": "Available copies",
+  "bookFormSelectAuthor": "Select author",
+  "bookFormSelectGenre": "Select genre",
+  "bookFormSearch": "Search",
+  "bookFormNoResults": "No results",
+  "bookFormAddAuthor": "Add \"{name}\" as a new author",
+  "@bookFormAddAuthor": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "bookFormRequired": "This field is required",
+  "bookFormInvalidNumber": "Enter a valid number",
+  "bookFormInvalidYear": "Enter a valid year",
+  "bookFormAvailableMax": "Cannot be more than total copies",
+  "bookFormImageTooLarge": "The image is larger than 5 MB",
+  "bookFormAddButton": "Add book",
+  "bookFormSaveChanges": "Save changes",
+  "bookFormDelete": "Delete",
+  "bookFormDeleteConfirm": "Delete this book? This cannot be undone.",
+  "bookFormCancel": "Cancel",
+  "bookFormSaveFailed": "Something went wrong. Please try again."
 }
 

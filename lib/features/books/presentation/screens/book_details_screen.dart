@@ -83,7 +83,7 @@ class _BookDetailsScreenState
   final result = await Navigator.push(
     context,
     MaterialPageRoute(
-      builder: (_) => BookFormScreen(book: widget.book),
+      builder: (_) => BookFormScreen(bookId: widget.book.id)
     ),
   );
 

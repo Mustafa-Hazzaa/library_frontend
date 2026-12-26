@@ -1,5 +1,8 @@
 
 import 'package:dio/dio.dart';
+import 'package:library_frontend/features/books/data/models/author_model.dart';
+import 'package:library_frontend/features/books/data/models/genre_model.dart';
+import 'package:library_frontend/features/books/domain/entities/bookInput.dart';
 
 import '../../domain/entities/books_filters.dart';
 import '../models/book_model.dart';
@@ -80,9 +83,111 @@ Future<List<BookModel>> getBookRecommendations(int bookId) async {
       )
       .toList();
 }
-  // Future<List<String>> getGenres() async {
-  //   final result = await _dio.get('/genres');
+     
 
-  //   return List<String>.from(result.data);
-  // }
+  List<dynamic> _asList(dynamic data) {
+    if (data is List) return data;
+    if (data is Map && data['data'] is List) return data['data'] as List;
+    return const [];
+  }
+
+  Map<String, dynamic> _asMap(dynamic data) {
+    if (data is Map && data['data'] is Map) {
+      return Map<String, dynamic>.from(data['data'] as Map);
+    }
+    return Map<String, dynamic>.from(data as Map);
+  }
+
+  Future<List<AuthorModel>> getAuthors() async {
+    final result = await _dio.get('/authors');
+
+    return _asList(result.data)
+        .map((e) => AuthorModel.fromJson(Map<String, dynamic>.from(e as Map)))
+        .toList();
+  }
+
+  Future<List<GenreModel>> getGenres() async {
+    final result = await _dio.get('/genre');
+
+    return _asList(result.data)
+        .map((e) => GenreModel.fromJson(Map<String, dynamic>.from(e as Map)))
+        .toList();
+  }
+
+  Future<AuthorModel> createAuthor(String name) async {
+    final result = await _dio.post('/authors', data: {'name': name});
+
+    
+    final data = result.data;
+    if (data is Map) {
+      final map = _asMap(data);
+      if (map['id'] != null) {
+        return AuthorModel.fromJson({...map, 'name': map['name'] ?? name});
+      }
+    }
+
+    final authors = await getAuthors();
+    return authors.lastWhere((a) => a.name.trim() == name.trim());
+  }
+
+  Future<Map<String, dynamic>> getBookRaw(int id, {String? language}) async {
+    final result = await _dio.get(
+      '/books/$id',
+      options: language == null
+          ? null
+          : Options(headers: {'Accept-language': language}),
+    );
+
+    return _asMap(result.data);
+  }
+
+  Future<FormData> _toFormData(
+    BookInput input, {
+    bool spoofPut = false,
+  }) async {
+    final fields = <String, dynamic>{
+      if (spoofPut) '_method': 'PUT',
+      'author_id': input.authorId,
+      'genre': input.genre,
+      'total_copies': input.totalCopies,
+      'available_copies': input.availableCopies,
+      if (input.publishedYear != null) 'published_year': input.publishedYear,
+    };
+
+    for (var i = 0; i < input.translations.length; i++) {
+      final t = input.translations[i];
+      fields['translations[$i][language]'] = t.language;
+      fields['translations[$i][title]'] = t.title;
+      if (t.description.isNotEmpty) {
+        fields['translations[$i][description]'] = t.description;
+      }
+    }
+
+    final path = input.imagePath;
+    if (path != null) {
+      fields['image'] = await MultipartFile.fromFile(path);
+    }
+
+    return FormData.fromMap(fields);
+  }
+
+  Future<void> createBook(BookInput input) async {
+    await _dio.post(
+      '/books',
+      data: await _toFormData(input),
+      options: Options(contentType: 'multipart/form-data'),
+    );
+  }
+
+  Future<void> updateBook(int id, BookInput input) async {
+    await _dio.post(
+      '/books/$id',
+      data: await _toFormData(input, spoofPut: true),
+      options: Options(contentType: 'multipart/form-data'),
+    );
+  }
+
+  Future<void> deleteBook(int id) async {
+    await _dio.delete('/books/$id');
+  }
 }
