@@ -376,7 +376,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authWelcomeBackSub => 'Pick up where you left off.';
 
   @override
-  String get authIdLabel => 'phone number';
+  String get authIdLabel => 'Phone number';
 
   @override
   String get authPasswordLabel => 'Password';
@@ -464,10 +464,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authForgotSub =>
-      'Enter your phone number and we will send you a bookmark to get back in.';
+      'Enter your phone number and we\'ll send you a code to get back in.';
 
   @override
-  String get authSendReset => 'Send reset link';
+  String get authSendReset => 'Send code';
 
   @override
   String get authRememberedIt => 'Remembered it?';
@@ -482,7 +482,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authPlaneSemantics => 'Toss the paper plane';
 
   @override
-  String get authCodeTitle => 'Check your inbox.';
+  String get authCodeTitle => 'Check your messages.';
 
   @override
   String authCodeSub(String phoneNumber) {
@@ -552,7 +552,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authErrorInvalidCredentials =>
-      'Check your phoneNumber and password.';
+      'Check your phone number and password.';
 
   @override
   String get authErrorEnterName => 'Please enter your name.';
@@ -629,7 +629,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Fill in the required information to complete your profile.';
 
   @override
-  String get authCompleteButton => 'Complete Profile';
+  String get authCompleteButton => 'Complete profile';
 
   @override
   String get validationRequired => 'This field is required';
@@ -641,7 +641,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get validationEmail => 'Enter a valid email address';
 
   @override
-  String get validationPhone => 'Enter a valid phone number starting with 09';
+  String get validationPhone =>
+      'Enter a 10-digit phone number starting with 09';
 
   @override
   String get validationPasswordMismatch => 'Passwords do not match';
@@ -660,10 +661,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get wrongCode => 'Wrong code';
+  String get wrongCode => 'Invalid or expired code.';
 
   @override
-  String get codeExpired => 'Code expired';
+  String get codeExpired => 'The code has expired. Request a new one.';
 
   @override
   String get authErrorWrongCode =>
@@ -692,16 +693,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authNeedLength => 'Use at least 8 characters';
 
   @override
-  String get errorNetwork => 'No internet connection.';
+  String get errorNetwork =>
+      'Can\'t connect. Check your internet and try again.';
 
   @override
-  String get errorServer => 'A server error occurred.';
+  String get errorServer =>
+      'Something went wrong on our side. Please try again.';
 
   @override
-  String get errorUnauthorized => 'You are not authorized.';
+  String get errorUnauthorized =>
+      'You don\'t have access. Try logging in again.';
 
   @override
-  String get errorNotFound => 'Not found.';
+  String get errorNotFound => 'We couldn\'t find what you\'re looking for.';
 
   @override
   String get errorTooManyRequests =>
@@ -710,4 +714,42 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get validationPasswordStrength =>
       'Use upper and lower case letters, a number and a symbol.';
+
+  @override
+  String get errorPhoneRejected =>
+      'This phone number is invalid or already used.';
+
+  @override
+  String get errorEmailRejected => 'This email is invalid or already used.';
+
+  @override
+  String get errorInvalidData => 'Check the information you entered.';
+
+  @override
+  String get errorAccountNotFound => 'This account was not found.';
+
+  @override
+  String get chooseOnMap => 'Choose on map';
+
+  @override
+  String get confirmAddress => 'Confirm';
+
+  @override
+  String get addressLookupFailed => 'Couldn\'t get the address. Try again.';
+
+  @override
+  String get pinHint => 'Move the map to put the pin on your address.';
+
+  @override
+  String get myLocation => 'My location';
+
+  @override
+  String get locationUnavailable =>
+      'Couldn\'t get your location. Turn on GPS and allow location access.';
+
+  @override
+  String get outsideDamascus => 'You are outside Damascus.';
+
+  @override
+  String get mapLoadFailed => 'Couldn\'t load the map.';
 }

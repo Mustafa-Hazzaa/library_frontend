@@ -1,11 +1,11 @@
+import '../../../../core/errors/app_exception.dart';
+import '../../../../core/errors/error_code.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 import '../../../../core/constants/enums.dart';
-import '../../../../core/errors/exceptions/app_exception.dart';
 import '../../../../core/storage/token_storage.dart';
 import '../../domain/entities/user.dart';
-import '../../domain/exceptions/auth_exception.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../model/google_auth_result.dart';
 import '../model/user_model.dart';
@@ -72,7 +72,7 @@ class FakeAuthRepository implements AuthRepository {
     }
 
     if (!otp.startsWith('1')) {
-      throw AuthException(AuthErrorCode.wrongCode);
+      throw AuthException(ErrorCode.wrongCode);
     }
   }
 
@@ -160,7 +160,7 @@ class FakeAuthRepository implements AuthRepository {
 
     if (password != '12345678') {
       throw AuthException(
-        AuthErrorCode.invalidCredentials,
+        ErrorCode.invalidCredentials,
       );
     }
 
@@ -329,7 +329,8 @@ class FakeAuthRepository implements AuthRepository {
   // ── Logout ────────────────────────────────────────────
 
   @override
-  Future<void> signOut() async {
+  Future<void> signOut(String token) async {
+    _user = null;
     try {
       await _wait();
 
@@ -337,8 +338,6 @@ class FakeAuthRepository implements AuthRepository {
         throw const NetworkException();
       }
     } finally {
-      _user = null;
-
       if (useRealGoogle) {
         await _initGoogle();
         await GoogleSignIn.instance.signOut();

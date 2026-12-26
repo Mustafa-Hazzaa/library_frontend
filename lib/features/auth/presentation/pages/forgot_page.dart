@@ -1,3 +1,4 @@
+import '../../../../core/errors/app_error.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:library_frontend/core/validation/app_validators.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,7 +14,6 @@ import 'package:library_frontend/features/auth/presentation/book/book_scope.dart
 import 'package:library_frontend/features/auth/presentation/book/page_feedback.dart';
 import 'package:library_frontend/features/auth/presentation/heroes/plane_hero.dart';
 import 'package:library_frontend/core/widgets/l10n.dart';
-import 'package:library_frontend/features/auth/presentation/providers/auth_result.dart';
 
 import '../../../../core/constants/enums.dart' show BookPage;
 
@@ -29,7 +29,7 @@ class _ForgotPageState extends ConsumerState<ForgotPage>
   final _phone = TextEditingController();
   final _formKey = GlobalKey<FormBuilderState>();
 
-  AuthError? _error;
+  AppError? _error;
   BookNavigator? _nav;
 
   late final AnimationController _flight = AnimationController(

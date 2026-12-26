@@ -1,9 +1,9 @@
+import '../../../../core/errors/app_exception.dart';
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../../core/errors/exceptions/app_exception.dart';
 import '../../data/repositories/books_repository_provider.dart';
 import '../../domain/entities/book.dart';
 import '../../domain/entities/books_filters.dart';

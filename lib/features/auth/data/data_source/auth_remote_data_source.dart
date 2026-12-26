@@ -4,7 +4,7 @@ import '../model/google_auth_result.dart';
 import '../model/user_model.dart';
 
 class AuthRemoteDataSource {
-  const AuthRemoteDataSource({required Dio dio}) : _dio = dio;
+  const AuthRemoteDataSource({required this._dio});
 
   final Dio _dio;
 
@@ -177,7 +177,10 @@ class AuthRemoteDataSource {
   // LOGOUT
   // ==================================================
 
-  Future<void> signOut() async {
-    await _dio.post('/logout');
+  Future<void> signOut(String token) async {
+    await _dio.post(
+      '/logout',
+      options: Options(headers: {'Authorization': 'Bearer $token'}),
+    );
   }
 }

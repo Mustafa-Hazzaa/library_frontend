@@ -1,6 +1,9 @@
+import '../../../../core/errors/app_error.dart';
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:smart_auth/smart_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:library_frontend/core/constants/enums.dart';
@@ -9,7 +12,6 @@ import 'package:library_frontend/core/widgets/l10n.dart';
 import 'package:library_frontend/features/auth/presentation/book/book_scope.dart';
 import 'package:library_frontend/features/auth/presentation/heroes/mailbox_hero.dart';
 import 'package:library_frontend/features/auth/presentation/providers/auth_controller.dart';
-import 'package:library_frontend/features/auth/presentation/providers/auth_result.dart';
 import 'package:library_frontend/features/auth/presentation/theme/book_theme.dart';
 import 'package:library_frontend/features/auth/presentation/widgets/book_hero_frame.dart';
 import 'package:library_frontend/features/auth/presentation/widgets/book_paper_page.dart';
@@ -24,12 +26,10 @@ class CodePage extends ConsumerStatefulWidget {
 }
 
 class _CodePageState extends ConsumerState<CodePage> {
-  String _code = '';
-  AuthError? _error;
+  final _codeController = TextEditingController();
+  AppError? _error;
 
   BookNavigator? _nav;
-
-  int _codeResetKey = 0;
 
   static const int _cooldownSeconds = 60;
 
@@ -52,15 +52,16 @@ class _CodePageState extends ConsumerState<CodePage> {
   }
 
   void _onPageChanged() {
-    if (_nav?.currentPage.value != BookPage.code) return;
+    if (_nav?.currentPage.value != BookPage.code) {
+      _stopSmsListener();
+      return;
+    }
 
-    setState(() {
-      _code = '';
-      _error = null;
-      _codeResetKey++;
-    });
+    _codeController.clear();
+    setState(() => _error = null);
 
     _startCooldown();
+    _listenForSms();
   }
 
   // ==========================
@@ -70,12 +71,35 @@ class _CodePageState extends ConsumerState<CodePage> {
   void _resetForm() {
     _timer?.cancel();
 
+    _codeController.clear();
     setState(() {
-      _code = '';
       _error = null;
       _remainingSeconds = _cooldownSeconds;
-      _codeResetKey++;
     });
+  }
+
+  // ==========================
+  // SMS AUTOFILL (Android; iOS uses the keyboard suggestion)
+  // ==========================
+
+  bool get _canReadSms =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
+  Future<void> _listenForSms() async {
+    if (!_canReadSms) return;
+
+    // Android asks the user to allow reading that one message.
+    final result = await SmartAuth.instance.getSmsWithUserConsentApi(
+      matcher: r'\d{6}',
+    );
+    final code = result.data?.code;
+
+    if (!mounted || code == null) return;
+    _codeController.text = code;
+  }
+
+  void _stopSmsListener() {
+    if (_canReadSms) SmartAuth.instance.removeUserConsentApiListener();
   }
 
   // ==========================
@@ -110,13 +134,15 @@ class _CodePageState extends ConsumerState<CodePage> {
   // ==========================
 
   Future<void> _verify() async {
+    if (ref.read(authControllerProvider)) return; // already verifying
+
     FocusScope.of(context).unfocus();
 
     final controller = ref.read(authControllerProvider.notifier);
 
     final purpose = controller.otpPurpose;
 
-    final error = await controller.verifyCode(_code);
+    final error = await controller.verifyCode(_codeController.text);
 
     if (!mounted) return;
 
@@ -149,6 +175,7 @@ class _CodePageState extends ConsumerState<CodePage> {
     if (_remainingSeconds > 0) return;
 
     _startCooldown();
+    _listenForSms();
 
     final controller = ref.read(authControllerProvider.notifier);
 
@@ -167,11 +194,8 @@ class _CodePageState extends ConsumerState<CodePage> {
       return;
     }
 
-    setState(() {
-      _error = null;
-      _code = '';
-      _codeResetKey++;
-    });
+    _codeController.clear();
+    setState(() => _error = null);
   }
 
   // ==========================
@@ -183,6 +207,8 @@ class _CodePageState extends ConsumerState<CodePage> {
     _nav?.formReset.removeListener(_resetForm);
     _nav?.currentPage.removeListener(_onPageChanged);
     _timer?.cancel();
+    _stopSmsListener();
+    _codeController.dispose();
 
     super.dispose();
   }
@@ -256,10 +282,9 @@ class _CodePageState extends ConsumerState<CodePage> {
           textDirection: TextDirection.ltr,
           child: AutofillGroup(
             child: CodeBoxes(
-              key: ValueKey(_codeResetKey),
-              onChanged: (value) {
-                _code = value;
-
+              controller: _codeController,
+              onCompleted: _verify,
+              onChanged: (_) {
                 if (_error != null) {
                   setState(() => _error = null);
                 }

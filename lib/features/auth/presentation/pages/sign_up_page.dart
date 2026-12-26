@@ -1,3 +1,5 @@
+import '../../../../core/widgets/address_field.dart';
+import '../../../../core/errors/app_error.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
@@ -10,7 +12,6 @@ import '../../../../core/widgets/book_date_field.dart';
 import '../book/book_scope.dart';
 import '../heroes/cards_hero.dart';
 import '../providers/auth_controller.dart';
-import '../providers/auth_result.dart';
 import '../theme/book_theme.dart';
 import '../widgets/book_button.dart';
 import '../widgets/book_hero_frame.dart';
@@ -33,7 +34,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
   final _name = TextEditingController();
   final _password = TextEditingController();
 
-  AuthError? _error;
+  AppError? _error;
 
   @override
   void initState() {
@@ -94,7 +95,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
     }
   }
 
-  Future<void> _done(Future<AuthError?> job) async {
+  Future<void> _done(Future<AppError?> job) async {
     final error = await job;
 
     if (!mounted) return;
@@ -210,13 +211,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                 const SizedBox(height: 14),
 
                 // Address
-                BookTextField(
-                  name: 'address',
-                  label: context.l10n.address,
-                  hint: context.l10n.enterYourAddress,
-                  icon: Icons.location_on_outlined,
-                  validator: AppValidators.address(context),
-                ),
+                const AddressField(),
               ],
             ),
           ),

@@ -4,16 +4,24 @@ import 'package:flutter/services.dart';
 import 'package:library_frontend/features/auth/presentation/theme/book_theme.dart';
 
 class CodeBoxes extends StatefulWidget {
-  const CodeBoxes({super.key, required this.onChanged});
+  const CodeBoxes({
+    super.key,
+    required this.controller,
+    required this.onChanged,
+    required this.onCompleted,
+  });
 
+  final TextEditingController controller;
   final ValueChanged<String> onChanged;
+
+  /// Called once all 6 digits are in, typed or auto-filled.
+  final VoidCallback onCompleted;
 
   @override
   State<CodeBoxes> createState() => _CodeBoxesState();
 }
 
 class _CodeBoxesState extends State<CodeBoxes> {
-  final _controller = TextEditingController();
   final _focusNode = FocusNode();
 
   String _code = '';
@@ -22,6 +30,7 @@ class _CodeBoxesState extends State<CodeBoxes> {
   void initState() {
     super.initState();
     _focusNode.addListener(_onFocusChanged);
+    widget.controller.addListener(_changed);
   }
 
   void _onFocusChanged() {
@@ -30,18 +39,22 @@ class _CodeBoxesState extends State<CodeBoxes> {
 
   @override
   void dispose() {
+    widget.controller.removeListener(_changed);
     _focusNode.removeListener(_onFocusChanged);
-    _controller.dispose();
     _focusNode.dispose();
     super.dispose();
   }
 
-  void _changed(String value) {
+  void _changed() {
+    final value = widget.controller.text;
+    if (value == _code) return; // cursor moves also notify
+
     setState(() {
       _code = value;
     });
 
     widget.onChanged(value);
+    if (value.length == 6) widget.onCompleted();
   }
 
   @override
@@ -59,7 +72,7 @@ class _CodeBoxesState extends State<CodeBoxes> {
             child: Opacity(
               opacity: 0,
               child: TextField(
-                controller: _controller,
+                controller: widget.controller,
 
                 focusNode: _focusNode,
                 enableInteractiveSelection: false,
@@ -75,8 +88,6 @@ class _CodeBoxesState extends State<CodeBoxes> {
                   FilteringTextInputFormatter.digitsOnly,
                   LengthLimitingTextInputFormatter(6),
                 ],
-
-                onChanged: _changed,
 
                 decoration: const InputDecoration(counterText: ''),
               ),

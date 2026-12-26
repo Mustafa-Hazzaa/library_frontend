@@ -1,3 +1,5 @@
+import '../../../../core/widgets/address_field.dart';
+import '../../../../core/errors/app_error.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,7 +10,6 @@ import '../../../../core/widgets/l10n.dart';
 import '../../../../core/constants/enums.dart';
 import '../book/book_scope.dart';
 import '../providers/auth_controller.dart';
-import '../providers/auth_result.dart';
 import '../theme/book_theme.dart';
 import '../widgets/book_button.dart';
 import '../widgets/book_paper_page.dart';
@@ -23,7 +24,7 @@ class CompleteProfilePage extends ConsumerStatefulWidget {
 
 class _State extends ConsumerState<CompleteProfilePage> {
   final _formKey = GlobalKey<FormBuilderState>();
-  AuthError? _error;
+  AppError? _error;
 
 Future<void> _save() async {
   final form = _formKey.currentState!;
@@ -73,13 +74,7 @@ Future<void> _save() async {
                   validator: AppValidators.birthDate(context),
                 ),
                 SizedBox(height: 14),
-                BookTextField(
-                  name: 'address',
-                  label: context.l10n.address,
-                  hint: context.l10n.enterYourAddress,
-                  icon: Icons.location_on_outlined,
-                  validator: AppValidators.address(context),
-                ),
+                const AddressField(),
               ],
             ),
           ),

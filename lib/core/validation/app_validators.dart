@@ -66,6 +66,7 @@ class AppValidators {
     return FormBuilderValidators.maxLength(
       255,
       errorText: context.l10n.validationMaxLength(255),
+      checkNullOrEmpty: false,
     );
   }
 

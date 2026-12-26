@@ -473,11 +473,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authForgotTitle => 'ضاع مكانك؟';
 
   @override
-  String get authForgotSub =>
-      'أدخل بريدك الإلكتروني وسنرسل لك فاصلة كتاب لتعود إلى حسابك.';
+  String get authForgotSub => 'أدخل رقم هاتفك وسنرسل لك رمزاً لتعود إلى حسابك.';
 
   @override
-  String get authSendReset => 'أرسل رابط الاستعادة';
+  String get authSendReset => 'أرسل الرمز';
 
   @override
   String get authRememberedIt => 'تذكّرتها؟';
@@ -492,7 +491,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authPlaneSemantics => 'ارمِ الطائرة الورقية';
 
   @override
-  String get authCodeTitle => 'تحقّق من بريدك.';
+  String get authCodeTitle => 'تحقّق من رسائلك.';
 
   @override
   String authCodeSub(String phoneNumber) {
@@ -560,8 +559,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authShelfReady => 'رفّك جاهز';
 
   @override
-  String get authErrorInvalidCredentials =>
-      'تحقق من رقم البطاقة أو البريد الإلكتروني وكلمة المرور.';
+  String get authErrorInvalidCredentials => 'تحقق من رقم الهاتف وكلمة المرور.';
 
   @override
   String get authErrorEnterName => 'الرجاء إدخال اسمك.';
@@ -648,7 +646,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get validationEmail => 'أدخل بريدًا إلكترونيًا صحيحًا';
 
   @override
-  String get validationPhone => 'أدخل رقم هاتف صحيحًا يبدأ بـ 09';
+  String get validationPhone => 'أدخل رقم هاتف من 10 أرقام يبدأ بـ 09';
 
   @override
   String get validationPasswordMismatch => 'كلمتا المرور غير متطابقتين';
@@ -667,7 +665,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get wrongCode => 'الرمز الذي أدخلته غير صحيح. يرجى المحاولة مرة أخرى.';
+  String get wrongCode => 'الرمز غير صحيح أو منتهي الصلاحية.';
 
   @override
   String get codeExpired => 'انتهت صلاحية الرمز. يرجى طلب رمز جديد.';
@@ -699,16 +697,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authNeedLength => 'استخدم 8 أحرف على الأقل';
 
   @override
-  String get errorNetwork => 'لا يوجد اتصال بالإنترنت.';
+  String get errorNetwork => 'تعذر الاتصال. تحقق من الإنترنت وحاول مجدداً.';
 
   @override
-  String get errorServer => 'حدث خطأ في الخادم.';
+  String get errorServer => 'حدث خطأ من جهتنا. حاول مرة أخرى.';
 
   @override
-  String get errorUnauthorized => 'غير مصرح لك.';
+  String get errorUnauthorized => 'ليس لديك صلاحية. حاول تسجيل الدخول مجدداً.';
 
   @override
-  String get errorNotFound => 'غير موجود.';
+  String get errorNotFound => 'لم نتمكن من العثور على المطلوب.';
 
   @override
   String get errorTooManyRequests => 'محاولات كثيرة. انتظر ثم حاول مجدداً.';
@@ -716,4 +714,42 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get validationPasswordStrength =>
       'استخدم أحرفاً إنجليزية كبيرة وصغيرة ورقماً ورمزاً.';
+
+  @override
+  String get errorPhoneRejected => 'رقم الهاتف غير صالح أو مستخدم مسبقاً.';
+
+  @override
+  String get errorEmailRejected =>
+      'البريد الإلكتروني غير صالح أو مستخدم مسبقاً.';
+
+  @override
+  String get errorInvalidData => 'تحقق من المعلومات المدخلة.';
+
+  @override
+  String get errorAccountNotFound => 'لم يتم العثور على هذا الحساب.';
+
+  @override
+  String get chooseOnMap => 'اختر من الخريطة';
+
+  @override
+  String get confirmAddress => 'تأكيد';
+
+  @override
+  String get addressLookupFailed => 'تعذر الحصول على العنوان. حاول مرة أخرى.';
+
+  @override
+  String get pinHint => 'حرّك الخريطة لوضع الدبوس على عنوانك.';
+
+  @override
+  String get myLocation => 'موقعي';
+
+  @override
+  String get locationUnavailable =>
+      'تعذر تحديد موقعك. شغّل GPS واسمح بالوصول إلى الموقع.';
+
+  @override
+  String get outsideDamascus => 'أنت خارج دمشق.';
+
+  @override
+  String get mapLoadFailed => 'تعذر تحميل الخريطة.';
 }

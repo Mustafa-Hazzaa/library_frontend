@@ -1,3 +1,4 @@
+import '../../../../core/errors/app_error.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -28,7 +29,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   final _password = TextEditingController();
   final _spineKey = GlobalKey(); // lets us find the book that will drop
   bool _spineHidden = false;
-  AuthError? _error;
+  AppError? _error;
 
   @override
   void dispose() {

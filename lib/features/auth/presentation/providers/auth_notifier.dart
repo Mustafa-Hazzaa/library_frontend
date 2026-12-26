@@ -1,9 +1,9 @@
+import '../../../../core/errors/app_exception.dart';
 import 'dart:async';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/constants/enums.dart';
-import '../../../../core/errors/exceptions/app_exception.dart';
 import '../../../../core/storage/token_storage.dart';
 import '../../data/repositories/auth_repository_provider.dart';
 import '../../domain/entities/auth_state.dart';
@@ -46,12 +46,17 @@ class AuthNotifier extends _$AuthNotifier {
   }
 
   Future<void> endSession() async {
-    try {
-      await ref.read(authRepositoryProvider).signOut();
-    } catch (_) {
-    } finally {
-      await ref.read(tokenStorageProvider).clear();
-      state = const AuthState(status: AuthStatus.unauthenticated);
+    final storage = ref.read(tokenStorageProvider);
+    final token = await storage.read();
+
+    await storage.clear();
+    state = const AuthState(status: AuthStatus.unauthenticated);
+
+    // Revoke on the server without making the user wait for it.
+    if (token != null) {
+      unawaited(
+        ref.read(authRepositoryProvider).signOut(token).catchError((_) {}),
+      );
     }
   }
 }

@@ -1,7 +1,7 @@
+import '../../../../core/errors/error_mapper.dart';
 import 'package:dio/dio.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
-import '../../../../core/errors/app_errors.dart';
 import '../../domain/entities/user.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../data_source/auth_remote_data_source.dart';
@@ -160,12 +160,12 @@ Future<void> _initGoogle() =>
   // ==========================
 
   @override
-  Future<void> signOut() async {
+  Future<void> signOut(String token) async {
     try {
-      await _guard(() => _remote.signOut());
-    } finally {
       await _initGoogle();
       await GoogleSignIn.instance.signOut();
+    } finally {
+      await _guard(() => _remote.signOut(token));
     }
   }
 }

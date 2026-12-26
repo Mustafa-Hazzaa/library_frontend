@@ -17,6 +17,7 @@ class BookTextField extends StatefulWidget {
     this.textInputAction,
     this.validator,
     this.autofillHints,
+    this.suffix,
   });
 
   final String name;
@@ -29,6 +30,9 @@ class BookTextField extends StatefulWidget {
   final TextInputAction? textInputAction;
   final String? Function(String?)? validator;
   final Iterable<String>? autofillHints;
+
+  /// Trailing button; ignored for password fields.
+  final Widget? suffix;
 
   @override
   State<BookTextField> createState() => _BookTextFieldState();
@@ -103,7 +107,7 @@ class _BookTextFieldState extends State<BookTextField> {
                       });
                     },
                   )
-                : null,
+                : widget.suffix,
 
             enabledBorder: _border(BookColors.border, 1.5),
             focusedBorder: _border(BookColors.teal, 2),

@@ -52,5 +52,5 @@ abstract class AuthRepository {
   Future<User> getCurrentUser();
 
   // Logout
-  Future<void> signOut();
+  Future<void> signOut(String token);
 }

@@ -1,3 +1,5 @@
+import '../../../../core/errors/app_error.dart';
+import '../../../../core/errors/error_code.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,7 +14,6 @@ import 'package:library_frontend/features/auth/presentation/providers/auth_contr
 import 'package:library_frontend/features/auth/presentation/book/book_scope.dart';
 import 'package:library_frontend/features/auth/presentation/heroes/quill_hero.dart';
 import 'package:library_frontend/core/widgets/l10n.dart';
-import 'package:library_frontend/features/auth/presentation/providers/auth_result.dart';
 
 import '../../../../core/constants/enums.dart';
 
@@ -28,7 +29,7 @@ class _NewPasswordPageState extends ConsumerState<NewPasswordPage> {
   final _confirm = TextEditingController();
   final _formKey = GlobalKey<FormBuilderState>();
 
-  AuthError? _error;
+  AppError? _error;
 
   @override
   void dispose() {
@@ -52,7 +53,7 @@ class _NewPasswordPageState extends ConsumerState<NewPasswordPage> {
 
     if (_password.text != _confirm.text) {
       setState(() {
-        _error = const AuthError.code(AuthErrorCode.passwordMismatch);
+        _error = const AppError.code(ErrorCode.passwordMismatch);
       });
       return;
     }

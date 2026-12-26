@@ -1,12 +1,13 @@
+import '../../../../core/errors/app_error.dart';
+import '../../../../core/errors/app_exception.dart';
+import '../../../../core/errors/error_code.dart';
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/constants/enums.dart';
-import '../../../../core/errors/exceptions/app_exception.dart';
 import '../../../../core/storage/token_storage.dart';
 import '../../data/repositories/auth_repository_provider.dart';
 import '../../domain/entities/user.dart';
-import '../../domain/exceptions/auth_exception.dart';
 import '../../domain/repositories/auth_repository.dart';
 import 'auth_notifier.dart';
 import 'auth_result.dart';
@@ -50,6 +51,10 @@ class AuthController extends _$AuthController {
       return AuthResult(user: user);
     } on AppException catch (e) {
       return AuthResult(error: AppError(e.code, e.message));
+    } catch (e, stack) {
+      // Google sign-in failures, unexpected response shapes, bugs.
+      debugPrint('Auth error: $e\n$stack');
+      return const AuthResult(error: AppError(ErrorCode.unknown));
     } finally {
       state = false;
     }
@@ -98,7 +103,7 @@ class AuthController extends _$AuthController {
   // REGISTER
   // ==========================
 
-  Future<AuthError?> register({
+  Future<AppError?> register({
     required String name,
     required String email,
     required String password,
@@ -172,7 +177,7 @@ class AuthController extends _$AuthController {
   // FORGOT PASSWORD
   // ==========================
 
-  Future<AuthError?> sendResetCode(String phone) async {
+  Future<AppError?> sendResetCode(String phone) async {
     final result = await _run((r) async {
       await r.sendResetCode(phone);
 
@@ -191,12 +196,12 @@ class AuthController extends _$AuthController {
   // VERIFY OTP
   // ==========================
 
-  Future<AuthError?> verifyCode(String otp) async {
+  Future<AppError?> verifyCode(String otp) async {
     final result = await _run((r) async {
       final phone = _registeredPhoneNumber;
 
       if (phone == null) {
-        throw AuthException(AuthErrorCode.missingPhoneNumber);
+        throw AuthException(ErrorCode.missingPhoneNumber);
       }
 
       switch (_otpPurpose) {
@@ -230,12 +235,12 @@ class AuthController extends _$AuthController {
   // RESEND OTP
   // ==========================
 
-  Future<AuthError?> resendCode() async {
+  Future<AppError?> resendCode() async {
     final result = await _run((r) async {
       final phone = _registeredPhoneNumber;
 
       if (phone == null) {
-        throw AuthException(AuthErrorCode.missingPhoneNumber);
+        throw AuthException(ErrorCode.missingPhoneNumber);
       }
 
       switch (_otpPurpose) {
@@ -262,7 +267,7 @@ class AuthController extends _$AuthController {
   // RESET PASSWORD
   // ==========================
 
-  Future<AuthError?> setNewPassword(String password) async {
+  Future<AppError?> setNewPassword(String password) async {
     final result = await _run((r) async {
       await r.resetPassword(_resetToken!, password, _registeredPhoneNumber!);
 
@@ -280,7 +285,7 @@ class AuthController extends _$AuthController {
   // COMPLETE GOOGLE PROFILE
   // ==========================
 
-  Future<AuthError?> completeProfile(
+  Future<AppError?> completeProfile(
     String phone,
     DateTime birthDate, [
     String? address,

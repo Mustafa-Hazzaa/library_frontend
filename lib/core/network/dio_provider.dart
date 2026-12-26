@@ -11,7 +11,7 @@ part 'dio_provider.g.dart';
 Dio dio(Ref ref) {
   final dio = Dio(
     BaseOptions(
-      baseUrl: 'https://busy-theology-place-forget.trycloudflare.com/api',
+      baseUrl: 'https://offering-dayton-architects-back.trycloudflare.com/api',
       connectTimeout: const Duration(seconds: 60),
       receiveTimeout: const Duration(seconds: 60),
       sendTimeout: const Duration(seconds: 60),
@@ -28,7 +28,7 @@ Dio dio(Ref ref) {
       onRequest: (options, handler) async {
         final token = await tokens.read();
         if (token != null) {
-          options.headers['Authorization'] = 'Bearer $token';
+          options.headers['Authorization'] ??= 'Bearer $token';
         }
 
         options.headers['Accept-Language'] =

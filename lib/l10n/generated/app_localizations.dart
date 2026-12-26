@@ -722,7 +722,7 @@ abstract class AppLocalizations {
   /// No description provided for @authIdLabel.
   ///
   /// In en, this message translates to:
-  /// **'phone number'**
+  /// **'Phone number'**
   String get authIdLabel;
 
   /// No description provided for @authPasswordLabel.
@@ -896,13 +896,13 @@ abstract class AppLocalizations {
   /// No description provided for @authForgotSub.
   ///
   /// In en, this message translates to:
-  /// **'Enter your phone number and we will send you a bookmark to get back in.'**
+  /// **'Enter your phone number and we\'ll send you a code to get back in.'**
   String get authForgotSub;
 
   /// No description provided for @authSendReset.
   ///
   /// In en, this message translates to:
-  /// **'Send reset link'**
+  /// **'Send code'**
   String get authSendReset;
 
   /// No description provided for @authRememberedIt.
@@ -932,7 +932,7 @@ abstract class AppLocalizations {
   /// No description provided for @authCodeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Check your inbox.'**
+  /// **'Check your messages.'**
   String get authCodeTitle;
 
   /// No description provided for @authCodeSub.
@@ -1064,7 +1064,7 @@ abstract class AppLocalizations {
   /// No description provided for @authErrorInvalidCredentials.
   ///
   /// In en, this message translates to:
-  /// **'Check your phoneNumber and password.'**
+  /// **'Check your phone number and password.'**
   String get authErrorInvalidCredentials;
 
   /// No description provided for @authErrorEnterName.
@@ -1208,7 +1208,7 @@ abstract class AppLocalizations {
   /// No description provided for @authCompleteButton.
   ///
   /// In en, this message translates to:
-  /// **'Complete Profile'**
+  /// **'Complete profile'**
   String get authCompleteButton;
 
   /// No description provided for @validationRequired.
@@ -1232,7 +1232,7 @@ abstract class AppLocalizations {
   /// No description provided for @validationPhone.
   ///
   /// In en, this message translates to:
-  /// **'Enter a valid phone number starting with 09'**
+  /// **'Enter a 10-digit phone number starting with 09'**
   String get validationPhone;
 
   /// No description provided for @validationPasswordMismatch.
@@ -1262,13 +1262,13 @@ abstract class AppLocalizations {
   /// No description provided for @wrongCode.
   ///
   /// In en, this message translates to:
-  /// **'Wrong code'**
+  /// **'Invalid or expired code.'**
   String get wrongCode;
 
   /// No description provided for @codeExpired.
   ///
   /// In en, this message translates to:
-  /// **'Code expired'**
+  /// **'The code has expired. Request a new one.'**
   String get codeExpired;
 
   /// No description provided for @authErrorWrongCode.
@@ -1322,25 +1322,25 @@ abstract class AppLocalizations {
   /// No description provided for @errorNetwork.
   ///
   /// In en, this message translates to:
-  /// **'No internet connection.'**
+  /// **'Can\'t connect. Check your internet and try again.'**
   String get errorNetwork;
 
   /// No description provided for @errorServer.
   ///
   /// In en, this message translates to:
-  /// **'A server error occurred.'**
+  /// **'Something went wrong on our side. Please try again.'**
   String get errorServer;
 
   /// No description provided for @errorUnauthorized.
   ///
   /// In en, this message translates to:
-  /// **'You are not authorized.'**
+  /// **'You don\'t have access. Try logging in again.'**
   String get errorUnauthorized;
 
   /// No description provided for @errorNotFound.
   ///
   /// In en, this message translates to:
-  /// **'Not found.'**
+  /// **'We couldn\'t find what you\'re looking for.'**
   String get errorNotFound;
 
   /// No description provided for @errorTooManyRequests.
@@ -1354,6 +1354,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use upper and lower case letters, a number and a symbol.'**
   String get validationPasswordStrength;
+
+  /// No description provided for @errorPhoneRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone number is invalid or already used.'**
+  String get errorPhoneRejected;
+
+  /// No description provided for @errorEmailRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is invalid or already used.'**
+  String get errorEmailRejected;
+
+  /// No description provided for @errorInvalidData.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the information you entered.'**
+  String get errorInvalidData;
+
+  /// No description provided for @errorAccountNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This account was not found.'**
+  String get errorAccountNotFound;
+
+  /// No description provided for @chooseOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose on map'**
+  String get chooseOnMap;
+
+  /// No description provided for @confirmAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirmAddress;
+
+  /// No description provided for @addressLookupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get the address. Try again.'**
+  String get addressLookupFailed;
+
+  /// No description provided for @pinHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the map to put the pin on your address.'**
+  String get pinHint;
+
+  /// No description provided for @myLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'My location'**
+  String get myLocation;
+
+  /// No description provided for @locationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get your location. Turn on GPS and allow location access.'**
+  String get locationUnavailable;
+
+  /// No description provided for @outsideDamascus.
+  ///
+  /// In en, this message translates to:
+  /// **'You are outside Damascus.'**
+  String get outsideDamascus;
+
+  /// No description provided for @mapLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the map.'**
+  String get mapLoadFailed;
 }
 
 class _AppLocalizationsDelegate
