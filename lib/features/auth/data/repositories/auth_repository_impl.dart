@@ -20,7 +20,7 @@ class AuthRepositoryImpl implements AuthRepository {
   // ==========================
 
   Future<void> _initGoogle() =>
-      _googleInit ??= GoogleSignIn.instance.initialize(serverClientId: 'ID');
+      _googleInit ??= GoogleSignIn.instance.initialize(serverClientId: 'https://531123941185-otf1sl96k6p7njgq9ea5305ljngipnrs.apps.googleusercontent.com');
 
   // ==========================
   // ERROR HANDLING

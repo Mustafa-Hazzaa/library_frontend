@@ -22,7 +22,7 @@ class AuthRemoteDataSource {
     String? address,
   }) async {
     final response = await _dio.post(
-      'register',
+      '/register',
       data: {
         'name': name,
         'email': email,
@@ -43,7 +43,7 @@ class AuthRemoteDataSource {
 
   Future<String> signIn(String phone, String password) async {
     final response = await _dio.post(
-      'login',
+      '/login',
       data: {'phone_number': phone, 'password': password},
     );
 
@@ -56,7 +56,7 @@ class AuthRemoteDataSource {
 
   Future<String> verifyCode(String otp, String phoneNumber) async {
     final response = await _dio.post(
-      'verify-otp',
+      '/verify-otp',
       data: {'otp': otp, 'phone_number': phoneNumber},
     );
 
@@ -73,7 +73,7 @@ class AuthRemoteDataSource {
 
   Future<GoogleAuthResult> signInWithGoogle(String idToken) async {
     final response = await _dio.post(
-      'auth/google',
+      '/auth/google',
       data: {'id_token': idToken},
     );
 
@@ -91,7 +91,7 @@ class AuthRemoteDataSource {
 
   Future<GoogleAuthResult> verifyOtpForGoogle(String otp, String phone) async {
     final response = await _dio.post(
-      'auth/google/verify-phone',
+      '/auth/google/verify-phone',
       data: {'otp': otp, 'phone_number': phone},
     );
     final data = response.data;
@@ -104,7 +104,7 @@ class AuthRemoteDataSource {
 
   Future<void> reSendOtpForGoogle(String phoneNumber) async {
     await _dio.post(
-      'auth/google/resend-otp',
+      '/auth/google/resend-otp',
       data: {'phone_number': phoneNumber},
     );
   }
@@ -116,7 +116,7 @@ class AuthRemoteDataSource {
     String? address,
   ) async {
     await _dio.post(
-      'auth/google/register',
+      '/auth/google/register',
       data: {
         'phone_number': phone,
         'birth_date': birthDate.toIso8601String(),
@@ -136,7 +136,7 @@ class AuthRemoteDataSource {
 
   Future<String> verifyResetCode(String otp, String phone) async {
     final response = await _dio.post(
-      'verify-reset-otp',
+      '/verify-reset-otp',
       data: {'otp': otp, 'phone_number': phone},
     );
 
@@ -159,7 +159,7 @@ class AuthRemoteDataSource {
   // ==================================================
 
   Future<UserModel> getCurrentUser() async {
-    final response = await _dio.get('user');
+    final response = await _dio.get('/profile');
 
     return UserModel.fromJson(response.data);
   }
@@ -169,6 +169,6 @@ class AuthRemoteDataSource {
   // ==================================================
 
   Future<void> signOut() async {
-    await _dio.post('logout');
+    await _dio.post('/logout');
   }
 }

@@ -24,12 +24,12 @@ class AuthBookScreen extends ConsumerWidget {
   Widget _page(BookPage page) => switch (page) {
     BookPage.cover => const CoverPage(),
     BookPage.login => const LoginPage(),
+    BookPage.googleCompleteProfile => const CompleteProfilePage(),
     BookPage.signUp => const SignUpPage(),
     BookPage.forgot => const ForgotPage(),
     BookPage.code => const CodePage(),
     BookPage.newPassword => const NewPasswordPage(),
     BookPage.done => const DonePage(),
-    BookPage.googleCompleteProfile => const CompleteProfilePage(),
   };
 
   @override

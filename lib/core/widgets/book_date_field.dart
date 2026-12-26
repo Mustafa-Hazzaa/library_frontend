@@ -41,6 +41,7 @@ class BookDateField extends StatelessWidget {
           name: name,
           inputType: InputType.date,
           firstDate: DateTime(1900),
+          initialDate: DateTime(2006, 8, 3),
           lastDate: DateTime(
             DateTime.now().year - 12,
             DateTime.now().month,

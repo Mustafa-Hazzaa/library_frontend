@@ -195,7 +195,7 @@ class FakeAuthRepository implements AuthRepository {
     final completed = await _storage.read(key: _doneKey);
 
     // Existing Google user.
-    if (completed == 'yes') {
+    if (completed == 'no') {
       _user = _fullUser;
 
       return GoogleAuthResult.authenticated(

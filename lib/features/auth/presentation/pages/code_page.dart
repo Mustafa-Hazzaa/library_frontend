@@ -36,33 +36,32 @@ class _CodePageState extends ConsumerState<CodePage> {
   Timer? _timer;
   int _remainingSeconds = _cooldownSeconds;
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
 
- @override
-void didChangeDependencies() {
-  super.didChangeDependencies();
+    final nav = BookScope.of(context);
 
-  final nav = BookScope.of(context);
-
-  if (!identical(_nav, nav)) {
-    _nav?.formReset.removeListener(_resetForm);
-    _nav?.currentPage.removeListener(_onPageChanged);
-    _nav = nav;
-    nav.formReset.addListener(_resetForm);
-    nav.currentPage.addListener(_onPageChanged);
+    if (!identical(_nav, nav)) {
+      _nav?.formReset.removeListener(_resetForm);
+      _nav?.currentPage.removeListener(_onPageChanged);
+      _nav = nav;
+      nav.formReset.addListener(_resetForm);
+      nav.currentPage.addListener(_onPageChanged);
+    }
   }
-}
 
-void _onPageChanged() {
-  if (_nav?.currentPage.value != BookPage.code) return;
+  void _onPageChanged() {
+    if (_nav?.currentPage.value != BookPage.code) return;
 
-  setState(() {
-    _code = '';
-    _error = null;
-    _codeResetKey++;
-  });
+    setState(() {
+      _code = '';
+      _error = null;
+      _codeResetKey++;
+    });
 
-  _startCooldown();
-}
+    _startCooldown();
+  }
 
   // ==========================
   // FORM RESET
@@ -90,23 +89,20 @@ void _onPageChanged() {
       _remainingSeconds = _cooldownSeconds;
     });
 
-    _timer = Timer.periodic(
-      const Duration(seconds: 1),
-      (timer) {
-        if (!mounted) {
-          timer.cancel();
-          return;
-        }
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted) {
+        timer.cancel();
+        return;
+      }
 
-        setState(() {
-          _remainingSeconds--;
-        });
+      setState(() {
+        _remainingSeconds--;
+      });
 
-        if (_remainingSeconds <= 0) {
-          timer.cancel();
-        }
-      },
-    );
+      if (_remainingSeconds <= 0) {
+        timer.cancel();
+      }
+    });
   }
 
   // ==========================
@@ -116,9 +112,7 @@ void _onPageChanged() {
   Future<void> _verify() async {
     FocusScope.of(context).unfocus();
 
-    final controller = ref.read(
-      authControllerProvider.notifier,
-    );
+    final controller = ref.read(authControllerProvider.notifier);
 
     final purpose = controller.otpPurpose;
 
@@ -156,9 +150,7 @@ void _onPageChanged() {
 
     _startCooldown();
 
-    final controller = ref.read(
-      authControllerProvider.notifier,
-    );
+    final controller = ref.read(authControllerProvider.notifier);
 
     final error = await controller.resendCode();
 
@@ -203,9 +195,7 @@ void _onPageChanged() {
   Widget build(BuildContext context) {
     final busy = ref.watch(authControllerProvider);
 
-    final controller = ref.read(
-      authControllerProvider.notifier,
-    );
+    final controller = ref.read(authControllerProvider.notifier);
 
     final phone = controller.registeredPhoneNumber;
 
@@ -215,29 +205,17 @@ void _onPageChanged() {
       hero: BookHeroFrame(
         designHeight: 250,
         child: const MailboxHero(),
-        onBack: () {
-          nav.resetForms();
-          nav.goTo(BookPage.login);
-        },
       ),
       children: [
-        Text(
-          context.l10n.authCodeTitle,
-          style: BookText.serif(),
-        ),
+        Text(context.l10n.authCodeTitle, style: BookText.serif()),
 
         const SizedBox(height: 6),
 
         Text.rich(
           TextSpan(
-            style: BookText.sans(
-              size: 14,
-              height: 1.4,
-            ),
+            style: BookText.sans(size: 14, height: 1.4),
             children: [
-              TextSpan(
-                text: '${context.l10n.authCodeSubPrefix} ',
-              ),
+              TextSpan(text: '${context.l10n.authCodeSubPrefix} '),
               TextSpan(
                 text: '\u2066${phone ?? ''}\u2069',
                 style: const TextStyle(
@@ -252,8 +230,7 @@ void _onPageChanged() {
 
         TextButton(
           onPressed: () {
-            if (controller.otpPurpose ==
-                OtpPurpose.resetPassword) {
+            if (controller.otpPurpose == OtpPurpose.resetPassword) {
               nav.goTo(BookPage.forgot);
             } else {
               nav.resetForms();
@@ -262,9 +239,7 @@ void _onPageChanged() {
           },
           child: Text(
             context.l10n.authWrongNumber,
-            textDirection:
-                Localizations.localeOf(context).languageCode ==
-                    'ar'
+            textDirection: Localizations.localeOf(context).languageCode == 'ar'
                 ? TextDirection.rtl
                 : TextDirection.ltr,
             style: BookText.sans(
@@ -298,10 +273,7 @@ void _onPageChanged() {
         if (_error != null) ...[
           Text(
             _error!.resolve(context.l10n),
-            style: BookText.sans(
-              size: 13,
-              color: BookColors.terracotta,
-            ),
+            style: BookText.sans(size: 13, color: BookColors.terracotta),
           ),
           const SizedBox(height: 10),
         ],
@@ -317,15 +289,9 @@ void _onPageChanged() {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
-              context.l10n.authDidntGet,
-              style: BookText.sans(size: 14),
-            ),
+            Text(context.l10n.authDidntGet, style: BookText.sans(size: 14)),
             TextButton(
-              onPressed:
-                  _remainingSeconds > 0 || busy
-                  ? null
-                  : _resend,
+              onPressed: _remainingSeconds > 0 || busy ? null : _resend,
               child: Text(
                 _remainingSeconds > 0
                     ? '${context.l10n.authResend} ($_remainingSeconds)'
