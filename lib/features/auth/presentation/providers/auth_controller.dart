@@ -10,6 +10,7 @@ import '../../domain/exceptions/auth_exception.dart';
 import '../../domain/repositories/auth_repository.dart';
 import 'auth_notifier.dart';
 import 'auth_result.dart';
+import '../../data/model/google_auth_result.dart';
 
 part 'auth_controller.g.dart';
 
@@ -31,13 +32,11 @@ class AuthController extends _$AuthController {
   String? get registeredPhoneNumber => _registeredPhoneNumber;
   String? get resetToken => _resetToken;
 
-  String? get googleRegistrationToken =>
-      _googleRegistrationToken;
+  String? get googleRegistrationToken => _googleRegistrationToken;
 
   OtpPurpose get otpPurpose => _otpPurpose;
 
-  bool get isResetting =>
-      _otpPurpose == OtpPurpose.resetPassword;
+  bool get isResetting => _otpPurpose == OtpPurpose.resetPassword;
 
   // ==========================
   // REQUEST HANDLER
@@ -49,25 +48,17 @@ class AuthController extends _$AuthController {
     state = true;
 
     try {
-      final user = await job(
-        ref.read(authRepositoryProvider),
-      );
+      final user = await job(ref.read(authRepositoryProvider));
 
       return AuthResult(user: user);
     } on AuthException catch (e) {
-      return AuthResult(
-        error: AuthError.code(e.code),
-      );
+      return AuthResult(error: AuthError.code(e.code));
     } on AppException catch (e) {
-      return AuthResult(
-        error: AuthError.message(e.message),
-      );
+      return AuthResult(error: AuthError.message(e.message));
     } catch (e, s) {
       debugPrint('AUTH ERROR: $e\n$s');
 
-      return const AuthResult(
-        error: AuthError.message(null),
-      );
+      return const AuthResult(error: AuthError.message(null));
     } finally {
       state = false;
     }
@@ -104,18 +95,11 @@ class AuthController extends _$AuthController {
   // LOGIN
   // ==========================
 
-  Future<AuthResult> signIn({
-    required String phone,
-    required String password,
-  }) {
+  Future<AuthResult> signIn({required String phone, required String password}) {
     return _run((r) async {
       final token = await r.signIn(phone, password);
 
-      return _startSession(
-        r,
-        token,
-        animate: true,
-      );
+      return _startSession(r, token, animate: true);
     });
   }
 
@@ -159,21 +143,21 @@ class AuthController extends _$AuthController {
   // GOOGLE LOGIN
   // ==========================
 
-  Future<AuthResult> signInWithGoogle({
-    bool animate = false,
-  }) {
+  Future<AuthResult> signInWithGoogle({bool animate = false}) {
     return _run((r) async {
-      final token = await r.signInWithGoogle();
+      final result = await r.signInWithGoogle();
 
-      if (token == null) {
+      if (result == null) {
         return null;
       }
 
-      return _startSession(
-        r,
-        token,
-        animate: animate,
-      );
+      switch (result) {
+        case GoogleAuthenticated():
+          return _startSession(r, result.token, animate: animate);
+
+        case GoogleRegistrationRequired():
+          return null;
+      }
     });
   }
 
@@ -218,9 +202,7 @@ class AuthController extends _$AuthController {
       final phone = _registeredPhoneNumber;
 
       if (phone == null) {
-        throw AuthException(
-          AuthErrorCode.missingPhoneNumber,
-        );
+        throw AuthException(AuthErrorCode.missingPhoneNumber);
       }
 
       switch (_otpPurpose) {
@@ -230,16 +212,19 @@ class AuthController extends _$AuthController {
           return _startSession(r, token);
 
         case OtpPurpose.google:
-          _googleRegistrationToken =
-              await r.verifyOtpForGoogle(otp, phone);
+          final result = await r.verifyOtpForGoogle(otp, phone);
 
-          return null;
+          switch (result) {
+            case GoogleAuthenticated():
+              _googleRegistrationToken = result.token;
+              return null;
+
+            case GoogleRegistrationRequired():
+              throw StateError('Google phone verification was not completed.');
+          }
 
         case OtpPurpose.resetPassword:
-          _resetToken = await r.verifyResetCode(
-            otp,
-            phone,
-          );
+          _resetToken = await r.verifyResetCode(otp, phone);
 
           return null;
       }
@@ -257,9 +242,7 @@ class AuthController extends _$AuthController {
       final phone = _registeredPhoneNumber;
 
       if (phone == null) {
-        throw AuthException(
-          AuthErrorCode.missingPhoneNumber,
-        );
+        throw AuthException(AuthErrorCode.missingPhoneNumber);
       }
 
       switch (_otpPurpose) {
@@ -283,14 +266,9 @@ class AuthController extends _$AuthController {
   // RESET PASSWORD
   // ==========================
 
-  Future<AuthError?> setNewPassword(
-    String password,
-  ) async {
+  Future<AuthError?> setNewPassword(String password) async {
     final result = await _run((r) async {
-      await r.resetPassword(
-        _resetToken!,
-        password,
-      );
+      await r.resetPassword(_resetToken!, password);
 
       _resetToken = null;
       _registeredPhoneNumber = null;
@@ -312,15 +290,15 @@ class AuthController extends _$AuthController {
     String? address,
   ]) async {
     final result = await _run((r) async {
-      await r.completeProfile(
-        phone,
-        birthDate,
-        address,
-      );
+      final token = _googleRegistrationToken;
 
-      final user = await r.getCurrentUser();
+      if (token == null) {
+        throw StateError('Google registration token is missing.');
+      }
 
-      ref.read(authProvider.notifier).startSession(user);
+      await r.completeProfile(phone, birthDate, address, token);
+
+      final user = await _startSession(r, token);
 
       _googleRegistrationToken = null;
       _registeredPhoneNumber = null;

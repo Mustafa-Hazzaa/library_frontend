@@ -121,7 +121,7 @@ class AuthRemoteDataSource {
         'phone_number': phone,
         'birth_date': birthDate.toIso8601String(),
         'address': address,
-        'token': token,
+        'id_token': token,
       },
     );
   }

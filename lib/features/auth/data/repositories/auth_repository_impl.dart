@@ -8,12 +8,17 @@ import '../data_source/auth_remote_data_source.dart';
 import '../model/google_auth_result.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
-  AuthRepositoryImpl({required AuthRemoteDataSource remote})
-      : _remote = remote;
+  AuthRepositoryImpl({
+    required AuthRemoteDataSource remote,
+  }) : _remote = remote;
 
   final AuthRemoteDataSource _remote;
 
   Future<void>? _googleInit;
+
+  // ==========================
+  // INITIALIZATION
+  // ==========================
 
   Future<void> _initGoogle() =>
       _googleInit ??= GoogleSignIn.instance.initialize(
@@ -79,7 +84,7 @@ class AuthRepositoryImpl implements AuthRepository {
       _guard(() => _remote.reSendOtp(phoneNumber));
 
   // ==========================
-  // GOOGLE LOGIN
+  // GOOGLE
   // ==========================
 
   @override
@@ -107,10 +112,6 @@ class AuthRepositoryImpl implements AuthRepository {
         }
       });
 
-  // ==========================
-  // GOOGLE REGISTRATION OTP
-  // ==========================
-
   @override
   Future<GoogleAuthResult> verifyOtpForGoogle(
     String otp,
@@ -119,10 +120,6 @@ class AuthRepositoryImpl implements AuthRepository {
       _guard(
         () => _remote.verifyOtpForGoogle(otp, phone),
       );
-
-  // ==========================
-  // GOOGLE COMPLETE PROFILE
-  // ==========================
 
   @override
   Future<void> completeProfile(
@@ -188,4 +185,5 @@ class AuthRepositoryImpl implements AuthRepository {
       await GoogleSignIn.instance.signOut();
     }
   }
+
 }

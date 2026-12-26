@@ -9,15 +9,13 @@ import '../../domain/exceptions/auth_exception.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../model/google_auth_result.dart';
 import '../model/user_model.dart';
-import '../models/google_auth_result.dart';
-import '../models/user_model.dart';
 
 class FakeAuthRepository implements AuthRepository {
   FakeAuthRepository(this._tokens);
 
   // ── Test switches ──────────────────────────────────
 
-  static const useRealGoogle = true;
+  static const useRealGoogle = false;
   static const failGoogle = false;
   static const failSession = false;
   static const failSignOut = false;
@@ -30,7 +28,7 @@ class FakeAuthRepository implements AuthRepository {
   User? _user;
   Future<void>? _googleInit;
 
-  // ── Google initialization ─────────────────────────────
+  // ── Google initialization ───────────────────────────
 
   Future<void> _initGoogle() {
     return _googleInit ??= GoogleSignIn.instance.initialize(
@@ -41,7 +39,9 @@ class FakeAuthRepository implements AuthRepository {
   // ── Helpers ─────────────────────────────────────────
 
   Future<void> _wait() {
-    return Future.delayed(const Duration(milliseconds: 700));
+    return Future.delayed(
+      const Duration(milliseconds: 700),
+    );
   }
 
   void _checkPhone(String phone) {
@@ -106,7 +106,7 @@ class FakeAuthRepository implements AuthRepository {
       phoneNumber: user.phoneNumber,
       birthDate: user.birthDate,
       address: user.address,
-      role: user.role,
+      role: user.role.name,
     );
   }
 
@@ -210,7 +210,7 @@ class FakeAuthRepository implements AuthRepository {
   // ── Google registration OTP ───────────────────────────
 
   @override
-  Future<String> verifyOtpForGoogle(
+  Future<GoogleAuthResult> verifyOtpForGoogle(
     String otp,
     String phoneNumber,
   ) async {
@@ -218,7 +218,10 @@ class FakeAuthRepository implements AuthRepository {
     _checkPhone(phoneNumber);
     _checkOtp(otp);
 
-    return 'fake-google-registration-token';
+    return GoogleAuthResult.authenticated(
+      user: _toUserModel(_fullUser),
+      token: 'fake-google-registration-token',
+    );
   }
 
   // ── Resend OTP ────────────────────────────────────────
@@ -229,7 +232,7 @@ class FakeAuthRepository implements AuthRepository {
     _checkPhone(phone);
   }
 
-  // ── Complete Google registration ───────────────────────
+  // ── Complete Google registration ─────────────────────
 
   @override
   Future<void> completeProfile(

@@ -28,6 +28,8 @@ abstract class AuthRepository {
     String otp,
     String phone,
   );
+  
+  Future<void> resendOtpForGoogle(String phoneNumber);
 
   Future<void> completeProfile(
     String phone,
