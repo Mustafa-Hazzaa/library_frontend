@@ -18,9 +18,11 @@ class AuthRepositoryImpl implements AuthRepository {
   // ==========================
   // INITIALIZATION
   // ==========================
-
-  Future<void> _initGoogle() =>
-      _googleInit ??= GoogleSignIn.instance.initialize(serverClientId: 'https://531123941185-otf1sl96k6p7njgq9ea5305ljngipnrs.apps.googleusercontent.com');
+Future<void> _initGoogle() =>
+    _googleInit ??= GoogleSignIn.instance.initialize(
+      serverClientId:
+          '531123941185-otf1sl96k6p7njgq9ea5305ljngipnrs.apps.googleusercontent.com',
+    );
 
   // ==========================
   // ERROR HANDLING
@@ -140,8 +142,8 @@ class AuthRepositoryImpl implements AuthRepository {
       _guard(() => _remote.verifyResetCode(otp, phone));
 
   @override
-  Future<void> resetPassword(String resetToken, String password) =>
-      _guard(() => _remote.resetPassword(resetToken, password));
+  Future<void> resetPassword(String resetToken, String password, String phoneNumber) =>
+      _guard(() => _remote.resetPassword(resetToken, password, phoneNumber));
 
   // ==========================
   // CURRENT USER

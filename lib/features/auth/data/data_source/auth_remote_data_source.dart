@@ -121,7 +121,7 @@ class AuthRemoteDataSource {
         'phone_number': phone,
         'birth_date': birthDate.toIso8601String(),
         'address': address,
-        'google_id': token,
+        'id_token': token,
       },
     );
   }
@@ -131,26 +131,35 @@ class AuthRemoteDataSource {
   // ==================================================
 
   Future<void> sendResetCode(String phone) async {
-    await _dio.post('forgot-password', data: {'phone_number': phone});
+    await _dio.post('/password/forgot', data: {'phone_number': phone});
   }
 
   Future<String> verifyResetCode(String otp, String phone) async {
     final response = await _dio.post(
-      '/verify-reset-otp',
+      '/password/verify-otp',
       data: {'otp': otp, 'phone_number': phone},
     );
 
-    return response.data['reset_token'];
+    return response.data['token'];
   }
 
-  Future<void> resetPassword(String resetToken, String password) async {
+  Future<void> resetPassword(
+    String resetToken,
+    String password,
+    String phoneNumber,
+  ) async {
     await _dio.post(
-      'reset-password',
+      '/password/reset',
       data: {
-        'reset_token': resetToken,
-        'password': password,
-        'password_confirmation': password,
+        'phone_number': phoneNumber,
+        'new_password': password,
+        'new_password_confirmation': password,
       },
+      options: Options(
+        headers: {
+          'X-Password-Reset-Token' : resetToken
+        },
+      ),
     );
   }
 
@@ -161,7 +170,7 @@ class AuthRemoteDataSource {
   Future<UserModel> getCurrentUser() async {
     final response = await _dio.get('/profile');
 
-    return UserModel.fromJson(response.data);
+    return UserModel.fromJson(response.data['user']);
   }
 
   // ==================================================

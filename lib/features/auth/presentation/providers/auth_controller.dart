@@ -264,7 +264,7 @@ class AuthController extends _$AuthController {
 
   Future<AuthError?> setNewPassword(String password) async {
     final result = await _run((r) async {
-      await r.resetPassword(_resetToken!, password);
+      await r.resetPassword(_resetToken!, password, _registeredPhoneNumber!);
 
       _resetToken = null;
       _registeredPhoneNumber = null;

@@ -8,7 +8,7 @@ class OrderRemoteDataSource {
   final Dio _dio;
 
 Future<List<OrderModel>> getOrders() async {
-  final result = await _dio.get('orders');
+  final result = await _dio.get('/orders');
 
   return (result.data as List)
       .map((json) => OrderModel.fromJson(json))
@@ -16,7 +16,7 @@ Future<List<OrderModel>> getOrders() async {
 }
 
 Future<List<OrderModel>> getPendingOrders() async {
-  final result = await _dio.get('orders/pending');
+  final result = await _dio.get('/orders/pending');
 
   return (result.data as List)
       .map((json) => OrderModel.fromJson(json))
@@ -24,7 +24,7 @@ Future<List<OrderModel>> getPendingOrders() async {
 }
 
   Future<String> cancelOrder(int id) async {
-    final result = await _dio.patch('orders/$id/cancel');
+    final result = await _dio.patch('/orders/$id/cancel');
     return result.data['message'];
   }
 
@@ -32,7 +32,7 @@ Future<OrderModel> createOrder(
   List<CreateOrderItemModel> orderItems,
 ) async {
   final result = await _dio.post(
-    'orders',
+    '/orders',
     data: {
       'order_items': orderItems.map((item) => item.toJson()).toList(),
     },

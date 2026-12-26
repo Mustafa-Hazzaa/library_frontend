@@ -45,6 +45,7 @@ abstract class AuthRepository {
   Future<void> resetPassword(
     String resetToken,
     String password,
+    String phoneNumber,
   );
 
   // Current user

@@ -68,7 +68,7 @@ class BooksRemoteDataSource {
   }
 
   Future<List<GenreModel>> getGenres() async {
-    final response = await _dio.get('/genres');
+    final response = await _dio.get('/genre');
 
     final genres = response.data as List<dynamic>;
 

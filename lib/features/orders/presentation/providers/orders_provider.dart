@@ -8,7 +8,7 @@ part 'orders_provider.g.dart';
 
 @riverpod
 Future<List<Order>> orders(Ref ref) {
-  // return ref.watch(ordersRepositoryProvider).getOrders();
+  return ref.watch(ordersRepositoryProvider).getOrders();
    return Future.value(dummyOrders);
 }
 

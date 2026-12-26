@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 
@@ -39,6 +40,7 @@ class BookDateField extends StatelessWidget {
 
         FormBuilderDateTimePicker(
           name: name,
+          format: DateFormat('yyyy-MM-dd'),
           inputType: InputType.date,
           firstDate: DateTime(1900),
           initialDate: DateTime(2006, 8, 3),

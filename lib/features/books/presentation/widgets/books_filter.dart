@@ -29,37 +29,28 @@ class _BooksFilterState extends ConsumerState<BooksFilter> {
 
     final a = widget.animation.drive(
       CurveTween(
-        curve: Interval(
-          start,
-          start + 0.4,
-          curve: Curves.easeOutCubic,
-        ),
+        curve: Interval(start, start + 0.4, curve: Curves.easeOutCubic),
       ),
     );
 
     return FadeTransition(
       opacity: a,
       child: SlideTransition(
-        position: a.drive(
-          Tween(
-            begin: const Offset(0, 0.3),
-            end: Offset.zero,
-          ),
-        ),
+        position: a.drive(Tween(begin: const Offset(0, 0.3), end: Offset.zero)),
         child: child,
       ),
     );
   }
 
-void _toggleGenre(String genreKey, bool on) {
-  final next = {..._draft.genres};
+  void _toggleGenre(String genreKey, bool on) {
+    final next = {..._draft.genres};
 
-  on ? next.add(genreKey) : next.remove(genreKey);
+    on ? next.add(genreKey) : next.remove(genreKey);
 
-  setState(() {
-    _draft = _draft.copyWith(genres: next);
-  });
-}
+    setState(() {
+      _draft = _draft.copyWith(genres: next);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -79,43 +70,48 @@ void _toggleGenre(String genreKey, bool on) {
         // Genres
         Text('Genre', style: labelStyle),
         const SizedBox(height: 10),
-
-        genres.when(
-          data: (items) => Wrap(
-            spacing: 8,
-            runSpacing: 10,
+        SizedBox(
+          width: 350,
+          height: 200,
+          child: ListView(
+            shrinkWrap: true,
             children: [
-              for (final (i, genre) in items.indexed)
-                _stagger(
-                  i,
-                  FilterChip(
-                    label: Text(genre.name),
-                    selected: _draft.genres.contains(genre.key),
-                    showCheckmark: false,
-                    backgroundColor: const Color(0xFFF1F3F4),
-                    selectedColor: scheme.primary,
-                    labelStyle: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      color: _draft.genres.contains(genre.key)
-                          ? scheme.onPrimary
-                          : scheme.onSurface,
-                    ),
-                    side: BorderSide.none,
-                    shape: const StadiumBorder(),
-                    onSelected: (on) => _toggleGenre(genre.key, on),
-                  ),
+              genres.when(
+                data: (items) => Wrap(
+                  spacing: 8,
+                  runSpacing: 10,
+                  children: [
+                    for (final (i, genre) in items.indexed)
+                      _stagger(
+                        i,
+                        FilterChip(
+                          label: Text(genre.name),
+                          selected: _draft.genres.contains(genre.key),
+                          showCheckmark: false,
+                          backgroundColor: const Color(0xFFF1F3F4),
+                          selectedColor: scheme.primary,
+                          labelStyle: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            color: _draft.genres.contains(genre.key)
+                                ? scheme.onPrimary
+                                : scheme.onSurface,
+                          ),
+                          side: BorderSide.none,
+                          shape: const StadiumBorder(),
+                          onSelected: (on) => _toggleGenre(genre.key, on),
+                        ),
+                      ),
+                  ],
                 ),
+                loading: () => const Center(child: CircularProgressIndicator()),
+                error: (error, stackTrace) => TextButton(
+                  onPressed: () => ref.invalidate(genresProvider),
+                  child: const Text('Failed to load genres. Retry'),
+                ),
+              ),
             ],
           ),
-          loading: () => const Center(
-            child: CircularProgressIndicator(),
-          ),
-          error: (error, stackTrace) => TextButton(
-            onPressed: () => ref.invalidate(genresProvider),
-            child: const Text('Failed to load genres. Retry'),
-          ),
         ),
-
         const Padding(
           padding: EdgeInsets.symmetric(vertical: 14),
           child: Divider(height: 1),
@@ -124,23 +120,15 @@ void _toggleGenre(String genreKey, bool on) {
         // Favorites
         Row(
           children: [
-            Icon(
-              Icons.favorite_rounded,
-              size: 20,
-              color: scheme.primary,
-            ),
+            Icon(Icons.favorite_rounded, size: 20, color: scheme.primary),
             const SizedBox(width: 10),
             Expanded(
-              child: Text(
-                context.l10n.favoritesOnly,
-                style: labelStyle,
-              ),
+              child: Text(context.l10n.favoritesOnly, style: labelStyle),
             ),
             Switch(
               value: _draft.favoritesOnly,
-              onChanged: (v) => setState(
-                () => _draft = _draft.copyWith(favoritesOnly: v),
-              ),
+              onChanged: (v) =>
+                  setState(() => _draft = _draft.copyWith(favoritesOnly: v)),
             ),
           ],
         ),
@@ -153,17 +141,10 @@ void _toggleGenre(String genreKey, bool on) {
         // Rating
         Row(
           children: [
-            Icon(
-              Icons.star_rounded,
-              size: 22,
-              color: scheme.primary,
-            ),
+            Icon(Icons.star_rounded, size: 22, color: scheme.primary),
             const SizedBox(width: 10),
             Expanded(
-              child: Text(
-                context.l10n.minimumRating,
-                style: labelStyle,
-              ),
+              child: Text(context.l10n.minimumRating, style: labelStyle),
             ),
             Text(
               _draft.minRating == 0
@@ -182,9 +163,8 @@ void _toggleGenre(String genreKey, bool on) {
           min: 0,
           max: 5,
           divisions: 10,
-          onChanged: (v) => setState(
-            () => _draft = _draft.copyWith(minRating: v),
-          ),
+          onChanged: (v) =>
+              setState(() => _draft = _draft.copyWith(minRating: v)),
         ),
 
         const SizedBox(height: 8),
@@ -195,9 +175,7 @@ void _toggleGenre(String genreKey, bool on) {
             Expanded(
               child: OutlinedButton(
                 onPressed: _draft.isActive
-                    ? () => setState(
-                          () => _draft = const BooksFilters(),
-                        )
+                    ? () => setState(() => _draft = const BooksFilters())
                     : null,
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size.fromHeight(48),

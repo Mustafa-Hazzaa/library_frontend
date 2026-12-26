@@ -317,6 +317,7 @@ class FakeAuthRepository implements AuthRepository {
   Future<void> resetPassword(
     String resetToken,
     String password,
+    String phoneNumber,
   ) async {
     await _wait();
 
