@@ -224,9 +224,9 @@ class _BookFormBodyState extends ConsumerState<_BookFormBody> {
     final List<Author> authors;
     try {
       authors = await ref.read(authorsProvider.future);
-    } catch (_) {
-      if (mounted) _snack(context.l10n.retry);
-    
+        } catch (error) {
+      debugPrint('load authors failed: $error');
+      if (mounted) _snack(_errorMessage(error));
       return;
     }
     if (!mounted) return;

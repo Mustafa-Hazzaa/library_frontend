@@ -662,4 +662,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookFormSaveFailed => 'Something went wrong. Please try again.';
+
+  @override
+  String get bookFormSaved => 'Book saved';
 }

@@ -230,5 +230,6 @@
   "bookFormDelete": "حذف",
   "bookFormDeleteConfirm": "حذف هذا الكتاب؟ لا يمكن التراجع.",
   "bookFormCancel": "إلغاء",
-  "bookFormSaveFailed": "حدث خطأ، حاول مرة أخرى."
+  "bookFormSaveFailed": "حدث خطأ، حاول مرة أخرى.",
+  "bookFormSaved": "تم حفظ الكتاب"
 }

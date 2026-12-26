@@ -244,6 +244,7 @@
   "bookFormDelete": "Delete",
   "bookFormDeleteConfirm": "Delete this book? This cannot be undone.",
   "bookFormCancel": "Cancel",
-  "bookFormSaveFailed": "Something went wrong. Please try again."
+  "bookFormSaveFailed": "Something went wrong. Please try again.",
+  "bookFormSaved": "Book saved"
 }
 

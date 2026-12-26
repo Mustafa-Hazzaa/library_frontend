@@ -670,4 +670,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get bookFormSaveFailed => 'حدث خطأ، حاول مرة أخرى.';
+
+  @override
+  String get bookFormSaved => 'تم حفظ الكتاب';
 }

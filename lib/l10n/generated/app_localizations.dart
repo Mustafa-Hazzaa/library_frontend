@@ -1276,6 +1276,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Please try again.'**
   String get bookFormSaveFailed;
+
+  /// No description provided for @bookFormSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Book saved'**
+  String get bookFormSaved;
 }
 
 class _AppLocalizationsDelegate

@@ -9,7 +9,7 @@ part 'dio_provider.g.dart';
 
 @Riverpod(keepAlive: true)
 Dio dio(Ref ref) {
-  const String bearerToken = '1|Q151SS24IR5fybvoAnbuFKnKP1N9Nof9Ux9P8Unha4adfee2';
+  const String bearerToken = '64|LTA4zv97GcBdWd7QGsgiIlhCVsbx1lTSgRw3vsOo27e4b6d5';
   final dio = Dio(
     BaseOptions(
      baseUrl: 'https://offering-dayton-architects-back.trycloudflare.com/api',
