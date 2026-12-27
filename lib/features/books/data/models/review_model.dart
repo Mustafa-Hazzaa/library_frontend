@@ -1,4 +1,3 @@
-
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../domain/entities/review.dart';
@@ -18,6 +17,7 @@ abstract class ReviewModel with _$ReviewModel {
     required int rating,
     required String? comment,
     @JsonKey(name: 'created_at') required DateTime? createdAt,
+    @JsonKey(name: 'user_avatar') int? userAvatar,
   }) = _ReviewModel;
 
   factory ReviewModel.fromJson(Map<String, dynamic> json) =>
@@ -32,6 +32,7 @@ abstract class ReviewModel with _$ReviewModel {
       rating: rating,
       comment: comment,
       createdAt: createdAt,
+      avatarIndex: userAvatar,
     );
   }
 }

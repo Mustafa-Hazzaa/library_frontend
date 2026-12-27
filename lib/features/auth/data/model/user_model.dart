@@ -18,6 +18,7 @@ abstract class UserModel with _$UserModel {
     String? role,
     @JsonKey(name: 'phone_number') String? phoneNumber,
     @JsonKey(name: 'birth_date') DateTime? birthDate,
+    required int avatar,
   }) = _UserModel;
 
   factory UserModel.fromJson(Map<String, dynamic> json) =>
@@ -34,6 +35,7 @@ abstract class UserModel with _$UserModel {
       role:
           MemberType.values.asNameMap()[role?.trim().toLowerCase()] ??
           MemberType.user,
+      avatar: avatar
     );
   }
 }

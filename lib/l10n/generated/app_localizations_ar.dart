@@ -863,4 +863,35 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get howWouldYouRateThisBook => 'كيف تقيم هذا الكتاب؟';
+
+  @override
+  String get yourReview => 'تقييمك';
+
+  @override
+  String reviewBy(String name) {
+    return 'تقييم من $name';
+  }
+
+  @override
+  String get deleteReview => 'حذف التقييم';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get deleteReviewConfirmTitle => 'حذف تقييمك؟';
+
+  @override
+  String get deleteReviewConfirmMessage =>
+      'سيتم حذف تقييمك نهائياً. لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get cancelReviewDelete => 'إلغاء';
+
+  @override
+  String get deleteReviewFailed => 'تعذر حذف التقييم. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get emailAlreadyExists =>
+      'لديك بالفعل حساب؟ سجل الدخول من شاشة تسجيل الدخول.';
 }

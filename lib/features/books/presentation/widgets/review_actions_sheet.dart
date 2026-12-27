@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/widgets/l10n.dart';
 import '../../domain/entities/review.dart';
 
 Future<void> showReviewActions(
@@ -16,7 +17,6 @@ Future<void> showReviewActions(
       review: review,
       currentUserId: currentUserId,
       onDelete: onDelete,
-      parentContext: context,
     ),
   );
 }
@@ -26,19 +26,19 @@ class _ReviewActionsSheet extends StatefulWidget {
     required this.review,
     required this.currentUserId,
     required this.onDelete,
-    required this.parentContext,
   });
 
   final Review review;
   final int? currentUserId;
   final Future<void> Function() onDelete;
-  final BuildContext parentContext;
 
   @override
-  State<_ReviewActionsSheet> createState() => _ReviewActionsSheetState();
+  State<_ReviewActionsSheet> createState() =>
+      _ReviewActionsSheetState();
 }
 
-class _ReviewActionsSheetState extends State<_ReviewActionsSheet> {
+class _ReviewActionsSheetState
+    extends State<_ReviewActionsSheet> {
   bool _busy = false;
   String? _error;
 
@@ -49,23 +49,84 @@ class _ReviewActionsSheetState extends State<_ReviewActionsSheet> {
   Future<void> _delete() async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Delete your review?'),
-        content: const Text('This cannot be undone.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Cancel'),
+      builder: (dialogContext) {
+        final colors = Theme.of(dialogContext).colorScheme;
+        final l10n = dialogContext.l10n;
+
+        return Dialog(
+          backgroundColor: colors.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24),
           ),
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            style: TextButton.styleFrom(
-              foregroundColor: Theme.of(dialogContext).colorScheme.error,
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 64,
+                  height: 64,
+                  decoration: BoxDecoration(
+                    color: colors.errorContainer,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    Icons.delete_outline_rounded,
+                    color: colors.onErrorContainer,
+                    size: 32,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  l10n.deleteReviewConfirmTitle,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(dialogContext)
+                      .textTheme
+                      .titleLarge
+                      ?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  l10n.deleteReviewConfirmMessage,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(dialogContext)
+                      .textTheme
+                      .bodyMedium
+                      ?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                ),
+                const SizedBox(height: 24),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: () =>
+                            Navigator.of(dialogContext).pop(false),
+                        child: Text(l10n.cancelReviewDelete),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: FilledButton(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: colors.error,
+                          foregroundColor: colors.onError,
+                        ),
+                        onPressed: () =>
+                            Navigator.of(dialogContext).pop(true),
+                        child: Text(l10n.delete),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ),
-            child: const Text('Delete'),
           ),
-        ],
-      ),
+        );
+      },
     );
 
     if (confirmed != true || !mounted) return;
@@ -86,7 +147,7 @@ class _ReviewActionsSheetState extends State<_ReviewActionsSheet> {
 
       setState(() {
         _busy = false;
-        _error = 'Could not delete the review. Please try again.';
+        _error = context.l10n.deleteReviewFailed;
       });
     }
   }
@@ -94,11 +155,13 @@ class _ReviewActionsSheetState extends State<_ReviewActionsSheet> {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final review = widget.review;
+    final l10n = context.l10n;
 
     return Material(
       color: colors.surface,
-      borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+      borderRadius: const BorderRadius.vertical(
+        top: Radius.circular(28),
+      ),
       clipBehavior: Clip.antiAlias,
       child: SafeArea(
         top: false,
@@ -115,51 +178,38 @@ class _ReviewActionsSheetState extends State<_ReviewActionsSheet> {
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
-
               const SizedBox(height: 8),
-
-              ListTile(
-                leading: CircleAvatar(
-                  child: Text(
-                    review.userName.isNotEmpty
-                        ? review.userName[0].toUpperCase()
-                        : '?',
-                  ),
-                ),
-                title: Text(
-                  _isMine ? 'Your review' : 'Review by ${review.userName}',
-                ),
-                subtitle: Text(
-                  review.comment ?? '',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-
-              const Divider(height: 1),
-
               if (_isMine)
                 ListTile(
                   enabled: !_busy,
-                  leading: Icon(Icons.delete_outline, color: colors.error),
+                  leading: Icon(
+                    Icons.delete_outline,
+                    color: colors.error,
+                  ),
                   title: Text(
-                    'Delete review',
+                    l10n.deleteReview,
                     style: TextStyle(color: colors.error),
                   ),
                   trailing: _busy
                       ? const SizedBox(
                           width: 20,
                           height: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2),
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                          ),
                         )
                       : null,
                   onTap: _delete,
                 ),
-
               if (_error != null)
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-                  child: Text(_error!, style: TextStyle(color: colors.error)),
+                  padding: const EdgeInsets.fromLTRB(
+                    16, 4, 16, 8,
+                  ),
+                  child: Text(
+                    _error!,
+                    style: TextStyle(color: colors.error),
+                  ),
                 ),
             ],
           ),

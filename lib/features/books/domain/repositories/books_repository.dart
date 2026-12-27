@@ -29,5 +29,5 @@ abstract class BooksRepository {
   Future<void> createBook(BookInput input);
   Future<void> updateBook(int id, BookInput input);
   Future<void> deleteBook(int id);
-  Future<void> deleteReview({required int reviewId});
+  Future<void> deleteReview({required int reviewId,required int bookId});
 }

@@ -9,6 +9,7 @@ class User {
     required this.address,
     required this.birthDate,
     required this.role,
+    required this.avatar,
   });
 
   final int id;
@@ -18,6 +19,7 @@ class User {
   final String? address;
   final DateTime? birthDate;
   final MemberType role;
+  final int avatar;
 
   bool get needsSetup => phoneNumber == null || birthDate == null;
 }

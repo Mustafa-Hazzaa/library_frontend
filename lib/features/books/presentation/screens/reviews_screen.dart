@@ -5,8 +5,9 @@ import '../../../../core/widgets/l10n.dart';
 import '../../../auth/presentation/providers/auth_notifier.dart';
 import '../../data/repositories/books_repository_provider.dart';
 import '../../domain/entities/book.dart';
-import '../helpers/submit_review.dart';
+import '../providers/book_details_provider.dart';
 import '../providers/book_reviews_provider.dart';
+import '../widgets/submit_review.dart';
 import '../widgets/rating_summary.dart';
 import '../widgets/review_actions_sheet.dart';
 import '../widgets/review_card.dart';
@@ -35,14 +36,25 @@ class _ReviewsPageState extends ConsumerState<ReviewsPage> {
   bool _submitting = false;
   int? _selectedStar;
 
+  Future<void> _refreshReviews() async {
+    await Future.wait([
+      ref.refresh(bookDetailsProvider(widget.book.id).future),
+      ref.refresh(bookReviewsProvider(widget.book.id).future),
+    ]);
+  }
+
   Future<void> _deleteReview(int reviewId) async {
     final repository = ref.read(booksRepositoryProvider);
 
-    await repository.deleteReview(reviewId: reviewId);
+    await repository.deleteReview(
+      reviewId: reviewId,
+      bookId: widget.book.id,
+    );
 
     if (!mounted) return;
 
     ref.invalidate(bookReviewsProvider(widget.book.id));
+    ref.invalidate(bookDetailsProvider(widget.book.id));
   }
 
   Future<void> _writeReview() async {
@@ -61,6 +73,8 @@ class _ReviewsPageState extends ConsumerState<ReviewsPage> {
 
       if (success) {
         setState(() => _selectedStar = null);
+
+        ref.invalidate(bookDetailsProvider(widget.book.id));
       }
     } finally {
       if (mounted) {
@@ -73,7 +87,12 @@ class _ReviewsPageState extends ConsumerState<ReviewsPage> {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final l10n = context.l10n;
-    final book = widget.book;
+
+    final bookAsync = ref.watch(
+      bookDetailsProvider(widget.book.id),
+    );
+
+    final book = bookAsync.value ?? widget.book;
 
     final currentUserId = ref.watch(
       authProvider.select((state) => state.user?.id),
@@ -88,69 +107,77 @@ class _ReviewsPageState extends ConsumerState<ReviewsPage> {
       appBar: AppBar(
         title: Text(l10n.customerReviews),
       ),
-      body: reviewsAsync.when(
-        loading: () => const Center(
-          child: CircularProgressIndicator(),
-        ),
-        error: (error, stackTrace) => Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
+      body: RefreshIndicator(
+        onRefresh: _refreshReviews,
+        child: reviewsAsync.when(
+          loading: () => const Center(
+            child: CircularProgressIndicator(),
+          ),
+          error: (error, stackTrace) => ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
             children: [
-              Text(l10n.couldNotLoadReviews),
-              TextButton(
-                onPressed: () {
-                  ref.invalidate(
-                    bookReviewsProvider(book.id),
-                  );
-                },
-                child: Text(l10n.retry),
+              SizedBox(
+                height: 300,
+                child: Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(l10n.couldNotLoadReviews),
+                      TextButton(
+                        onPressed: _refreshReviews,
+                        child: Text(l10n.retry),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ],
           ),
-        ),
-        data: (reviews) {
-          if (reviews.isEmpty) {
-            return Center(
-              child: Text(l10n.noReviewsYet),
-            );
-          }
-
-          final filteredReviews = _selectedStar == null
-              ? reviews
-              : reviews
-                  .where((r) => r.rating == _selectedStar)
-                  .toList();
-
-          final sortedReviews = [
-            ...filteredReviews.where(
-              (review) =>
-                  currentUserId != null &&
-                  review.userId == currentUserId,
-            ),
-            ...filteredReviews.where(
-              (review) =>
-                  currentUserId == null ||
-                  review.userId != currentUserId,
-            ),
-          ];
-
-          final breakdown = <int, int>{};
-
-          for (final review in reviews) {
-            breakdown.update(
-              review.rating,
-              (count) => count + 1,
-              ifAbsent: () => 1,
-            );
-          }
-
-          return RefreshIndicator(
-            onRefresh: () async {
-              await ref.refresh(
-                bookReviewsProvider(book.id).future,
+          data: (reviews) {
+            if (reviews.isEmpty) {
+              return ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                children: [
+                  SizedBox(
+                    height: 300,
+                    child: Center(
+                      child: Text(l10n.noReviewsYet),
+                    ),
+                  ),
+                ],
               );
-            },
-            child: ListView.separated(
+            }
+
+            final filteredReviews = _selectedStar == null
+                ? reviews
+                : reviews
+                    .where((r) => r.rating == _selectedStar)
+                    .toList();
+
+            final sortedReviews = [
+              ...filteredReviews.where(
+                (review) =>
+                    currentUserId != null &&
+                    review.userId == currentUserId,
+              ),
+              ...filteredReviews.where(
+                (review) =>
+                    currentUserId == null ||
+                    review.userId != currentUserId,
+              ),
+            ];
+
+            final breakdown = <int, int>{};
+
+            for (final review in reviews) {
+              breakdown.update(
+                review.rating,
+                (count) => count + 1,
+                ifAbsent: () => 1,
+              );
+            }
+
+            return ListView.separated(
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.all(20),
               itemCount: sortedReviews.length + 1,
@@ -193,9 +220,9 @@ class _ReviewsPageState extends ConsumerState<ReviewsPage> {
                       : null,
                 );
               },
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(

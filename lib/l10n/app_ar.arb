@@ -249,7 +249,7 @@
   "mapLoadFailed": "تعذر تحميل الخريطة.",
   "addressHelper": "اختر موقعك من الخريطة وأضف التفاصيل (رقم المبنى، الطابق، إلخ.)",
   "save": "حفظ",
-    "bookFormAddTitle": "إضافة كتاب",
+  "bookFormAddTitle": "إضافة كتاب",
   "bookFormEditTitle": "تعديل الكتاب",
   "bookFormCover": "الغلاف",
   "bookFormCoverHint": "صورة اختيارية، حتى 5 ميغابايت",
@@ -268,7 +268,9 @@
   "bookFormAddAuthor": "إضافة «{name}» كمؤلف جديد",
   "@bookFormAddAuthor": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "bookFormRequired": "هذا الحقل مطلوب",
@@ -284,11 +286,26 @@
   "bookFormSaveFailed": "حدث خطأ، حاول مرة أخرى.",
   "bookFormSaved": "تم حفظ الكتاب",
   "errorAlreadyReviewed": "لقد قمت بتقييم هذا الكتاب مسبقاً.",
-  "reviewSubmittedSuccessfully" : "تم إرسال التقييم بنجاح",
-  "writeReview" : "أضف تقييماً",
-  "reviewCommentHint" : "شاركنا رأيك حول هذا الكتاب...",
-  "yourComment" : "تعليقك (اختياري)",
-  "submitReview" : "إرسال التقييم",
-  "howWouldYouRateThisBook" : "كيف تقيم هذا الكتاب؟"
-  
+  "reviewSubmittedSuccessfully": "تم إرسال التقييم بنجاح",
+  "writeReview": "أضف تقييماً",
+  "reviewCommentHint": "شاركنا رأيك حول هذا الكتاب...",
+  "yourComment": "تعليقك (اختياري)",
+  "submitReview": "إرسال التقييم",
+  "howWouldYouRateThisBook": "كيف تقيم هذا الكتاب؟",
+  "yourReview": "تقييمك",
+  "reviewBy": "تقييم من {name}",
+  "@reviewBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteReview": "حذف التقييم",
+  "deleteReviewConfirmTitle": "حذف تقييمك؟",
+  "deleteReviewConfirmMessage": "سيتم حذف تقييمك نهائياً. لا يمكن التراجع عن هذا الإجراء.",
+  "cancelReviewDelete": "إلغاء",
+  "deleteReviewFailed": "تعذر حذف التقييم. يرجى المحاولة مرة أخرى.",
+  "delete" : "حذف",
+  "emailAlreadyExists": "لديك بالفعل حساب؟ سجل الدخول من شاشة تسجيل الدخول."
 }

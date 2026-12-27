@@ -89,6 +89,7 @@ class FakeAuthRepository implements AuthRepository {
       birthDate: birthDate,
       address: address,
       role: MemberType.user,
+      avatar: 0
     );
   }
 
@@ -112,6 +113,7 @@ class FakeAuthRepository implements AuthRepository {
       birthDate: user.birthDate,
       address: user.address,
       role: user.role.name,
+      avatar: 1
     );
   }
 

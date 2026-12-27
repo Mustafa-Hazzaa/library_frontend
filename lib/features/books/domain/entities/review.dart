@@ -1,4 +1,3 @@
-
 class Review {
   final int id;
   final int bookId;
@@ -7,6 +6,7 @@ class Review {
   final int rating;
   final String? comment;
   final DateTime? createdAt;
+  final int? avatarIndex;
 
   const Review({
     required this.id,
@@ -16,5 +16,6 @@ class Review {
     required this.rating,
     required this.comment,
     required this.createdAt,
+    this.avatarIndex,
   });
 }
