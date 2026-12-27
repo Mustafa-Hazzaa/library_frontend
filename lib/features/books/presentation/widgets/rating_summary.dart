@@ -10,18 +10,24 @@ class RatingSummary extends StatelessWidget {
     required this.rating,
     required this.reviewCount,
     required this.breakdown,
+    required this.selectedStar,
+    required this.onStarSelected,
   });
 
   final double rating;
   final int reviewCount;
   final Map<int, int> breakdown;
+  final int? selectedStar;
+  final ValueChanged<int>? onStarSelected;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final total = breakdown.values.fold<int>(0, (a, b) => a + b);
-    final numberFormat = NumberFormat.decimalPattern(Localizations.localeOf(context).toLanguageTag());
+    final numberFormat = NumberFormat.decimalPattern(
+      Localizations.localeOf(context).toLanguageTag(),
+    );
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -52,7 +58,13 @@ class RatingSummary extends StatelessWidget {
             child: Column(
               children: [
                 for (final star in [5, 4, 3, 2, 1])
-                  _StarBar(star: star, count: breakdown[star] ?? 0, total: total),
+                  _StarBar(
+                    star: star,
+                    count: breakdown[star] ?? 0,
+                    total: total,
+                    selected: selectedStar == star,
+                    onTap: () => onStarSelected?.call(star),
+                  ),
               ],
             ),
           ),
@@ -63,42 +75,80 @@ class RatingSummary extends StatelessWidget {
 }
 
 class _StarBar extends StatelessWidget {
-  const _StarBar({required this.star, required this.count, required this.total});
+  const _StarBar({
+    required this.star,
+    required this.count,
+    required this.total,
+    required this.selected,
+    required this.onTap,
+  });
 
   final int star;
   final int count;
   final int total;
+  final bool selected;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final small = Theme.of(context).textTheme.bodySmall?.copyWith(
-          color: colors.onSurface.withValues(alpha: 0.8),
-        );
+    final small = Theme.of(context).textTheme.bodySmall
+        ?.copyWith(color: colors.onSurface.withValues(alpha: 0.8));
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 2.5),
-      child: Row(
-        children: [
-          SizedBox(width: 12, child: Text(NumberFormat.decimalPattern(Localizations.localeOf(context).toLanguageTag()).format(star), style: small)),
-          const SizedBox(width: 8),
-          Expanded(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: LinearProgressIndicator(
-                value: count / total,
-                minHeight: 7,
-                backgroundColor: colors.onSurface.withValues(alpha: 0.1),
-                color: Color(0xFFFFD23F),
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(8),
+      child: Container(
+        decoration: BoxDecoration(
+          color: selected
+              ? colors.primary.withValues(alpha: 0.12)
+              : Colors.transparent,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 2.5),
+          child: Row(
+            children: [
+              SizedBox(
+                width: 40,
+                child: Row(
+                  children: [
+                    Text(
+                      NumberFormat.decimalPattern(
+                        Localizations.localeOf(context).toLanguageTag(),
+                      ).format(star),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w900),
+                    ),
+                    SizedBox(width: 4,),
+                    Icon(Icons.star,color:Color(0xFFFFD23F) ,size: 20,)
+                  ],
+                ),
               ),
-            ),
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: LinearProgressIndicator(
+                    value: count / total,
+                    minHeight:10,
+                    backgroundColor: colors.onSurface.withValues(alpha: 0.1),
+                    color: Color(0xFFFFD23F),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              SizedBox(
+                width: 24,
+                child: Text(
+                  NumberFormat.decimalPattern(
+                    Localizations.localeOf(context).toLanguageTag(),
+                  ).format(count),
+                  textAlign: TextAlign.end,
+                  style: small,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(width: 8),
-          SizedBox(
-            width: 24,
-            child: Text(NumberFormat.decimalPattern(Localizations.localeOf(context).toLanguageTag()).format(count), textAlign: TextAlign.end, style: small),
-          ),
-        ],
+        ),
       ),
     );
   }

@@ -28,7 +28,10 @@ class WalletPaymentDialog extends ConsumerWidget {
         actions: [_closeButton(context, context.l10n.ok)],
       ),
       data: (p) {
-        final check = WalletCheck(balance: p.balance, total: total);
+        final check = WalletCheck(
+        balance: p.balance ?? 0.0,
+        total: total,
+);
         return check.isEnough
             ? _enough(context, check)
             : _notEnough(context, check);

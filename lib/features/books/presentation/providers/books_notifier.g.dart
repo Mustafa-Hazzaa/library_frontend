@@ -41,7 +41,7 @@ final class BooksNotifierProvider
   }
 }
 
-String _$booksNotifierHash() => r'ed03c33faf503410c2e286fe9b87d9833424ff45';
+String _$booksNotifierHash() => r'088e9169d91b280a2e410ea49a5b03b61484cb20';
 
 abstract class _$BooksNotifier extends $Notifier<BooksState> {
   BooksState build();

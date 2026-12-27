@@ -376,7 +376,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authWelcomeBackSub => 'Pick up where you left off.';
 
   @override
-  String get authIdLabel => 'Library card number or email';
+  String get authIdLabel => 'Phone number';
 
   @override
   String get authPasswordLabel => 'Password';
@@ -464,10 +464,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authForgotSub =>
-      'Enter your email and we will send you a bookmark to get back in.';
+      'Enter your phone number and we\'ll send you a code to get back in.';
 
   @override
-  String get authSendReset => 'Send reset link';
+  String get authSendReset => 'Send code';
 
   @override
   String get authRememberedIt => 'Remembered it?';
@@ -482,11 +482,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authPlaneSemantics => 'Toss the paper plane';
 
   @override
-  String get authCodeTitle => 'Check your inbox.';
+  String get authCodeTitle => 'Check your messages.';
 
   @override
-  String get authCodeSub =>
-      'We sent a 6-digit code to your email. Enter it below.';
+  String authCodeSub(String phoneNumber) {
+    return 'We sent a 6-digit code to your phone number $phoneNumber. Enter it below.';
+  }
 
   @override
   String get authVerify => 'Verify code';
@@ -551,7 +552,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authErrorInvalidCredentials =>
-      'Check your card number or email and password.';
+      'Check your phone number and password.';
 
   @override
   String get authErrorEnterName => 'Please enter your name.';
@@ -577,6 +578,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+<<<<<<< HEAD
   String get cart => 'Cart';
 
   @override
@@ -688,4 +690,292 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get need => 'You need';
+=======
+  String get passwordsDoNotMatch => 'Passwords do not match';
+
+  @override
+  String get authConfirmPasswordLabel => 'Confirm password';
+
+  @override
+  String get authConfirmPasswordHint => 'Enter your password again';
+
+  @override
+  String get authPhoneNumberLabel => 'Phone number';
+
+  @override
+  String get enterYourAddress => 'Enter your address';
+
+  @override
+  String get birthDate => 'Birth date';
+
+  @override
+  String get birthDateIsRequired => 'Birth date is required';
+
+  @override
+  String get nameOnlyLetters => 'Name must contain only letters';
+
+  @override
+  String get invalidPhoneNumber =>
+      'Phone number must start with 09 and contain 10 digits';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get authBirthDateHint => 'Select your birth date';
+
+  @override
+  String get authWrongNumber => 'Wrong number?';
+
+  @override
+  String get authCodeSubPrefix => 'We sent a verification code to ';
+
+  @override
+  String get missingPhoneNumber =>
+      'Please provide your phone number to receive the verification code.';
+
+  @override
+  String get authCompleteTitle => 'Complete your profile';
+
+  @override
+  String get authCompleteSub =>
+      'Fill in the required information to complete your profile.';
+
+  @override
+  String get authCompleteButton => 'Complete profile';
+
+  @override
+  String get validationRequired => 'This field is required';
+
+  @override
+  String get validationNameLetters => 'Name must contain only letters';
+
+  @override
+  String get validationEmail => 'Enter a valid email address';
+
+  @override
+  String get validationPhone =>
+      'Enter a 10-digit phone number starting with 09';
+
+  @override
+  String get validationPasswordMismatch => 'Passwords do not match';
+
+  @override
+  String get validationBirthDate => 'Birth date is required';
+
+  @override
+  String validationMaxLength(int length) {
+    return 'Maximum $length characters';
+  }
+
+  @override
+  String validationMinLength(int length) {
+    return 'Minimum $length characters';
+  }
+
+  @override
+  String get wrongCode => 'Invalid or expired code.';
+
+  @override
+  String get codeExpired => 'The code has expired. Request a new one.';
+
+  @override
+  String get authErrorWrongCode =>
+      'The code you entered is incorrect. Please try again.';
+
+  @override
+  String get authErrorCodeExpired =>
+      'The code has expired. Please request a new one.';
+
+  @override
+  String get authInvalidBirthDate => 'Invalid birth date';
+
+  @override
+  String get authNeedLowercase => 'Add a lowercase letter';
+
+  @override
+  String get authNeedUppercase => 'Add an uppercase letter';
+
+  @override
+  String get authNeedNumber => 'Add a number';
+
+  @override
+  String get authNeedSymbol => 'Add a symbol';
+
+  @override
+  String get authNeedLength => 'Use at least 8 characters';
+
+  @override
+  String get errorNetwork =>
+      'Can\'t connect. Check your internet and try again.';
+
+  @override
+  String get errorServer =>
+      'Something went wrong on our side. Please try again.';
+
+  @override
+  String get errorUnauthorized =>
+      'You don\'t have access. Try logging in again.';
+
+  @override
+  String get errorNotFound => 'We couldn\'t find what you\'re looking for.';
+
+  @override
+  String get errorTooManyRequests =>
+      'Too many attempts. Please wait and try again.';
+
+  @override
+  String get validationPasswordStrength =>
+      'Use upper and lower case letters, a number and a symbol.';
+
+  @override
+  String get errorPhoneRejected =>
+      'This phone number is invalid or already used.';
+
+  @override
+  String get errorEmailRejected => 'This email is invalid or already used.';
+
+  @override
+  String get errorInvalidData => 'Check the information you entered.';
+
+  @override
+  String get errorAccountNotFound => 'This account was not found.';
+
+  @override
+  String get chooseOnMap => 'Choose on map';
+
+  @override
+  String get confirmAddress => 'Confirm';
+
+  @override
+  String get addressLookupFailed => 'Couldn\'t get the address. Try again.';
+
+  @override
+  String get pinHint => 'Move the map to put the pin on your address.';
+
+  @override
+  String get myLocation => 'My location';
+
+  @override
+  String get locationUnavailable =>
+      'Couldn\'t get your location. Turn on GPS and allow location access.';
+
+  @override
+  String get outsideDamascus => 'You are outside Damascus.';
+
+  @override
+  String get mapLoadFailed => 'Couldn\'t load the map.';
+
+  @override
+  String get addressHelper =>
+      'pick you location from map and add details (bulding number floor etc.)';
+
+  @override
+  String get bookFormAddTitle => 'Add book';
+
+  @override
+  String get bookFormEditTitle => 'Edit book';
+
+  @override
+  String get bookFormCover => 'Cover';
+
+  @override
+  String get bookFormCoverHint => 'Optional image';
+
+  @override
+  String get bookFormDetails => 'Book details';
+
+  @override
+  String get bookFormInfo => 'Information';
+
+  @override
+  String get bookFormTitle => 'Title';
+
+  @override
+  String get bookFormDescription => 'Description';
+
+  @override
+  String get bookFormAuthor => 'Author';
+
+  @override
+  String get bookFormYear => 'Publication year (optional)';
+
+  @override
+  String get bookFormTotal => 'Total copies';
+
+  @override
+  String get bookFormAvailable => 'Available copies';
+
+  @override
+  String get bookFormSelectAuthor => 'Select author';
+
+  @override
+  String get bookFormSelectGenre => 'Select genre';
+
+  @override
+  String get bookFormSearch => 'Search';
+
+  @override
+  String get bookFormNoResults => 'No results';
+
+  @override
+  String bookFormAddAuthor(String name) {
+    return 'Add \"$name\" as a new author';
+  }
+
+  @override
+  String get bookFormRequired => 'This field is required';
+
+  @override
+  String get bookFormInvalidNumber => 'Enter a valid number';
+
+  @override
+  String get bookFormInvalidYear => 'Enter a valid year';
+
+  @override
+  String get bookFormAvailableMax => 'Cannot be more than total copies';
+
+  @override
+  String get bookFormImageTooLarge => 'The image is larger than 5 MB';
+
+  @override
+  String get bookFormAddButton => 'Add book';
+
+  @override
+  String get bookFormSaveChanges => 'Save changes';
+
+  @override
+  String get bookFormDelete => 'Delete';
+
+  @override
+  String get bookFormDeleteConfirm =>
+      'Delete this book? This cannot be undone.';
+
+  @override
+  String get bookFormCancel => 'Cancel';
+
+  @override
+  String get bookFormSaveFailed => 'Something went wrong. Please try again.';
+
+  @override
+  String get bookFormSaved => 'Book saved';
+
+  @override
+  String get errorAlreadyReviewed => 'You have already reviewed this book.';
+
+  @override
+  String get reviewSubmittedSuccessfully => 'Review submitted successfully';
+
+  @override
+  String get reviewCommentHint => 'Share your thoughts about this book...';
+
+  @override
+  String get yourComment => 'Your comment (optional)';
+
+  @override
+  String get submitReview => ' Submit review';
+
+  @override
+  String get howWouldYouRateThisBook => 'How would you rate this book?';
+>>>>>>> 7c34b96efe162935f68ccea1116920abff17c0ce
 }

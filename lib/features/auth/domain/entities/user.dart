@@ -1,3 +1,5 @@
+import '../../../../core/constants/enums.dart';
+
 class User {
   const User({
     required this.id,
@@ -6,6 +8,7 @@ class User {
     required this.phoneNumber,
     required this.address,
     required this.birthDate,
+    required this.role,
   });
 
   final int id;
@@ -14,5 +17,7 @@ class User {
   final String? phoneNumber;
   final String? address;
   final DateTime? birthDate;
+  final MemberType role;
 
+  bool get needsSetup => phoneNumber == null || birthDate == null;
 }

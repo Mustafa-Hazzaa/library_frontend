@@ -190,4 +190,3 @@ class _LibraryCard extends StatelessWidget {
     );
   }
 }
-

@@ -140,7 +140,7 @@
   "authBack": "Back",
   "authWelcomeBack": "Welcome back.",
   "authWelcomeBackSub": "Pick up where you left off.",
-  "authIdLabel": "Library card number or email",
+  "authIdLabel": "Phone number",
   "authPasswordLabel": "Password",
   "authPasswordHint": "Your password",
   "authPasswordHint8": "At least 8 characters",
@@ -169,14 +169,21 @@
   "authCardNamePlaceholder": "Your name here",
   "authCardSince": "Member since today",
   "authForgotTitle": "Lost your place?",
-  "authForgotSub": "Enter your email and we will send you a bookmark to get back in.",
-  "authSendReset": "Send reset link",
+  "authForgotSub": "Enter your phone number and we'll send you a code to get back in.",
+  "authSendReset": "Send code",
   "authRememberedIt": "Remembered it?",
   "authBackToLogin": "Back to log in",
   "authTapPlane": "TAP THE PLANE",
   "authPlaneSemantics": "Toss the paper plane",
-  "authCodeTitle": "Check your inbox.",
-  "authCodeSub": "We sent a 6-digit code to your email. Enter it below.",
+  "authCodeTitle": "Check your messages.",
+  "authCodeSub": "We sent a 6-digit code to your phone number {phoneNumber}. Enter it below.",
+  "@authCodeSub": {
+    "placeholders": {
+      "phoneNumber": {
+        "type": "String"
+      }
+    }
+  },
   "authVerify": "Verify code",
   "authDidntGet": "Did not get it?",
   "authResend": "Resend code",
@@ -197,14 +204,14 @@
   "authDoneTitle": "You are all set.",
   "authDoneSub": "Your shelf is waiting. Log in to pick up where you left off.",
   "authShelfReady": "YOUR SHELF IS READY",
-  "authErrorInvalidCredentials": "Check your card number or email and password.",
+  "authErrorInvalidCredentials": "Check your phone number and password.",
   "authErrorEnterName": "Please enter your name.",
   "authErrorInvalidEmail": "Enter a valid email.",
   "authErrorWeakPassword": "Password needs at least 8 characters.",
   "authErrorEnterDigits": "Enter all 6 digits.",
   "authErrorMismatch": "The two passwords do not match.",
   "authErrorGeneric": "Something went wrong. Please try again.",
-    "ratingOutOfFive": "Rating {rating} out of 5 stars",
+  "ratingOutOfFive": "Rating {rating} out of 5 stars",
   "@ratingOutOfFive": {
     "placeholders": {
       "rating": {
@@ -212,6 +219,7 @@
       }
     }
   },
+<<<<<<< HEAD
 
   "cart": "Cart",
   "emptyCartMessage": "No books in your cart yet, start adding some",
@@ -274,3 +282,117 @@
   "need":"You need"
 }
 
+=======
+  "passwordsDoNotMatch": "Passwords do not match",
+  "authConfirmPasswordLabel": "Confirm password",
+  "authConfirmPasswordHint": "Enter your password again",
+  "authPhoneNumberLabel": "Phone number",
+  "enterYourAddress": "Enter your address",
+  "birthDate": "Birth date",
+  "birthDateIsRequired": "Birth date is required",
+  "nameOnlyLetters": "Name must contain only letters",
+  "invalidPhoneNumber": "Phone number must start with 09 and contain 10 digits",
+  "continueWithGoogle": "Continue with Google",
+  "authBirthDateHint": "Select your birth date",
+  "authWrongNumber": "Wrong number?",
+  "authCodeSubPrefix": "We sent a verification code to ",
+  "missingPhoneNumber": "Please provide your phone number to receive the verification code.",
+  "authCompleteTitle": "Complete your profile",
+  "authCompleteSub": "Fill in the required information to complete your profile.",
+  "authCompleteButton": "Complete profile",
+  "validationRequired": "This field is required",
+  "validationNameLetters": "Name must contain only letters",
+  "validationEmail": "Enter a valid email address",
+  "validationPhone": "Enter a 10-digit phone number starting with 09",
+  "validationPasswordMismatch": "Passwords do not match",
+  "validationBirthDate": "Birth date is required",
+  "validationMaxLength": "Maximum {length} characters",
+  "@validationMaxLength": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "validationMinLength": "Minimum {length} characters",
+  "@validationMinLength": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "wrongCode": "Invalid or expired code.",
+  "codeExpired": "The code has expired. Request a new one.",
+  "authErrorWrongCode": "The code you entered is incorrect. Please try again.",
+  "authErrorCodeExpired": "The code has expired. Please request a new one.",
+  "authInvalidBirthDate": "Invalid birth date",
+  "authNeedLowercase": "Add a lowercase letter",
+  "authNeedUppercase": "Add an uppercase letter",
+  "authNeedNumber": "Add a number",
+  "authNeedSymbol": "Add a symbol",
+  "authNeedLength": "Use at least 8 characters",
+  "errorNetwork": "Can't connect. Check your internet and try again.",
+  "errorServer": "Something went wrong on our side. Please try again.",
+  "errorUnauthorized": "You don't have access. Try logging in again.",
+  "errorNotFound": "We couldn't find what you're looking for.",
+  "errorTooManyRequests": "Too many attempts. Please wait and try again.",
+  "validationPasswordStrength": "Use upper and lower case letters, a number and a symbol.",
+  "errorPhoneRejected": "This phone number is invalid or already used.",
+  "errorEmailRejected": "This email is invalid or already used.",
+  "errorInvalidData": "Check the information you entered.",
+  "errorAccountNotFound": "This account was not found.",
+  "chooseOnMap": "Choose on map",
+  "confirmAddress": "Confirm",
+  "addressLookupFailed": "Couldn't get the address. Try again.",
+  "pinHint": "Move the map to put the pin on your address.",
+  "myLocation": "My location",
+  "locationUnavailable": "Couldn't get your location. Turn on GPS and allow location access.",
+  "outsideDamascus": "You are outside Damascus.",
+  "mapLoadFailed": "Couldn't load the map.",
+  "addressHelper": "pick you location from map and add details (bulding number floor etc.)",
+  "bookFormAddTitle": "Add book",
+  "bookFormEditTitle": "Edit book",
+  "bookFormCover": "Cover",
+  "bookFormCoverHint": "Optional image",
+  "bookFormDetails": "Book details",
+  "bookFormInfo": "Information",
+  "bookFormTitle": "Title",
+  "bookFormDescription": "Description",
+  "bookFormAuthor": "Author",
+  "bookFormYear": "Publication year (optional)",
+  "bookFormTotal": "Total copies",
+  "bookFormAvailable": "Available copies",
+  "bookFormSelectAuthor": "Select author",
+  "bookFormSelectGenre": "Select genre",
+  "bookFormSearch": "Search",
+  "bookFormNoResults": "No results",
+  "bookFormAddAuthor": "Add \"{name}\" as a new author",
+  "@bookFormAddAuthor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bookFormRequired": "This field is required",
+  "bookFormInvalidNumber": "Enter a valid number",
+  "bookFormInvalidYear": "Enter a valid year",
+  "bookFormAvailableMax": "Cannot be more than total copies",
+  "bookFormImageTooLarge": "The image is larger than 5 MB",
+  "bookFormAddButton": "Add book",
+  "bookFormSaveChanges": "Save changes",
+  "bookFormDelete": "Delete",
+  "bookFormDeleteConfirm": "Delete this book? This cannot be undone.",
+  "bookFormCancel": "Cancel",
+  "bookFormSaveFailed": "Something went wrong. Please try again.",
+  "bookFormSaved": "Book saved",
+  "errorAlreadyReviewed": "You have already reviewed this book.",
+  "reviewSubmittedSuccessfully": "Review submitted successfully",
+  "reviewCommentHint": "Share your thoughts about this book...",
+  "yourComment" : "Your comment (optional)",
+  "submitReview" :" Submit review",
+  "howWouldYouRateThisBook": "How would you rate this book?"
+  
+}
+>>>>>>> 7c34b96efe162935f68ccea1116920abff17c0ce

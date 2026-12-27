@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:library_frontend/features/profile/presentation/screens/avatar_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,7 +9,6 @@ import '../providers/profile_notifier.dart';
 import '../widgets/profile_avatar.dart';
 import '../widgets/profile_info_card.dart';
 import '../widgets/profile_menu_tile.dart';
-import 'setting_screen.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -112,11 +112,7 @@ class _ProfileContent extends StatelessWidget {
                   iconBackground: scheme.secondaryContainer,
                   iconColor: scheme.onSecondaryContainer,
                   title: context.l10n.settingsTitle,
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const SettingScreen(),
-                    ),
-                  ),
+                 onTap: () => context.push('/settings'),
                 ),
                 divider,
                 ProfileMenuTile(
@@ -125,12 +121,14 @@ class _ProfileContent extends StatelessWidget {
                   iconColor: scheme.onSecondary,
                   title: context.l10n.lubabPayBalance,
                   trailing: Text(
-                    profile.balance.toStringAsFixed(2),
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: scheme.primary,
-                    ),
+                  profile.balance == null
+                      ? '—'
+                      : '${profile.balance!.toStringAsFixed(2)} ${profile.currency}',
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: scheme.primary,
                   ),
+                ),
                 ),
               ],
             ),

@@ -20,10 +20,20 @@ class ProfileNotifier extends _$ProfileNotifier {
     state = AsyncData(updated);
   }
 
-  void deductBalance(double amount) {
+ void deductBalance(double amount) {
   final current = state.asData?.value;
   if (current == null) return;
-  state = AsyncData(current.copyWith(balance: current.balance - amount));
-  }
+  final currentBalance = current.balance ?? 0.0;
+  state = AsyncData(
+    Profile(
+      id: current.id,
+      name: current.name,
+      email: current.email,
+      balance: currentBalance - amount,
+    ),
+  );
+}
+
+
 
 }

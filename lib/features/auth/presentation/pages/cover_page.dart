@@ -2,11 +2,9 @@ import 'package:library_frontend/core/constants/enums.dart' show BookPage;
 import 'package:material_ui/material_ui.dart';
 
 import 'package:library_frontend/features/auth/presentation/theme/book_theme.dart';
-import 'package:library_frontend/features/auth/presentation/book/book_page.dart';
 import 'package:library_frontend/features/auth/presentation/book/book_scope.dart';
 import 'package:library_frontend/core/widgets/l10n.dart';
 
-/// The closed book. Tap it and the cover turns.
 class CoverPage extends StatelessWidget {
   const CoverPage({super.key});
 

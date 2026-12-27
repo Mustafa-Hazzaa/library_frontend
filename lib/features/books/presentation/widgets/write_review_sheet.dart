@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/widgets/l10n.dart';
+
 class ReviewInput {
   final int rating;
   final String comment;
@@ -38,7 +40,7 @@ class _WriteReviewSheetState extends State<WriteReviewSheet> {
   void _submit() {
     final comment = _commentController.text.trim();
 
-    if (_rating == 0 || comment.isEmpty) return;
+    if (_rating == 0) return;
 
     Navigator.of(context).pop(ReviewInput(rating: _rating, comment: comment));
   }
@@ -56,14 +58,14 @@ class _WriteReviewSheetState extends State<WriteReviewSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Write a review',
+              context.l10n.writeReview,
               style: Theme.of(context).textTheme.headlineSmall,
             ),
 
             const SizedBox(height: 8),
 
             Text(
-              'How would you rate this book?',
+              context.l10n.howWouldYouRateThisBook,
               style: TextStyle(color: colors.onSurfaceVariant),
             ),
 
@@ -92,7 +94,7 @@ class _WriteReviewSheetState extends State<WriteReviewSheet> {
             const SizedBox(height: 24),
 
             Text(
-              'Your comment',
+              context.l10n.yourComment,
               style: Theme.of(context).textTheme.titleMedium,
             ),
 
@@ -103,20 +105,20 @@ class _WriteReviewSheetState extends State<WriteReviewSheet> {
               maxLines: 5,
               maxLength: 1000,
               onChanged: (_) => setState(() {}),
-              decoration: const InputDecoration(
-                hintText: 'Share your thoughts about this book...',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                hintText: context.l10n.reviewCommentHint,
+                border: const OutlineInputBorder(),
               ),
             ),
 
             const SizedBox(height: 16),
 
             FilledButton.icon(
-              onPressed: _rating == 0 || _commentController.text.trim().isEmpty
+              onPressed: _rating == 0
                   ? null
                   : _submit,
               icon: const Icon(Icons.send_rounded),
-              label: const Text('Submit review'),
+              label: Text(context.l10n.submitReview),
             ),
           ],
         ),

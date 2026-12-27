@@ -386,7 +386,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authWelcomeBackSub => 'أكمل من حيث توقفت.';
 
   @override
-  String get authIdLabel => 'رقم بطاقة المكتبة أو البريد الإلكتروني';
+  String get authIdLabel => 'رقم الهاتف';
 
   @override
   String get authPasswordLabel => 'كلمة المرور';
@@ -473,11 +473,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authForgotTitle => 'ضاع مكانك؟';
 
   @override
-  String get authForgotSub =>
-      'أدخل بريدك الإلكتروني وسنرسل لك فاصلة كتاب لتعود إلى حسابك.';
+  String get authForgotSub => 'أدخل رقم هاتفك وسنرسل لك رمزاً لتعود إلى حسابك.';
 
   @override
-  String get authSendReset => 'أرسل رابط الاستعادة';
+  String get authSendReset => 'أرسل الرمز';
 
   @override
   String get authRememberedIt => 'تذكّرتها؟';
@@ -492,11 +491,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authPlaneSemantics => 'ارمِ الطائرة الورقية';
 
   @override
-  String get authCodeTitle => 'تحقّق من بريدك.';
+  String get authCodeTitle => 'تحقّق من رسائلك.';
 
   @override
-  String get authCodeSub =>
-      'أرسلنا رمزاً من 6 أرقام إلى بريدك الإلكتروني. أدخله أدناه.';
+  String authCodeSub(String phoneNumber) {
+    return 'أرسلنا رمزًا مكونًا من 6 أرقام إلى رقم هاتفك $phoneNumber. أدخله أدناه.';
+  }
 
   @override
   String get authVerify => 'تحقّق من الرمز';
@@ -559,8 +559,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authShelfReady => 'رفّك جاهز';
 
   @override
-  String get authErrorInvalidCredentials =>
-      'تحقق من رقم البطاقة أو البريد الإلكتروني وكلمة المرور.';
+  String get authErrorInvalidCredentials => 'تحقق من رقم الهاتف وكلمة المرور.';
 
   @override
   String get authErrorEnterName => 'الرجاء إدخال اسمك.';
@@ -586,6 +585,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+<<<<<<< HEAD
   String get cart => 'Cart';
 
   @override
@@ -696,4 +696,284 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get need => 'ينقصك';
+=======
+  String get passwordsDoNotMatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String get authConfirmPasswordLabel => 'تأكيد كلمة المرور';
+
+  @override
+  String get authConfirmPasswordHint => 'أدخل كلمة المرور مرة أخرى';
+
+  @override
+  String get authPhoneNumberLabel => 'رقم الهاتف';
+
+  @override
+  String get enterYourAddress => 'أدخل عنوانك';
+
+  @override
+  String get birthDate => 'تاريخ الميلاد';
+
+  @override
+  String get birthDateIsRequired => 'تاريخ الميلاد مطلوب';
+
+  @override
+  String get nameOnlyLetters => 'يجب أن يحتوي الاسم على أحرف فقط';
+
+  @override
+  String get invalidPhoneNumber =>
+      'يجب أن يبدأ رقم الهاتف بـ 09 ويتكون من 10 أرقام';
+
+  @override
+  String get continueWithGoogle => 'تابع باستخدام Google';
+
+  @override
+  String get authBirthDateHint => 'اختر تاريخ ميلادك';
+
+  @override
+  String get authWrongNumber => 'رقم خاطئ؟';
+
+  @override
+  String get authCodeSubPrefix => 'أرسلنا رمز التحقق إلى ';
+
+  @override
+  String get missingPhoneNumber => 'يرجى تقديم رقم هاتفك لتلقي رمز التحقق.';
+
+  @override
+  String get authCompleteTitle => 'أكمل ملفك الشخصي';
+
+  @override
+  String get authCompleteSub => 'املأ المعلومات المطلوبة لإكمال ملفك الشخصي.';
+
+  @override
+  String get authCompleteButton => 'أكمل الملف الشخصي';
+
+  @override
+  String get validationRequired => 'هذا الحقل مطلوب';
+
+  @override
+  String get validationNameLetters => 'يجب أن يحتوي الاسم على حروف فقط';
+
+  @override
+  String get validationEmail => 'أدخل بريدًا إلكترونيًا صحيحًا';
+
+  @override
+  String get validationPhone => 'أدخل رقم هاتف من 10 أرقام يبدأ بـ 09';
+
+  @override
+  String get validationPasswordMismatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String get validationBirthDate => 'تاريخ الميلاد مطلوب';
+
+  @override
+  String validationMaxLength(int length) {
+    return 'الحد الأقصى $length حرفًا';
+  }
+
+  @override
+  String validationMinLength(int length) {
+    return 'الحد الأدنى $length أحرف';
+  }
+
+  @override
+  String get wrongCode => 'الرمز غير صحيح أو منتهي الصلاحية.';
+
+  @override
+  String get codeExpired => 'انتهت صلاحية الرمز. يرجى طلب رمز جديد.';
+
+  @override
+  String get authErrorWrongCode =>
+      'The code you entered is incorrect. Please try again.';
+
+  @override
+  String get authErrorCodeExpired =>
+      'The code has expired. Please request a new one.';
+
+  @override
+  String get authInvalidBirthDate => 'تاريخ الميلاد غير صحيح.';
+
+  @override
+  String get authNeedLowercase => 'أضف حرفًا إنجليزيًا صغيرًا';
+
+  @override
+  String get authNeedUppercase => 'أضف حرفًا إنجليزيًا كبيرًا';
+
+  @override
+  String get authNeedNumber => 'أضف رقمًا';
+
+  @override
+  String get authNeedSymbol => 'أضف رمزًا';
+
+  @override
+  String get authNeedLength => 'استخدم 8 أحرف على الأقل';
+
+  @override
+  String get errorNetwork => 'تعذر الاتصال. تحقق من الإنترنت وحاول مجدداً.';
+
+  @override
+  String get errorServer => 'حدث خطأ من جهتنا. حاول مرة أخرى.';
+
+  @override
+  String get errorUnauthorized => 'ليس لديك صلاحية. حاول تسجيل الدخول مجدداً.';
+
+  @override
+  String get errorNotFound => 'لم نتمكن من العثور على المطلوب.';
+
+  @override
+  String get errorTooManyRequests => 'محاولات كثيرة. انتظر ثم حاول مجدداً.';
+
+  @override
+  String get validationPasswordStrength =>
+      'استخدم أحرفاً إنجليزية كبيرة وصغيرة ورقماً ورمزاً.';
+
+  @override
+  String get errorPhoneRejected => 'رقم الهاتف غير صالح أو مستخدم مسبقاً.';
+
+  @override
+  String get errorEmailRejected =>
+      'البريد الإلكتروني غير صالح أو مستخدم مسبقاً.';
+
+  @override
+  String get errorInvalidData => 'تحقق من المعلومات المدخلة.';
+
+  @override
+  String get errorAccountNotFound => 'لم يتم العثور على هذا الحساب.';
+
+  @override
+  String get chooseOnMap => 'اختر من الخريطة';
+
+  @override
+  String get confirmAddress => 'تأكيد';
+
+  @override
+  String get addressLookupFailed => 'تعذر الحصول على العنوان. حاول مرة أخرى.';
+
+  @override
+  String get pinHint => 'حرّك الخريطة لوضع الدبوس على عنوانك.';
+
+  @override
+  String get myLocation => 'موقعي';
+
+  @override
+  String get locationUnavailable =>
+      'تعذر تحديد موقعك. شغّل GPS واسمح بالوصول إلى الموقع.';
+
+  @override
+  String get outsideDamascus => 'أنت خارج دمشق.';
+
+  @override
+  String get mapLoadFailed => 'تعذر تحميل الخريطة.';
+
+  @override
+  String get addressHelper =>
+      'اختر موقعك من الخريطة وأضف التفاصيل (رقم المبنى، الطابق، إلخ.)';
+
+  @override
+  String get bookFormAddTitle => 'إضافة كتاب';
+
+  @override
+  String get bookFormEditTitle => 'تعديل الكتاب';
+
+  @override
+  String get bookFormCover => 'الغلاف';
+
+  @override
+  String get bookFormCoverHint => 'صورة اختيارية، حتى 5 ميغابايت';
+
+  @override
+  String get bookFormDetails => 'تفاصيل الكتاب';
+
+  @override
+  String get bookFormInfo => 'المعلومات';
+
+  @override
+  String get bookFormTitle => 'العنوان';
+
+  @override
+  String get bookFormDescription => 'الوصف';
+
+  @override
+  String get bookFormAuthor => 'المؤلف';
+
+  @override
+  String get bookFormYear => 'سنة النشر (اختياري)';
+
+  @override
+  String get bookFormTotal => 'عدد النسخ الكلي';
+
+  @override
+  String get bookFormAvailable => 'عدد النسخ المتاحة';
+
+  @override
+  String get bookFormSelectAuthor => 'اختر المؤلف';
+
+  @override
+  String get bookFormSelectGenre => 'اختر النوع';
+
+  @override
+  String get bookFormSearch => 'بحث';
+
+  @override
+  String get bookFormNoResults => 'لا توجد نتائج';
+
+  @override
+  String bookFormAddAuthor(String name) {
+    return 'إضافة «$name» كمؤلف جديد';
+  }
+
+  @override
+  String get bookFormRequired => 'هذا الحقل مطلوب';
+
+  @override
+  String get bookFormInvalidNumber => 'أدخل رقماً صحيحاً';
+
+  @override
+  String get bookFormInvalidYear => 'أدخل سنة صحيحة';
+
+  @override
+  String get bookFormAvailableMax => 'لا يمكن أن يزيد عن العدد الكلي';
+
+  @override
+  String get bookFormImageTooLarge => 'حجم الصورة أكبر من 5 ميغابايت';
+
+  @override
+  String get bookFormAddButton => 'إضافة الكتاب';
+
+  @override
+  String get bookFormSaveChanges => 'حفظ التعديلات';
+
+  @override
+  String get bookFormDelete => 'حذف';
+
+  @override
+  String get bookFormDeleteConfirm => 'حذف هذا الكتاب؟ لا يمكن التراجع.';
+
+  @override
+  String get bookFormCancel => 'إلغاء';
+
+  @override
+  String get bookFormSaveFailed => 'حدث خطأ، حاول مرة أخرى.';
+
+  @override
+  String get bookFormSaved => 'تم حفظ الكتاب';
+
+  @override
+  String get errorAlreadyReviewed => 'لقد قمت بتقييم هذا الكتاب مسبقاً.';
+
+  @override
+  String get reviewSubmittedSuccessfully => 'تم إرسال التقييم بنجاح';
+
+  @override
+  String get reviewCommentHint => 'شاركنا رأيك حول هذا الكتاب...';
+
+  @override
+  String get yourComment => 'تعليقك (اختياري)';
+
+  @override
+  String get submitReview => 'إرسال التقييم';
+
+  @override
+  String get howWouldYouRateThisBook => 'كيف تقيم هذا الكتاب؟';
+>>>>>>> 7c34b96efe162935f68ccea1116920abff17c0ce
 }

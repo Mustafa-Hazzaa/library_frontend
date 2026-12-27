@@ -1,40 +1,47 @@
-import 'package:library_frontend/features/profile/data/data_source/profile_remote_data_source.dart';
-import 'package:library_frontend/features/profile/data/dummy_profiles.dart';
-import 'package:library_frontend/features/profile/domain/entities/profile.dart';
-import 'package:library_frontend/features/profile/domain/repositories/profile_repository.dart';
-
-
+import '../../domain/entities/profile.dart';
+import '../../domain/repositories/profile_repository.dart';
+import '../data_source/profile_local_data_source.dart';
+import '../data_source/profile_remote_data_source.dart';
 
 class ProfileRepositoryImpl implements ProfileRepository {
-  final ProfileRemoteDataSource _remoteDataSource;
-
   const ProfileRepositoryImpl({
-    required this._remoteDataSource,
-  });
+    required ProfileRemoteDataSource remoteDataSource,
+    ProfileLocalDataSource localDataSource = const ProfileLocalDataSource(),
+  })  : _remoteDataSource = remoteDataSource,
+        _localDataSource = localDataSource;
 
-  @override
-  Future<Profile> getProfile() async {
-   // final result = await _remoteDataSource.getProfile();
+  final ProfileRemoteDataSource _remoteDataSource;
+  final ProfileLocalDataSource _localDataSource;
 
-    //return result.toEntity();
-     return dummyProfiles[1];
+  Future<Profile> _load({int? saveAvatar}) async {
+    final model = await _remoteDataSource.getProfile();
+
+    if (saveAvatar != null) {
+      await _localDataSource.saveAvatarIndex(model.id, saveAvatar);
+    }
+    final avatarIndex =
+        saveAvatar ?? await _localDataSource.getAvatarIndex(model.id);
+
+    
+    double? balance;
+    var currency = 'USD';
+    try {
+      final wallet = await _remoteDataSource.getWallet();
+      balance = wallet.available;
+      currency = wallet.currency;
+    } catch (_) {}
+
+    return model.toEntity(
+      avatarIndex: avatarIndex,
+      balance: balance,
+      currency: currency,
+    );
   }
 
   @override
-  Future<Profile> updateAvatar(int avatarIndex) async {
-   final current = dummyProfiles[1];
-  final updated = Profile(
-    id: current.id,
-    name: current.name,
-    email: current.email,
-    phone: current.phone,
-    birthDate: current.birthDate,
-    address: current.address,
-    avatarIndex: avatarIndex,
-    balance: current.balance,
-  );
-  dummyProfiles[1] = updated;
+  Future<Profile> getProfile() => _load();
 
-  return updated;
-  }
+  @override
+  Future<Profile> updateAvatar(int avatarIndex) =>
+      _load(saveAvatar: avatarIndex);
 }

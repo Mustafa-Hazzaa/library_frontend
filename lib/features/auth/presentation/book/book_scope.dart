@@ -1,32 +1,47 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
+import 'package:library_frontend/features/auth/domain/entities/user.dart';
 
 import '../../../../core/constants/enums.dart';
-import 'package:library_frontend/features/auth/domain/entities/auth_session.dart';
 
-/// What a page inside the book can ask the book to do.
 class BookNavigator {
   const BookNavigator({
     required this.goTo,
     required this.enterApp,
     required this.currentPage,
+    required this.formReset,
+    required this.arriving,
   });
 
-  /// Turn the pages until [BookPage] is showing.
   final void Function(BookPage page) goTo;
 
-  /// Play "the book leaves the shelf and opens" and then open the session.
-  /// [spineRect] is where the book sits on the shelf (global coordinates).
-  /// The session is opened when the animation reaches the cover.
-  final Future<void> Function(Rect spineRect, AuthSession session) enterApp;
+  final Future<void> Function(Rect spineRect, User user) enterApp;
 
-  /// The page that is open right now (changes after a flip ends).
   final ValueListenable<BookPage> currentPage;
+
+  final ValueNotifier<int> formReset;
+
+  /// A signed-in user waiting for the login page to play the animation.
+  final ValueNotifier<User?> arriving;
+
+  /// For pages with no shelf: turn to the login page, which then opens the
+  /// app with its own book.
+  void enterFromShelf(User user) {
+    arriving.value = user;
+    goTo(BookPage.login);
+  }
+
+  void resetForms() {
+    formReset.value++;
+  }
 }
 
-/// Lets any page find the BookNavigator with BookScope.of(context).
 class BookScope extends InheritedWidget {
-  const BookScope({super.key, required this.navigator, required super.child});
+  const BookScope({
+    super.key,
+    required this.navigator,
+    required super.child,
+  });
 
   final BookNavigator navigator;
 
@@ -37,5 +52,6 @@ class BookScope extends InheritedWidget {
   }
 
   @override
-  bool updateShouldNotify(BookScope oldWidget) => navigator != oldWidget.navigator;
+  bool updateShouldNotify(BookScope oldWidget) =>
+      navigator != oldWidget.navigator;
 }

@@ -156,10 +156,11 @@ class _ReviewActionsSheetState extends State<_ReviewActionsSheet> {
                   onTap: _delete,
                 ),
 
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-                child: Text(_error!, style: TextStyle(color: colors.error)),
-              ),
+              if (_error != null)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                  child: Text(_error!, style: TextStyle(color: colors.error)),
+                ),
             ],
           ),
         ),

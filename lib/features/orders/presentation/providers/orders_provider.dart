@@ -5,11 +5,13 @@ import '../../data/repositories/orders_repository_provider.dart';
 import '../../domain/entities/order.dart';
 
 part 'orders_provider.g.dart';
-
+final usefake = false;
 @riverpod
 Future<List<Order>> orders(Ref ref) {
-  // return ref.watch(ordersRepositoryProvider).getOrders();
-   return Future.value(dummyOrders);
+  if (usefake) {
+    return Future.value(dummyOrders);
+  }
+  return ref.watch(ordersRepositoryProvider).getOrders();
 }
 
 @riverpod

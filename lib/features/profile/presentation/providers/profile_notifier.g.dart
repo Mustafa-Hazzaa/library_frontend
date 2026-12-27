@@ -33,7 +33,7 @@ final class ProfileNotifierProvider
   ProfileNotifier create() => ProfileNotifier();
 }
 
-String _$profileNotifierHash() => r'dd3848a017a053ad7da6501d21454ae179e8dfcc';
+String _$profileNotifierHash() => r'0027f0274f7412e3cec984259ecc5a1378ce0cce';
 
 abstract class _$ProfileNotifier extends $AsyncNotifier<Profile> {
   FutureOr<Profile> build();

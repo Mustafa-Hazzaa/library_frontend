@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'auth_provider.dart';
+part of 'auth_notifier.dart';
 
 // **************************************************************************
 // RiverpodGenerator
@@ -20,7 +20,7 @@ final class AuthNotifierProvider
         argument: null,
         retry: null,
         name: r'authProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -41,7 +41,7 @@ final class AuthNotifierProvider
   }
 }
 
-String _$authNotifierHash() => r'c51e52a3adc62f89b6aea3e55d8f91ae8dfef0dd';
+String _$authNotifierHash() => r'6acb82ac0c791ccdd90fb6d4a8d9b275bfc7f808';
 
 abstract class _$AuthNotifier extends $Notifier<AuthState> {
   AuthState build();

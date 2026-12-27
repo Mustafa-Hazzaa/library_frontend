@@ -1,36 +1,30 @@
 import 'package:dio/dio.dart';
 
 import '../models/profile_model.dart';
+import '../models/wallet_model.dart';
 
 class ProfileRemoteDataSource {
-  const ProfileRemoteDataSource({required Dio dio}) : _dio = dio;
+  const ProfileRemoteDataSource({required this._dio});
 
   final Dio _dio;
+
+  /// بيفتح الغلاف إذا موجود (`user` أو `data`)، وإلا بيرجّع الجسم كما هو.
+  Map<String, dynamic> _unwrap(dynamic body, String key) {
+    final map = Map<String, dynamic>.from(body as Map);
+    final inner = map[key];
+
+    return inner is Map ? Map<String, dynamic>.from(inner) : map;
+  }
 
   Future<ProfileModel> getProfile() async {
     final result = await _dio.get('/profile');
 
-    final data = result.data is Map<String, dynamic> &&
-            (result.data as Map<String, dynamic>)['data'] is Map<String, dynamic>
-        ? (result.data as Map<String, dynamic>)['data'] as Map<String, dynamic>
-        : result.data as Map<String, dynamic>;
-
-    return ProfileModel.fromJson(data);
+    return ProfileModel.fromJson(_unwrap(result.data, 'user'));
   }
 
-  Future<ProfileModel> updateAvatar(int avatarIndex) async {
-    final result = await _dio.patch(
-      'profile',
-      data: {
-        'avatar_index': avatarIndex,
-      },
-    );
+  Future<WalletModel> getWallet() async {
+    final result = await _dio.get('/wallet');
 
-    final data = result.data is Map<String, dynamic> &&
-            (result.data as Map<String, dynamic>)['data'] is Map<String, dynamic>
-        ? (result.data as Map<String, dynamic>)['data'] as Map<String, dynamic>
-        : result.data as Map<String, dynamic>;
-
-    return ProfileModel.fromJson(data);
+    return WalletModel.fromJson(_unwrap(result.data, 'data'));
   }
 }
