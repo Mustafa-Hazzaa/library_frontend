@@ -3,19 +3,23 @@ class Profile {
     required this.id,
     required this.name,
     required this.email,
-    required this.phone,
-    required this.birthDate,
-    required this.address,
-    required this.avatarIndex,
-    required this.balance,
+    this.phone,
+    this.birthDate,
+    this.address,
+    this.avatarIndex = 0,
+    this.balance,
+    this.currency = 'USD',
   });
 
   final int id;
   final String name;
   final String email;
-  final String phone;
-  final DateTime birthDate;
-  final String address;
+  final String? phone;
+  final DateTime? birthDate;
+  final String? address;
   final int avatarIndex;
-  final double balance;
+
+ 
+  final double? balance;
+  final String currency;
 }

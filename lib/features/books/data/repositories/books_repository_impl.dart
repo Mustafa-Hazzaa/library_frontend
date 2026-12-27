@@ -1,3 +1,5 @@
+import 'package:library_frontend/features/books/domain/entities/author.dart';
+import 'package:library_frontend/features/books/domain/entities/bookInput.dart';
 import 'package:library_frontend/features/books/domain/entities/genre.dart';
 
 import '../../domain/entities/book.dart';
@@ -69,10 +71,72 @@ class BooksRepositoryImpl implements BooksRepository {
     return result.map((book) => book.toEntity()).toList();
   }
 
-  @override
-  Future<List<Genre>> getGenres() async {
-    final models = await _remoteDataSource.getGenres();
 
-    return models.map((model) => model.toEntity()).toList();
+  @override
+  Future<List<Author>> getAuthors() async {
+    final result = await _remoteDataSource.getAuthors();
+
+    return result.map((author) => author.toEntity()).toList();
+  }
+
+ @override
+Future<List<String>> getGenres() async {
+  final result = await _remoteDataSource.getGenres();
+  return result.map((g) => g.key).toList();
+}
+
+
+
+  @override
+  Future<Author> createAuthor(String name) async {
+    final result = await _remoteDataSource.createAuthor(name);
+
+    return result.toEntity();
+  }
+
+ @override
+  Future<BookInput> getBookForEdit(int id) async {
+    
+    final ar = await _remoteDataSource.getBookRaw(id, language: 'ar');
+    final en = await _remoteDataSource.getBookRaw(id, language: 'en');
+
+    BookTranslation translationOf(String language, Map<String, dynamic> json) {
+      return BookTranslation(
+        language: language,
+        title: '${json['title'] ?? ''}',
+        description: '${json['description'] ?? ''}',
+      );
+    }
+
+  
+    final author = en['author'];
+    final authorId = en['author_id'] ?? (author is Map ? author['id'] : null);
+    final authorName = author is Map ? author['name'] : author;
+
+    return BookInput(
+      authorId: (authorId as num?)?.toInt(),
+      authorName: authorName == null ? null : '$authorName',
+      genre: '${en['genre'] ?? ''}',
+      publishedYear: (en['published_year'] as num?)?.toInt(),
+      totalCopies: (en['total_copies'] as num?)?.toInt(),
+      availableCopies: (en['available_copies'] as num?)?.toInt(),
+      translations: [translationOf('ar', ar), translationOf('en', en)],
+      imageUrl: en['image_url'] as String?,
+    );
+  }
+
+  @override
+  Future<void> createBook(BookInput input) {
+    return _remoteDataSource.createBook(input);
+  }
+
+  @override
+  Future<void> updateBook(int id, BookInput input) {
+    return _remoteDataSource.updateBook(id, input);
+  }
+
+  @override
+  Future<void> deleteBook(int id) {
+    return _remoteDataSource.deleteBook(id);
   }
 }

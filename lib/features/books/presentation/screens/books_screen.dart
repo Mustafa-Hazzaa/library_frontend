@@ -1,5 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:library_frontend/core/widgets/l10n.dart';
+import 'package:library_frontend/features/auth/presentation/providers/auth_provider.dart';
+import 'package:library_frontend/features/books/presentation/screens/book_form_screen.dart';
 import 'package:library_frontend/features/books/presentation/widgets/books_filter.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -67,6 +71,20 @@ class _BooksScreenState extends ConsumerState<BooksScreen>
     if (mounted && _filterAnim.isDismissed) _overlayController.hide();
   }
 
+    Future<void> _openAddBook() async {
+  
+    final result = await Navigator.of(context, rootNavigator: true)
+        .push<BookFormResult>(
+      MaterialPageRoute(builder: (_) => const BookFormScreen()),
+    );
+
+    if (result == BookFormResult.saved && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.bookFormSaved)),
+      );
+    }
+  }
+
   @override
   void dispose() {
     _scrollController.removeListener(_onScroll);
@@ -81,8 +99,21 @@ class _BooksScreenState extends ConsumerState<BooksScreen>
     final state = ref.watch(booksProvider);
     final notifier = ref.read(booksProvider.notifier);
     final filters = state.filters;
+   final isAdmin = ref.watch(authProvider).isAdmin || kDebugMode;
+    final scheme = Theme.of(context).colorScheme;
 
-    return Scaffold(
+        return Scaffold(
+      floatingActionButton: isAdmin
+          ? Padding(
+              padding: const EdgeInsets.only(bottom: 80),
+              child: FloatingActionButton(
+                onPressed: _openAddBook,
+                backgroundColor: scheme.tertiary,
+                foregroundColor: scheme.onTertiary,
+                child: const Icon(Icons.add_rounded),
+              ),
+            )
+          : null,
       body: SafeArea(
         top: false,
         child: Column(

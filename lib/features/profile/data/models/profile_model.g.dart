@@ -11,11 +11,11 @@ _ProfileModel _$ProfileModelFromJson(Map<String, dynamic> json) =>
       id: (json['id'] as num).toInt(),
       name: json['name'] as String,
       email: json['email'] as String,
-      phone: json['phone_number'] as String,
-      birthDate: DateTime.parse(json['birth_date'] as String),
-      address: json['address'] as String,
-      avatarIndex: (json['avatar_index'] as num?)?.toInt() ?? 0,
-      balance: (json['balance'] as num?)?.toDouble() ?? 0.0,
+      phone: json['phone_number'] as String?,
+      birthDate: json['birth_date'] == null
+          ? null
+          : DateTime.parse(json['birth_date'] as String),
+      address: json['address'] as String?,
     );
 
 Map<String, dynamic> _$ProfileModelToJson(_ProfileModel instance) =>
@@ -24,8 +24,6 @@ Map<String, dynamic> _$ProfileModelToJson(_ProfileModel instance) =>
       'name': instance.name,
       'email': instance.email,
       'phone_number': instance.phone,
-      'birth_date': instance.birthDate.toIso8601String(),
+      'birth_date': instance.birthDate?.toIso8601String(),
       'address': instance.address,
-      'avatar_index': instance.avatarIndex,
-      'balance': instance.balance,
     };
