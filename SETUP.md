@@ -10,3 +10,4 @@ flutter pub add cached_network_image
 flutter pub add freezed_annotation json_annotation
 flutter pub add --dev build_runner freezed json_serializable
 flutter pub add image_picker
+flutter pub add shared_preferences

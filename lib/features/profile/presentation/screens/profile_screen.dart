@@ -122,12 +122,14 @@ class _ProfileContent extends StatelessWidget {
                   iconColor: scheme.onSecondary,
                   title: context.l10n.lubabPayBalance,
                   trailing: Text(
-                    profile.balance.toStringAsFixed(2),
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: scheme.primary,
-                    ),
+                  profile.balance == null
+                      ? '—'
+                      : '${profile.balance!.toStringAsFixed(2)} ${profile.currency}',
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: scheme.primary,
                   ),
+                ),
                 ),
               ],
             ),

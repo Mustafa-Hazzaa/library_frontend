@@ -9,10 +9,10 @@ part 'dio_provider.g.dart';
 
 @Riverpod(keepAlive: true)
 Dio dio(Ref ref) {
-  const String bearerToken = '64|LTA4zv97GcBdWd7QGsgiIlhCVsbx1lTSgRw3vsOo27e4b6d5';
+  const String bearerToken = '65|mm8rcCknurLSEwcrvHO8z2Qb2wf2GWMsz9pd4bZW4a82f12b';
   final dio = Dio(
     BaseOptions(
-     baseUrl: 'https://offering-dayton-architects-back.trycloudflare.com/api',
+     baseUrl: 'https://calvin-boring-southern-attraction.trycloudflare.com/api',
       connectTimeout: const Duration(seconds: 60),
       receiveTimeout: const Duration(seconds: 60),
       sendTimeout: const Duration(seconds: 60),
