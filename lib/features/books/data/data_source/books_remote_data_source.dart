@@ -3,6 +3,7 @@ import 'package:library_frontend/features/books/data/models/author_model.dart';
 import 'package:library_frontend/features/books/data/models/genre_model.dart';
 import 'package:library_frontend/features/books/domain/entities/bookInput.dart';
 
+import '../../../../core/errors/error_mapper.dart';
 import '../../domain/entities/books_filters.dart';
 import '../models/book_model.dart';
 import '../models/books_response_model.dart';
@@ -34,7 +35,7 @@ class BooksRemoteDataSource {
   Future<BookModel> getBookById(int id) async {
     final result = await _dio.get('/books/$id');
 
-    return BookModel.fromJson(result.data);
+    return BookModel.fromJson(_asMap(result.data));
   }
 
   Future<List<ReviewModel>> getReviewsByBookId(int bookId) async {
@@ -129,16 +130,23 @@ class BooksRemoteDataSource {
     return FormData.fromMap(fields);
   }
 
-  Future<void> createReview({
-    required int bookId,
-    required int rating,
-    required String comment,
-  }) async {
+Future<void> createReview({
+  required int bookId,
+  required int rating,
+  required String comment,
+}) async {
+  try {
     await _dio.post(
       '/books/$bookId/reviews',
-      data: {'rating': rating, 'comment': comment},
+      data: {
+        'rating': rating,
+        'comment': comment,
+      },
     );
+  } on DioException catch (e) {
+    throw ErrorMapper.fromDioException(e);
   }
+}
 
   Future<List<BookModel>> getBookRecommendations(int bookId) async {
     final response = await _dio.get('/books/$bookId/recommendations');
@@ -171,8 +179,8 @@ class BooksRemoteDataSource {
   }
 
   Future<void> deleteReview({
-    required int bookId,
+    required int reviewId,
   }) async {
-    await _dio.delete('/reviews/$bookId');
+    await _dio.delete('/reviews/$reviewId');
   }
 }

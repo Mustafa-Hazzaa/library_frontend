@@ -46,4 +46,4 @@ final class GenresProvider
   }
 }
 
-String _$genresHash() => r'7a6e3140137aca18940d7b6603a39365b8f1143c';
+String _$genresHash() => r'b57a3fc3ce92132771ce75b81bd2452215e236b0';

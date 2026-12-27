@@ -114,7 +114,7 @@ class _WriteReviewSheetState extends State<WriteReviewSheet> {
             const SizedBox(height: 16),
 
             FilledButton.icon(
-              onPressed: _rating == 0 || _commentController.text.trim().isEmpty
+              onPressed: _rating == 0
                   ? null
                   : _submit,
               icon: const Icon(Icons.send_rounded),

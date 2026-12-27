@@ -110,21 +110,26 @@ class _StarBar extends StatelessWidget {
           child: Row(
             children: [
               SizedBox(
-                width: 12,
-                child: Text(
-                  NumberFormat.decimalPattern(
-                    Localizations.localeOf(context).toLanguageTag(),
-                  ).format(star),
-                  style: small,
+                width: 40,
+                child: Row(
+                  children: [
+                    Text(
+                      NumberFormat.decimalPattern(
+                        Localizations.localeOf(context).toLanguageTag(),
+                      ).format(star),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w900),
+                    ),
+                    SizedBox(width: 4,),
+                    Icon(Icons.star,color:Color(0xFFFFD23F) ,size: 20,)
+                  ],
                 ),
               ),
-              const SizedBox(width: 8),
               Expanded(
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(8),
                   child: LinearProgressIndicator(
                     value: count / total,
-                    minHeight: 7,
+                    minHeight:10,
                     backgroundColor: colors.onSurface.withValues(alpha: 0.1),
                     color: Color(0xFFFFD23F),
                   ),
