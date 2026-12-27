@@ -6,12 +6,10 @@ import 'package:library_frontend/features/books/domain/entities/bookInput.dart';
 import '../../domain/entities/books_filters.dart';
 import '../models/book_model.dart';
 import '../models/books_response_model.dart';
-import '../models/genre_model.dart';
 import '../models/review_model.dart';
 
 class BooksRemoteDataSource {
   BooksRemoteDataSource({required this._dio});
-
   final Dio _dio;
 
   Future<BooksResponseModel> getBooks({
@@ -49,16 +47,6 @@ class BooksRemoteDataSource {
         .toList();
   }
 
-  return books
-      .map(
-        (json) => BookModel.fromJson(
-          json as Map<String, dynamic>,
-        ),
-      )
-      .toList();
-}
-     
-
   List<dynamic> _asList(dynamic data) {
     if (data is List) return data;
     if (data is Map && data['data'] is List) return data['data'] as List;
@@ -91,7 +79,6 @@ class BooksRemoteDataSource {
   Future<AuthorModel> createAuthor(String name) async {
     final result = await _dio.post('/authors', data: {'name': name});
 
-    
     final data = result.data;
     if (data is Map) {
       final map = _asMap(data);
@@ -115,10 +102,7 @@ class BooksRemoteDataSource {
     return _asMap(result.data);
   }
 
-  Future<FormData> _toFormData(
-    BookInput input, {
-    bool spoofPut = false,
-  }) async {
+  Future<FormData> _toFormData(BookInput input, {bool spoofPut = false}) async {
     final fields = <String, dynamic>{
       if (spoofPut) '_method': 'PUT',
       'author_id': input.authorId,
@@ -143,6 +127,27 @@ class BooksRemoteDataSource {
     }
 
     return FormData.fromMap(fields);
+  }
+
+  Future<void> createReview({
+    required int bookId,
+    required int rating,
+    required String comment,
+  }) async {
+    await _dio.post(
+      '/books/$bookId/reviews',
+      data: {'rating': rating, 'comment': comment},
+    );
+  }
+
+  Future<List<BookModel>> getBookRecommendations(int bookId) async {
+    final response = await _dio.get('/books/$bookId/recommendations');
+
+    final books = response.data['data'] as List<dynamic>;
+
+    return books
+        .map((json) => BookModel.fromJson(json as Map<String, dynamic>))
+        .toList();
   }
 
   Future<void> createBook(BookInput input) async {

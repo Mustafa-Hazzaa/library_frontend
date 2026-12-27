@@ -41,7 +41,7 @@ final class AuthNotifierProvider
   }
 }
 
-String _$authNotifierHash() => r'751955c87ef4afad0452a354803567e624fc382c';
+String _$authNotifierHash() => r'6acb82ac0c791ccdd90fb6d4a8d9b275bfc7f808';
 
 abstract class _$AuthNotifier extends $Notifier<AuthState> {
   AuthState build();

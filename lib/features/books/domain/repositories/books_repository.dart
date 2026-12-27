@@ -21,9 +21,9 @@ abstract class BooksRepository {
     required int rating,
     required String comment,
   });
-Future<List<Book>> getBookRecommendations(int bookId);
-   Future<List<Author>> getAuthors();
-  Future<List<String>> getGenres();
+  Future<List<Book>> getBookRecommendations(int bookId);
+  Future<List<Author>> getAuthors();
+  Future<List<Genre>> getGenres();
   Future<Author> createAuthor(String name);
   Future<BookInput> getBookForEdit(int id);
   Future<void> createBook(BookInput input);

@@ -1432,6 +1432,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'pick you location from map and add details (bulding number floor etc.)'**
   String get addressHelper;
+
   /// No description provided for @bookFormAddTitle.
   ///
   /// In en, this message translates to:

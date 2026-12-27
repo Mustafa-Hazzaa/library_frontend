@@ -7,14 +7,12 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/constants/enums.dart';
 import '../../core/widgets/main_shell.dart';
-import '../../core/widgets/placeholder_screen.dart';
 import '../../features/auth/domain/entities/auth_state.dart';
 
 import '../../features/auth/presentation/pages/complete_profile_page.dart';
 import '../../features/auth/presentation/screens/auth_book_screen.dart';
 import '../../features/books/domain/entities/book.dart';
 import '../../features/books/presentation/screens/book_details_screen.dart';
-import '../../features/profile/presentation/screens/profile_screen.dart';
 import 'splash_screen.dart';
 
 import '../../features/cart/presentation/screens/cart_screen.dart';

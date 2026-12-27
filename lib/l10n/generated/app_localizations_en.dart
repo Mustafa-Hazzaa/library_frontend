@@ -756,6 +756,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get addressHelper =>
       'pick you location from map and add details (bulding number floor etc.)';
+
+  @override
   String get bookFormAddTitle => 'Add book';
 
   @override

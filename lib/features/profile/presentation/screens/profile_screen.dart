@@ -9,7 +9,6 @@ import '../providers/profile_notifier.dart';
 import '../widgets/profile_avatar.dart';
 import '../widgets/profile_info_card.dart';
 import '../widgets/profile_menu_tile.dart';
-import 'setting_screen.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});

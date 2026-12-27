@@ -139,7 +139,7 @@ class _BookFormBodyState extends ConsumerState<_BookFormBody> {
 
       final value = raw.trim().toLowerCase();
       for (final g in genres) {
-        if (g.toLowerCase() == value) {
+        if (g.name.toLowerCase() == value) {
           setState(() => _genre = g as Genre?);
           return;
         }

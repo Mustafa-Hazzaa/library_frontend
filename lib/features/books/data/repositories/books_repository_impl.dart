@@ -80,9 +80,9 @@ class BooksRepositoryImpl implements BooksRepository {
   }
 
  @override
-Future<List<String>> getGenres() async {
+Future<List<Genre>> getGenres() async {
   final result = await _remoteDataSource.getGenres();
-  return result.map((g) => g.key).toList();
+  return result.map((genre) => genre.toEntity()).toList();
 }
 
 

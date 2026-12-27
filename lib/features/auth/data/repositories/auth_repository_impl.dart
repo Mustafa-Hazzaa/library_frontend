@@ -15,18 +15,11 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<void>? _googleInit;
   String? _googleIdToken;
 
-  // ==========================
-  // INITIALIZATION
-  // ==========================
 Future<void> _initGoogle() =>
     _googleInit ??= GoogleSignIn.instance.initialize(
       serverClientId:
           '531123941185-otf1sl96k6p7njgq9ea5305ljngipnrs.apps.googleusercontent.com',
     );
-
-  // ==========================
-  // ERROR HANDLING
-  // ==========================
 
   Future<T> _guard<T>(Future<T> Function() job) async {
     try {
@@ -35,10 +28,6 @@ Future<void> _initGoogle() =>
       throw ErrorMapper.fromDioException(e);
     }
   }
-
-  // ==========================
-  // REGISTER
-  // ==========================
 
   @override
   Future<String> register({
@@ -61,17 +50,10 @@ Future<void> _initGoogle() =>
     ),
   );
 
-  // ==========================
-  // LOGIN
-  // ==========================
 
   @override
   Future<String> signIn(String phone, String password) =>
       _guard(() => _remote.signIn(phone, password));
-
-  // ==========================
-  // REGISTER OTP
-  // ==========================
 
   @override
   Future<String> verifyCode(String otp, String phoneNumber) =>
@@ -81,9 +63,6 @@ Future<void> _initGoogle() =>
   Future<void> resendOtp(String phoneNumber) =>
       _guard(() => _remote.reSendOtp(phoneNumber));
 
-  // ==========================
-  // GOOGLE
-  // ==========================
 
   @override
   Future<GoogleAuthResult?> signInWithGoogle() => _guard(() async {
@@ -129,9 +108,6 @@ Future<void> _initGoogle() =>
     return _guard(() => _remote.reSendOtpForGoogle(phoneNumber));
   }
 
-  // ==========================
-  // FORGOT PASSWORD
-  // ==========================
 
   @override
   Future<void> sendResetCode(String phone) =>
@@ -145,19 +121,12 @@ Future<void> _initGoogle() =>
   Future<void> resetPassword(String resetToken, String password, String phoneNumber) =>
       _guard(() => _remote.resetPassword(resetToken, password, phoneNumber));
 
-  // ==========================
-  // CURRENT USER
-  // ==========================
 
   @override
   Future<User> getCurrentUser() => _guard(() async {
     final model = await _remote.getCurrentUser();
     return model.toEntity();
   });
-
-  // ==========================
-  // LOGOUT
-  // ==========================
 
   @override
   Future<void> signOut(String token) async {

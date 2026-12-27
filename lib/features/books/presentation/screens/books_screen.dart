@@ -2,11 +2,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:library_frontend/core/widgets/l10n.dart';
-import 'package:library_frontend/features/auth/presentation/providers/auth_provider.dart';
 import 'package:library_frontend/features/books/presentation/screens/book_form_screen.dart';
 import 'package:library_frontend/features/books/presentation/widgets/books_filter.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../auth/presentation/providers/auth_notifier.dart';
 import '../../domain/entities/books_filters.dart';
 import '../providers/books_notifier.dart';
 import '../widgets/active_genre_filter.dart';

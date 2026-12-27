@@ -41,7 +41,7 @@ final class AuthControllerProvider
   }
 }
 
-String _$authControllerHash() => r'57f9412f213c0fc7564c15a159146600a10484bf';
+String _$authControllerHash() => r'048e2043b4d2602454b6311f94e14fa5f058a09a';
 
 abstract class _$AuthController extends $Notifier<bool> {
   bool build();

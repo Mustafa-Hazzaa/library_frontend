@@ -286,8 +286,8 @@
   "locationUnavailable": "Couldn't get your location. Turn on GPS and allow location access.",
   "outsideDamascus": "You are outside Damascus.",
   "mapLoadFailed": "Couldn't load the map.",
-  "addressHelper": "pick you location from map and add details (bulding number floor etc.)"
-    "bookFormAddTitle": "Add book",
+  "addressHelper": "pick you location from map and add details (bulding number floor etc.)",
+  "bookFormAddTitle": "Add book",
   "bookFormEditTitle": "Edit book",
   "bookFormCover": "Cover",
   "bookFormCoverHint": "Optional image",
@@ -306,7 +306,9 @@
   "bookFormAddAuthor": "Add \"{name}\" as a new author",
   "@bookFormAddAuthor": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "bookFormRequired": "This field is required",
