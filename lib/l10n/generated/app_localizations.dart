@@ -1606,6 +1606,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Book saved'**
   String get bookFormSaved;
+
+  /// No description provided for @errorAlreadyReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already reviewed this book.'**
+  String get errorAlreadyReviewed;
+
+  /// No description provided for @reviewSubmittedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Review submitted successfully'**
+  String get reviewSubmittedSuccessfully;
+
+  /// No description provided for @reviewCommentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your thoughts about this book...'**
+  String get reviewCommentHint;
+
+  /// No description provided for @yourComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Your comment (optional)'**
+  String get yourComment;
+
+  /// No description provided for @submitReview.
+  ///
+  /// In en, this message translates to:
+  /// **' Submit review'**
+  String get submitReview;
+
+  /// No description provided for @howWouldYouRateThisBook.
+  ///
+  /// In en, this message translates to:
+  /// **'How would you rate this book?'**
+  String get howWouldYouRateThisBook;
 }
 
 class _AppLocalizationsDelegate

@@ -55,7 +55,6 @@ class _BooksFilterState extends ConsumerState<BooksFilter> {
   @override
   Widget build(BuildContext context) {
     final genres = ref.watch(genresProvider);
-
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
 

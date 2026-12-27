@@ -1,9 +1,11 @@
 import '../../../../core/errors/app_exception.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../profile/presentation/widgets/language_selector.dart';
 import '../../data/repositories/books_repository_provider.dart';
 import '../../domain/entities/book.dart';
 import '../../domain/entities/books_filters.dart';
@@ -22,6 +24,11 @@ class BooksNotifier extends _$BooksNotifier {
 
   @override
   BooksState build() {
+    ref.listen(localeProvider, (_, _) {
+      _cache.clear();
+      state = state.copyWith(books: [], currentPage: 1, hasMore: false);
+      loadBooks();
+    });
     ref.read(genresProvider);
     ref.onDispose(() {
       _searchDebounce?.cancel();
@@ -38,10 +45,7 @@ class BooksNotifier extends _$BooksNotifier {
     final filters = state.filters;
     final cacheKey = _getCacheKey(search, filters);
 
-    state = state.copyWith(
-      isLoading: true,
-      errorMessage: null,
-    );
+    state = state.copyWith(isLoading: true, errorMessage: null);
 
     try {
       final repository = ref.read(booksRepositoryProvider);
@@ -88,10 +92,7 @@ class BooksNotifier extends _$BooksNotifier {
     final cacheKey = _getCacheKey(search, filters);
     final nextPage = state.currentPage + 1;
 
-    state = state.copyWith(
-      isLoadingMore: true,
-      errorMessage: null,
-    );
+    state = state.copyWith(isLoadingMore: true, errorMessage: null);
 
     try {
       final repository = ref.read(booksRepositoryProvider);
@@ -128,29 +129,20 @@ class BooksNotifier extends _$BooksNotifier {
 
     if (newQuery == state.search) return;
 
-    _switchQuery(
-      search: newQuery,
-      filters: state.filters,
-    );
+    _switchQuery(search: newQuery, filters: state.filters);
 
     final requestId = _requestId;
 
-    _searchDebounce = Timer(
-      const Duration(milliseconds: 400),
-      () {
-        if (requestId != _requestId) return;
-        loadBooks();
-      },
-    );
+    _searchDebounce = Timer(const Duration(milliseconds: 400), () {
+      if (requestId != _requestId) return;
+      loadBooks();
+    });
   }
 
   Future<void> applyFilters(BooksFilters filters) async {
     if (filters == state.filters) return;
 
-    _switchQuery(
-      search: state.search,
-      filters: filters,
-    );
+    _switchQuery(search: state.search, filters: filters);
 
     await loadBooks();
   }
@@ -160,10 +152,7 @@ class BooksNotifier extends _$BooksNotifier {
     await loadBooks();
   }
 
-  void _switchQuery({
-    required String search,
-    required BooksFilters filters,
-  }) {
+  void _switchQuery({required String search, required BooksFilters filters}) {
     _searchDebounce?.cancel();
 
     _requestId++;
@@ -218,7 +207,7 @@ class BooksNotifier extends _$BooksNotifier {
 
   String _getErrorMessage(Object error) {
     if (error is AppException) {
-       return error.message ?? error.code.name;
+      return error.message ?? error.code.name;
     }
 
     return 'Something went wrong. Please try again.';

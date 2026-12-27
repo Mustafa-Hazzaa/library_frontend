@@ -139,4 +139,9 @@ Future<List<Genre>> getGenres() async {
   Future<void> deleteBook(int id) {
     return _remoteDataSource.deleteBook(id);
   }
+
+  @override
+  Future<void> deleteReview({required int bookId}) {
+    return _remoteDataSource.deleteReview(bookId: bookId);
+  }
 }

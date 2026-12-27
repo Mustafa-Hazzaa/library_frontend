@@ -846,4 +846,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookFormSaved => 'Book saved';
+
+  @override
+  String get errorAlreadyReviewed => 'You have already reviewed this book.';
+
+  @override
+  String get reviewSubmittedSuccessfully => 'Review submitted successfully';
+
+  @override
+  String get reviewCommentHint => 'Share your thoughts about this book...';
+
+  @override
+  String get yourComment => 'Your comment (optional)';
+
+  @override
+  String get submitReview => ' Submit review';
+
+  @override
+  String get howWouldYouRateThisBook => 'How would you rate this book?';
 }

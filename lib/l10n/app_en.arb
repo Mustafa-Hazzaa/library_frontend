@@ -322,5 +322,12 @@
   "bookFormDeleteConfirm": "Delete this book? This cannot be undone.",
   "bookFormCancel": "Cancel",
   "bookFormSaveFailed": "Something went wrong. Please try again.",
-  "bookFormSaved": "Book saved"
+  "bookFormSaved": "Book saved",
+  "errorAlreadyReviewed": "You have already reviewed this book.",
+  "reviewSubmittedSuccessfully": "Review submitted successfully",
+  "reviewCommentHint": "Share your thoughts about this book...",
+  "yourComment" : "Your comment (optional)",
+  "submitReview" :" Submit review",
+  "howWouldYouRateThisBook": "How would you rate this book?"
+  
 }

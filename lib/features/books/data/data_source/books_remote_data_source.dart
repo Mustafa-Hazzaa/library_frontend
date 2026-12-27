@@ -169,4 +169,10 @@ class BooksRemoteDataSource {
   Future<void> deleteBook(int id) async {
     await _dio.delete('/books/$id');
   }
+
+  Future<void> deleteReview({
+    required int bookId,
+  }) async {
+    await _dio.delete('/reviews/$bookId');
+  }
 }

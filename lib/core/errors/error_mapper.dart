@@ -67,7 +67,15 @@ class ErrorMapper {
         return const AppException(ErrorCode.tooManyRequests);
       case 500 || 502 || 503 || 504:
         return const ServerException();
-      case 400 || 409:
+      case 409:
+        if (path.contains('/reviews') &&
+            message == 'User has already reviewed this book.') {
+          return const AppException(ErrorCode.alreadyReviewed);
+        }
+
+        return UnknownException(message: message);
+
+      case 400:
         return UnknownException(message: message);
       default:
         return const UnknownException();

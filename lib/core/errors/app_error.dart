@@ -40,6 +40,7 @@ class AppError {
         ErrorCode.emailRejected => l10n.errorEmailRejected,
         ErrorCode.invalidData => l10n.errorInvalidData,
         ErrorCode.accountNotFound => l10n.errorAccountNotFound,
+        ErrorCode.alreadyReviewed => l10n.errorAlreadyReviewed,
       };
   }
 }

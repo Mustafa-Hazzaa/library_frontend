@@ -35,7 +35,7 @@ class _BookDetailsScreenState
     extends ConsumerState<BookDetailsScreen> {
   static const double _heroHeight = 450;
   static const double _coverHeight = 290;
-  static const double _titleCardHeight = 96;
+  static const double _titleCardHeight = 100;
   static const int _overviewCollapsedLines = 4;
 
   bool _isOverviewExpanded = false;

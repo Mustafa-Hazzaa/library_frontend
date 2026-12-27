@@ -845,4 +845,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get bookFormSaved => 'تم حفظ الكتاب';
+
+  @override
+  String get errorAlreadyReviewed => 'لقد قمت بتقييم هذا الكتاب مسبقاً.';
+
+  @override
+  String get reviewSubmittedSuccessfully => 'تم إرسال التقييم بنجاح';
+
+  @override
+  String get reviewCommentHint => 'شاركنا رأيك حول هذا الكتاب...';
+
+  @override
+  String get yourComment => 'تعليقك (اختياري)';
+
+  @override
+  String get submitReview => 'إرسال التقييم';
+
+  @override
+  String get howWouldYouRateThisBook => 'كيف تقيم هذا الكتاب؟';
 }

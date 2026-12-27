@@ -4,4 +4,5 @@ enum ErrorCode {
   invalidCredentials, enterName, invalidEmail, weakPassword, enterAllDigits,
   passwordMismatch, missingPhoneNumber, invalidPhoneNumber, invalidBirthDate,
   wrongCode, codeExpired, phoneRejected, emailRejected, invalidData, accountNotFound,
+  alreadyReviewed,
 }
