@@ -1,3 +1,4 @@
+import 'package:library_frontend/features/books/domain/entities/genre.dart';
 import 'package:library_frontend/features/books/domain/entities/author.dart';
 import 'package:library_frontend/features/books/domain/entities/bookInput.dart';
 

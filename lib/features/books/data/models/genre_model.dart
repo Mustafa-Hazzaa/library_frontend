@@ -1,17 +1,20 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
 import '../../domain/entities/genre.dart';
+part 'genre_model.freezed.dart';
+part 'genre_model.g.dart';
 
-class GenreModel {
-  const GenreModel({required this.key, required this.name});
+@freezed
+abstract class GenreModel with _$GenreModel {
+  const GenreModel._();
 
-  final String key;
-  final String name;
+  const factory GenreModel({required String key, required String name}) =
+      _GenreModel;
 
-  factory GenreModel.fromJson(Map<String, dynamic> json) {
-    return GenreModel(
-      key: '${json['key'] ?? json['name'] ?? ''}',
-      name: '${json['name'] ?? json['key'] ?? ''}',
-    );
+  factory GenreModel.fromJson(Map<String, dynamic> json) =>
+      _$GenreModelFromJson(json);
+
+  Genre toEntity() {
+    return Genre(key: key, name: name);
   }
-
-  Genre toEntity() => Genre(key: key, name: name);
 }

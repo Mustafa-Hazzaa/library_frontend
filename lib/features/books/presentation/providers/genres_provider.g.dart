@@ -15,11 +15,11 @@ final genresProvider = GenresProvider._();
 final class GenresProvider
     extends
         $FunctionalProvider<
-          AsyncValue<List<String>>,
-          List<String>,
-          FutureOr<List<String>>
+          AsyncValue<List<Genre>>,
+          List<Genre>,
+          FutureOr<List<Genre>>
         >
-    with $FutureModifier<List<String>>, $FutureProvider<List<String>> {
+    with $FutureModifier<List<Genre>>, $FutureProvider<List<Genre>> {
   GenresProvider._()
     : super(
         from: null,
@@ -36,14 +36,14 @@ final class GenresProvider
 
   @$internal
   @override
-  $FutureProviderElement<List<String>> $createElement(
+  $FutureProviderElement<List<Genre>> $createElement(
     $ProviderPointer pointer,
   ) => $FutureProviderElement(pointer);
 
   @override
-  FutureOr<List<String>> create(Ref ref) {
+  FutureOr<List<Genre>> create(Ref ref) {
     return genres(ref);
   }
 }
 
-String _$genresHash() => r'004d0018f7aeaeb158f68e9cdfce0726899ce0ca';
+String _$genresHash() => r'7a6e3140137aca18940d7b6603a39365b8f1143c';

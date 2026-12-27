@@ -1,3 +1,5 @@
+import '../../domain/entities/user.dart';
+import '../../../../core/errors/app_error.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -6,17 +8,15 @@ import 'package:library_frontend/features/auth/presentation/widgets/book_hero_fr
 import 'package:library_frontend/features/auth/presentation/widgets/book_text_field.dart';
 import 'package:library_frontend/features/auth/presentation/widgets/book_or_divider.dart';
 import 'package:library_frontend/features/auth/presentation/widgets/book_paper_page.dart';
-import 'package:library_frontend/features/auth/presentation/widgets/book_button.dart';
-import 'package:library_frontend/features/auth/presentation/widgets/book_social_button.dart';
-import 'package:library_frontend/features/auth/domain/entities/auth_types.dart';
+import 'package:library_frontend/features/auth/presentation/widgets/google_button.dart';
 import 'package:library_frontend/features/auth/presentation/providers/auth_controller.dart';
-import 'package:library_frontend/features/auth/presentation/book/book_page.dart';
 import 'package:library_frontend/features/auth/presentation/book/book_scope.dart';
 import 'package:library_frontend/features/auth/presentation/heroes/shelf_hero.dart';
 import 'package:library_frontend/core/widgets/l10n.dart';
 import 'package:library_frontend/features/auth/presentation/providers/auth_result.dart';
 
-import '../../../../core/constants/enums.dart' show BookPage;
+import '../../../../core/constants/enums.dart';
+import '../widgets/book_button.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
@@ -26,15 +26,49 @@ class LoginPage extends ConsumerStatefulWidget {
 }
 
 class _LoginPageState extends ConsumerState<LoginPage> {
-  final _id = TextEditingController();
+  final _phone = TextEditingController();
   final _password = TextEditingController();
   final _spineKey = GlobalKey(); // lets us find the book that will drop
   bool _spineHidden = false;
-  AuthError? _error;
+  AppError? _error;
+  BookNavigator? _nav;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final nav = BookScope.of(context);
+    if (!identical(nav, _nav)) {
+      _nav?.currentPage.removeListener(_onPageChanged);
+      _nav = nav..currentPage.addListener(_onPageChanged);
+    }
+  }
+
+  /// Someone signed in on another page and was sent here for the animation.
+  Future<void> _onPageChanged() async {
+    final nav = _nav!;
+    final user = nav.arriving.value;
+    if (user == null || nav.currentPage.value != BookPage.login) return;
+    nav.arriving.value = null;
+
+    // Let the shelf settle before measuring where the book is.
+    await WidgetsBinding.instance.endOfFrame;
+    if (mounted) await _open(user);
+  }
+
+  /// The book leaves the shelf and opens into the app.
+  Future<void> _open(User user) async {
+    final rect = _spineRect();
+    setState(() {
+      _error = null;
+      _spineHidden = true;
+    });
+    await BookScope.of(context).enterApp(rect, user);
+  }
 
   @override
   void dispose() {
-    _id.dispose();
+    _nav?.currentPage.removeListener(_onPageChanged);
+    _phone.dispose();
     _password.dispose();
     super.dispose();
   }
@@ -49,19 +83,26 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   /// Runs a login job; on success the book leaves the shelf.
   Future<void> _finish(Future<AuthResult> job) async {
+    FocusScope.of(context).unfocus();
     final result = await job;
     if (!mounted) return;
-    final session = result.session;
-    if (result.error != null || session == null) {
+
+    if (result.needsRegistration) {
+      setState(() => _error = null);
+      BookScope.of(context).goTo(BookPage.googleCompleteProfile);
+      return;
+    }
+
+    final user = result.user;
+
+    if (result.error != null || user == null) {
       setState(() => _error = result.error);
       return;
     }
-    setState(() {
-      _error = null;
-      _spineHidden = true; // the shelf now has a gap
-    });
-    // The book animation (BookEnterOverlay) opens the session when it ends.
-    await BookScope.of(context).enterApp(_spineRect(), session);
+
+    if (user.needsSetup) return;
+
+    await _open(user);
   }
 
   @override
@@ -83,14 +124,16 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         const SizedBox(height: 20),
         BookTextField(
           label: l10n.authIdLabel,
-          hint: 'LIB-0000-0000',
-          icon: Icons.mail_outline,
-          controller: _id,
-          keyboardType: TextInputType.emailAddress,
+          hint: '09xxxxxxxx',
+          icon: Icons.phone_outlined,
+          controller: _phone,
+          keyboardType: TextInputType.phone,
           textInputAction: TextInputAction.next,
+          name: "phone",
         ),
         const SizedBox(height: 14),
         BookTextField(
+          name: "password",
           label: l10n.authPasswordLabel,
           hint: l10n.authPasswordHint,
           icon: Icons.lock_outline,
@@ -102,23 +145,29 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           alignment: Alignment.centerRight,
           child: TextButton(
             onPressed: () => nav.goTo(BookPage.forgot),
-            child: Text(l10n.authForgotPassword,
-                style: BookText.sans(
-                    size: 14,
-                    color: BookColors.terracotta,
-                    weight: FontWeight.w600)),
+            child: Text(
+              l10n.authForgotPassword,
+              style: BookText.sans(
+                size: 14,
+                color: BookColors.terracotta,
+                weight: FontWeight.w600,
+              ),
+            ),
           ),
         ),
         if (_error != null) ...[
-          Text(_error!.resolve(l10n),
-              style: BookText.sans(size: 13, color: BookColors.terracotta)),
+          Text(
+            _error!.resolve(l10n),
+            style: BookText.sans(size: 13, color: BookColors.terracotta),
+          ),
           const SizedBox(height: 10),
         ],
         BookButton(
           label: l10n.authOpenShelf,
           loading: busy,
           onPressed: () => _finish(
-              auth.signIn(id: _id.text.trim(), password: _password.text)),
+            auth.signIn(phone: _phone.text.trim(), password: _password.text),
+          ),
         ),
         const SizedBox(height: 14),
         BookOrDivider(l10n.authOrContinueWith),
@@ -127,49 +176,33 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           children: [
             Expanded(
               child: BookSocialButton(
-                icon: const Icon(Icons.g_mobiledata, size: 30),
-                label: 'Google',
-                onPressed: busy
-                    ? null
-                    : () => _finish(
-                        auth.signInWithProvider(SocialProvider.google)),
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: BookSocialButton(
-                icon: const Icon(Icons.apple, size: 22),
-                label: 'Apple',
-                onPressed: busy
-                    ? null
-                    : () =>
-                        _finish(auth.signInWithProvider(SocialProvider.apple)),
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: BookSocialButton(
-                icon: const Icon(Icons.qr_code_scanner, size: 20),
-                label: l10n.authCardScan,
-                onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(l10n.authScannerSoon)),
+                icon: Image.asset(
+                  'assets/icons/google-logo-48.png',
+                  width: 20,
+                  height: 20,
                 ),
+                label: context.l10n.continueWithGoogle,
+                onPressed: busy
+                    ? null
+                    : () => _finish(auth.signInWithGoogle(animate: true)),
               ),
             ),
           ],
         ),
-        const SizedBox(height: 14),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(l10n.authNewHere, style: BookText.sans(size: 14)),
             TextButton(
               onPressed: () => nav.goTo(BookPage.signUp),
-              child: Text(l10n.authCreateAccount,
-                  style: BookText.sans(
-                      size: 14,
-                      color: BookColors.terracotta,
-                      weight: FontWeight.w600)),
+              child: Text(
+                l10n.authCreateAccount,
+                style: BookText.sans(
+                  size: 14,
+                  color: BookColors.terracotta,
+                  weight: FontWeight.w600,
+                ),
+              ),
             ),
           ],
         ),

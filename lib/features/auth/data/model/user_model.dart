@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../../../core/constants/enums.dart';
 import '../../domain/entities/user.dart';
 
 part 'user_model.freezed.dart';
@@ -14,8 +15,9 @@ abstract class UserModel with _$UserModel {
     required String name,
     required String email,
     required String? address,
-    @JsonKey(name: 'phone_number') required String? phoneNumber,
-    @JsonKey(name: 'birth_date') required DateTime? birthDate,
+    String? role,
+    @JsonKey(name: 'phone_number') String? phoneNumber,
+    @JsonKey(name: 'birth_date') DateTime? birthDate,
   }) = _UserModel;
 
   factory UserModel.fromJson(Map<String, dynamic> json) =>
@@ -29,6 +31,9 @@ abstract class UserModel with _$UserModel {
       address: address,
       phoneNumber: phoneNumber,
       birthDate: birthDate,
+      role:
+          MemberType.values.asNameMap()[role?.trim().toLowerCase()] ??
+          MemberType.user,
     );
   }
 }

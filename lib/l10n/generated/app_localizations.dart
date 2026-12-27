@@ -722,7 +722,7 @@ abstract class AppLocalizations {
   /// No description provided for @authIdLabel.
   ///
   /// In en, this message translates to:
-  /// **'Library card number or email'**
+  /// **'Phone number'**
   String get authIdLabel;
 
   /// No description provided for @authPasswordLabel.
@@ -896,13 +896,13 @@ abstract class AppLocalizations {
   /// No description provided for @authForgotSub.
   ///
   /// In en, this message translates to:
-  /// **'Enter your email and we will send you a bookmark to get back in.'**
+  /// **'Enter your phone number and we\'ll send you a code to get back in.'**
   String get authForgotSub;
 
   /// No description provided for @authSendReset.
   ///
   /// In en, this message translates to:
-  /// **'Send reset link'**
+  /// **'Send code'**
   String get authSendReset;
 
   /// No description provided for @authRememberedIt.
@@ -932,14 +932,14 @@ abstract class AppLocalizations {
   /// No description provided for @authCodeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Check your inbox.'**
+  /// **'Check your messages.'**
   String get authCodeTitle;
 
   /// No description provided for @authCodeSub.
   ///
   /// In en, this message translates to:
-  /// **'We sent a 6-digit code to your email. Enter it below.'**
-  String get authCodeSub;
+  /// **'We sent a 6-digit code to your phone number {phoneNumber}. Enter it below.'**
+  String authCodeSub(String phoneNumber);
 
   /// No description provided for @authVerify.
   ///
@@ -1064,7 +1064,7 @@ abstract class AppLocalizations {
   /// No description provided for @authErrorInvalidCredentials.
   ///
   /// In en, this message translates to:
-  /// **'Check your card number or email and password.'**
+  /// **'Check your phone number and password.'**
   String get authErrorInvalidCredentials;
 
   /// No description provided for @authErrorEnterName.
@@ -1109,6 +1109,329 @@ abstract class AppLocalizations {
   /// **'Rating {rating} out of 5 stars'**
   String ratingOutOfFive(String rating);
 
+  /// No description provided for @passwordsDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get passwordsDoNotMatch;
+
+  /// No description provided for @authConfirmPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get authConfirmPasswordLabel;
+
+  /// No description provided for @authConfirmPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password again'**
+  String get authConfirmPasswordHint;
+
+  /// No description provided for @authPhoneNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get authPhoneNumberLabel;
+
+  /// No description provided for @enterYourAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your address'**
+  String get enterYourAddress;
+
+  /// No description provided for @birthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth date'**
+  String get birthDate;
+
+  /// No description provided for @birthDateIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth date is required'**
+  String get birthDateIsRequired;
+
+  /// No description provided for @nameOnlyLetters.
+  ///
+  /// In en, this message translates to:
+  /// **'Name must contain only letters'**
+  String get nameOnlyLetters;
+
+  /// No description provided for @invalidPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number must start with 09 and contain 10 digits'**
+  String get invalidPhoneNumber;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @authBirthDateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your birth date'**
+  String get authBirthDateHint;
+
+  /// No description provided for @authWrongNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong number?'**
+  String get authWrongNumber;
+
+  /// No description provided for @authCodeSubPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a verification code to '**
+  String get authCodeSubPrefix;
+
+  /// No description provided for @missingPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Please provide your phone number to receive the verification code.'**
+  String get missingPhoneNumber;
+
+  /// No description provided for @authCompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your profile'**
+  String get authCompleteTitle;
+
+  /// No description provided for @authCompleteSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the required information to complete your profile.'**
+  String get authCompleteSub;
+
+  /// No description provided for @authCompleteButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete profile'**
+  String get authCompleteButton;
+
+  /// No description provided for @validationRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required'**
+  String get validationRequired;
+
+  /// No description provided for @validationNameLetters.
+  ///
+  /// In en, this message translates to:
+  /// **'Name must contain only letters'**
+  String get validationNameLetters;
+
+  /// No description provided for @validationEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get validationEmail;
+
+  /// No description provided for @validationPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a 10-digit phone number starting with 09'**
+  String get validationPhone;
+
+  /// No description provided for @validationPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get validationPasswordMismatch;
+
+  /// No description provided for @validationBirthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth date is required'**
+  String get validationBirthDate;
+
+  /// No description provided for @validationMaxLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum {length} characters'**
+  String validationMaxLength(int length);
+
+  /// No description provided for @validationMinLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum {length} characters'**
+  String validationMinLength(int length);
+
+  /// No description provided for @wrongCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid or expired code.'**
+  String get wrongCode;
+
+  /// No description provided for @codeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The code has expired. Request a new one.'**
+  String get codeExpired;
+
+  /// No description provided for @authErrorWrongCode.
+  ///
+  /// In en, this message translates to:
+  /// **'The code you entered is incorrect. Please try again.'**
+  String get authErrorWrongCode;
+
+  /// No description provided for @authErrorCodeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The code has expired. Please request a new one.'**
+  String get authErrorCodeExpired;
+
+  /// No description provided for @authInvalidBirthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid birth date'**
+  String get authInvalidBirthDate;
+
+  /// No description provided for @authNeedLowercase.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a lowercase letter'**
+  String get authNeedLowercase;
+
+  /// No description provided for @authNeedUppercase.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an uppercase letter'**
+  String get authNeedUppercase;
+
+  /// No description provided for @authNeedNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a number'**
+  String get authNeedNumber;
+
+  /// No description provided for @authNeedSymbol.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a symbol'**
+  String get authNeedSymbol;
+
+  /// No description provided for @authNeedLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters'**
+  String get authNeedLength;
+
+  /// No description provided for @errorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t connect. Check your internet and try again.'**
+  String get errorNetwork;
+
+  /// No description provided for @errorServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong on our side. Please try again.'**
+  String get errorServer;
+
+  /// No description provided for @errorUnauthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have access. Try logging in again.'**
+  String get errorUnauthorized;
+
+  /// No description provided for @errorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find what you\'re looking for.'**
+  String get errorNotFound;
+
+  /// No description provided for @errorTooManyRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Please wait and try again.'**
+  String get errorTooManyRequests;
+
+  /// No description provided for @validationPasswordStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Use upper and lower case letters, a number and a symbol.'**
+  String get validationPasswordStrength;
+
+  /// No description provided for @errorPhoneRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone number is invalid or already used.'**
+  String get errorPhoneRejected;
+
+  /// No description provided for @errorEmailRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is invalid or already used.'**
+  String get errorEmailRejected;
+
+  /// No description provided for @errorInvalidData.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the information you entered.'**
+  String get errorInvalidData;
+
+  /// No description provided for @errorAccountNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This account was not found.'**
+  String get errorAccountNotFound;
+
+  /// No description provided for @chooseOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose on map'**
+  String get chooseOnMap;
+
+  /// No description provided for @confirmAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirmAddress;
+
+  /// No description provided for @addressLookupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get the address. Try again.'**
+  String get addressLookupFailed;
+
+  /// No description provided for @pinHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the map to put the pin on your address.'**
+  String get pinHint;
+
+  /// No description provided for @myLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'My location'**
+  String get myLocation;
+
+  /// No description provided for @locationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get your location. Turn on GPS and allow location access.'**
+  String get locationUnavailable;
+
+  /// No description provided for @outsideDamascus.
+  ///
+  /// In en, this message translates to:
+  /// **'You are outside Damascus.'**
+  String get outsideDamascus;
+
+  /// No description provided for @mapLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the map.'**
+  String get mapLoadFailed;
+
+  /// No description provided for @addressHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'pick you location from map and add details (bulding number floor etc.)'**
+  String get addressHelper;
   /// No description provided for @bookFormAddTitle.
   ///
   /// In en, this message translates to:

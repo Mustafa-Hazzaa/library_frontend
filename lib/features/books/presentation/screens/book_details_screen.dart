@@ -513,7 +513,7 @@ Widget _buildBottomBar() {
                             ),
                             foregroundColor: Colors.white,
                           ),
-                          icon: const Icon(Icons.arrow_back),
+                          icon: const BackButtonIcon(),
                           onPressed: () =>
                               Navigator.maybePop(context),
                         ),

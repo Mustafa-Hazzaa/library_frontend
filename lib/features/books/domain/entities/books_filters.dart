@@ -1,24 +1,17 @@
-class BooksFilters {
-  const BooksFilters({
-    this.genres = const {},
-    this.favoritesOnly = false,
-    this.minRating = 0,
-  });
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-  final Set<String> genres;
-  final bool favoritesOnly;
-  final double minRating;
+part 'books_filters.freezed.dart';
 
-  bool get isActive => genres.isNotEmpty || favoritesOnly || minRating > 0;
+@freezed
+abstract class BooksFilters with _$BooksFilters {
+  const BooksFilters._();
 
-  BooksFilters copyWith({
-    Set<String>? genres,
-    bool? favoritesOnly,
-    double? minRating,
-  }) =>
-      BooksFilters(
-        genres: genres ?? this.genres,
-        favoritesOnly: favoritesOnly ?? this.favoritesOnly,
-        minRating: minRating ?? this.minRating,
-      );
+  const factory BooksFilters({
+    @Default(<String>{}) Set<String> genres,
+    @Default(false) bool favoritesOnly,
+    @Default(0.0) double minRating,
+  }) = _BooksFilters;
+
+  bool get isActive =>
+      genres.isNotEmpty || favoritesOnly || minRating > 0;
 }

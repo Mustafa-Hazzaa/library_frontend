@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:library_frontend/features/auth/domain/entities/auth_session.dart';
+import 'package:library_frontend/features/auth/domain/entities/user.dart';
 import 'package:library_frontend/features/auth/presentation/book/book_stack.dart';
 import 'package:library_frontend/features/auth/presentation/pages/code_page.dart';
 import 'package:library_frontend/features/auth/presentation/pages/cover_page.dart';
@@ -14,24 +14,23 @@ import 'package:library_frontend/features/auth/presentation/theme/book_theme.dar
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/enums.dart';
+import '../pages/complete_profile_page.dart';
 
-/// The whole authentication flow, shown as ONE book.
-/// Routes: /login (cover), /register (opens on sign up),
-/// /forgot-password (opens on forgot password).
 class AuthBookScreen extends ConsumerWidget {
   const AuthBookScreen({super.key, this.initialPage = BookPage.cover});
 
   final BookPage initialPage;
 
   Widget _page(BookPage page) => switch (page) {
-        BookPage.cover => const CoverPage(),
-        BookPage.login => const LoginPage(),
-        BookPage.signUp => const SignUpPage(),
-        BookPage.forgot => const ForgotPage(),
-        BookPage.code => const CodePage(),
-        BookPage.newPassword => const NewPasswordPage(),
-        BookPage.done => const DonePage(),
-      };
+    BookPage.cover => const CoverPage(),
+    BookPage.login => const LoginPage(),
+    BookPage.googleCompleteProfile => const CompleteProfilePage(),
+    BookPage.signUp => const SignUpPage(),
+    BookPage.forgot => const ForgotPage(),
+    BookPage.code => const CodePage(),
+    BookPage.newPassword => const NewPasswordPage(),
+    BookPage.done => const DonePage(),
+  };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -42,9 +41,8 @@ class AuthBookScreen extends ConsumerWidget {
         body: BookStack(
           initialPage: initialPage,
           pageBuilder: _page,
-          // The animation itself lives in BookEnterOverlay (above the router).
-          onEnterApp: (Rect spine, AuthSession session) async {
-            ref.read(bookEntryProvider.notifier).start(spine, session);
+          onEnterApp: (Rect spine, User user) async {
+            ref.read(bookEntryProvider.notifier).start(spine, user);
           },
         ),
       ),
