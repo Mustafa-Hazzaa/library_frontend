@@ -25,7 +25,7 @@ void main() {
       await auth.completeProfile('0933333333', DateTime(2004), 'Damascus'),
       isNull,
     );
-    expect(await auth.verifyCode('123456'), isNull);
+    expect((await auth.verifyCode('123456')).error, isNull);
     expect(container.read(authProvider).status, AuthStatus.authenticated);
     expect(container.read(authProvider).user!.needsSetup, isFalse);
 

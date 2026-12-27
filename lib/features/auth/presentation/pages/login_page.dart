@@ -1,3 +1,4 @@
+import '../../domain/entities/user.dart';
 import '../../../../core/errors/app_error.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -30,9 +31,43 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   final _spineKey = GlobalKey(); // lets us find the book that will drop
   bool _spineHidden = false;
   AppError? _error;
+  BookNavigator? _nav;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final nav = BookScope.of(context);
+    if (!identical(nav, _nav)) {
+      _nav?.currentPage.removeListener(_onPageChanged);
+      _nav = nav..currentPage.addListener(_onPageChanged);
+    }
+  }
+
+  /// Someone signed in on another page and was sent here for the animation.
+  Future<void> _onPageChanged() async {
+    final nav = _nav!;
+    final user = nav.arriving.value;
+    if (user == null || nav.currentPage.value != BookPage.login) return;
+    nav.arriving.value = null;
+
+    // Let the shelf settle before measuring where the book is.
+    await WidgetsBinding.instance.endOfFrame;
+    if (mounted) await _open(user);
+  }
+
+  /// The book leaves the shelf and opens into the app.
+  Future<void> _open(User user) async {
+    final rect = _spineRect();
+    setState(() {
+      _error = null;
+      _spineHidden = true;
+    });
+    await BookScope.of(context).enterApp(rect, user);
+  }
 
   @override
   void dispose() {
+    _nav?.currentPage.removeListener(_onPageChanged);
     _phone.dispose();
     _password.dispose();
     super.dispose();
@@ -65,14 +100,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       return;
     }
 
-    setState(() {
-      _error = null;
-      _spineHidden = true;
-    });
-
     if (user.needsSetup) return;
 
-    await BookScope.of(context).enterApp(_spineRect(), user);
+    await _open(user);
   }
 
   @override

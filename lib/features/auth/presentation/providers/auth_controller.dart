@@ -196,8 +196,10 @@ class AuthController extends _$AuthController {
   // VERIFY OTP
   // ==========================
 
-  Future<AppError?> verifyCode(String otp) async {
-    final result = await _run((r) async {
+  /// With [animate], the returned user's session is left for the book
+  /// animation to start.
+  Future<AuthResult> verifyCode(String otp, {bool animate = false}) {
+    return _run((r) async {
       final phone = _registeredPhoneNumber;
 
       if (phone == null) {
@@ -208,14 +210,14 @@ class AuthController extends _$AuthController {
         case OtpPurpose.register:
           final token = await r.verifyCode(otp, phone);
 
-          return _startSession(r, token);
+          return _startSession(r, token, animate: animate);
 
         case OtpPurpose.google:
           final result = await r.verifyOtpForGoogle(otp, phone);
 
           switch (result) {
             case GoogleAuthenticated():
-              return _startSession(r, result.token);
+              return _startSession(r, result.token, animate: animate);
 
             case GoogleRegistrationRequired():
               throw StateError('Google phone verification was not completed.');
@@ -227,8 +229,6 @@ class AuthController extends _$AuthController {
           return null;
       }
     });
-
-    return result.error;
   }
 
   // ==========================

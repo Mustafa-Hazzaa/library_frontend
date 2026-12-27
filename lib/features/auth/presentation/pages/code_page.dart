@@ -142,7 +142,11 @@ class _CodePageState extends ConsumerState<CodePage> {
 
     final purpose = controller.otpPurpose;
 
-    final error = await controller.verifyCode(_codeController.text);
+    final result = await controller.verifyCode(
+      _codeController.text,
+      animate: true,
+    );
+    final error = result.error;
 
     if (!mounted) return;
 
@@ -156,10 +160,14 @@ class _CodePageState extends ConsumerState<CodePage> {
     final nav = BookScope.of(context);
 
     switch (purpose) {
-      // The session starts and the router leaves this screen.
+      // The book opens and starts the session. A user who still needs
+      // setup already has one, and the router takes them there.
       case OtpPurpose.register:
       case OtpPurpose.google:
-        break;
+        final user = result.user;
+        if (user != null && !user.needsSetup) {
+          nav.enterFromShelf(user);
+        }
 
       case OtpPurpose.resetPassword:
         nav.goTo(BookPage.newPassword);

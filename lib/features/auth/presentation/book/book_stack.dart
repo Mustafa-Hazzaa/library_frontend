@@ -26,6 +26,7 @@ class BookStack extends StatefulWidget {
 
 class _BookStackState extends State<BookStack> {
   final _formReset = ValueNotifier<int>(0);
+  final _arriving = ValueNotifier<User?>(null);
   static const Duration _duration = Duration(milliseconds: 800);
 
   late final PageTurnController _controller = PageTurnController(
@@ -39,6 +40,7 @@ class _BookStackState extends State<BookStack> {
     enterApp: (rect, user) => widget.onEnterApp(rect, user),
     currentPage: _page,
     formReset: _formReset,
+    arriving: _arriving,
   );
 
   late final Map<BookPage, Widget> _pages = {
@@ -76,6 +78,7 @@ class _BookStackState extends State<BookStack> {
     _controller.dispose();
     _page.dispose();
     _formReset.dispose();
+    _arriving.dispose();
     super.dispose();
   }
 

@@ -10,6 +10,7 @@ class BookNavigator {
     required this.enterApp,
     required this.currentPage,
     required this.formReset,
+    required this.arriving,
   });
 
   final void Function(BookPage page) goTo;
@@ -19,6 +20,16 @@ class BookNavigator {
   final ValueListenable<BookPage> currentPage;
 
   final ValueNotifier<int> formReset;
+
+  /// A signed-in user waiting for the login page to play the animation.
+  final ValueNotifier<User?> arriving;
+
+  /// For pages with no shelf: turn to the login page, which then opens the
+  /// app with its own book.
+  void enterFromShelf(User user) {
+    arriving.value = user;
+    goTo(BookPage.login);
+  }
 
   void resetForms() {
     formReset.value++;

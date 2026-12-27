@@ -85,13 +85,19 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
   Future<void> _google() async {
     final result = await ref
         .read(authControllerProvider.notifier)
-        .signInWithGoogle();
+        .signInWithGoogle(animate: true);
 
     if (!mounted) return;
     setState(() => _error = result.error);
 
     if (result.needsRegistration) {
       BookScope.of(context).goTo(BookPage.googleCompleteProfile);
+      return;
+    }
+
+    final user = result.user;
+    if (user != null && !user.needsSetup) {
+      BookScope.of(context).enterFromShelf(user);
     }
   }
 
