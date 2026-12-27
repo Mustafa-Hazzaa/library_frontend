@@ -506,7 +506,7 @@ abstract class AppLocalizations {
   /// No description provided for @total.
   ///
   /// In en, this message translates to:
-  /// **'total'**
+  /// **'Total'**
   String get total;
 
   /// No description provided for @totalAmount.
@@ -1108,6 +1108,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rating {rating} out of 5 stars'**
   String ratingOutOfFive(String rating);
+
+  /// No description provided for @cart.
+  ///
+  /// In en, this message translates to:
+  /// **'Cart'**
+  String get cart;
+
+  /// No description provided for @emptyCartMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No books in your cart yet, start adding some'**
+  String get emptyCartMessage;
+
+  /// No description provided for @select.
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get select;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @selectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all ({count})'**
+  String selectAll(int count);
+
+  /// No description provided for @bookRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Book removed'**
+  String get bookRemoved;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @orderSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Order selected ({count})'**
+  String orderSelected(int count);
+
+  /// No description provided for @orderFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send the order, try again'**
+  String get orderFailedMessage;
+
+  /// No description provided for @orderSentMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Order sent, waiting for approval'**
+  String get orderSentMessage;
+
+  /// No description provided for @view.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get view;
+
+  /// No description provided for @unavailableMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This book is not available right now'**
+  String get unavailableMessage;
+
+  /// No description provided for @thereMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in your cart'**
+  String get thereMessage;
+
+  /// No description provided for @addedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to cart'**
+  String get addedMessage;
+
+  /// No description provided for @orderNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Now'**
+  String get orderNow;
+
+  /// No description provided for @price.
+  ///
+  /// In en, this message translates to:
+  /// **'Price {price}'**
+  String price(String price);
+
+  /// No description provided for @orderConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your order'**
+  String get orderConfirm;
+
+  /// No description provided for @daysChoosing.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how many days you want to keep each book. '**
+  String get daysChoosing;
+
+  /// No description provided for @aboutTheDays.
+  ///
+  /// In en, this message translates to:
+  /// **'The days start counting when you receive it. '**
+  String get aboutTheDays;
+
+  /// No description provided for @location.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get location;
+
+  /// No description provided for @paymentMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method'**
+  String get paymentMethod;
+
+  /// No description provided for @cash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get cash;
+
+  /// No description provided for @lubabPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Lubab Pay'**
+  String get lubabPay;
+
+  /// No description provided for @beforeBalanceCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Your wallet balance is checked in the next step.'**
+  String get beforeBalanceCheck;
+
+  /// No description provided for @confirmingBorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm borrow (count)'**
+  String confirmingBorrow(int count);
+
+  /// No description provided for @balanceReadingError.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not read your balance. Try again.'**
+  String get balanceReadingError;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @payLubab.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay with Lubab Pay?'**
+  String get payLubab;
+
+  /// No description provided for @balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Your balance'**
+  String get balance;
+
+  /// No description provided for @orderTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Order total'**
+  String get orderTotal;
+
+  /// No description provided for @afterPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance after paying'**
+  String get afterPay;
+
+  /// No description provided for @pay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get pay;
+
+  /// No description provided for @imbalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough balance'**
+  String get imbalance;
+
+  /// No description provided for @need.
+  ///
+  /// In en, this message translates to:
+  /// **'You need'**
+  String get need;
 }
 
 class _AppLocalizationsDelegate

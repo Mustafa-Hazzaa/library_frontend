@@ -211,6 +211,66 @@
         "type": "String"
       }
     }
-  }
+  },
+
+  "cart": "Cart",
+  "emptyCartMessage": "No books in your cart yet, start adding some",
+  "select": "Select",
+  "cancel": "Cancel",
+  "selectAll": "Select all ({count})",
+  "@selectAll": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "bookRemoved": "Book removed",
+  "undo": "Undo",
+  "orderSelected": "Order selected ({count})",
+  "@orderSelected": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "orderFailedMessage": "Could not send the order, try again",
+  "orderSentMessage": "Order sent, waiting for approval",
+  "view": "View",
+
+  "unavailableMessage": "This book is not available right now",
+  "thereMessage": "Already in your cart",
+  "addedMessage": "Added to cart",
+
+  "orderNow": "Order Now",
+  "price": "Price {price}",
+  "@price": {
+    "placeholders": {
+      "price": { "type": "String" }
+    }
+  },
+
+  "orderConfirm": "Confirm your order",
+  "daysChoosing": "Choose how many days you want to keep each book. ",
+  "aboutTheDays": "The days start counting when you receive it. ",
+  "location": "Location",
+  "paymentMethod": "Payment method",
+  "cash": "Cash",
+  "lubabPay": "Lubab Pay",
+  "beforeBalanceCheck": "Your wallet balance is checked in the next step.",
+  "total": "Total",
+  "confirmingBorrow": "Confirm borrow ({count})",
+  "@confirmingBorrow": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "balanceReadingError":"We could not read your balance. Try again.",
+  "ok":"OK",
+  "payLubab":"Pay with Lubab Pay?",
+  "balance":"Your balance",
+  "orderTotal":"Order total",
+  "afterPay":"Balance after paying",
+  "pay":"Pay",
+  "imbalance":"Not enough balance",
+  "need":"You need"
 }
 

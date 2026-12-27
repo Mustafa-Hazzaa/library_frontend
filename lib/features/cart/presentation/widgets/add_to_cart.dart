@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:library_frontend/core/widgets/l10n.dart';
 import 'package:library_frontend/features/books/domain/entities/book.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,12 +11,12 @@ void addToCart(BuildContext context, WidgetRef ref, Book book) {
   final String message;
  
   if (!book.available) {
-    message = 'This book is not available right now';
+    message = context.l10n.unavailableMessage;
   } else if (cart.contains(book)) {
-    message = 'Already in your cart';
+    message = context.l10n.thereMessage;
   } else {
     cart.add(book);
-    message = 'Added to cart';
+    message = context.l10n.addedMessage;
   }
  
   ScaffoldMessenger.of(context)

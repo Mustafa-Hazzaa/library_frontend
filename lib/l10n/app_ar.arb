@@ -197,5 +197,67 @@
   "chooseAvatar": "اختر صورتك",
   "save": "حفظ",
   "chooseAvatarTitle": "اختر صورتك",
-  "save": "حفظ"
+  "save": "حفظ",
+
+
+  "cart": "العربة",
+  "emptyCartMessage": "ليس هناك كتب في عربة التسوق، أضف البعض",
+  "select": "اختر",
+  "cancel": "تراجع",
+  "cart": "Cart",
+  "selectAll": "تحديد الكل ({count})",
+  "@selectAll": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "bookRemoved": "تمت ازالة الكتاب",
+  "undo": "تراجع",
+  "orderSelected": "الطلب المحدد({count})",
+  "@orderSelected": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "orderFailedMessage": "لم نتمكن من ارسال الطلب، الرجاء اعادة المحاولة",
+  "orderSentMessage": "تم ارسال الطلب، في انتظار الموافقة",
+  "view": "القي نظرة",
+
+  "unavailableMessage": "هذا الكتاب غير متوفر حاليا",
+  "thereMessage": "الكتاب موجود مسبقا بالعربة",
+  "addedMessage": "تم اضافة الكتاب للعربة",
+
+  "orderNow": "اطلب الان",
+  "price": "السعر {price}",
+  "@price": {
+    "placeholders": {
+      "price": { "type": "String" }
+    }
+  },
+
+  "orderConfirm": "تأكيد الطلب",
+  "daysChoosing": "حدد أيام استعارة كل كتاب. ",
+  "aboutTheDays": "يبدأ حساب أيام الاستعارة من يوم الاستلام. ",
+  "location": "الموقع",
+  "paymentMethod": "طرق الدفع",
+  "cash": "كاش",
+  "lubabPay": "محفظة لباب",
+  "beforeBalanceCheck": "سيتم تفقد محفظتك في الخطوة التالية",
+  "total": "الكلي",
+  "confirmingBorrow": "تأكيد الاستعارة ({count})",
+  "@confirmingBorrow": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "balanceReadingError":"لم نتمكنمن قراءة رصيدك الحالي، الرجاء اعادة المحاولة. ",
+  "ok":"تم",
+  "payLubab":"الدفع باستخدام محفظة لباب؟",
+  "balance":"رصيدك",
+  "orderTotal":"المبلغ الكامل",
+  "afterPay":"رصيدك بعد الدفع",
+  "pay":"دفع",
+  "imbalance":"لا يوجد رصيد كاف",
+  "need":"ينقصك"
 }

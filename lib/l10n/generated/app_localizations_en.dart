@@ -259,7 +259,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stampActive => 'Active';
 
   @override
-  String get total => 'total';
+  String get total => 'Total';
 
   @override
   String get totalAmount => 'Total Amount';
@@ -575,4 +575,117 @@ class AppLocalizationsEn extends AppLocalizations {
   String ratingOutOfFive(String rating) {
     return 'Rating $rating out of 5 stars';
   }
+
+  @override
+  String get cart => 'Cart';
+
+  @override
+  String get emptyCartMessage => 'No books in your cart yet, start adding some';
+
+  @override
+  String get select => 'Select';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String selectAll(int count) {
+    return 'Select all ($count)';
+  }
+
+  @override
+  String get bookRemoved => 'Book removed';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String orderSelected(int count) {
+    return 'Order selected ($count)';
+  }
+
+  @override
+  String get orderFailedMessage => 'Could not send the order, try again';
+
+  @override
+  String get orderSentMessage => 'Order sent, waiting for approval';
+
+  @override
+  String get view => 'View';
+
+  @override
+  String get unavailableMessage => 'This book is not available right now';
+
+  @override
+  String get thereMessage => 'Already in your cart';
+
+  @override
+  String get addedMessage => 'Added to cart';
+
+  @override
+  String get orderNow => 'Order Now';
+
+  @override
+  String price(String price) {
+    return 'Price $price';
+  }
+
+  @override
+  String get orderConfirm => 'Confirm your order';
+
+  @override
+  String get daysChoosing =>
+      'Choose how many days you want to keep each book. ';
+
+  @override
+  String get aboutTheDays => 'The days start counting when you receive it. ';
+
+  @override
+  String get location => 'Location';
+
+  @override
+  String get paymentMethod => 'Payment method';
+
+  @override
+  String get cash => 'Cash';
+
+  @override
+  String get lubabPay => 'Lubab Pay';
+
+  @override
+  String get beforeBalanceCheck =>
+      'Your wallet balance is checked in the next step.';
+
+  @override
+  String confirmingBorrow(int count) {
+    return 'Confirm borrow (count)';
+  }
+
+  @override
+  String get balanceReadingError =>
+      'We could not read your balance. Try again.';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get payLubab => 'Pay with Lubab Pay?';
+
+  @override
+  String get balance => 'Your balance';
+
+  @override
+  String get orderTotal => 'Order total';
+
+  @override
+  String get afterPay => 'Balance after paying';
+
+  @override
+  String get pay => 'Pay';
+
+  @override
+  String get imbalance => 'Not enough balance';
+
+  @override
+  String get need => 'You need';
 }

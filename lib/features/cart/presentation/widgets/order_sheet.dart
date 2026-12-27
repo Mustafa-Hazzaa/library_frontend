@@ -1,10 +1,11 @@
+import 'package:library_frontend/core/widgets/l10n.dart';
 import 'package:library_frontend/features/books/domain/entities/book.dart';
 import 'package:library_frontend/features/cart/domain/entities/cart_order.dart';
 import 'package:material_ui/material_ui.dart';
  
 import 'days_stepper.dart';
  
-const _defaultDays = 7;
+const _defaultDays = 1;
  
 class OrderSheet extends StatefulWidget {
   const OrderSheet({super.key, required this.books});
@@ -72,11 +73,11 @@ class _OrderSheetState extends State<OrderSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Confirm your order', style: text.titleLarge),
+            Text(context.l10n.orderConfirm, style: text.titleLarge),
             const SizedBox(height: 4),
             Text(
-              'Choose how many days you want to keep each book. '
-              'The days start counting when you receive it.',
+              '${context.l10n.daysChoosing}'
+              '${context.l10n.aboutTheDays}',
               style: text.bodySmall,
             ),
             const SizedBox(height: 12),
@@ -98,26 +99,26 @@ class _OrderSheetState extends State<OrderSheet> {
             TextField(
               controller: _locationController,
               onChanged: (_) => setState(() {}),
-              decoration: const InputDecoration(
-                labelText: 'Location',
+              decoration: InputDecoration(
+                labelText: context.l10n.location,
                 prefixIcon: Icon(Icons.location_on_outlined),
                 border: OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 16),
  
-            Text('Payment method', style: text.titleSmall),
+            Text(context.l10n.paymentMethod, style: text.titleSmall),
             const SizedBox(height: 8),
             SegmentedButton<PaymentMethod>(
-              segments: const [
+              segments: [
                 ButtonSegment(
                   value: PaymentMethod.cash,
-                  label: Text('Cash'),
+                  label: Text(context.l10n.cash),
                   icon: Icon(Icons.payments_outlined),
                 ),
                 ButtonSegment(
                   value: PaymentMethod.wallet,
-                  label: Text('Lubab Pay'),
+                  label: Text(context.l10n.lubabPay),
                   icon: Icon(Icons.account_balance_wallet_outlined),
                 ),
               ],
@@ -126,9 +127,9 @@ class _OrderSheetState extends State<OrderSheet> {
             ),
             if (_payment == PaymentMethod.wallet)
               Padding(
-                padding: const EdgeInsets.only(top: 8),
+                padding: EdgeInsets.only(top: 8),
                 child: Text(
-                  'Your wallet balance is checked in the next step.',
+                  context.l10n.beforeBalanceCheck,
                   style: text.bodySmall,
                 ),
               ),
@@ -137,7 +138,7 @@ class _OrderSheetState extends State<OrderSheet> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Total', style: text.titleMedium),
+                Text(context.l10n.total, style: text.titleMedium),
                 Text('\$${_total.toStringAsFixed(2)}', style: text.titleMedium),
               ],
             ),
@@ -147,7 +148,7 @@ class _OrderSheetState extends State<OrderSheet> {
               width: double.infinity,
               child: FilledButton(
                 onPressed: _canConfirm ? _confirm : null,
-                child: Text('Confirm borrow (${widget.books.length})'),
+                child: Text(context.l10n.confirmingBorrow(widget.books.length)),
               ),
             ),
           ],

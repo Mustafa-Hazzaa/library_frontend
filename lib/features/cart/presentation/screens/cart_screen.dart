@@ -8,6 +8,7 @@ import 'package:library_frontend/features/cart/presentation/widgets/cart_book_li
 import 'package:library_frontend/features/cart/presentation/widgets/order_sheet.dart';
 import 'package:library_frontend/features/cart/presentation/widgets/wallet_payment_dialog.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../../../core/widgets/l10n.dart';
  
 
 class CartScreen extends ConsumerStatefulWidget {
@@ -56,9 +57,9 @@ class _CartScreenState extends ConsumerState<CartScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         duration: const Duration(seconds: 3),
-        content: const Text('Book removed'),
+        content: Text(context.l10n.bookRemoved),
         action: SnackBarAction(
-          label: 'Undo',
+          label: context.l10n.undo,
           onPressed: () => cart.insertAt(index, book),
         ),
       ),
@@ -90,7 +91,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not send the order, try again')),
+        SnackBar(content: Text(context.l10n.orderFailedMessage)),
       );
       return;
     }
@@ -104,9 +105,9 @@ class _CartScreenState extends ConsumerState<CartScreen> {
     });
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: const Text('Order sent, waiting for approval'),
+        content: Text(context.l10n.orderSentMessage),
         action: SnackBarAction(
-          label: 'View',
+          label: context.l10n.view,
           onPressed: () => context.go('/orders'),
         ),
       ),
@@ -120,8 +121,8 @@ class _CartScreenState extends ConsumerState<CartScreen> {
     final selectedBooks =
         books.where((b) => _selectedIds.contains(b.id)).toList();
  
-    Widget mainContent = const Center(
-      child: Text('No books in your cart yet, start adding some'),
+    Widget mainContent = Center(
+      child: Text(context.l10n.emptyCartMessage),
     );
  
     if (books.isNotEmpty) {
@@ -131,7 +132,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
             CheckboxListTile(
               contentPadding: EdgeInsets.zero,
               controlAffinity: ListTileControlAffinity.leading,
-              title: Text('Select all (${books.length})'),
+              title: Text(context.l10n.selectAll(books.length)),
               value: _selectedIds.length == books.length,
               onChanged: (_) => _toggleAll(books),
             ),
@@ -151,12 +152,12 @@ class _CartScreenState extends ConsumerState<CartScreen> {
  
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Cart'),
+        title: Text(context.l10n.cart),
         actions: [
           if (books.isNotEmpty)
             TextButton(
               onPressed: _toggleSelecting,
-              child: Text(_selecting ? 'Cancel' : 'Select'),
+              child: Text(_selecting ? context.l10n.cancel : context.l10n.select),
             ),
         ],
       ),
@@ -171,7 +172,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                 child: FilledButton(
                   onPressed:
                       selectedBooks.isEmpty ? null : () => _order(selectedBooks),
-                  child: Text('Order selected (${selectedBooks.length})'),
+                  child: Text(context.l10n.orderSelected(selectedBooks.length)),
                 ),
               ),
             )

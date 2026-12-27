@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:library_frontend/core/widgets/l10n.dart';
 import 'package:library_frontend/features/cart/domain/entities/wallet_check.dart';
 import 'package:library_frontend/features/profile/presentation/providers/profile_notifier.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,9 +23,9 @@ class WalletPaymentDialog extends ConsumerWidget {
         ),
       ),
       error: (_, _) => AlertDialog(
-        title: const Text('Lubab Pay'),
-        content: const Text('We could not read your balance. Try again.'),
-        actions: [_closeButton(context, 'OK')],
+        title: Text(context.l10n.lubabPay),
+        content: Text(context.l10n.balanceReadingError),
+        actions: [_closeButton(context, context.l10n.ok)],
       ),
       data: (p) {
         final check = WalletCheck(balance: p.balance, total: total);
@@ -37,21 +38,21 @@ class WalletPaymentDialog extends ConsumerWidget {
  
   Widget _enough(BuildContext context, WalletCheck check) {
     return AlertDialog(
-      title: const Text('Pay with Lubab Pay?'),
+      title: Text(context.l10n.payLubab),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _Line('Your balance', _money(check.balance)),
-          _Line('Order total', _money(check.total)),
+          _Line(context.l10n.balance, _money(check.balance)),
+          _Line(context.l10n.orderTotal, _money(check.total)),
           const Divider(),
-          _Line('Balance after paying', _money(check.remaining), bold: true),
+          _Line(context.l10n.afterPay, _money(check.remaining), bold: true),
         ],
       ),
       actions: [
-        _closeButton(context, 'Cancel'),
+        _closeButton(context, context.l10n.cancel),
         FilledButton(
           onPressed: () => Navigator.pop(context, true),
-          child: const Text('Pay'),
+          child: Text(context.l10n.pay),
         ),
       ],
     );
@@ -59,17 +60,17 @@ class WalletPaymentDialog extends ConsumerWidget {
  
   Widget _notEnough(BuildContext context, WalletCheck check) {
     return AlertDialog(
-      title: const Text('Not enough balance'),
+      title: Text(context.l10n.imbalance),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _Line('Your balance', _money(check.balance)),
-          _Line('Order total', _money(check.total)),
+          _Line(context.l10n.balance, _money(check.balance)),
+          _Line(context.l10n.orderTotal, _money(check.total)),
           const Divider(),
-          _Line('You need', _money(check.missing), bold: true),
+          _Line(context.l10n.need, _money(check.missing), bold: true),
         ],
       ),
-      actions: [_closeButton(context, 'OK')],
+      actions: [_closeButton(context, context.l10n.ok)],
     );
   }
  
