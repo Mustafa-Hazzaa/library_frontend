@@ -1847,6 +1847,7 @@ abstract class AppLocalizations {
   /// **'How would you rate this book?'**
   String get howWouldYouRateThisBook;
 
+<<<<<<< HEAD
   /// No description provided for @homeGreeting.
   ///
   /// In en, this message translates to:
@@ -1900,6 +1901,61 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See all'**
   String get homeSeeAll;
+=======
+  /// No description provided for @yourReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Your review'**
+  String get yourReview;
+
+  /// No description provided for @reviewBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Review by {name}'**
+  String reviewBy(String name);
+
+  /// No description provided for @deleteReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete review'**
+  String get deleteReview;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'delete'**
+  String get delete;
+
+  /// No description provided for @deleteReviewConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your review?'**
+  String get deleteReviewConfirmTitle;
+
+  /// No description provided for @deleteReviewConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your review will be permanently deleted. This action cannot be undone.'**
+  String get deleteReviewConfirmMessage;
+
+  /// No description provided for @cancelReviewDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancelReviewDelete;
+
+  /// No description provided for @deleteReviewFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete the review. Please try again.'**
+  String get deleteReviewFailed;
+
+  /// No description provided for @emailAlreadyExists.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Log in from the login screen.'**
+  String get emailAlreadyExists;
+>>>>>>> 42c6dc40a48021d1935c895da82ca63c5dfe9a20
 }
 
 class _AppLocalizationsDelegate

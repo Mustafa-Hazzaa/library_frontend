@@ -7,7 +7,7 @@ import 'auth_repository_impl.dart';
 import 'fake_auth_repository.dart';
 
 part 'auth_repository_provider.g.dart';
-const useFake = false;
+const useFake = true;
 
 @Riverpod(keepAlive: true)
 AuthRepository authRepository(Ref ref) {

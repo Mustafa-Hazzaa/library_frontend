@@ -130,23 +130,20 @@ class BooksRemoteDataSource {
     return FormData.fromMap(fields);
   }
 
-Future<void> createReview({
-  required int bookId,
-  required int rating,
-  required String comment,
-}) async {
-  try {
-    await _dio.post(
-      '/books/$bookId/reviews',
-      data: {
-        'rating': rating,
-        'comment': comment,
-      },
-    );
-  } on DioException catch (e) {
-    throw ErrorMapper.fromDioException(e);
+  Future<void> createReview({
+    required int bookId,
+    required int rating,
+    required String comment,
+  }) async {
+    try {
+      await _dio.post(
+        '/books/$bookId/reviews',
+        data: {'rating': rating, 'comment': comment},
+      );
+    } on DioException catch (e) {
+      throw ErrorMapper.fromDioException(e);
+    }
   }
-}
 
   Future<List<BookModel>> getBookRecommendations(int bookId) async {
     final response = await _dio.get('/books/$bookId/recommendations');
@@ -180,7 +177,8 @@ Future<void> createReview({
 
   Future<void> deleteReview({
     required int reviewId,
+    required int bookId,
   }) async {
-    await _dio.delete('/reviews/$reviewId');
+    await _dio.delete('/books/$bookId/reviews/$reviewId');
   }
 }

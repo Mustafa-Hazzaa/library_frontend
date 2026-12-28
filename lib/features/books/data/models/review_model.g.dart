@@ -16,6 +16,7 @@ _ReviewModel _$ReviewModelFromJson(Map<String, dynamic> json) => _ReviewModel(
   createdAt: json['created_at'] == null
       ? null
       : DateTime.parse(json['created_at'] as String),
+  userAvatar: (json['user_avatar'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$ReviewModelToJson(_ReviewModel instance) =>
@@ -27,4 +28,5 @@ Map<String, dynamic> _$ReviewModelToJson(_ReviewModel instance) =>
       'rating': instance.rating,
       'comment': instance.comment,
       'created_at': instance.createdAt?.toIso8601String(),
+      'user_avatar': instance.userAvatar,
     };

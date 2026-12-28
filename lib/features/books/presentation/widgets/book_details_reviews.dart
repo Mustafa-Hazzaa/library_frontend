@@ -14,19 +14,44 @@ import '../screens/reviews_screen.dart';
 
 import 'review_card.dart';
 import 'review_actions_sheet.dart';
+import 'submit_review.dart';
 
 class BookDetailsReviews extends ConsumerWidget {
-  const BookDetailsReviews({super.key, required this.book});
+  const BookDetailsReviews({
+    super.key,
+    required this.book,
+  });
 
   final Book book;
 
+<<<<<<< HEAD
   Future<void> _deleteReview(WidgetRef ref, int reviewId) async {
   final repository = ref.read(booksRepositoryProvider);
 
   await repository.deleteReview(reviewId: reviewId);
+=======
+  Future<void> _deleteReview(
+    WidgetRef ref,
+    int reviewId,
+  ) async {
+    final repository = ref.read(booksRepositoryProvider);
+
+    await repository.deleteReview(reviewId: reviewId,bookId: book.id);
+>>>>>>> 42c6dc40a48021d1935c895da82ca63c5dfe9a20
 
   ref.invalidate(bookReviewsProvider(book.id));
   ref.invalidate(bookDetailsProvider(book.id));
+  }
+
+  Future<void> _writeReview(
+    BuildContext context,
+    WidgetRef ref,
+  ) async {
+    await submitReview(
+      context,
+      ref,
+      bookId: book.id,
+    );
   }
 
   @override
@@ -37,69 +62,124 @@ class BookDetailsReviews extends ConsumerWidget {
       authProvider.select((state) => state.user?.id),
     );
 
-    final reviewsAsync = ref.watch(bookReviewsProvider(book.id));
+    final reviewsAsync = ref.watch(
+      bookReviewsProvider(book.id),
+    );
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 28, 20, 12),
-          child: Row(
+    return reviewsAsync.when(
+      loading: () => const SizedBox(
+        height: 180,
+        child: Center(
+          child: CircularProgressIndicator(),
+        ),
+      ),
+      error: (error, stackTrace) => SizedBox(
+        height: 150,
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Expanded(
-                child: Text(
-                  context.l10n.customerReviews,
-                  style: theme.textTheme.titleLarge,
-                ),
-              ),
+              Text(context.l10n.couldNotLoadReviews),
               TextButton(
-                onPressed: () => openReviewsPage(context, book),
-                child: Text(context.l10n.seeAll),
+                onPressed: () {
+                  ref.invalidate(
+                    bookReviewsProvider(book.id),
+                  );
+                },
+                child: Text(context.l10n.retry),
               ),
             ],
           ),
         ),
-        reviewsAsync.when(
-          loading: () => const SizedBox(
-            height: 180,
-            child: Center(child: CircularProgressIndicator()),
-          ),
-          error: (error, stackTrace) => SizedBox(
-            height: 150,
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+      ),
+      data: (reviews) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                20, 28, 20, 12,
+              ),
+              child: Row(
                 children: [
-                  Text(context.l10n.couldNotLoadReviews),
-                  TextButton(
-                    onPressed: () {
-                      ref.invalidate(bookReviewsProvider(book.id));
-                    },
-                    child: Text(context.l10n.retry),
+                  Expanded(
+                    child: Text(
+                      context.l10n.customerReviews,
+                      style: theme.textTheme.titleLarge,
+                    ),
                   ),
+                  if (reviews.isNotEmpty)
+                    TextButton(
+                      onPressed: () =>
+                          openReviewsPage(context, book),
+                      child: Text(context.l10n.seeAll),
+                    ),
                 ],
               ),
             ),
-          ),
-          data: (reviews) {
-            if (reviews.isEmpty) {
-              return SizedBox(
-                height: 120,
-                child: Center(child: Text(context.l10n.noReviewsYet)),
-              );
-            }
 
-            return CarouselSlider(
-              options: CarouselOptions(
-                height: 175,
-                viewportFraction: 0.85,
-                enlargeCenterPage: true,
-                enlargeFactor: 0.15,
-                enableInfiniteScroll: reviews.length > 1,
-                autoPlay: reviews.length > 1,
-                autoPlayInterval: const Duration(seconds: 5),
-                autoPlayAnimationDuration: const Duration(milliseconds: 800),
+            if (reviews.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 16,
+                ),
+                child: Center(
+                  child: FilledButton.icon(
+                    onPressed: () =>
+                        _writeReview(context, ref),
+                    icon: const Icon(
+                      Icons.rate_review_outlined,
+                    ),
+                    label: const Text(
+                      'Be the first to comment',
+                    ),
+                  ),
+                ),
+              )
+            else
+              CarouselSlider(
+                options: CarouselOptions(
+                  height: 175,
+                  viewportFraction: 0.85,
+                  enlargeCenterPage: true,
+                  enlargeFactor: 0.15,
+                  enableInfiniteScroll: reviews.length > 1,
+                  autoPlay: reviews.length > 1,
+                  autoPlayInterval: const Duration(seconds: 5),
+                  autoPlayAnimationDuration:
+                      const Duration(milliseconds: 800),
+                ),
+                items: reviews.map((review) {
+                  final isMine = currentUserId != null &&
+                      currentUserId == review.userId;
+
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 4,
+                    ),
+                    child: ReviewCard(
+                      review: review,
+                      fullText: false,
+                      onTap: () =>
+                          openReviewsPage(context, book),
+                      onLongPress: isMine
+                          ? () => showReviewActions(
+                              context,
+                              review,
+                              currentUserId: currentUserId,
+                              onDelete: () => _deleteReview(
+                                ref,
+                                review.id,
+                              ),
+                            )
+                          : null,
+                    ),
+                  );
+                }).toList(),
               ),
+<<<<<<< HEAD
               items: reviews.map((review) {
                 final isMine =
                     currentUserId != null && currentUserId == review.userId;
@@ -128,6 +208,11 @@ class BookDetailsReviews extends ConsumerWidget {
           },
         ),
       ],
+=======
+          ],
+        );
+      },
+>>>>>>> 42c6dc40a48021d1935c895da82ca63c5dfe9a20
     );
   }
 }

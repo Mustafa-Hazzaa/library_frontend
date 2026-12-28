@@ -72,6 +72,9 @@ class ErrorMapper {
             message == 'User has already reviewed this book.') {
           return const AppException(ErrorCode.alreadyReviewed);
         }
+        if (path.contains('/auth/google') && message == 'Email already exists.') {
+          return const AppException(ErrorCode.emailRejected);
+        } 
 
         return UnknownException(message: message);
 

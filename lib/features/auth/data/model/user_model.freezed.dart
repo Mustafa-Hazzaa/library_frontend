@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$UserModel {
 
- int get id; String get name; String get email; String? get address; String? get role;@JsonKey(name: 'phone_number') String? get phoneNumber;@JsonKey(name: 'birth_date') DateTime? get birthDate;
+ int get id; String get name; String get email; String? get address; String? get role;@JsonKey(name: 'phone_number') String? get phoneNumber;@JsonKey(name: 'birth_date') DateTime? get birthDate; int get avatar;
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $UserModelCopyWith<UserModel> get copyWith => _$UserModelCopyWithImpl<UserModel>
 @override
 bool operator ==(Object other) {
   final _this = this as UserModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.address, _this.address) || other.address == _this.address)&&(identical(other.role, _this.role) || other.role == _this.role)&&(identical(other.phoneNumber, _this.phoneNumber) || other.phoneNumber == _this.phoneNumber)&&(identical(other.birthDate, _this.birthDate) || other.birthDate == _this.birthDate));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.address, _this.address) || other.address == _this.address)&&(identical(other.role, _this.role) || other.role == _this.role)&&(identical(other.phoneNumber, _this.phoneNumber) || other.phoneNumber == _this.phoneNumber)&&(identical(other.birthDate, _this.birthDate) || other.birthDate == _this.birthDate)&&(identical(other.avatar, _this.avatar) || other.avatar == _this.avatar));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as UserModel;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.email,_this.address,_this.role,_this.phoneNumber,_this.birthDate);
+  return Object.hash(runtimeType,_this.id,_this.name,_this.email,_this.address,_this.role,_this.phoneNumber,_this.birthDate,_this.avatar);
 }
 
 @override
 String toString() {
   final _this = this as UserModel;
-  return 'UserModel(id: ${_this.id}, name: ${_this.name}, email: ${_this.email}, address: ${_this.address}, role: ${_this.role}, phoneNumber: ${_this.phoneNumber}, birthDate: ${_this.birthDate})';
+  return 'UserModel(id: ${_this.id}, name: ${_this.name}, email: ${_this.email}, address: ${_this.address}, role: ${_this.role}, phoneNumber: ${_this.phoneNumber}, birthDate: ${_this.birthDate}, avatar: ${_this.avatar})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $UserModelCopyWith<$Res>  {
   factory $UserModelCopyWith(UserModel value, $Res Function(UserModel) _then) = _$UserModelCopyWithImpl;
 @useResult
 $Res call({
- int id, String name, String email, String? address, String? role,@JsonKey(name: 'phone_number') String? phoneNumber,@JsonKey(name: 'birth_date') DateTime? birthDate
+ int id, String name, String email, String? address, String? role,@JsonKey(name: 'phone_number') String? phoneNumber,@JsonKey(name: 'birth_date') DateTime? birthDate, int avatar
 });
 
 
@@ -71,7 +71,7 @@ class _$UserModelCopyWithImpl<$Res>
 
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? email = null,Object? address = freezed,Object? role = freezed,Object? phoneNumber = freezed,Object? birthDate = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? email = null,Object? address = freezed,Object? role = freezed,Object? phoneNumber = freezed,Object? birthDate = freezed,Object? avatar = null,}) {
   return _then(UserModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -80,7 +80,8 @@ as String,address: freezed == address ? _self.address : address // ignore: cast_
 as String?,role: freezed == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
 as String?,phoneNumber: freezed == phoneNumber ? _self.phoneNumber : phoneNumber // ignore: cast_nullable_to_non_nullable
 as String?,birthDate: freezed == birthDate ? _self.birthDate : birthDate // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+as DateTime?,avatar: null == avatar ? _self.avatar : avatar // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 
@@ -165,10 +166,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String email,  String? address,  String? role, @JsonKey(name: 'phone_number')  String? phoneNumber, @JsonKey(name: 'birth_date')  DateTime? birthDate)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String email,  String? address,  String? role, @JsonKey(name: 'phone_number')  String? phoneNumber, @JsonKey(name: 'birth_date')  DateTime? birthDate,  int avatar)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserModel() when $default != null:
-return $default(_that.id,_that.name,_that.email,_that.address,_that.role,_that.phoneNumber,_that.birthDate);case _:
+return $default(_that.id,_that.name,_that.email,_that.address,_that.role,_that.phoneNumber,_that.birthDate,_that.avatar);case _:
   return orElse();
 
 }
@@ -186,10 +187,10 @@ return $default(_that.id,_that.name,_that.email,_that.address,_that.role,_that.p
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String email,  String? address,  String? role, @JsonKey(name: 'phone_number')  String? phoneNumber, @JsonKey(name: 'birth_date')  DateTime? birthDate)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String email,  String? address,  String? role, @JsonKey(name: 'phone_number')  String? phoneNumber, @JsonKey(name: 'birth_date')  DateTime? birthDate,  int avatar)  $default,) {final _that = this;
 switch (_that) {
 case _UserModel():
-return $default(_that.id,_that.name,_that.email,_that.address,_that.role,_that.phoneNumber,_that.birthDate);case _:
+return $default(_that.id,_that.name,_that.email,_that.address,_that.role,_that.phoneNumber,_that.birthDate,_that.avatar);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -206,10 +207,10 @@ return $default(_that.id,_that.name,_that.email,_that.address,_that.role,_that.p
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String email,  String? address,  String? role, @JsonKey(name: 'phone_number')  String? phoneNumber, @JsonKey(name: 'birth_date')  DateTime? birthDate)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String email,  String? address,  String? role, @JsonKey(name: 'phone_number')  String? phoneNumber, @JsonKey(name: 'birth_date')  DateTime? birthDate,  int avatar)?  $default,) {final _that = this;
 switch (_that) {
 case _UserModel() when $default != null:
-return $default(_that.id,_that.name,_that.email,_that.address,_that.role,_that.phoneNumber,_that.birthDate);case _:
+return $default(_that.id,_that.name,_that.email,_that.address,_that.role,_that.phoneNumber,_that.birthDate,_that.avatar);case _:
   return null;
 
 }
@@ -221,7 +222,7 @@ return $default(_that.id,_that.name,_that.email,_that.address,_that.role,_that.p
 @JsonSerializable()
 
 class _UserModel extends UserModel {
-  const _UserModel({required this.id, required this.name, required this.email, required this.address, this.role, @JsonKey(name: 'phone_number') this.phoneNumber, @JsonKey(name: 'birth_date') this.birthDate}): super._();
+  const _UserModel({required this.id, required this.name, required this.email, required this.address, this.role, @JsonKey(name: 'phone_number') this.phoneNumber, @JsonKey(name: 'birth_date') this.birthDate, required this.avatar}): super._();
   factory _UserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);
 
 @override final  int id;
@@ -231,6 +232,7 @@ class _UserModel extends UserModel {
 @override final  String? role;
 @override@JsonKey(name: 'phone_number') final  String? phoneNumber;
 @override@JsonKey(name: 'birth_date') final  DateTime? birthDate;
+@override final  int avatar;
 
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
@@ -245,18 +247,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email)&&(identical(other.address, address) || other.address == address)&&(identical(other.role, role) || other.role == role)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.birthDate, birthDate) || other.birthDate == birthDate));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email)&&(identical(other.address, address) || other.address == address)&&(identical(other.role, role) || other.role == role)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.birthDate, birthDate) || other.birthDate == birthDate)&&(identical(other.avatar, avatar) || other.avatar == avatar));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,email,address,role,phoneNumber,birthDate);
+    return Object.hash(runtimeType,id,name,email,address,role,phoneNumber,birthDate,avatar);
 }
 
 @override
 String toString() {
-    return 'UserModel(id: $id, name: $name, email: $email, address: $address, role: $role, phoneNumber: $phoneNumber, birthDate: $birthDate)';
+    return 'UserModel(id: $id, name: $name, email: $email, address: $address, role: $role, phoneNumber: $phoneNumber, birthDate: $birthDate, avatar: $avatar)';
 }
 
 
@@ -267,7 +269,7 @@ abstract mixin class _$UserModelCopyWith<$Res> implements $UserModelCopyWith<$Re
   factory _$UserModelCopyWith(_UserModel value, $Res Function(_UserModel) _then) = __$UserModelCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String name, String email, String? address, String? role,@JsonKey(name: 'phone_number') String? phoneNumber,@JsonKey(name: 'birth_date') DateTime? birthDate
+ int id, String name, String email, String? address, String? role,@JsonKey(name: 'phone_number') String? phoneNumber,@JsonKey(name: 'birth_date') DateTime? birthDate, int avatar
 });
 
 
@@ -284,7 +286,7 @@ class __$UserModelCopyWithImpl<$Res>
 
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? email = null,Object? address = freezed,Object? role = freezed,Object? phoneNumber = freezed,Object? birthDate = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? email = null,Object? address = freezed,Object? role = freezed,Object? phoneNumber = freezed,Object? birthDate = freezed,Object? avatar = null,}) {
   return _then(_UserModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -293,7 +295,8 @@ as String,address: freezed == address ? _self.address : address // ignore: cast_
 as String?,role: freezed == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
 as String?,phoneNumber: freezed == phoneNumber ? _self.phoneNumber : phoneNumber // ignore: cast_nullable_to_non_nullable
 as String?,birthDate: freezed == birthDate ? _self.birthDate : birthDate // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+as DateTime?,avatar: null == avatar ? _self.avatar : avatar // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 

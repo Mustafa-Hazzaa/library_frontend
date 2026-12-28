@@ -46,7 +46,7 @@ class BooksRepositoryImpl implements BooksRepository {
 
   @override
   Future<List<Review>> getReviewsByBookId(int bookId) async {
-    final result = await _remoteDataSource.getReviewsByBookId(bookId);
+    final result = await _remoteDataSource.getReviewsByBookId(bookId);();
 
     return result.map((review) => review.toEntity()).toList();
   }
@@ -141,7 +141,8 @@ Future<List<Genre>> getGenres() async {
   }
 
   @override
-  Future<void> deleteReview({required int reviewId}) {
-    return _remoteDataSource.deleteReview(reviewId: reviewId);
+  Future<void> deleteReview({required int reviewId, required int bookId}) {
+    return _remoteDataSource.deleteReview(bookId: bookId, reviewId: reviewId);
   }
+
 }

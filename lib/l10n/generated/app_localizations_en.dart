@@ -979,6 +979,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get howWouldYouRateThisBook => 'How would you rate this book?';
 
   @override
+<<<<<<< HEAD
   String get homeGreeting => 'Hello,';
 
   @override
@@ -1021,4 +1022,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeSeeAll => 'See all';
+=======
+  String get yourReview => 'Your review';
+
+  @override
+  String reviewBy(String name) {
+    return 'Review by $name';
+  }
+
+  @override
+  String get deleteReview => 'Delete review';
+
+  @override
+  String get delete => 'delete';
+
+  @override
+  String get deleteReviewConfirmTitle => 'Delete your review?';
+
+  @override
+  String get deleteReviewConfirmMessage =>
+      'Your review will be permanently deleted. This action cannot be undone.';
+
+  @override
+  String get cancelReviewDelete => 'Cancel';
+
+  @override
+  String get deleteReviewFailed =>
+      'Could not delete the review. Please try again.';
+
+  @override
+  String get emailAlreadyExists =>
+      'Already have an account? Log in from the login screen.';
+>>>>>>> 42c6dc40a48021d1935c895da82ca63c5dfe9a20
 }

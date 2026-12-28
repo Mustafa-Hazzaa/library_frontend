@@ -142,6 +142,7 @@ class FakeBooksRemoteDataSource extends BooksRemoteDataSource {
       rating: 5,
       comment: 'Excellent book, very clear explanations.',
       createdAt: DateTime(2026, 12, 10),
+      userAvatar: 5
     ),
     ReviewModel(
       id: 2,
@@ -151,6 +152,7 @@ class FakeBooksRemoteDataSource extends BooksRemoteDataSource {
       rating: 4,
       comment: 'Good, but a bit long in the middle.',
       createdAt: DateTime(2026, 12, 12),
+      userAvatar: 1
     ),
     ReviewModel(
       id: 3,
@@ -160,6 +162,7 @@ class FakeBooksRemoteDataSource extends BooksRemoteDataSource {
       rating: 3,
       comment: null,
       createdAt: null,
+      userAvatar: 0
     ),
     ReviewModel(
       id: 4,
@@ -169,6 +172,7 @@ class FakeBooksRemoteDataSource extends BooksRemoteDataSource {
       rating: 5,
       comment: 'A classic. I read it twice.',
       createdAt: DateTime(2026, 12, 14),
+      userAvatar: 0
     ),
   ];
 

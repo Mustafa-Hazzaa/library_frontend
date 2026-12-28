@@ -60,7 +60,6 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> {
     });
   }
 
-
   Widget _buildBinder() {
     return Container(
       height: 38,
@@ -162,6 +161,8 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> {
                                   return OrderPage(
                                     index: index + 1,
                                     order: orders[index],
+                                    pageController: _pageController,
+                                    total: orders.length,
                                   );
                                 },
                               ),
@@ -188,7 +189,6 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> {
                       ],
                     ),
                   ),
-                  _buildFooter(orders.length),
                 ],
               ),
             ),
@@ -258,56 +258,4 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> {
       ),
     );
   }
-
- Widget _buildFooter(int total) {
-  return ListenableBuilder(
-    listenable: _pageController,
-    builder: (context, child) {
-      final empty = total == 0;
-      final page = !empty && _pageController.isAttached
-          ? _pageController.page
-          : 0;
-
-      return Container(
-        height: 32,
-        padding: const EdgeInsets.symmetric(horizontal: 4),
-        decoration: const BoxDecoration(
-          color: _paper,
-          border: Border(top: BorderSide(color: Color(0x14000000))),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            IconButton(
-              visualDensity: VisualDensity.compact,
-              onPressed: !empty && _pageController.hasPreviousPage
-                  ? _pageController.previousPage
-                  : null,
-              icon: const Icon(Icons.chevron_left_rounded),
-              color: _accent,
-              disabledColor: Colors.black26,
-            ),
-            Text(
-              '${empty ? 0 : page + 1} / $total',
-              style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: _binder,
-              ),
-            ),
-            IconButton(
-              visualDensity: VisualDensity.compact,
-              onPressed: !empty && _pageController.hasNextPage
-                  ? _pageController.nextPage
-                  : null,
-              icon: const Icon(Icons.chevron_right_rounded),
-              color: _accent,
-              disabledColor: Colors.black26,
-            ),
-          ],
-        ),
-      );
-    },
-  );
-}
 }

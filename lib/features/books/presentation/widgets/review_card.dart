@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
+import '../../../profile/presentation/widgets/profile_avatar.dart';
 import '../../domain/entities/review.dart';
 
 class ReviewCard extends StatelessWidget {
@@ -47,14 +48,7 @@ class ReviewCard extends StatelessWidget {
                     radius: 21,
                     backgroundColor: colors.primaryContainer,
                     foregroundColor: colors.onPrimaryContainer,
-                    child: Text(
-                      review.userName.trim().isNotEmpty
-                          ? review.userName.trim()[0].toUpperCase()
-                          : '?',
-                      style: textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+                    child: ProfileAvatar(avatarIndex: review.avatarIndex ?? 5,size: 110,),
                   ),
 
                   const SizedBox(width: 10),
