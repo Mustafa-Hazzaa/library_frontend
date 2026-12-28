@@ -266,7 +266,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get stampActive => 'نشطة';
 
   @override
-  String get total => 'الإجمالي';
+  String get total => 'الكلي';
 
   @override
   String get totalAmount => 'المبلغ الإجمالي';
@@ -583,6 +583,118 @@ class AppLocalizationsAr extends AppLocalizations {
   String ratingOutOfFive(String rating) {
     return 'التقييم $rating من 5 نجوم';
   }
+
+  @override
+  String get cart => 'Cart';
+
+  @override
+  String get emptyCartMessage => 'ليس هناك كتب في عربة التسوق، أضف البعض';
+
+  @override
+  String get select => 'اختر';
+
+  @override
+  String get cancel => 'تراجع';
+
+  @override
+  String selectAll(int count) {
+    return 'تحديد الكل ($count)';
+  }
+
+  @override
+  String get bookRemoved => 'تمت ازالة الكتاب';
+
+  @override
+  String get undo => 'تراجع';
+
+  @override
+  String orderSelected(int count) {
+    return 'الطلب المحدد($count)';
+  }
+
+  @override
+  String get orderFailedMessage =>
+      'لم نتمكن من ارسال الطلب، الرجاء اعادة المحاولة';
+
+  @override
+  String get orderSentMessage => 'تم ارسال الطلب، في انتظار الموافقة';
+
+  @override
+  String get view => 'القي نظرة';
+
+  @override
+  String get unavailableMessage => 'هذا الكتاب غير متوفر حاليا';
+
+  @override
+  String get thereMessage => 'الكتاب موجود مسبقا بالعربة';
+
+  @override
+  String get addedMessage => 'تم اضافة الكتاب للعربة';
+
+  @override
+  String get orderNow => 'اطلب الان';
+
+  @override
+  String price(String price) {
+    return 'السعر $price';
+  }
+
+  @override
+  String get orderConfirm => 'تأكيد الطلب';
+
+  @override
+  String get daysChoosing => 'حدد أيام استعارة كل كتاب. ';
+
+  @override
+  String get aboutTheDays => 'يبدأ حساب أيام الاستعارة من يوم الاستلام. ';
+
+  @override
+  String get location => 'الموقع';
+
+  @override
+  String get paymentMethod => 'طرق الدفع';
+
+  @override
+  String get cash => 'كاش';
+
+  @override
+  String get lubabPay => 'محفظة لباب';
+
+  @override
+  String get beforeBalanceCheck => 'سيتم تفقد محفظتك في الخطوة التالية';
+
+  @override
+  String confirmingBorrow(int count) {
+    return 'تأكيد الاستعارة ($count)';
+  }
+
+  @override
+  String get balanceReadingError =>
+      'لم نتمكنمن قراءة رصيدك الحالي، الرجاء اعادة المحاولة. ';
+
+  @override
+  String get ok => 'تم';
+
+  @override
+  String get payLubab => 'الدفع باستخدام محفظة لباب؟';
+
+  @override
+  String get balance => 'رصيدك';
+
+  @override
+  String get orderTotal => 'المبلغ الكامل';
+
+  @override
+  String get afterPay => 'رصيدك بعد الدفع';
+
+  @override
+  String get pay => 'دفع';
+
+  @override
+  String get imbalance => 'لا يوجد رصيد كاف';
+
+  @override
+  String get need => 'ينقصك';
 
   @override
   String get passwordsDoNotMatch => 'كلمتا المرور غير متطابقتين';

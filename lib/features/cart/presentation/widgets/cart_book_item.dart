@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:library_frontend/features/books/domain/entities/book.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:library_frontend/core/widgets/l10n.dart';
  
 class CartBookItem extends StatelessWidget {
   const CartBookItem({
@@ -83,7 +84,7 @@ class CartBookItem extends StatelessWidget {
                         children: [
                           Expanded(
                             child: Text(
-                              'Price \$${book.price.toStringAsFixed(2)}',
+                              context.l10n.price('\$${book.price.toStringAsFixed(2)}'),
                               style: text.bodyMedium,
                             ),
                           ),
@@ -96,7 +97,7 @@ class CartBookItem extends StatelessWidget {
                                 foregroundColor: colors.onTertiary,
                                 visualDensity: VisualDensity.compact,
                               ),
-                              child: const Text('Order Now'),
+                              child: Text(context.l10n.orderNow),
                             ),
                         ],
                       ),
