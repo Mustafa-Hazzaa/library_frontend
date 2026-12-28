@@ -259,10 +259,7 @@
   "pay":"دفع",
   "imbalance":"لا يوجد رصيد كاف",
   "need":"ينقصك",
-<<<<<<< HEAD
 
-=======
->>>>>>> 42c6dc40a48021d1935c895da82ca63c5dfe9a20
   "passwordsDoNotMatch": "كلمتا المرور غير متطابقتين",
   "authConfirmPasswordLabel": "تأكيد كلمة المرور",
   "authConfirmPasswordHint": "أدخل كلمة المرور مرة أخرى",
@@ -358,7 +355,7 @@
   "reviewCommentHint" : "شاركنا رأيك حول هذا الكتاب...",
   "yourComment" : "تعليقك (اختياري)",
   "submitReview" : "إرسال التقييم",
-  "howWouldYouRateThisBook" : "كيف تقيم هذا الكتاب؟" ,
+  "howWouldYouRateThisBook" : "كيف تقيم هذا الكتاب؟",
 
   "homeGreeting": "مرحباً،",
   "homeReturnSoon": "اقترب موعد الإرجاع",
@@ -370,8 +367,8 @@
   "homeGenres": "تصفّح حسب التصنيف",
   "homeRecent": "صدرت حديثاً",
   "homeTopRated": "الأعلى تقييماً",
-  "homeSeeAll": "عرض الكل"
-  
+  "homeSeeAll": "عرض الكل",
+
   "reviewSubmittedSuccessfully": "تم إرسال التقييم بنجاح",
   "writeReview": "أضف تقييماً",
   "reviewCommentHint": "شاركنا رأيك حول هذا الكتاب...",
