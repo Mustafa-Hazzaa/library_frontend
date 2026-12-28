@@ -133,4 +133,15 @@ class NotificationService {
   Future<void> updateToken(String token) async {
     await _sendToken(token);
   }
+
+  Future<void> unregisterDevice() async {
+  final deviceId = await _getDeviceId();
+
+  await _dio.delete(
+    '/devices/unregister',
+    data: {
+      'device_id': deviceId,
+    },
+  );
+}
 }

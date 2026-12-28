@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app/app.dart';
+import 'core/notifications/notification_provider.dart';
 
 void main() async {
   final binding = WidgetsFlutterBinding.ensureInitialized();
@@ -14,6 +15,11 @@ void main() async {
 
   final container = ProviderContainer();
 
+  final notifications = container.read(
+    notificationServiceProvider,
+  );
+
+  await notifications.initialize();
 
   runApp(
     UncontrolledProviderScope(

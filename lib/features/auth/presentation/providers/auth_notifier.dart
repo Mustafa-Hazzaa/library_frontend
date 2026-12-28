@@ -54,10 +54,18 @@ class AuthNotifier extends _$AuthNotifier {
     final storage = ref.read(tokenStorageProvider);
     final token = await storage.read();
 
+    final notifications = ref.read(notificationServiceProvider);
+
+    try {
+      await notifications.unregisterDevice();
+    } catch (e) {
+      debugPrint('Device unregister failed: $e');
+    }
+
     await storage.clear();
+
     state = const AuthState(status: AuthStatus.unauthenticated);
 
-    // Revoke on the server without making the user wait for it.
     if (token != null) {
       unawaited(
         ref.read(authRepositoryProvider).signOut(token).catchError((_) {}),
