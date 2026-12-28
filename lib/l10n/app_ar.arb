@@ -353,7 +353,6 @@
   "bookFormSaveFailed": "حدث خطأ، حاول مرة أخرى.",
   "bookFormSaved": "تم حفظ الكتاب",
   "errorAlreadyReviewed": "لقد قمت بتقييم هذا الكتاب مسبقاً.",
-<<<<<<< HEAD
   "reviewSubmittedSuccessfully" : "تم إرسال التقييم بنجاح",
   "writeReview" : "أضف تقييماً",
   "reviewCommentHint" : "شاركنا رأيك حول هذا الكتاب...",
@@ -372,8 +371,7 @@
   "homeRecent": "صدرت حديثاً",
   "homeTopRated": "الأعلى تقييماً",
   "homeSeeAll": "عرض الكل"
-}
-=======
+  
   "reviewSubmittedSuccessfully": "تم إرسال التقييم بنجاح",
   "writeReview": "أضف تقييماً",
   "reviewCommentHint": "شاركنا رأيك حول هذا الكتاب...",
@@ -397,4 +395,3 @@
   "delete" : "حذف",
   "emailAlreadyExists": "لديك بالفعل حساب؟ سجل الدخول من شاشة تسجيل الدخول."
 }
->>>>>>> 42c6dc40a48021d1935c895da82ca63c5dfe9a20

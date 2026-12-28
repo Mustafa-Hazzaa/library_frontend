@@ -279,10 +279,7 @@
   "pay":"Pay",
   "imbalance":"Not enough balance",
   "need":"You need",
-<<<<<<< HEAD
 
-=======
->>>>>>> 42c6dc40a48021d1935c895da82ca63c5dfe9a20
   "passwordsDoNotMatch": "Passwords do not match",
   "authConfirmPasswordLabel": "Confirm password",
   "authConfirmPasswordHint": "Enter your password again",
@@ -393,7 +390,6 @@
   "yourComment" : "Your comment (optional)",
   "submitReview" :" Submit review",
   "howWouldYouRateThisBook": "How would you rate this book?",
-<<<<<<< HEAD
 
   "homeGreeting": "Hello,",
   "homeReturnSoon": "Return soon",
@@ -406,7 +402,6 @@
   "homeRecent": "Recently published",
   "homeTopRated": "Top rated",
   "homeSeeAll": "See all"
-=======
   "yourReview": "Your review",
 "reviewBy": "Review by {name}",
 "@reviewBy": {
@@ -423,6 +418,4 @@
 "cancelReviewDelete": "Cancel",
 "deleteReviewFailed": "Could not delete the review. Please try again.",
 "emailAlreadyExists": "Already have an account? Log in from the login screen."
-  
->>>>>>> 42c6dc40a48021d1935c895da82ca63c5dfe9a20
 }

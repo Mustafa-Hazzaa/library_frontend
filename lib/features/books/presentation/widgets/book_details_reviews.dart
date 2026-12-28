@@ -24,12 +24,6 @@ class BookDetailsReviews extends ConsumerWidget {
 
   final Book book;
 
-<<<<<<< HEAD
-  Future<void> _deleteReview(WidgetRef ref, int reviewId) async {
-  final repository = ref.read(booksRepositoryProvider);
-
-  await repository.deleteReview(reviewId: reviewId);
-=======
   Future<void> _deleteReview(
     WidgetRef ref,
     int reviewId,
@@ -37,7 +31,6 @@ class BookDetailsReviews extends ConsumerWidget {
     final repository = ref.read(booksRepositoryProvider);
 
     await repository.deleteReview(reviewId: reviewId,bookId: book.id);
->>>>>>> 42c6dc40a48021d1935c895da82ca63c5dfe9a20
 
   ref.invalidate(bookReviewsProvider(book.id));
   ref.invalidate(bookDetailsProvider(book.id));
@@ -179,40 +172,9 @@ class BookDetailsReviews extends ConsumerWidget {
                   );
                 }).toList(),
               ),
-<<<<<<< HEAD
-              items: reviews.map((review) {
-                final isMine =
-                    currentUserId != null && currentUserId == review.userId;
-
-                return Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 6,
-                    vertical: 4,
-                  ),
-                  child: ReviewCard(
-                    review: review,
-                    fullText: false,
-                    onTap: () => openReviewsPage(context, book),
-                    onLongPress: isMine
-                        ? () => showReviewActions(
-                            context,
-                            review,
-                            currentUserId: currentUserId,
-                            onDelete: () => _deleteReview(ref, review.id),
-                          )
-                        : null,
-                  ),
-                );
-              }).toList(),
-            );
-          },
-        ),
-      ],
-=======
           ],
         );
       },
->>>>>>> 42c6dc40a48021d1935c895da82ca63c5dfe9a20
     );
   }
 }

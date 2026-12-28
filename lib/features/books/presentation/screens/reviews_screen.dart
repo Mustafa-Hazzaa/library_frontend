@@ -5,11 +5,7 @@ import '../../../../core/widgets/l10n.dart';
 import '../../../auth/presentation/providers/auth_notifier.dart';
 import '../../data/repositories/books_repository_provider.dart';
 import '../../domain/entities/book.dart';
-<<<<<<< HEAD
-import '../widgets/submit_review.dart';
-=======
 import '../providers/book_details_provider.dart';
->>>>>>> 42c6dc40a48021d1935c895da82ca63c5dfe9a20
 import '../providers/book_reviews_provider.dart';
 import '../widgets/submit_review.dart';
 import '../widgets/rating_summary.dart';
