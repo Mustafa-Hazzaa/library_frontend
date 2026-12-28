@@ -376,7 +376,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authWelcomeBackSub => 'Pick up where you left off.';
 
   @override
-  String get authIdLabel => 'Phone number';
+  String get authIdLabel => 'Identifier';
 
   @override
   String get authPasswordLabel => 'Password';
@@ -1009,4 +1009,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get emailAlreadyExists =>
       'Already have an account? Log in from the login screen.';
+
+  @override
+  String get logInIdHint => 'Phone number or email';
+
+  @override
+  String get deliveryStatus => 'Delivery status';
+
+  @override
+  String get cancelOrder => 'Cancel order';
+
+  @override
+  String get paymentStatusPaid => 'Paid';
+
+  @override
+  String get paymentStatusUnpaid => 'Unpaid';
 }

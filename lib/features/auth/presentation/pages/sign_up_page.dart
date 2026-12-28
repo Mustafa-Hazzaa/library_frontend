@@ -1,5 +1,6 @@
 import '../../../../core/widgets/address_field.dart';
 import '../../../../core/errors/app_error.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
@@ -34,6 +35,12 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
   final _name = TextEditingController();
   final _password = TextEditingController();
 
+  // Keyboard navigation
+  final _phoneFocus = FocusNode();
+  final _emailFocus = FocusNode();
+  final _passwordFocus = FocusNode();
+  final _confirmPasswordFocus = FocusNode();
+
   AppError? _error;
 
   @override
@@ -47,11 +54,20 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
   void dispose() {
     _name.dispose();
     _password.dispose();
+
+    _phoneFocus.dispose();
+    _emailFocus.dispose();
+    _passwordFocus.dispose();
+    _confirmPasswordFocus.dispose();
+
     super.dispose();
   }
 
   Future<void> _register() async {
+    if (ref.read(authControllerProvider)) return;
+
     FocusScope.of(context).unfocus();
+
     final form = _formKey.currentState;
 
     if (form == null || !form.saveAndValidate()) {
@@ -75,7 +91,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
             address: address == null || address.isEmpty ? null : address,
           )
           .then((error) {
-            // Ask the password manager to save, only after a successful sign-up.
+            // Ask the password manager to save after successful sign-up.
             if (error == null) TextInput.finishAutofillContext();
             return error;
           }),
@@ -88,6 +104,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
         .signInWithGoogle(animate: true);
 
     if (!mounted) return;
+
     setState(() => _error = result.error);
 
     if (result.needsRegistration) {
@@ -96,6 +113,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
     }
 
     final user = result.user;
+
     if (user != null && !user.needsSetup) {
       BookScope.of(context).enterFromShelf(user);
     }
@@ -138,7 +156,6 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Full name
                 BookTextField(
                   name: 'name',
                   label: context.l10n.authFullNameLabel,
@@ -147,11 +164,12 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                   controller: _name,
                   validator: AppValidators.fullName(context),
                   autofillHints: const [AutofillHints.name],
+                  textInputAction: TextInputAction.next,
+                  onSubmitted: (_) => _phoneFocus.requestFocus(),
                 ),
 
                 const SizedBox(height: 14),
 
-                // Phone number
                 BookTextField(
                   name: 'phone_number',
                   label: context.l10n.authPhoneNumberLabel,
@@ -160,11 +178,13 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                   keyboardType: TextInputType.phone,
                   validator: AppValidators.phoneNumber(context),
                   autofillHints: const [AutofillHints.telephoneNumber],
+                  focusNode: _phoneFocus,
+                  textInputAction: TextInputAction.next,
+                  onSubmitted: (_) => _emailFocus.requestFocus(),
                 ),
 
                 const SizedBox(height: 14),
 
-                // Email
                 BookTextField(
                   name: 'email',
                   label: context.l10n.authEmailLabel,
@@ -173,11 +193,13 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                   keyboardType: TextInputType.emailAddress,
                   validator: AppValidators.email(context),
                   autofillHints: const [AutofillHints.email],
+                  focusNode: _emailFocus,
+                  textInputAction: TextInputAction.next,
+                  onSubmitted: (_) => _passwordFocus.requestFocus(),
                 ),
 
                 const SizedBox(height: 14),
 
-                // Password
                 BookPasswordField(
                   name: 'password',
                   controller: _password,
@@ -186,11 +208,12 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                   textInputAction: TextInputAction.next,
                   showStrength: true,
                   isNewPassword: true,
+                  focusNode: _passwordFocus,
+                  onSubmitted: (_) => _confirmPasswordFocus.requestFocus(),
                 ),
 
                 const SizedBox(height: 14),
 
-                // Confirm password
                 BookTextField(
                   name: 'password_confirmation',
                   label: context.l10n.authConfirmPasswordLabel,
@@ -198,6 +221,8 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                   icon: Icons.lock_outline,
                   obscure: true,
                   autofillHints: const [AutofillHints.newPassword],
+                  focusNode: _confirmPasswordFocus,
+                  textInputAction: TextInputAction.done,
                   validator: (value) {
                     return AppValidators.confirmPassword(
                       context,
@@ -216,8 +241,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
 
                 const SizedBox(height: 14),
 
-                // Address
-                const AddressField(),
+                AddressField(onSubmitted: (_) => _register()),
               ],
             ),
           ),

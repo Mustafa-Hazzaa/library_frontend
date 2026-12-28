@@ -11,6 +11,8 @@ Order({
     required this.items,
     required this.address,
     required this.isPaid,
+    required this.paymentMethod,
+    required this.deliveryStatus,
   });
 
   final int id;
@@ -22,4 +24,6 @@ Order({
   final String status;
   final String address;
   final bool isPaid;
+  final String paymentMethod;
+  final String deliveryStatus;
 }

@@ -41,10 +41,10 @@ class AuthRemoteDataSource {
   // LOGIN
   // ==================================================
 
-  Future<String> signIn(String phone, String password) async {
+  Future<String> signIn({String? phone , String? email,required String password}) async {
     final response = await _dio.post(
       '/login',
-      data: {'phone_number': phone, 'password': password},
+      data: {'phone_number': phone, 'email': email, 'password': password},
     );
 
     return response.data['token'];

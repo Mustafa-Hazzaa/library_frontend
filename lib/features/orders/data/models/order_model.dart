@@ -1,4 +1,5 @@
  import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:library_frontend/features/cart/domain/entities/cart_order.dart';
 import '../../domain/entities/order.dart';
 import 'order_item_model.dart';
 part 'order_model.freezed.dart';
@@ -22,6 +23,10 @@ part 'order_model.g.dart';
       required double dailyRate,
       @JsonKey(name: 'order_items')
       required List<OrderItemModel> orderItems,
+      @JsonKey(name: 'payment_method')
+      required String paymentMethod,
+      @JsonKey(name: 'delivery_status')
+      required String deliveryStatus,
     }) = _OrderModel;
 
     factory OrderModel.fromJson(Map<String, dynamic> json) =>
@@ -38,6 +43,8 @@ part 'order_model.g.dart';
         address: address,
         isPaid: isPaid,
         items: orderItems.map((item) => item.toEntity()).toList(),
+        paymentMethod: paymentMethod,
+        deliveryStatus: deliveryStatus,
       );
   }
   }

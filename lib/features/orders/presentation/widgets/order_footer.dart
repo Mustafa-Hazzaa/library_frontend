@@ -12,21 +12,29 @@ class OrderFooter extends StatelessWidget {
     required this.order,
     required this.pageController,
     required this.total,
+    required this.onCancel,
   });
 
   final Order order;
   final PageTurnController pageController;
   final int total;
+  final VoidCallback onCancel;
 
   static const _muted = Color(0xFF817967);
   static const _green = Color(0xFF557B59);
   static const _paper = Color(0xFFF0E8D6);
   static const _binder = Color(0xFF202923);
   static const _accent = Color(0xFF4F7A5A);
+  static const _line = Color(0xFFD8C9AE);
 
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
+    late final orderStatus = OrderStatus.values.firstWhere(
+      (e) => e.name == order.status.toLowerCase(),
+      orElse: () => OrderStatus.pending,
+    );
+    final isPending = orderStatus == OrderStatus.pending;
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -45,22 +53,40 @@ class OrderFooter extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Expanded(
-                  child: Center(
-                    child: BillStamp(
-                      status: OrderStatus.values.firstWhere(
-                        (e) => e.name == order.status.toLowerCase(),
-                        orElse: () => OrderStatus.pending,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Center(
+                        child: BillStamp(
+                          status: orderStatus,
+                          width: 155,
+                          angle: -12,
+                        ),
                       ),
-                      width: 155,
-                      angle: -12,
-                    ),
+
+                      if (isPending)
+                        TextButton.icon(
+                          onPressed: onCancel,
+                          style: TextButton.styleFrom(
+                            foregroundColor: Colors.red.shade700,
+                            visualDensity: VisualDensity.compact,
+                          ),
+                          icon: const Icon(
+                            Icons.cancel_outlined,
+                            size: 16,
+                          ),
+                          label:  Text(context.l10n.cancelOrder),
+                        ),
+                    ],
                   ),
                 ),
+
                 Container(
                   width: 1,
                   height: 95,
-                  color: const Color(0xFFD8C9AE),
+                  color: _line,
                 ),
+
                 Expanded(
                   flex: 2,
                   child: Column(
@@ -76,6 +102,7 @@ class OrderFooter extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 4),
+
                       Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
@@ -104,7 +131,7 @@ class OrderFooter extends StatelessWidget {
                                 ),
                                 const SizedBox(width: 4),
                                 Text(
-                                  order.isPaid ? 'Paid' : 'Unpaid',
+                                  order.isPaid ? context.l10n.paymentStatusPaid : context.l10n.paymentStatusUnpaid,
                                   style: text.bodySmall?.copyWith(
                                     color: order.isPaid
                                         ? _green
@@ -127,16 +154,42 @@ class OrderFooter extends StatelessWidget {
                           ),
                         ],
                       ),
+
+                      const SizedBox(height: 6),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          const Icon(
+                            Icons.account_balance_wallet_outlined,
+                            size: 16,
+                            color: _muted,
+                          ),
+                          const SizedBox(width: 5),
+                          Flexible(
+                            child: Text(
+                              order.paymentMethod,
+                              textAlign: TextAlign.end,
+                              style: text.bodySmall?.copyWith(
+                                color: _muted,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+
                       const SizedBox(height: 4),
                       const Divider(
-                        color: Color(0xFFD8C9AE),
+                        color: _line,
                         height: 1,
                       ),
                       const SizedBox(height: 4),
                       Text(
                         context.l10n.thanks,
                         textAlign: TextAlign.end,
-                        style: text.bodySmall?.copyWith(color: _muted),
+                        style: text.bodySmall?.copyWith(
+                          color: _muted,
+                        ),
                       ),
                     ],
                   ),

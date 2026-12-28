@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:page_turn_animation/page_turn_animation.dart';
 
@@ -41,6 +42,7 @@ class OrderPage extends StatelessWidget {
             order: order,
             pageController: pageController,
             total: total,
+            onCancel: () => {},
           ),
         ],
       ),

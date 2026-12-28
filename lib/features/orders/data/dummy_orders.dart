@@ -119,6 +119,8 @@ Order _order({
     totalAmount: total,
     isPaid: isPaid,
     items: items,
+    paymentMethod: isPaid ? 'paid' : 'unpaid',
+    deliveryStatus: 'delivered',
   );
 }
 

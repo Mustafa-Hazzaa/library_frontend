@@ -4,7 +4,10 @@ import '../../../../core/widgets/l10n.dart';
 import '../../domain/entities/order.dart';
 
 class OrderStatistics extends StatelessWidget {
-  const OrderStatistics({super.key, required this.order});
+  const OrderStatistics({
+    super.key,
+    required this.order,
+  });
 
   final Order order;
 
@@ -27,6 +30,21 @@ class OrderStatistics extends StatelessWidget {
                 '\$${order.dailyRate.toStringAsFixed(2)}',
                 context.l10n.pricePerBookPerDay,
               ),
+
+              const SizedBox(
+                height: 40,
+                child: VerticalDivider(
+                  width: 16,
+                  thickness: 1,
+                  color: _line,
+                ),
+              ),
+
+              _stat(
+                text,
+                order.deliveryStatus,
+                context.l10n.deliveryStatus,
+              ),
             ],
           ),
         ),
@@ -41,6 +59,7 @@ class OrderStatistics extends StatelessWidget {
         children: [
           Text(
             value,
+            textAlign: TextAlign.center,
             style: text.headlineSmall?.copyWith(
               color: _ink,
               fontWeight: FontWeight.bold,

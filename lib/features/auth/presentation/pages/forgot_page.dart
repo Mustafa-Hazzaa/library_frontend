@@ -92,6 +92,8 @@ class _ForgotPageState extends ConsumerState<ForgotPage>
   }
 
   Future<void> _send() async {
+    if (ref.read(authControllerProvider)) return;
+
     FocusScope.of(context).unfocus();
 
     if (!(_formKey.currentState?.saveAndValidate() ?? false)) {
@@ -159,6 +161,8 @@ class _ForgotPageState extends ConsumerState<ForgotPage>
             icon: Icons.phone_outlined,
             controller: _phone,
             keyboardType: TextInputType.phone,
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) => _send(),
             validator: AppValidators.phoneNumber(context),
           ),
           const SizedBox(height: 14),

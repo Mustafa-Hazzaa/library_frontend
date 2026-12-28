@@ -18,3 +18,8 @@ Future<List<Order>> orders(Ref ref) {
 Future<List<Order>> pendingOrders(Ref ref) {
   return ref.watch(ordersRepositoryProvider).getPendingOrders();
 }
+
+// @riverpod
+// Future<List<Order>> cancelledOrders(Ref ref) {
+//   return ref.watch(ordersRepositoryProvider).getCancelledOrders();
+// }

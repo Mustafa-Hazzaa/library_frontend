@@ -116,7 +116,7 @@
   "authBack": "رجوع",
   "authWelcomeBack": "أهلاً بعودتك.",
   "authWelcomeBackSub": "أكمل من حيث توقفت.",
-  "authIdLabel": "رقم الهاتف",
+  "authIdLabel": "المعرف الخاص بك",
   "authPasswordLabel": "كلمة المرور",
   "authPasswordHint": "كلمة المرور الخاصة بك",
   "authPasswordHint8": "8 أحرف على الأقل",
@@ -370,5 +370,10 @@
   "cancelReviewDelete": "إلغاء",
   "deleteReviewFailed": "تعذر حذف التقييم. يرجى المحاولة مرة أخرى.",
   "delete" : "حذف",
-  "emailAlreadyExists": "لديك بالفعل حساب؟ سجل الدخول من شاشة تسجيل الدخول."
+  "emailAlreadyExists": "لديك بالفعل حساب؟ سجل الدخول من شاشة تسجيل الدخول.",
+  "logInIdHint": "رقم الهاتف أو البريد الإلكتروني",
+  "deliveryStatus" : "حالة التوصيل",
+  "cancelOrder": "إلغاء الطلب",
+  "paymentStatusPaid" :"مدفوع",
+  "paymentStatusUnpaid" :"غير مدفوع"
 }

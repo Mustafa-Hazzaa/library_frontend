@@ -386,7 +386,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authWelcomeBackSub => 'أكمل من حيث توقفت.';
 
   @override
-  String get authIdLabel => 'رقم الهاتف';
+  String get authIdLabel => 'المعرف الخاص بك';
 
   @override
   String get authPasswordLabel => 'كلمة المرور';
@@ -1006,4 +1006,19 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get emailAlreadyExists =>
       'لديك بالفعل حساب؟ سجل الدخول من شاشة تسجيل الدخول.';
+
+  @override
+  String get logInIdHint => 'رقم الهاتف أو البريد الإلكتروني';
+
+  @override
+  String get deliveryStatus => 'حالة التوصيل';
+
+  @override
+  String get cancelOrder => 'إلغاء الطلب';
+
+  @override
+  String get paymentStatusPaid => 'مدفوع';
+
+  @override
+  String get paymentStatusUnpaid => 'غير مدفوع';
 }

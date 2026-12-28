@@ -722,7 +722,7 @@ abstract class AppLocalizations {
   /// No description provided for @authIdLabel.
   ///
   /// In en, this message translates to:
-  /// **'Phone number'**
+  /// **'Identifier'**
   String get authIdLabel;
 
   /// No description provided for @authPasswordLabel.
@@ -1900,6 +1900,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Already have an account? Log in from the login screen.'**
   String get emailAlreadyExists;
+
+  /// No description provided for @logInIdHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number or email'**
+  String get logInIdHint;
+
+  /// No description provided for @deliveryStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery status'**
+  String get deliveryStatus;
+
+  /// No description provided for @cancelOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel order'**
+  String get cancelOrder;
+
+  /// No description provided for @paymentStatusPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get paymentStatusPaid;
+
+  /// No description provided for @paymentStatusUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid'**
+  String get paymentStatusUnpaid;
 }
 
 class _AppLocalizationsDelegate

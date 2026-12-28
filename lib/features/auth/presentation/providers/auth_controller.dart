@@ -91,9 +91,9 @@ class AuthController extends _$AuthController {
   // LOGIN
   // ==========================
 
-  Future<AuthResult> signIn({required String phone, required String password}) {
+  Future<AuthResult> signIn({String? phone, String? email, required String password}) {
     return _run((r) async {
-      final token = await r.signIn(phone, password);
+      final token = await r.signIn(phone: phone, email: email, password: password);
 
       return _startSession(r, token, animate: true);
     });
