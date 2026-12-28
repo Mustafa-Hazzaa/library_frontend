@@ -409,5 +409,9 @@
 "deliveryStatus" : "Delivery status",
 "cancelOrder": "Cancel order",
 "paymentStatusPaid" :"Paid",
-"paymentStatusUnpaid" :"Unpaid"
+"paymentStatusUnpaid" :"Unpaid",
+"cancelOrderTitle"  : "Cancel order?",
+"cancelOrderConfirmation" : "Are you sure you want to cancel this order? This action cannot be undone.",
+"cancelOrderFailed" : "Could not cancel the order. Please try again.",
+"goBack" : "Go back"
 }

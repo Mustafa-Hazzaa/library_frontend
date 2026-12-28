@@ -86,19 +86,15 @@ class _CartScreenState extends ConsumerState<CartScreen> {
       if (agreed != true || !mounted) return;
     }
 
-    try {
-      await ref.read(checkoutProvider.notifier).placeOrder(order);
-    } catch (_) {
-      if (!mounted) return;
+    final error = await ref.read(checkoutProvider.notifier).placeOrder(order);
+    if (!mounted) return;
+    if (error != null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.orderFailedMessage)),
+        SnackBar(content: Text(error.resolve(context.l10n))),
       );
       return;
     }
- 
- 
-    if (!mounted) return;
- 
+
     setState(() {
       _selecting = false;
       _selectedIds.clear();

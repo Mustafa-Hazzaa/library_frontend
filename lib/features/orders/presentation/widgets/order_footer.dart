@@ -26,231 +26,259 @@ class OrderFooter extends StatelessWidget {
   static const _binder = Color(0xFF202923);
   static const _accent = Color(0xFF4F7A5A);
   static const _line = Color(0xFFD8C9AE);
+  static const _danger = Color(0xFFB5453C);
+
+  OrderStatus get _status => OrderStatus.values.firstWhere(
+    (e) => e.name == order.status.toLowerCase(),
+    orElse: () => OrderStatus.pending,
+  );
 
   @override
   Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    late final orderStatus = OrderStatus.values.firstWhere(
-      (e) => e.name == order.status.toLowerCase(),
-      orElse: () => OrderStatus.pending,
-    );
-    final isPending = orderStatus == OrderStatus.pending;
-
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: const BoxDecoration(
         color: _paper,
-        border: Border(
-          top: BorderSide(color: Color(0xFFDED2BC)),
-        ),
+        border: Border(top: BorderSide(color: _line)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Directionality(
-            textDirection: TextDirection.ltr,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Expanded(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Center(
-                        child: BillStamp(
-                          status: orderStatus,
-                          width: 155,
-                          angle: -12,
-                        ),
-                      ),
-
-                      if (isPending)
-                        TextButton.icon(
-                          onPressed: onCancel,
-                          style: TextButton.styleFrom(
-                            foregroundColor: Colors.red.shade700,
-                            visualDensity: VisualDensity.compact,
-                          ),
-                          icon: const Icon(
-                            Icons.cancel_outlined,
-                            size: 16,
-                          ),
-                          label:  Text(context.l10n.cancelOrder),
-                        ),
-                    ],
-                  ),
-                ),
-
-                Container(
-                  width: 1,
-                  height: 95,
-                  color: _line,
-                ),
-
-                Expanded(
-                  flex: 2,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        context.l10n.totalAmount,
-                        style: const TextStyle(
-                          color: _muted,
-                          fontSize: 13,
-                          letterSpacing: 3,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: order.isPaid
-                                  ? const Color(0xFFE0EBDD)
-                                  : const Color(0xFFF4DEDA),
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  order.isPaid
-                                      ? Icons.check_circle_outline
-                                      : Icons.money_off_rounded,
-                                  size: 14,
-                                  color: order.isPaid
-                                      ? _green
-                                      : Colors.red.shade700,
-                                ),
-                                const SizedBox(width: 4),
-                                Text(
-                                  order.isPaid ? context.l10n.paymentStatusPaid : context.l10n.paymentStatusUnpaid,
-                                  style: text.bodySmall?.copyWith(
-                                    color: order.isPaid
-                                        ? _green
-                                        : Colors.red.shade700,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 4),
-                          Flexible(
-                            child: Text(
-                              '\$${order.totalAmount.toStringAsFixed(2)}',
-                              style: text.headlineMedium?.copyWith(
-                                color: _green,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-
-                      const SizedBox(height: 6),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          const Icon(
-                            Icons.account_balance_wallet_outlined,
-                            size: 16,
-                            color: _muted,
-                          ),
-                          const SizedBox(width: 5),
-                          Flexible(
-                            child: Text(
-                              order.paymentMethod,
-                              textAlign: TextAlign.end,
-                              style: text.bodySmall?.copyWith(
-                                color: _muted,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-
-                      const SizedBox(height: 4),
-                      const Divider(
-                        color: _line,
-                        height: 1,
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        context.l10n.thanks,
-                        textAlign: TextAlign.end,
-                        style: text.bodySmall?.copyWith(
-                          color: _muted,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-
-          _buildFooter(total),
+          _buildSummary(context),
+          if (_status == OrderStatus.pending) ...[
+            const SizedBox(height: 8),
+            _buildTearLine(),
+            _buildCancelButton(context),
+          ] else
+            const SizedBox(height: 2),
+          _buildNavigation(),
         ],
       ),
     );
   }
 
-  Widget _buildFooter(int total) {
+  Widget _buildSummary(BuildContext context) {
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Row(
+        children: [
+          Expanded(
+            child: Center(
+              child: BillStamp(status: _status, width: 100, angle: -12),
+            ),
+          ),
+          Container(width: 1, height: 65, color: _line),
+          Expanded(flex: 2, child: _buildAmount(context)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildAmount(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+              Text(
+                context.l10n.totalAmount,
+                style: const TextStyle(
+                  color: _muted,
+                  fontSize: 12,
+                  letterSpacing: 1.5,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                '\$${order.totalAmount.toStringAsFixed(2)}',
+                style: const TextStyle(
+                  color: _green,
+                  fontSize: 17,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+          const SizedBox(height: 2),
+          _buildPaymentStatus(context),
+           if (_status != OrderStatus.pending) ...[
+          Divider(color: _line),
+          Text(
+            context.l10n.thanks,
+            style: const TextStyle(color: _muted, fontSize: 10),
+          ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTearLine() {
+    return Row(
+      children: List.generate(
+        20,
+        (index) => Expanded(
+          child: Container(
+            height: 1.5,
+            margin: const EdgeInsets.symmetric(horizontal: 2),
+            color: _line,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPaymentStatus(BuildContext context) {
+    final color = order.isPaid ? _green : _danger;
+
+    return Wrap(
+      alignment: WrapAlignment.end,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 4,
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+          decoration: BoxDecoration(
+            color: order.isPaid
+                ? const Color(0xFFE0EBDD)
+                : const Color(0xFFF4DEDA),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                order.isPaid
+                    ? Icons.check_circle_outline
+                    : Icons.money_off_rounded,
+                size: 12,
+                color: color,
+              ),
+              const SizedBox(width: 3),
+              Text(
+                order.isPaid
+                    ? context.l10n.paymentStatusPaid
+                    : context.l10n.paymentStatusUnpaid,
+                style: TextStyle(
+                  color: color,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const Icon(
+          Icons.account_balance_wallet_outlined,
+          size: 12,
+          color: _muted,
+        ),
+        Text(
+          order.paymentMethod,
+          style: const TextStyle(color: _muted, fontSize: 10),
+        ),
+      ],
+    );
+  }
+
+Widget _buildCancelButton(BuildContext context) {
+  return SizedBox(
+    height: 24,
+    width: double.infinity,
+    child: TextButton.icon(
+      onPressed: () => _confirmCancel(context),
+      style: TextButton.styleFrom(
+        foregroundColor: _danger,
+        backgroundColor: Colors.transparent,
+        overlayColor: _danger.withValues(alpha: 0.15),
+        minimumSize: const Size.fromHeight(32),
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(6),
+        ),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      ),
+      icon: const Icon(
+        Icons.cancel_outlined,
+        size: 16,
+      ),
+      label: Text(
+        context.l10n.cancelOrder,
+        style: const TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    ),
+  );
+}
+
+  Future<void> _confirmCancel(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(context.l10n.cancelOrderTitle),
+        content: Text(context.l10n.cancelOrderConfirmation),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(context.l10n.goBack),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: TextButton.styleFrom(foregroundColor: _danger),
+            child: Text(context.l10n.cancelOrder),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true) {
+      onCancel();
+    }
+  }
+
+  Widget _buildNavigation() {
     return ListenableBuilder(
       listenable: pageController,
       builder: (context, child) {
-        final empty = total == 0;
-        final page = !empty && pageController.isAttached
-            ? pageController.page
-            : 0;
+        final attached = pageController.isAttached;
+        final page = attached && total > 0 ? pageController.page + 1 : 0;
 
         return Container(
-          height: 32,
-          padding: const EdgeInsets.symmetric(horizontal: 4),
+          height: 28,
           decoration: const BoxDecoration(
-            border: Border(
-              top: BorderSide(color: Color(0x14000000)),
-            ),
+            border: Border(top: BorderSide(color: _line)),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               IconButton(
+                padding: EdgeInsets.zero,
                 visualDensity: VisualDensity.compact,
-                onPressed: !empty &&
-                        pageController.isAttached &&
-                        pageController.hasPreviousPage
+                onPressed: attached && pageController.hasPreviousPage
                     ? pageController.previousPage
                     : null,
                 icon: const Icon(Icons.chevron_left_rounded),
+                iconSize: 20,
                 color: _accent,
                 disabledColor: Colors.black26,
               ),
               Text(
-                '${empty ? 0 : page + 1} / $total',
+                '$page / $total',
                 style: const TextStyle(
-                  fontSize: 13,
+                  fontSize: 11,
                   fontWeight: FontWeight.w600,
                   color: _binder,
                 ),
               ),
               IconButton(
+                padding: EdgeInsets.zero,
                 visualDensity: VisualDensity.compact,
-                onPressed: !empty &&
-                        pageController.isAttached &&
-                        pageController.hasNextPage
+                onPressed: attached && pageController.hasNextPage
                     ? pageController.nextPage
                     : null,
                 icon: const Icon(Icons.chevron_right_rounded),
+                iconSize: 20,
                 color: _accent,
                 disabledColor: Colors.black26,
               ),

@@ -223,7 +223,7 @@ return $default(_that.id,_that.title,_that.description,_that.available,_that.pub
 @JsonSerializable()
 
 class _BookModel extends BookModel {
-  const _BookModel({required this.id, required this.title, required this.description, required this.available, @JsonKey(name: 'published_year') required this.publicationYear, @JsonKey(name: 'avg_rating') required this.averageRating, required this.genre, required this.author, @JsonKey(name: 'image_url') this.coverImageUrl}): super._();
+  const _BookModel({required this.id, required this.title, required this.description, required this.available, @JsonKey(name: 'published_year') required this.publicationYear, @JsonKey(name: 'avg_rating') required this.averageRating, required this.genre, this.author = '', @JsonKey(name: 'image_url') this.coverImageUrl}): super._();
   factory _BookModel.fromJson(Map<String, dynamic> json) => _$BookModelFromJson(json);
 
 @override final  int id;
@@ -233,7 +233,7 @@ class _BookModel extends BookModel {
 @override@JsonKey(name: 'published_year') final  int publicationYear;
 @override@JsonKey(name: 'avg_rating') final  String averageRating;
 @override final  String genre;
-@override final  String author;
+@override@JsonKey() final  String author;
 @override@JsonKey(name: 'image_url') final  String? coverImageUrl;
 
 /// Create a copy of BookModel

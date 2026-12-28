@@ -19,7 +19,7 @@ abstract class BookModel with _$BookModel {
     @JsonKey(name: 'avg_rating')
     required String averageRating,
     required String genre,
-    required String author,
+    @Default('') String author,
     @JsonKey(name: 'image_url')
     String? coverImageUrl,
   }) = _BookModel;

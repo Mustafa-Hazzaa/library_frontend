@@ -5,6 +5,8 @@ import '../../domain/entities/order_item.dart';
 part 'order_item_model.freezed.dart';
 part 'order_item_model.g.dart';
 
+double toDouble(Object value) => double.parse(value.toString());
+
 
   @freezed
   abstract class OrderItemModel with _$OrderItemModel{
@@ -14,12 +16,15 @@ part 'order_item_model.g.dart';
       required int id,
       @JsonKey(name: "borrowing_days")
       required int borrowingDays,
-      required int subtotal,
+      @JsonKey(fromJson: toDouble)
+      required double subtotal,
+      @JsonKey(name: 'daily_rate', fromJson: toDouble)
+      required double dailyRate,
       required String status,
       @JsonKey(name : "borrowed_at")
-      required String borrowedAt,
+      String? borrowedAt,
       @JsonKey(name : "due_at")
-      required String dueAt,
+      String? dueAt,
       @JsonKey(name: "book")
       required BookModel bookModel,
     }) = _OrderItemModel;
@@ -32,6 +37,7 @@ part 'order_item_model.g.dart';
         id: id,
         borrowingDays: borrowingDays,
         subtotal: subtotal,
+        dailyRate: dailyRate,
         status: status,
         dueAt: dueAt,
         book: bookModel.toEntity(),

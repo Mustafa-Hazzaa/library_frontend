@@ -1,5 +1,8 @@
 
 
+import 'package:dio/dio.dart';
+
+import '../../../../core/errors/error_mapper.dart';
 import '../../domain/entities/create_order_item.dart';
 import '../../domain/entities/order.dart';
 import '../../domain/repositories/books_repository.dart';
@@ -13,33 +16,34 @@ class OrdersRepositoryImpl implements OrdersRepository {
     required this._remoteDataSource,
   });
 
+  Future<T> _guard<T>(Future<T> Function() job) async {
+    try {
+      return await job();
+    } on DioException catch (e) {
+      throw ErrorMapper.fromDioException(e);
+    }
+  }
+
   @override
-  Future<List<Order>> getOrders() async {
+  Future<List<Order>> getOrders() => _guard(() async {
     final result = await _remoteDataSource.getOrders();
-
     return result.map((order) => order.toEntity()).toList();
-  }
+  });
 
   @override
-  Future<List<Order>> getPendingOrders() async {
+  Future<List<Order>> getPendingOrders() => _guard(() async {
     final result = await _remoteDataSource.getPendingOrders();
-
     return result.map((order) => order.toEntity()).toList();
-  }
+  });
 
   @override
-  Future<String> cancelOrder(int id) {
-    return _remoteDataSource.cancelOrder(id);
-  }
+  Future<String> cancelOrder(int id) =>
+      _guard(() => _remoteDataSource.cancelOrder(id));
 
   @override
-  Future<Order> createOrder(List<CreateOrderItem> orderItems) async {
-    final models = orderItems
-        .map((item) => CreateOrderItemModel.fromEntity(item))
-        .toList();
-
+  Future<Order> createOrder(List<CreateOrderItem> orderItems) => _guard(() async {
+    final models = orderItems.map(CreateOrderItemModel.fromEntity).toList();
     final result = await _remoteDataSource.createOrder(models);
-
     return result.toEntity();
-  }
+  });
 }

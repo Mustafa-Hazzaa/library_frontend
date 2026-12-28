@@ -1930,6 +1930,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unpaid'**
   String get paymentStatusUnpaid;
+
+  /// No description provided for @cancelOrderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel order?'**
+  String get cancelOrderTitle;
+
+  /// No description provided for @cancelOrderConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to cancel this order? This action cannot be undone.'**
+  String get cancelOrderConfirmation;
+
+  /// No description provided for @cancelOrderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not cancel the order. Please try again.'**
+  String get cancelOrderFailed;
+
+  /// No description provided for @goBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get goBack;
 }
 
 class _AppLocalizationsDelegate

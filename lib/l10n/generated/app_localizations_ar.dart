@@ -1021,4 +1021,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get paymentStatusUnpaid => 'غير مدفوع';
+
+  @override
+  String get cancelOrderTitle => 'إلغاء الطلب؟';
+
+  @override
+  String get cancelOrderConfirmation =>
+      'هل أنت متأكد أنك تريد إلغاء هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get cancelOrderFailed => 'تعذر إلغاء الطلب. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get goBack => 'العودة';
 }

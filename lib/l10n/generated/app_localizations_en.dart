@@ -1024,4 +1024,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paymentStatusUnpaid => 'Unpaid';
+
+  @override
+  String get cancelOrderTitle => 'Cancel order?';
+
+  @override
+  String get cancelOrderConfirmation =>
+      'Are you sure you want to cancel this order? This action cannot be undone.';
+
+  @override
+  String get cancelOrderFailed =>
+      'Could not cancel the order. Please try again.';
+
+  @override
+  String get goBack => 'Go back';
 }

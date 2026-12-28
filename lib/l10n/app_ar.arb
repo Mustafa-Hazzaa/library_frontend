@@ -375,5 +375,9 @@
   "deliveryStatus" : "حالة التوصيل",
   "cancelOrder": "إلغاء الطلب",
   "paymentStatusPaid" :"مدفوع",
-  "paymentStatusUnpaid" :"غير مدفوع"
+  "paymentStatusUnpaid" :"غير مدفوع",
+  "cancelOrderTitle"  : "إلغاء الطلب؟",
+  "cancelOrderConfirmation" : "هل أنت متأكد أنك تريد إلغاء هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء.",
+  "cancelOrderFailed" : "تعذر إلغاء الطلب. يرجى المحاولة مرة أخرى.",
+  "goBack" : "العودة"
 }

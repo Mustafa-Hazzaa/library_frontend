@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:library_frontend/features/orders/data/repositories/orders_repository_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:page_turn_animation/page_turn_animation.dart';
 
-
-import '../providers/orders_provider.dart';
-import '../../data/repositories/orders_repository_provider.dart';
+import '../../../../core/errors/app_error.dart';
+import '../../../../core/errors/app_exception.dart';
+import '../../../../core/errors/error_code.dart';
+import '../../../../core/widgets/l10n.dart';
 import '../../domain/entities/order.dart';
 import '../providers/orders_provider.dart';
 import '../widgets/empty_order_page.dart';
@@ -207,7 +207,6 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> {
     final ordersAsync = ref.watch(ordersProvider);
 
     return Scaffold(
-      
       body: SizedBox.expand(
         child: DecoratedBox(
           decoration: const BoxDecoration(
@@ -224,8 +223,13 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> {
                 loading: () => const Center(
                   child: CircularProgressIndicator(color: _accent),
                 ),
-                error: (error, stackTrace) =>
-                    Center(child: Text(error.toString())),
+                error: (error, stackTrace) {
+                  debugPrint('Orders error: $error\n$stackTrace');
+                  final appError = error is AppException
+                      ? AppError(error.code, error.message)
+                      : const AppError(ErrorCode.unknown);
+                  return Center(child: Text(appError.resolve(context.l10n)));
+                },
                 data: (orders) {
                   final filteredOrders = _filterOrders(orders);
 
@@ -243,7 +247,7 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> {
                           _resetPage();
                         },
                       ),
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 12),
                       Expanded(
                         child: Center(
                           child: ConstrainedBox(

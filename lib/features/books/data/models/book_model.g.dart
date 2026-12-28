@@ -14,7 +14,7 @@ _BookModel _$BookModelFromJson(Map<String, dynamic> json) => _BookModel(
   publicationYear: (json['published_year'] as num).toInt(),
   averageRating: json['avg_rating'] as String,
   genre: json['genre'] as String,
-  author: json['author'] as String,
+  author: json['author'] as String? ?? '',
   coverImageUrl: json['image_url'] as String?,
 );
 

@@ -52,7 +52,7 @@ class OrderHeader extends StatelessWidget {
                     ],
                   ),
                   Text(
-                    order.borrowedAt,
+                    order.orderedAt.split('T').first,
                     style: text.titleMedium?.copyWith(
                       color: _ink,
                       fontWeight: FontWeight.bold,
@@ -87,7 +87,7 @@ class OrderHeader extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 48),
               Expanded(
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.end,
