@@ -219,7 +219,6 @@
       }
     }
   },
-<<<<<<< HEAD
 
   "cart": "Cart",
   "emptyCartMessage": "No books in your cart yet, start adding some",
@@ -279,10 +278,8 @@
   "afterPay":"Balance after paying",
   "pay":"Pay",
   "imbalance":"Not enough balance",
-  "need":"You need"
-}
+  "need":"You need",
 
-=======
   "passwordsDoNotMatch": "Passwords do not match",
   "authConfirmPasswordLabel": "Confirm password",
   "authConfirmPasswordHint": "Enter your password again",
@@ -392,7 +389,17 @@
   "reviewCommentHint": "Share your thoughts about this book...",
   "yourComment" : "Your comment (optional)",
   "submitReview" :" Submit review",
-  "howWouldYouRateThisBook": "How would you rate this book?"
-  
+  "howWouldYouRateThisBook": "How would you rate this book?",
+
+  "homeGreeting": "Hello,",
+  "homeReturnSoon": "Return soon",
+  "homeReturnOverdue": "Overdue",
+  "homeDaysLeft": "{days, plural, =0{Due today} =1{1 day left} other{{days} days left}}",
+  "@homeDaysLeft": { "placeholders": { "days": { "type": "int" } } },
+  "homeOverdueBy": "{days, plural, =1{Overdue by 1 day} other{Overdue by {days} days}}",
+  "@homeOverdueBy": { "placeholders": { "days": { "type": "int" } } },
+  "homeGenres": "Browse by genre",
+  "homeRecent": "Recently published",
+  "homeTopRated": "Top rated",
+  "homeSeeAll": "See all"
 }
->>>>>>> 7c34b96efe162935f68ccea1116920abff17c0ce

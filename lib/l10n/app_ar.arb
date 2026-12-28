@@ -196,7 +196,6 @@
   "chooseAvatar": "اختر صورتك",
   "save": "حفظ",
   "chooseAvatarTitle": "اختر صورتك",
-<<<<<<< HEAD
   "save": "حفظ",
 
 
@@ -259,9 +258,8 @@
   "afterPay":"رصيدك بعد الدفع",
   "pay":"دفع",
   "imbalance":"لا يوجد رصيد كاف",
-  "need":"ينقصك"
-}
-=======
+  "need":"ينقصك",
+
   "passwordsDoNotMatch": "كلمتا المرور غير متطابقتين",
   "authConfirmPasswordLabel": "تأكيد كلمة المرور",
   "authConfirmPasswordHint": "أدخل كلمة المرور مرة أخرى",
@@ -355,7 +353,17 @@
   "reviewCommentHint" : "شاركنا رأيك حول هذا الكتاب...",
   "yourComment" : "تعليقك (اختياري)",
   "submitReview" : "إرسال التقييم",
-  "howWouldYouRateThisBook" : "كيف تقيم هذا الكتاب؟"
-  
+  "howWouldYouRateThisBook" : "كيف تقيم هذا الكتاب؟" ,
+
+  "homeGreeting": "مرحباً،",
+  "homeReturnSoon": "اقترب موعد الإرجاع",
+  "homeReturnOverdue": "تأخرت عن موعد الإرجاع",
+  "homeDaysLeft": "{days, plural, =0{آخر موعد اليوم} =1{متبقٍ يوم واحد} =2{متبقٍ يومان} few{متبقٍ {days} أيام} many{متبقٍ {days} يوماً} other{متبقٍ {days} يوم}}",
+  "@homeDaysLeft": { "placeholders": { "days": { "type": "int" } } },
+  "homeOverdueBy": "{days, plural, =1{متأخر بيوم واحد} =2{متأخر بيومين} few{متأخر بـ {days} أيام} many{متأخر بـ {days} يوماً} other{متأخر بـ {days} يوم}}",
+  "@homeOverdueBy": { "placeholders": { "days": { "type": "int" } } },
+  "homeGenres": "تصفّح حسب التصنيف",
+  "homeRecent": "صدرت حديثاً",
+  "homeTopRated": "الأعلى تقييماً",
+  "homeSeeAll": "عرض الكل"
 }
->>>>>>> 7c34b96efe162935f68ccea1116920abff17c0ce

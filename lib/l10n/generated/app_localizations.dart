@@ -1109,7 +1109,6 @@ abstract class AppLocalizations {
   /// **'Rating {rating} out of 5 stars'**
   String ratingOutOfFive(String rating);
 
-<<<<<<< HEAD
   /// No description provided for @cart.
   ///
   /// In en, this message translates to:
@@ -1257,7 +1256,7 @@ abstract class AppLocalizations {
   /// No description provided for @confirmingBorrow.
   ///
   /// In en, this message translates to:
-  /// **'Confirm borrow (count)'**
+  /// **'Confirm borrow ({count})'**
   String confirmingBorrow(int count);
 
   /// No description provided for @balanceReadingError.
@@ -1313,7 +1312,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You need'**
   String get need;
-=======
+
   /// No description provided for @passwordsDoNotMatch.
   ///
   /// In en, this message translates to:
@@ -1847,7 +1846,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How would you rate this book?'**
   String get howWouldYouRateThisBook;
->>>>>>> 7c34b96efe162935f68ccea1116920abff17c0ce
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello,'**
+  String get homeGreeting;
+
+  /// No description provided for @homeReturnSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Return soon'**
+  String get homeReturnSoon;
+
+  /// No description provided for @homeReturnOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get homeReturnOverdue;
+
+  /// No description provided for @homeDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Due today} =1{1 day left} other{{days} days left}}'**
+  String homeDaysLeft(int days);
+
+  /// No description provided for @homeOverdueBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Overdue by 1 day} other{Overdue by {days} days}}'**
+  String homeOverdueBy(int days);
+
+  /// No description provided for @homeGenres.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse by genre'**
+  String get homeGenres;
+
+  /// No description provided for @homeRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently published'**
+  String get homeRecent;
+
+  /// No description provided for @homeTopRated.
+  ///
+  /// In en, this message translates to:
+  /// **'Top rated'**
+  String get homeTopRated;
+
+  /// No description provided for @homeSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get homeSeeAll;
 }
 
 class _AppLocalizationsDelegate

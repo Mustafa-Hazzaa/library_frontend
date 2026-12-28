@@ -17,6 +17,8 @@ import 'splash_screen.dart';
 
 import '../../features/cart/presentation/screens/cart_screen.dart';
 
+import '../../features/home/presentation/screens/home_screen.dart';
+
 
 final ordersNavigatorKey = GlobalKey<NavigatorState>();
 GoRouter createRouter({
@@ -83,10 +85,20 @@ GoRouter createRouter({
             routes: [
               GoRoute(
                 path: '/',
+                builder: (context, state) => const HomeScreen(),
+              ),
+            ],
+          ),
+
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/books',
                 builder: (context, state) => const BooksScreen(),
               ),
             ],
           ),
+
 
           StatefulShellBranch(
             navigatorKey: ordersNavigatorKey,

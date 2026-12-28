@@ -578,7 +578,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-<<<<<<< HEAD
   String get cart => 'Cart';
 
   @override
@@ -660,7 +659,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String confirmingBorrow(int count) {
-    return 'Confirm borrow (count)';
+    return 'Confirm borrow ($count)';
   }
 
   @override
@@ -690,7 +689,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get need => 'You need';
-=======
+
+  @override
   String get passwordsDoNotMatch => 'Passwords do not match';
 
   @override
@@ -977,5 +977,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get howWouldYouRateThisBook => 'How would you rate this book?';
->>>>>>> 7c34b96efe162935f68ccea1116920abff17c0ce
+
+  @override
+  String get homeGreeting => 'Hello,';
+
+  @override
+  String get homeReturnSoon => 'Return soon';
+
+  @override
+  String get homeReturnOverdue => 'Overdue';
+
+  @override
+  String homeDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left',
+      one: '1 day left',
+      zero: 'Due today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeOverdueBy(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Overdue by $days days',
+      one: 'Overdue by 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeGenres => 'Browse by genre';
+
+  @override
+  String get homeRecent => 'Recently published';
+
+  @override
+  String get homeTopRated => 'Top rated';
+
+  @override
+  String get homeSeeAll => 'See all';
 }

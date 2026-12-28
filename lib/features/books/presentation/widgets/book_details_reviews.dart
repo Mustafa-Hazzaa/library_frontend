@@ -20,13 +20,13 @@ class BookDetailsReviews extends ConsumerWidget {
 
   final Book book;
 
-  Future<void> _deleteReview(WidgetRef ref) async {
-    final repository = ref.read(booksRepositoryProvider);
+  Future<void> _deleteReview(WidgetRef ref, int reviewId) async {
+  final repository = ref.read(booksRepositoryProvider);
 
-    await repository.deleteReview(bookId: book.id);
+  await repository.deleteReview(reviewId: reviewId);
 
-    ref.invalidate(bookReviewsProvider(book.id));
-    ref.invalidate(bookDetailsProvider(book.id));
+  ref.invalidate(bookReviewsProvider(book.id));
+  ref.invalidate(bookDetailsProvider(book.id));
   }
 
   @override
@@ -118,7 +118,7 @@ class BookDetailsReviews extends ConsumerWidget {
                             context,
                             review,
                             currentUserId: currentUserId,
-                            onDelete: () => _deleteReview(ref),
+                            onDelete: () => _deleteReview(ref, review.id),
                           )
                         : null,
                   ),

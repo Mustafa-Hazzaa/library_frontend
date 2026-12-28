@@ -5,7 +5,7 @@ import '../../../../core/widgets/l10n.dart';
 import '../../../auth/presentation/providers/auth_notifier.dart';
 import '../../data/repositories/books_repository_provider.dart';
 import '../../domain/entities/book.dart';
-import '../helpers/submit_review.dart';
+import '../widgets/submit_review.dart';
 import '../providers/book_reviews_provider.dart';
 import '../widgets/rating_summary.dart';
 import '../widgets/review_actions_sheet.dart';

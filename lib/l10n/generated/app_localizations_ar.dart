@@ -585,7 +585,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-<<<<<<< HEAD
   String get cart => 'Cart';
 
   @override
@@ -666,7 +665,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String confirmingBorrow(int count) {
-    return 'تأكيد الاستعارة (count)';
+    return 'تأكيد الاستعارة ($count)';
   }
 
   @override
@@ -689,14 +688,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get afterPay => 'رصيدك بعد الدفع';
 
   @override
-  String get pay => 'ادفع';
+  String get pay => 'دفع';
 
   @override
   String get imbalance => 'لا يوجد رصيد كاف';
 
   @override
   String get need => 'ينقصك';
-=======
+
+  @override
   String get passwordsDoNotMatch => 'كلمتا المرور غير متطابقتين';
 
   @override
@@ -975,5 +975,54 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get howWouldYouRateThisBook => 'كيف تقيم هذا الكتاب؟';
->>>>>>> 7c34b96efe162935f68ccea1116920abff17c0ce
+
+  @override
+  String get homeGreeting => 'مرحباً،';
+
+  @override
+  String get homeReturnSoon => 'اقترب موعد الإرجاع';
+
+  @override
+  String get homeReturnOverdue => 'تأخرت عن موعد الإرجاع';
+
+  @override
+  String homeDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'متبقٍ $days يوم',
+      many: 'متبقٍ $days يوماً',
+      few: 'متبقٍ $days أيام',
+      two: 'متبقٍ يومان',
+      one: 'متبقٍ يوم واحد',
+      zero: 'آخر موعد اليوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeOverdueBy(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'متأخر بـ $days يوم',
+      many: 'متأخر بـ $days يوماً',
+      few: 'متأخر بـ $days أيام',
+      two: 'متأخر بيومين',
+      one: 'متأخر بيوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeGenres => 'تصفّح حسب التصنيف';
+
+  @override
+  String get homeRecent => 'صدرت حديثاً';
+
+  @override
+  String get homeTopRated => 'الأعلى تقييماً';
+
+  @override
+  String get homeSeeAll => 'عرض الكل';
 }
