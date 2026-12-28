@@ -56,18 +56,16 @@ class _ProfileContent extends StatelessWidget {
     return ListView(
       padding: EdgeInsets.fromLTRB(16, 8, 16, bottomInset),
       children: [
-       Center(
-  child: ProfileAvatar(
-    avatarIndex: profile.avatarIndex,
-    onEdit: () {
-      Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => const AvatarScreen(),
+        Center(
+          child: ProfileAvatar(
+            avatarIndex: profile.avatarIndex,
+            onEdit: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const AvatarScreen()),
+              );
+            },
+          ),
         ),
-      );
-    },
-  ),
-),
         const SizedBox(height: 12),
         Text(
           profile.name,
@@ -102,9 +100,7 @@ class _ProfileContent extends StatelessWidget {
                   iconBackground: scheme.tertiary,
                   iconColor: scheme.onTertiary,
                   title: context.l10n.favoriteBooks,
-                  onTap: () {
-                   
-                  },
+                  onTap: () {},
                 ),
                 divider,
                 ProfileMenuTile(
@@ -112,7 +108,7 @@ class _ProfileContent extends StatelessWidget {
                   iconBackground: scheme.secondaryContainer,
                   iconColor: scheme.onSecondaryContainer,
                   title: context.l10n.settingsTitle,
-                 onTap: () => context.push('/settings'),
+                  onTap: () => context.push('/settings'),
                 ),
                 divider,
                 ProfileMenuTile(
@@ -121,14 +117,29 @@ class _ProfileContent extends StatelessWidget {
                   iconColor: scheme.onSecondary,
                   title: context.l10n.lubabPayBalance,
                   trailing: Text(
-                  profile.balance == null
-                      ? '—'
-                      : '${profile.balance!.toStringAsFixed(2)} ${profile.currency}',
-                  style: theme.textTheme.bodyLarge?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: scheme.primary,
+                    profile.balance == null
+                        ? '—'
+                        : '${profile.balance!.toStringAsFixed(2)} ${profile.currency}',
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: scheme.primary,
+                    ),
                   ),
                 ),
+                divider,
+                ProfileMenuTile(
+                  icon: Icons.headset_mic_rounded,
+                  iconBackground: scheme.primaryContainer,
+                  iconColor: scheme.onPrimaryContainer,
+                  title: 'Support',
+                  onTap: () => context.push('/support'),
+                ),
+                ProfileMenuTile(
+                  icon: Icons.headset_mic_rounded,
+                  iconBackground: scheme.primaryContainer,
+                  iconColor: scheme.onPrimaryContainer,
+                  title:  'Support Conversations',
+                  onTap: () => context.push('/admin/support'),
                 ),
               ],
             ),

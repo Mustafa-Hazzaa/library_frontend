@@ -2,6 +2,7 @@ import 'package:library_frontend/features/books/presentation/screens/books_scree
 import 'package:library_frontend/features/orders/presentation/screens/orders_screen.dart';
 import 'package:library_frontend/features/profile/presentation/screens/profile_screen.dart';
 import 'package:library_frontend/features/profile/presentation/screens/setting_screen.dart';
+import 'package:library_frontend/features/support/presentation/screens/support_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
@@ -13,11 +14,12 @@ import '../../features/auth/presentation/pages/complete_profile_page.dart';
 import '../../features/auth/presentation/screens/auth_book_screen.dart';
 import '../../features/books/domain/entities/book.dart';
 import '../../features/books/presentation/screens/book_details_screen.dart';
+import '../../features/support/presentation/screens/admin_support_chat_screen.dart';
+import '../../features/support/presentation/screens/admin_support_screen.dart';
 import 'splash_screen.dart';
 import '../../features/notifications/presentation/screens/notifications_screen.dart';
 
 import '../../features/cart/presentation/screens/cart_screen.dart';
-
 
 final ordersNavigatorKey = GlobalKey<NavigatorState>();
 GoRouter createRouter({
@@ -103,27 +105,60 @@ GoRouter createRouter({
             routes: [
               GoRoute(
                 path: '/profile',
-               builder: (context, state) => const ProfileScreen(),
+                builder: (context, state) => const ProfileScreen(),
               ),
             ],
           ),
         ],
       ),
 
-     GoRoute(
-       path: '/notifications',
-       builder: (c, s) => const NotificationsScreen(),
-     ),
-     GoRoute(path: '/cart', builder: (c, s) => const CartScreen()),
-     GoRoute(path: '/settings', builder: (c, s) => const SettingScreen()),
+      GoRoute(
+        path: '/notifications',
+        builder: (c, s) => const NotificationsScreen(),
+      ),
+
+      GoRoute(
+        path: '/support',
+        builder: (context, state) => const SupportScreen(),
+      ),
+      GoRoute(path: '/cart', builder: (c, s) => const CartScreen()),
+      GoRoute(path: '/settings', builder: (c, s) => const SettingScreen()),
       GoRoute(
         path: '/book/:id',
         builder: (c, s) {
           final book = s.extra as Book;
-          return BookDetailsScreen(book: book,isAdmin: true);
+          return BookDetailsScreen(book: book, isAdmin: true);
+        },
+      ),
+
+      GoRoute(
+        path: '/admin/support',
+        builder: (context, state) => const AdminSupportScreen(),
+      ),
+      GoRoute(
+        path: '/admin/support/:id',
+        builder: (context, state) {
+          final conversationId = int.tryParse(state.pathParameters['id'] ?? '');
+
+          final userId = int.tryParse(
+            state.uri.queryParameters['userId'] ?? '',
+          );
+
+          if (conversationId == null || userId == null) {
+            return Scaffold(
+              appBar: AppBar(title: const Text('Support')),
+              body: const Center(child: Text('Invalid conversation')),
+            );
+          }
+
+          return AdminSupportChatScreen(
+            conversationId: conversationId,
+            userId: userId,
+          );
         },
       ),
     ],
+
     errorBuilder: (context, state) =>
         Scaffold(body: Center(child: Text('Page not found: ${state.uri}'))),
   );

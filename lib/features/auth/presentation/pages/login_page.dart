@@ -137,7 +137,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           hint: context.l10n.logInIdHint,
           icon: Icons.phone_outlined,
           controller: _id,
-          keyboardType: TextInputType.phone,
           textInputAction: TextInputAction.next,
           onSubmitted: (_) => _passwordFocus.requestFocus(),
           name: "id",
