@@ -183,10 +183,10 @@ class BooksRemoteDataSource {
   }
 
   Future<void> addToFavorites(int bookId) async {
-    await _dio.post('/books/favorite/$bookId');
+    await _dio.post('/books/favorites/$bookId');
   }
 
   Future<void> removeFromFavorites(int bookId) async {
-    await _dio.delete('/books/favorite/$bookId');
+    await _dio.delete('/books/favorites/$bookId');
   }
 }
