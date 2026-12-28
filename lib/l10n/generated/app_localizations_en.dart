@@ -979,7 +979,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get howWouldYouRateThisBook => 'How would you rate this book?';
 
   @override
-<<<<<<< HEAD
   String get homeGreeting => 'Hello,';
 
   @override
@@ -1022,7 +1021,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeSeeAll => 'See all';
-=======
   String get yourReview => 'Your review';
 
   @override
@@ -1053,5 +1051,4 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get emailAlreadyExists =>
       'Already have an account? Log in from the login screen.';
->>>>>>> 42c6dc40a48021d1935c895da82ca63c5dfe9a20
 }

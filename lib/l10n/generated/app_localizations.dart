@@ -1847,7 +1847,6 @@ abstract class AppLocalizations {
   /// **'How would you rate this book?'**
   String get howWouldYouRateThisBook;
 
-<<<<<<< HEAD
   /// No description provided for @homeGreeting.
   ///
   /// In en, this message translates to:
@@ -1901,7 +1900,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See all'**
   String get homeSeeAll;
-=======
   /// No description provided for @yourReview.
   ///
   /// In en, this message translates to:
@@ -1955,7 +1953,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Already have an account? Log in from the login screen.'**
   String get emailAlreadyExists;
->>>>>>> 42c6dc40a48021d1935c895da82ca63c5dfe9a20
 }
 
 class _AppLocalizationsDelegate

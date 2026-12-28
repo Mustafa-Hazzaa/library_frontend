@@ -977,7 +977,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get howWouldYouRateThisBook => 'كيف تقيم هذا الكتاب؟';
 
   @override
-<<<<<<< HEAD
   String get homeGreeting => 'مرحباً،';
 
   @override
@@ -1026,7 +1025,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeSeeAll => 'عرض الكل';
-=======
   String get yourReview => 'تقييمك';
 
   @override
@@ -1056,5 +1054,4 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get emailAlreadyExists =>
       'لديك بالفعل حساب؟ سجل الدخول من شاشة تسجيل الدخول.';
->>>>>>> 42c6dc40a48021d1935c895da82ca63c5dfe9a20
 }
