@@ -8,7 +8,7 @@ import 'fake_orders_repository.dart';
 
 part 'orders_repository_provider.g.dart';
 
-const useFakeOrders = true;
+const useFakeOrders = false;
 
 @riverpod
 OrdersRepository ordersRepository(Ref ref) {

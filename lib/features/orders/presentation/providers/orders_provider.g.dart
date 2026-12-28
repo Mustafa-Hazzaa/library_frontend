@@ -9,80 +9,46 @@ part of 'orders_provider.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
-@ProviderFor(orders)
-final ordersProvider = OrdersProvider._();
+@ProviderFor(OrderController)
+final orderControllerProvider = OrderControllerProvider._();
 
-final class OrdersProvider
-    extends
-        $FunctionalProvider<
-          AsyncValue<List<Order>>,
-          List<Order>,
-          FutureOr<List<Order>>
-        >
-    with $FutureModifier<List<Order>>, $FutureProvider<List<Order>> {
-  OrdersProvider._()
+final class OrderControllerProvider
+    extends $AsyncNotifierProvider<OrderController, List<Order>> {
+  OrderControllerProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'ordersProvider',
+        name: r'orderControllerProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$ordersHash();
+  String debugGetCreateSourceHash() => _$orderControllerHash();
 
   @$internal
   @override
-  $FutureProviderElement<List<Order>> $createElement(
-    $ProviderPointer pointer,
-  ) => $FutureProviderElement(pointer);
-
-  @override
-  FutureOr<List<Order>> create(Ref ref) {
-    return orders(ref);
-  }
+  OrderController create() => OrderController();
 }
 
-String _$ordersHash() => r'004d0822571d0f27106a7ada9ce2c2cf39b56519';
+String _$orderControllerHash() => r'66657dd4007edaf4c82f626c2a813d7b8e7dcaab';
 
-@ProviderFor(pendingOrders)
-final pendingOrdersProvider = PendingOrdersProvider._();
-
-final class PendingOrdersProvider
-    extends
-        $FunctionalProvider<
-          AsyncValue<List<Order>>,
-          List<Order>,
-          FutureOr<List<Order>>
-        >
-    with $FutureModifier<List<Order>>, $FutureProvider<List<Order>> {
-  PendingOrdersProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'pendingOrdersProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
+abstract class _$OrderController extends $AsyncNotifier<List<Order>> {
+  FutureOr<List<Order>> build();
+  @$mustCallSuper
   @override
-  String debugGetCreateSourceHash() => _$pendingOrdersHash();
-
-  @$internal
-  @override
-  $FutureProviderElement<List<Order>> $createElement(
-    $ProviderPointer pointer,
-  ) => $FutureProviderElement(pointer);
-
-  @override
-  FutureOr<List<Order>> create(Ref ref) {
-    return pendingOrders(ref);
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<List<Order>>, List<Order>>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<List<Order>>, List<Order>>,
+              AsyncValue<List<Order>>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
   }
 }
-
-String _$pendingOrdersHash() => r'b5aa9171e076c64cf61e0048aefb45cf026f167a';

@@ -30,7 +30,7 @@ class Checkout extends _$Checkout {
           CreateOrderItem(bookId: item.bookId, borrowingDays: item.days),
       ];
       await ref.read(ordersRepositoryProvider).createOrder(items);
-      ref.invalidate(ordersProvider); // reload the Orders tab
+      ref.invalidate(orderControllerProvider); // reload the Orders tab
     } on AppException catch (e) {
       return AppError(e.code, e.message);
     } catch (e, stack) {

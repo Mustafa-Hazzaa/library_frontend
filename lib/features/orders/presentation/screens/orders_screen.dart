@@ -167,6 +167,13 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> {
                                     order: orders[index],
                                     pageController: _pageController,
                                     total: orders.length,
+                                    onCancel: () async {
+                                      await ref
+                                          .read(
+                                            orderControllerProvider.notifier,
+                                          )
+                                          .cancelOrder(orders[index].id);
+                                    },
                                   );
                                 },
                               ),
@@ -204,7 +211,7 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final ordersAsync = ref.watch(ordersProvider);
+    final ordersAsync = ref.watch(orderControllerProvider);
 
     return Scaffold(
       body: SizedBox.expand(
