@@ -1038,4 +1038,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goBack => 'Go back';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get unread => 'Unread';
+
+  @override
+  String get read => 'Read';
+
+  @override
+  String get markAllAsRead => 'Mark all as read';
+
+  @override
+  String get noNotifications => 'No notifications here';
+
+  @override
+  String get notificationsError =>
+      'Couldn\'t load notifications. Please try again.';
 }

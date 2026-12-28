@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "1072000574999",
-    "project_id": "lubab-5363c",
-    "storage_bucket": "lubab-5363c.firebasestorage.app"
+    "project_number": "596284825935",
+    "project_id": "lubab-library-app-9c247",
+    "storage_bucket": "lubab-library-app-9c247.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1072000574999:android:500865ada1dadade03de52",
+        "mobilesdk_app_id": "1:596284825935:android:2da8e39f5bfb4346d4253a",
         "android_client_info": {
           "package_name": "com.lubab.library"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBRpJ2pJUV8mQ2bOC88GvZ5lg44gl1UpwE"
+          "current_key": "AIzaSyAxw-tDNrfzMjj59_rQkhyPUPW-DAUv5Bo"
         }
       ],
       "services": {

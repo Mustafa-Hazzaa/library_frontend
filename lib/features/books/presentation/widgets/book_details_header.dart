@@ -1,17 +1,17 @@
 import 'dart:ui';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/widgets/l10n.dart';
 import '../../domain/entities/book.dart';
+import '../providers/favorites_controller.dart';
+import 'favourite_button.dart';
 
-class BookDetailsHeader extends StatelessWidget {
-  const BookDetailsHeader({
-    super.key,
-    required this.book,
-  });
+class BookDetailsHeader extends ConsumerWidget {
+  const BookDetailsHeader({super.key, required this.book});
 
   final Book book;
 
@@ -20,7 +20,7 @@ class BookDetailsHeader extends StatelessWidget {
   static const double _titleCardHeight = 100;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final topPadding = MediaQuery.paddingOf(context).top;
 
@@ -35,15 +35,11 @@ class BookDetailsHeader extends StatelessWidget {
             children: [
               ClipRect(
                 child: ImageFiltered(
-                  imageFilter: ImageFilter.blur(
-                    sigmaX: 14,
-                    sigmaY: 14,
-                  ),
-                  child: BookCoverImage(
-                    url: book.coverImageUrl,
-                  ),
+                  imageFilter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+                  child: BookCoverImage(url: book.coverImageUrl),
                 ),
               ),
+
               DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
@@ -58,6 +54,7 @@ class BookDetailsHeader extends StatelessWidget {
                   ),
                 ),
               ),
+
               Positioned(
                 top: topPadding + 44,
                 left: 0,
@@ -69,9 +66,7 @@ class BookDetailsHeader extends StatelessWidget {
                       borderRadius: BorderRadius.circular(8),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withValues(
-                            alpha: 0.55,
-                          ),
+                          color: Colors.black.withValues(alpha: 0.55),
                           blurRadius: 25,
                           spreadRadius: 2,
                           offset: const Offset(0, 12),
@@ -84,32 +79,45 @@ class BookDetailsHeader extends StatelessWidget {
                         tag: 'book-cover-${book.id}',
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(8),
-                          child: BookCoverImage(
-                            url: book.coverImageUrl,
-                          ),
+                          child: BookCoverImage(url: book.coverImageUrl),
                         ),
                       ),
                     ),
                   ),
                 ),
               ),
+
               Positioned(
                 top: topPadding + 4,
                 left: 8,
                 child: IconButton(
                   style: IconButton.styleFrom(
-                    backgroundColor: Colors.black.withValues(
-                      alpha: 0.35,
-                    ),
+                    backgroundColor: Colors.black.withValues(alpha: 0.35),
                     foregroundColor: Colors.white,
                   ),
                   icon: const BackButtonIcon(),
                   onPressed: () => Navigator.maybePop(context),
                 ),
               ),
+
+              Positioned(
+                top: topPadding + 4,
+                right: 8,
+                child: FavouriteButton(
+                  onChanged: (isFavorite) async {
+                    await ref
+                        .read(favoritesControllerProvider.notifier)
+                        .toggleFavorite(
+                          bookId: book.id,
+                          isFavorite: !isFavorite,
+                        );
+                  },
+                ),
+              ),
             ],
           ),
         ),
+
         Positioned(
           left: 20,
           right: 20,
@@ -119,9 +127,7 @@ class BookDetailsHeader extends StatelessWidget {
             child: Material(
               color: Colors.transparent,
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -157,11 +163,7 @@ class BookDetailsHeader extends StatelessWidget {
 }
 
 class BookCoverImage extends StatelessWidget {
-  const BookCoverImage({
-    super.key,
-    required this.url,
-    this.fit = BoxFit.cover,
-  });
+  const BookCoverImage({super.key, required this.url, this.fit = BoxFit.cover});
 
   final String? url;
   final BoxFit fit;
@@ -184,17 +186,11 @@ class BookCoverImage extends StatelessWidget {
     return CachedNetworkImage(
       imageUrl: _coverUrl,
       fit: fit,
-      placeholder: (_, _) => const ColoredBox(
-        color: Colors.black12,
-      ),
+      placeholder: (_, _) => const ColoredBox(color: Colors.black12),
       errorWidget: (_, _, _) => const ColoredBox(
         color: Colors.black12,
         child: Center(
-          child: Icon(
-            Icons.menu_book,
-            size: 36,
-            color: Colors.black38,
-          ),
+          child: Icon(Icons.menu_book, size: 36, color: Colors.black38),
         ),
       ),
     );

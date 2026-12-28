@@ -197,8 +197,6 @@
   "save": "حفظ",
   "chooseAvatarTitle": "اختر صورتك",
   "save": "حفظ",
-
-
   "cart": "العربة",
   "emptyCartMessage": "ليس هناك كتب في عربة التسوق، أضف البعض",
   "select": "اختر",
@@ -207,7 +205,9 @@
   "selectAll": "تحديد الكل ({count})",
   "@selectAll": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "bookRemoved": "تمت ازالة الكتاب",
@@ -215,25 +215,26 @@
   "orderSelected": "الطلب المحدد({count})",
   "@orderSelected": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "orderFailedMessage": "لم نتمكن من ارسال الطلب، الرجاء اعادة المحاولة",
   "orderSentMessage": "تم ارسال الطلب، في انتظار الموافقة",
   "view": "القي نظرة",
-
   "unavailableMessage": "هذا الكتاب غير متوفر حاليا",
   "thereMessage": "الكتاب موجود مسبقا بالعربة",
   "addedMessage": "تم اضافة الكتاب للعربة",
-
   "orderNow": "اطلب الان",
   "price": "السعر {price}",
   "@price": {
     "placeholders": {
-      "price": { "type": "String" }
+      "price": {
+        "type": "String"
+      }
     }
   },
-
   "orderConfirm": "تأكيد الطلب",
   "daysChoosing": "حدد أيام استعارة كل كتاب. ",
   "aboutTheDays": "يبدأ حساب أيام الاستعارة من يوم الاستلام. ",
@@ -246,19 +247,20 @@
   "confirmingBorrow": "تأكيد الاستعارة ({count})",
   "@confirmingBorrow": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
-
-  "balanceReadingError":"لم نتمكنمن قراءة رصيدك الحالي، الرجاء اعادة المحاولة. ",
-  "ok":"تم",
-  "payLubab":"الدفع باستخدام محفظة لباب؟",
-  "balance":"رصيدك",
-  "orderTotal":"المبلغ الكامل",
-  "afterPay":"رصيدك بعد الدفع",
-  "pay":"دفع",
-  "imbalance":"لا يوجد رصيد كاف",
-  "need":"ينقصك",
+  "balanceReadingError": "لم نتمكنمن قراءة رصيدك الحالي، الرجاء اعادة المحاولة. ",
+  "ok": "تم",
+  "payLubab": "الدفع باستخدام محفظة لباب؟",
+  "balance": "رصيدك",
+  "orderTotal": "المبلغ الكامل",
+  "afterPay": "رصيدك بعد الدفع",
+  "pay": "دفع",
+  "imbalance": "لا يوجد رصيد كاف",
+  "need": "ينقصك",
   "passwordsDoNotMatch": "كلمتا المرور غير متطابقتين",
   "authConfirmPasswordLabel": "تأكيد كلمة المرور",
   "authConfirmPasswordHint": "أدخل كلمة المرور مرة أخرى",
@@ -369,15 +371,21 @@
   "deleteReviewConfirmMessage": "سيتم حذف تقييمك نهائياً. لا يمكن التراجع عن هذا الإجراء.",
   "cancelReviewDelete": "إلغاء",
   "deleteReviewFailed": "تعذر حذف التقييم. يرجى المحاولة مرة أخرى.",
-  "delete" : "حذف",
+  "delete": "حذف",
   "emailAlreadyExists": "لديك بالفعل حساب؟ سجل الدخول من شاشة تسجيل الدخول.",
   "logInIdHint": "رقم الهاتف أو البريد الإلكتروني",
-  "deliveryStatus" : "حالة التوصيل",
+  "deliveryStatus": "حالة التوصيل",
   "cancelOrder": "إلغاء الطلب",
-  "paymentStatusPaid" :"مدفوع",
-  "paymentStatusUnpaid" :"غير مدفوع",
-  "cancelOrderTitle"  : "إلغاء الطلب؟",
-  "cancelOrderConfirmation" : "هل أنت متأكد أنك تريد إلغاء هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء.",
-  "cancelOrderFailed" : "تعذر إلغاء الطلب. يرجى المحاولة مرة أخرى.",
-  "goBack" : "العودة"
+  "paymentStatusPaid": "مدفوع",
+  "paymentStatusUnpaid": "غير مدفوع",
+  "cancelOrderTitle": "إلغاء الطلب؟",
+  "cancelOrderConfirmation": "هل أنت متأكد أنك تريد إلغاء هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء.",
+  "cancelOrderFailed": "تعذر إلغاء الطلب. يرجى المحاولة مرة أخرى.",
+  "goBack": "العودة",
+  "notifications": "الإشعارات",
+  "unread": "غير مقروءة",
+  "read": "مقروءة",
+  "markAllAsRead": "تحديد الكل كمقروء",
+  "noNotifications": "لا توجد إشعارات هنا",
+  "notificationsError": "تعذر تحميل الإشعارات. يرجى المحاولة مرة أخرى."
 }

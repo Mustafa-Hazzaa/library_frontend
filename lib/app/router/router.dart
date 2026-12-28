@@ -14,6 +14,7 @@ import '../../features/auth/presentation/screens/auth_book_screen.dart';
 import '../../features/books/domain/entities/book.dart';
 import '../../features/books/presentation/screens/book_details_screen.dart';
 import 'splash_screen.dart';
+import '../../features/notifications/presentation/screens/notifications_screen.dart';
 
 import '../../features/cart/presentation/screens/cart_screen.dart';
 
@@ -109,6 +110,10 @@ GoRouter createRouter({
         ],
       ),
 
+     GoRoute(
+       path: '/notifications',
+       builder: (c, s) => const NotificationsScreen(),
+     ),
      GoRoute(path: '/cart', builder: (c, s) => const CartScreen()),
      GoRoute(path: '/settings', builder: (c, s) => const SettingScreen()),
       GoRoute(

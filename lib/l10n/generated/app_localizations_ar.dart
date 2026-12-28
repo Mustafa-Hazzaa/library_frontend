@@ -1034,4 +1034,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get goBack => 'العودة';
+
+  @override
+  String get notifications => 'الإشعارات';
+
+  @override
+  String get unread => 'غير مقروءة';
+
+  @override
+  String get read => 'مقروءة';
+
+  @override
+  String get markAllAsRead => 'تحديد الكل كمقروء';
+
+  @override
+  String get noNotifications => 'لا توجد إشعارات هنا';
+
+  @override
+  String get notificationsError =>
+      'تعذر تحميل الإشعارات. يرجى المحاولة مرة أخرى.';
 }
