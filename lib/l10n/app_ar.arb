@@ -390,5 +390,15 @@
   "cancelReviewDelete": "إلغاء",
   "deleteReviewFailed": "تعذر حذف التقييم. يرجى المحاولة مرة أخرى.",
   "delete" : "حذف",
-  "emailAlreadyExists": "لديك بالفعل حساب؟ سجل الدخول من شاشة تسجيل الدخول."
+  "emailAlreadyExists": "لديك بالفعل حساب؟ سجل الدخول من شاشة تسجيل الدخول.",
+    "bookDeleteTitle": "حذف الكتاب",
+  "bookDeleteConfirmNamed": "هل أنت متأكد من حذف «{title}»؟",
+  "@bookDeleteConfirmNamed": {
+    "placeholders": {
+      "title": { "type": "String" }
+    }
+  },
+  "bookDeleteFailed": "تعذّر حذف الكتاب.",
+  "customerReviews": "تقييمات القراء",
+"reviewFormComingSoon": "نموذج التقييم قريباً."
 }

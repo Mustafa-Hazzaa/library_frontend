@@ -1,3 +1,6 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:library_frontend/features/auth/presentation/providers/auth_notifier.dart';
+
 import '../../../../core/errors/app_exception.dart';
 
 import 'dart:async';
@@ -34,7 +37,8 @@ class BooksNotifier extends _$BooksNotifier {
       _searchDebounce?.cancel();
       _requestId++;
     });
-
+    ref.watch(authProvider.select((s) => s.user?.id));
+    
     return const BooksState();
   }
 

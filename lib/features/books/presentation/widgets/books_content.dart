@@ -1,7 +1,7 @@
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../l10n/generated/app_localizations.dart';
+import 'package:library_frontend/l10n/app_localizations.dart';
 import '../../domain/entities/book.dart';
 import '../providers/books_state.dart';
 import 'book_grid.dart';

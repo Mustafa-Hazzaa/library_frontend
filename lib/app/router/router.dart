@@ -127,7 +127,7 @@ GoRouter createRouter({
         path: '/book/:id',
         builder: (c, s) {
           final book = s.extra as Book;
-          return BookDetailsScreen(book: book,isAdmin: true);
+         return BookDetailsScreen(book: book);
         },
       ),
     ],

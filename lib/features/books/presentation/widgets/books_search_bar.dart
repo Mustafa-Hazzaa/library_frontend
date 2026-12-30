@@ -1,8 +1,7 @@
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../l10n/generated/app_localizations.dart';
-
+import 'package:library_frontend/l10n/app_localizations.dart';
 class BooksSearchBar extends StatelessWidget {
   final TextEditingController controller;
   final ValueChanged<String> onSearchChanged;

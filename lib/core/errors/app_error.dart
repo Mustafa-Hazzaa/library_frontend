@@ -1,4 +1,4 @@
-import '../../l10n/generated/app_localizations.dart';
+import 'package:library_frontend/l10n/app_localizations.dart';
 import 'error_code.dart';
 
 class AppError {

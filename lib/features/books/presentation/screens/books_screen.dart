@@ -99,7 +99,7 @@ class _BooksScreenState extends ConsumerState<BooksScreen>
     final state = ref.watch(booksProvider);
     final notifier = ref.read(booksProvider.notifier);
     final filters = state.filters;
-   final isAdmin = ref.watch(authProvider).isAdmin || kDebugMode;
+    final isAdmin = ref.watch(authProvider).isAdmin;
     final scheme = Theme.of(context).colorScheme;
 
         return Scaffold(

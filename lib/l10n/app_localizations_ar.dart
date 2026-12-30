@@ -1044,4 +1044,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get emailAlreadyExists => 'لديك بالفعل حساب؟ سجل الدخول من شاشة تسجيل الدخول.';
+
+  @override
+  String get bookDeleteTitle => 'حذف الكتاب';
+
+  @override
+  String bookDeleteConfirmNamed(String title) {
+    return 'هل أنت متأكد من حذف «$title»؟';
+  }
+
+  @override
+  String get bookDeleteFailed => 'تعذّر حذف الكتاب.';
 }

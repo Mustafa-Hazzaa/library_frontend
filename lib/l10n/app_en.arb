@@ -417,5 +417,13 @@
   "deleteReviewConfirmMessage": "Your review will be permanently deleted. This action cannot be undone.",
   "cancelReviewDelete": "Cancel",
   "deleteReviewFailed": "Could not delete the review. Please try again.",
-  "emailAlreadyExists": "Already have an account? Log in from the login screen."
+  "emailAlreadyExists": "Already have an account? Log in from the login screen.",
+    "bookDeleteTitle": "Delete book",
+  "bookDeleteConfirmNamed": "Are you sure you want to delete \"{title}\"?",
+  "@bookDeleteConfirmNamed": {
+    "placeholders": {
+      "title": { "type": "String" }
+    }
+  },
+  "bookDeleteFailed": "Could not delete the book."
 }

@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:library_frontend/features/auth/presentation/providers/auth_notifier.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/app_colors.dart';
@@ -14,17 +15,14 @@ import '../widgets/book_details_recommendations.dart';
 import '../widgets/book_details_bottom_bar.dart';
 
 class BookDetailsScreen extends ConsumerWidget {
-  const BookDetailsScreen({
-    super.key,
-    required this.book,
-    this.isAdmin = false,
-  });
+  const BookDetailsScreen({super.key, required this.book});
 
   final Book book;
-  final bool isAdmin;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final isAdmin = ref.watch(authProvider).isAdmin;
+
     return Scaffold(
       backgroundColor: AppcColors.lightYellow,
       body: RefreshIndicator(

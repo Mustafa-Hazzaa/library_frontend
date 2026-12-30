@@ -1951,6 +1951,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Already have an account? Log in from the login screen.'**
   String get emailAlreadyExists;
+
+  /// No description provided for @bookDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete book'**
+  String get bookDeleteTitle;
+
+  /// No description provided for @bookDeleteConfirmNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete \"{title}\"?'**
+  String bookDeleteConfirmNamed(String title);
+
+  /// No description provided for @bookDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete the book.'**
+  String get bookDeleteFailed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

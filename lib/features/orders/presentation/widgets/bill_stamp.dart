@@ -3,8 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/constants/enums.dart';
-import '../../../../l10n/generated/app_localizations.dart';
-
+import 'package:library_frontend/l10n/app_localizations.dart';
 class BillStamp extends StatelessWidget {
   const BillStamp({
     super.key,

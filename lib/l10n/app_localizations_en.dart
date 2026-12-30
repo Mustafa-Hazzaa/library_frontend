@@ -1027,4 +1027,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get emailAlreadyExists => 'Already have an account? Log in from the login screen.';
+
+  @override
+  String get bookDeleteTitle => 'Delete book';
+
+  @override
+  String bookDeleteConfirmNamed(String title) {
+    return 'Are you sure you want to delete \"$title\"?';
+  }
+
+  @override
+  String get bookDeleteFailed => 'Could not delete the book.';
 }

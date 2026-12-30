@@ -11,7 +11,7 @@ part 'dio_provider.g.dart';
 Dio dio(Ref ref) {
   final dio = Dio(
     BaseOptions(
-      baseUrl: 'https://calvin-boring-southern-attraction.trycloudflare.com/api',
+      baseUrl: 'https://brass-saturday-purpose-width.trycloudflare.com/api',
       connectTimeout: const Duration(seconds: 60),
       receiveTimeout: const Duration(seconds: 60),
       sendTimeout: const Duration(seconds: 60),

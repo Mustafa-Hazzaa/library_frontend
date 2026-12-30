@@ -1,4 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:library_frontend/features/books/presentation/providers/book_details_provider.dart';
+import 'package:library_frontend/features/books/presentation/providers/books_notifier.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/app_colors.dart';
@@ -29,48 +31,53 @@ class _BookDetailsBottomBarState
     extends ConsumerState<BookDetailsBottomBar> {
   bool _isDeleting = false;
 
-  Future<void> _handleEdit() async {
-    final result = await Navigator.push(
-      context,
+    Future<void> _handleEdit() async {
+    final result = await Navigator.of(context, rootNavigator: true)
+        .push<BookFormResult>(
       MaterialPageRoute(
-        builder: (_) => BookFormScreen(
-          bookId: widget.book.id,
-        ),
+        builder: (_) => BookFormScreen(bookId: widget.book.id),
       ),
     );
 
     if (result == null || !mounted) return;
 
+    if (result == BookFormResult.deleted) {
+      Navigator.of(context).pop(); 
+      return;
+    }
+
+    ref.invalidate(bookDetailsProvider(widget.book.id));
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Updated: ${result['title']}')),
+      SnackBar(content: Text(context.l10n.bookFormSaved)),
     );
   }
-
-  Future<void> _handleDelete() async {
+   Future<void> _handleDelete() async {
     if (_isDeleting) return;
 
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Delete Book'),
-        content: Text(
-          'Are you sure you want to delete "${widget.book.title}"?',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: const Color(0xFFC62828),
-              foregroundColor: Colors.white,
+      builder: (dialogContext) {
+        final l10n = dialogContext.l10n;
+
+        return AlertDialog(
+          title: Text(l10n.bookDeleteTitle),
+          content: Text(l10n.bookDeleteConfirmNamed(widget.book.title)),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, false),
+              child: Text(l10n.bookFormCancel),
             ),
-            onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Delete'),
-          ),
-        ],
-      ),
+            FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: const Color(0xFFC62828),
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () => Navigator.pop(dialogContext, true),
+              child: Text(l10n.bookFormDelete),
+            ),
+          ],
+        );
+      },
     );
 
     if (confirmed != true || !mounted) return;
@@ -78,9 +85,10 @@ class _BookDetailsBottomBarState
     setState(() => _isDeleting = true);
 
     try {
-      final repository = ref.read(booksRepositoryProvider);
+      await ref.read(booksRepositoryProvider).deleteBook(widget.book.id);
 
-      await repository.deleteBook(widget.book.id);
+      
+      await ref.read(booksProvider.notifier).refresh();
 
       if (!mounted) return;
 
@@ -89,9 +97,7 @@ class _BookDetailsBottomBarState
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Could not delete the book.'),
-        ),
+        SnackBar(content: Text(context.l10n.bookDeleteFailed)),
       );
     } finally {
       if (mounted) {
@@ -148,7 +154,7 @@ class _BookDetailsBottomBarState
               ),
               onPressed: _isDeleting ? null : _handleEdit,
               icon: const Icon(Icons.edit_outlined, size: 20),
-              label: const Text('Edit Book'),
+              label: Text(context.l10n.bookFormEditTitle),
             ),
           ),
         ),
@@ -172,7 +178,7 @@ class _BookDetailsBottomBarState
                       ),
                     )
                   : const Icon(Icons.delete_outline, size: 20),
-              label: const Text('Delete Book'),
+                  label: Text(context.l10n.bookDeleteTitle),
             ),
           ),
         ),
