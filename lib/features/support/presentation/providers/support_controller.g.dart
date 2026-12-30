@@ -33,7 +33,7 @@ final class SupportControllerProvider
   SupportController create() => SupportController();
 }
 
-String _$supportControllerHash() => r'd058ecc27c3c8a755b4db35d3b3a724e77ba4f57';
+String _$supportControllerHash() => r'32b7862e5393806149982f56cb23cd6b775c9bbe';
 
 abstract class _$SupportController extends $AsyncNotifier<SupportState> {
   FutureOr<SupportState> build();

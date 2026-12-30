@@ -11,6 +11,6 @@ abstract class SupportConversation with _$SupportConversation {
     DateTime? createdAt,
     DateTime? updatedAt,
     required int unreadCount,
-    required String username,
+    String? username,
   }) = _SupportConversation;
 }

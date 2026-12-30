@@ -59,6 +59,9 @@ class AdminSupportScreen extends ConsumerWidget {
               itemCount: items.length,
               separatorBuilder: (_, _) => const SizedBox(height: 8),
               itemBuilder: (context, index) {
+                if (index == items.length - 1) {
+                  ref.read(adminConversationsProvider.notifier).loadMore();
+                }
                 final conversation = items[index];
 
                 final id = conversation.id;
@@ -68,23 +71,30 @@ class AdminSupportScreen extends ConsumerWidget {
                 return Card(
                   child: ListTile(
                     leading: const CircleAvatar(child: Icon(Icons.person)),
-                    title: Text(context.l10n.supportUser(conversation.username)),
+                    title: Text(
+                      context.l10n.supportUser(
+                        conversation.username ?? "Unknown User",
+                      ),
+                    ),
                     subtitle: Text(
                       context.l10n.supportConversation(id, status),
                     ),
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        if ((conversation.unreadCount as num? ?? 0) >
-                            0) ...[
+                        if ((conversation.unreadCount as num? ?? 0) > 0) ...[
                           Badge(label: Text('${conversation.unreadCount}')),
                           const SizedBox(width: 8),
                         ],
                         const Icon(Icons.chevron_right),
                       ],
                     ),
-                    onTap: () {
-                      context.push('/admin/support/$id?userId=$userId');
+                    onTap: () async {
+                      await context.push('/admin/support/$id?userId=$userId');
+
+                      if (context.mounted) {
+                        ref.invalidate(adminConversationsProvider);
+                      }
                     },
                   ),
                 );

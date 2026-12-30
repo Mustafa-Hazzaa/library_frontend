@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/widgets/l10n.dart';
 import '../../domain/entities/support_message.dart';
+import '../providers/admin_conversations_provider.dart';
 import '../providers/admin_support_controller.dart';
 import '../widgets/message_bubble.dart';
 
@@ -38,7 +39,7 @@ class _AdminSupportChatScreenState
       if (!mounted || !_scrollController.hasClients) return;
 
       _scrollController.animateTo(
-        _scrollController.position.maxScrollExtent,
+        0,
         duration: const Duration(milliseconds: 250),
         curve: Curves.easeOut,
       );
@@ -85,13 +86,21 @@ class _AdminSupportChatScreenState
       widget.userId,
     );
 
+    final username = ref.watch(
+      adminConversationsProvider.select(
+        (conversations) => conversations.value
+            ?.where((c) => c.id == widget.conversationId)
+            .firstOrNull
+            ?.username,
+      ),
+    );
+
     ref.listen(provider, (previous, next) {
       final before = previous?.value;
       final after = next.value;
       if (after == null) return;
-      final oldCount =
-          (before?.messages.length ?? 0) + (before?.pending.length ?? 0);
-      if (after.messages.length + after.pending.length > oldCount) {
+      if (after.messages.lastOrNull?.id != before?.messages.lastOrNull?.id ||
+          after.pending.length > (before?.pending.length ?? 0)) {
         _scrollToBottom();
       }
     });
@@ -101,7 +110,7 @@ class _AdminSupportChatScreenState
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.l10n.supportUser(widget.userId)),
+        title: Text(context.l10n.supportUser(username??"Unknown User")),
         actions: [
           IconButton(
             onPressed: _refreshMessages,
@@ -139,9 +148,17 @@ class _AdminSupportChatScreenState
                       )
                     : ListView.builder(
                         controller: _scrollController,
+                        reverse: true,
                         padding: const EdgeInsets.all(16),
                         itemCount: data.messages.length + data.pending.length,
-                        itemBuilder: (context, index) {
+                        itemBuilder: (context, reversedIndex) {
+                          final count =
+                              data.messages.length + data.pending.length;
+                          // Building the oldest item means we reached the top.
+                          if (reversedIndex == count - 1) {
+                            ref.read(provider.notifier).loadOlder();
+                          }
+                          final index = count - 1 - reversedIndex;
                           if (index < data.messages.length) {
                             final message = data.messages[index];
                             return MessageBubble(

@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 
 import '../../../../core/errors/error_mapper.dart';
+import '../../domain/entities/paginated_result.dart';
 import '../../domain/entities/support_conversation.dart';
 import '../../domain/entities/support_message.dart';
 import '../../domain/repositories/support_repository.dart';
@@ -41,8 +42,6 @@ class SupportRepositoryImpl implements SupportRepository {
           .toList(),
       currentPage: result.currentPage,
       lastPage: result.lastPage,
-      total: result.total,
-      perPage: result.perPage,
     );
   });
 
@@ -62,9 +61,15 @@ class SupportRepositoryImpl implements SupportRepository {
       _guard(() => _remoteDataSource.markAsRead(conversationId));
 
   @override
-  Future<List<SupportConversation>> getAdminConversations() => _guard(() async {
-    final result = await _remoteDataSource.getAdminConversations();
+  Future<PaginatedResult<SupportConversation>> getAdminConversations({
+    int page = 1,
+  }) => _guard(() async {
+    final result = await _remoteDataSource.getAdminConversations(page: page);
 
-    return result.map((model) => model.toEntity()).toList();
+    return PaginatedResult<SupportConversation>(
+      items: result.data.map((model) => model.toEntity()).toList(),
+      currentPage: result.currentPage,
+      lastPage: result.lastPage,
+    );
   });
 }

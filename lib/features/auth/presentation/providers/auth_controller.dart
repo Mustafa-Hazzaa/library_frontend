@@ -3,6 +3,7 @@ import '../../../../core/errors/app_exception.dart';
 import '../../../../core/errors/error_code.dart';
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:smart_auth/smart_auth.dart';
 
 import '../../../../core/constants/enums.dart';
 import '../../../../core/storage/token_storage.dart';
@@ -33,6 +34,18 @@ class AuthController extends _$AuthController {
   bool get isResetting => _otpPurpose == OtpPurpose.resetPassword;
 
 
+
+  /// The code from the SMS of the latest OTP request (Android only).
+  Future<String?> smsCode = Future.value();
+
+  // Must start before the request: an SMS that arrives earlier is never seen.
+  void _listenForSms() {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+
+    smsCode = SmartAuth.instance
+        .getSmsWithUserConsentApi(matcher: r'\d{6}')
+        .then((result) => result.data?.code);
+  }
 
   Future<AuthResult> _run(
     Future<User?> Function(AuthRepository repository) job,
@@ -99,6 +112,7 @@ class AuthController extends _$AuthController {
     String? address,
   }) async {
     final result = await _run((r) async {
+      _listenForSms();
       final phone = await r.register(
         name: name,
         email: email,
@@ -154,6 +168,7 @@ class AuthController extends _$AuthController {
 
   Future<AppError?> sendResetCode(String phone) async {
     final result = await _run((r) async {
+      _listenForSms();
       await r.sendResetCode(phone);
 
       _registeredPhoneNumber = phone;
@@ -208,6 +223,8 @@ class AuthController extends _$AuthController {
         throw AuthException(ErrorCode.missingPhoneNumber);
       }
 
+      _listenForSms();
+
       switch (_otpPurpose) {
         case OtpPurpose.register:
           await r.resendOtp(phone);
@@ -250,6 +267,7 @@ class AuthController extends _$AuthController {
     String? address,
   ]) async {
     final result = await _run((r) async {
+      _listenForSms();
       await r.completeProfile(phone, birthDate, address);
       startGoogleOtp(phone);
 

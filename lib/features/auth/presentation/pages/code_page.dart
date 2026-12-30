@@ -61,7 +61,7 @@ class _CodePageState extends ConsumerState<CodePage> {
     setState(() => _error = null);
 
     _startCooldown();
-    _listenForSms();
+    _fillFromSms();
   }
 
   // ==========================
@@ -85,14 +85,8 @@ class _CodePageState extends ConsumerState<CodePage> {
   bool get _canReadSms =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
-  Future<void> _listenForSms() async {
-    if (!_canReadSms) return;
-
-    // Android asks the user to allow reading that one message.
-    final result = await SmartAuth.instance.getSmsWithUserConsentApi(
-      matcher: r'\d{6}',
-    );
-    final code = result.data?.code;
+  Future<void> _fillFromSms() async {
+    final code = await ref.read(authControllerProvider.notifier).smsCode;
 
     if (!mounted || code == null) return;
     _codeController.text = code;
@@ -183,7 +177,7 @@ class _CodePageState extends ConsumerState<CodePage> {
     if (_remainingSeconds > 0) return;
 
     _startCooldown();
-    _listenForSms();
+    _codeController.clear();
 
     final controller = ref.read(authControllerProvider.notifier);
 
@@ -202,8 +196,8 @@ class _CodePageState extends ConsumerState<CodePage> {
       return;
     }
 
-    _codeController.clear();
     setState(() => _error = null);
+    _fillFromSms();
   }
 
   // ==========================

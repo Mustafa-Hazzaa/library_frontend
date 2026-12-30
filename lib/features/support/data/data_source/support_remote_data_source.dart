@@ -45,11 +45,19 @@ class SupportRemoteDataSource {
     await _dio.patch('/support/$conversationId/read');
   }
 
-  Future<List<SupportConversationModel>> getAdminConversations() async {
-    final result = await _dio.get('/support/conversations');
+  Future<({List<SupportConversationModel> data, int currentPage, int lastPage})>
+  getAdminConversations({int page = 1}) async {
+    final result = await _dio.get(
+      '/support/conversations',
+      queryParameters: {'page': page},
+    );
 
-    return (result.data['data'] as List)
-        .map((json) => SupportConversationModel.fromJson(json))
-        .toList();
+    return (
+      data: (result.data['data'] as List)
+          .map((json) => SupportConversationModel.fromJson(json))
+          .toList(),
+      currentPage: result.data['current_page'] as int? ?? page,
+      lastPage: result.data['last_page'] as int? ?? page,
+    );
   }
 }

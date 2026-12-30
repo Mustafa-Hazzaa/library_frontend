@@ -52,7 +52,7 @@ final class AdminSupportControllerProvider
 }
 
 String _$adminSupportControllerHash() =>
-    r'490383d4eeeff2f6b9e9882b3da2bb8a68811911';
+    r'69b7541c78343c716748b0eb3b81312859f7d6c1';
 
 final class AdminSupportControllerFamily extends $Family
     with

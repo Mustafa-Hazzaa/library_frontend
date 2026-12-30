@@ -10,7 +10,7 @@ final reverbProvider = Provider<Reverb>((ref) {
   final dio = ref.watch(dioProvider);
 
   final reverb = Reverb(
-    host: 'basement-doctrine-modes-main.trycloudflare.com',
+    host: 'socket.njfwc26.com',
     port: 443,
     appKey: 'eymmw6uuoomqljavbskk',
     useTls: true,

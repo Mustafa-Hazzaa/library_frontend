@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SupportConversationModel {
 
- int get id;@JsonKey(name: 'user_id') int get userId; String get username; String get status;@JsonKey(name: 'created_at') DateTime? get createdAt;@JsonKey(name: 'updated_at') DateTime? get updatedAt;@JsonKey(name: 'unread_count') int get unreadCount;
+ int get id;@JsonKey(name: 'user_id') int get userId;@JsonKey(name: 'user', readValue: _readUsername) String? get username; String get status;@JsonKey(name: 'created_at') DateTime? get createdAt;@JsonKey(name: 'updated_at') DateTime? get updatedAt;@JsonKey(name: 'unread_count') int get unreadCount;
 /// Create a copy of SupportConversationModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,7 +54,7 @@ abstract mixin class $SupportConversationModelCopyWith<$Res>  {
   factory $SupportConversationModelCopyWith(SupportConversationModel value, $Res Function(SupportConversationModel) _then) = _$SupportConversationModelCopyWithImpl;
 @useResult
 $Res call({
- int id,@JsonKey(name: 'user_id') int userId, String username, String status,@JsonKey(name: 'created_at') DateTime? createdAt,@JsonKey(name: 'updated_at') DateTime? updatedAt,@JsonKey(name: 'unread_count') int unreadCount
+ int id,@JsonKey(name: 'user_id') int userId,@JsonKey(name: 'user', readValue: _readUsername) String? username, String status,@JsonKey(name: 'created_at') DateTime? createdAt,@JsonKey(name: 'updated_at') DateTime? updatedAt,@JsonKey(name: 'unread_count') int unreadCount
 });
 
 
@@ -71,12 +71,12 @@ class _$SupportConversationModelCopyWithImpl<$Res>
 
 /// Create a copy of SupportConversationModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? userId = null,Object? username = null,Object? status = null,Object? createdAt = freezed,Object? updatedAt = freezed,Object? unreadCount = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? userId = null,Object? username = freezed,Object? status = null,Object? createdAt = freezed,Object? updatedAt = freezed,Object? unreadCount = null,}) {
   return _then(SupportConversationModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
-as int,username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
-as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as int,username: freezed == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
+as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,unreadCount: null == unreadCount ? _self.unreadCount : unreadCount // ignore: cast_nullable_to_non_nullable
@@ -165,7 +165,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id, @JsonKey(name: 'user_id')  int userId,  String username,  String status, @JsonKey(name: 'created_at')  DateTime? createdAt, @JsonKey(name: 'updated_at')  DateTime? updatedAt, @JsonKey(name: 'unread_count')  int unreadCount)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id, @JsonKey(name: 'user_id')  int userId, @JsonKey(name: 'user', readValue: _readUsername)  String? username,  String status, @JsonKey(name: 'created_at')  DateTime? createdAt, @JsonKey(name: 'updated_at')  DateTime? updatedAt, @JsonKey(name: 'unread_count')  int unreadCount)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SupportConversationModel() when $default != null:
 return $default(_that.id,_that.userId,_that.username,_that.status,_that.createdAt,_that.updatedAt,_that.unreadCount);case _:
@@ -186,7 +186,7 @@ return $default(_that.id,_that.userId,_that.username,_that.status,_that.createdA
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id, @JsonKey(name: 'user_id')  int userId,  String username,  String status, @JsonKey(name: 'created_at')  DateTime? createdAt, @JsonKey(name: 'updated_at')  DateTime? updatedAt, @JsonKey(name: 'unread_count')  int unreadCount)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id, @JsonKey(name: 'user_id')  int userId, @JsonKey(name: 'user', readValue: _readUsername)  String? username,  String status, @JsonKey(name: 'created_at')  DateTime? createdAt, @JsonKey(name: 'updated_at')  DateTime? updatedAt, @JsonKey(name: 'unread_count')  int unreadCount)  $default,) {final _that = this;
 switch (_that) {
 case _SupportConversationModel():
 return $default(_that.id,_that.userId,_that.username,_that.status,_that.createdAt,_that.updatedAt,_that.unreadCount);case _:
@@ -206,7 +206,7 @@ return $default(_that.id,_that.userId,_that.username,_that.status,_that.createdA
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id, @JsonKey(name: 'user_id')  int userId,  String username,  String status, @JsonKey(name: 'created_at')  DateTime? createdAt, @JsonKey(name: 'updated_at')  DateTime? updatedAt, @JsonKey(name: 'unread_count')  int unreadCount)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id, @JsonKey(name: 'user_id')  int userId, @JsonKey(name: 'user', readValue: _readUsername)  String? username,  String status, @JsonKey(name: 'created_at')  DateTime? createdAt, @JsonKey(name: 'updated_at')  DateTime? updatedAt, @JsonKey(name: 'unread_count')  int unreadCount)?  $default,) {final _that = this;
 switch (_that) {
 case _SupportConversationModel() when $default != null:
 return $default(_that.id,_that.userId,_that.username,_that.status,_that.createdAt,_that.updatedAt,_that.unreadCount);case _:
@@ -221,12 +221,12 @@ return $default(_that.id,_that.userId,_that.username,_that.status,_that.createdA
 @JsonSerializable()
 
 class _SupportConversationModel extends SupportConversationModel {
-  const _SupportConversationModel({required this.id, @JsonKey(name: 'user_id') required this.userId, required this.username, required this.status, @JsonKey(name: 'created_at') this.createdAt, @JsonKey(name: 'updated_at') this.updatedAt, @JsonKey(name: 'unread_count') this.unreadCount = 0}): super._();
+  const _SupportConversationModel({required this.id, @JsonKey(name: 'user_id') required this.userId, @JsonKey(name: 'user', readValue: _readUsername) this.username, required this.status, @JsonKey(name: 'created_at') this.createdAt, @JsonKey(name: 'updated_at') this.updatedAt, @JsonKey(name: 'unread_count') this.unreadCount = 0}): super._();
   factory _SupportConversationModel.fromJson(Map<String, dynamic> json) => _$SupportConversationModelFromJson(json);
 
 @override final  int id;
 @override@JsonKey(name: 'user_id') final  int userId;
-@override final  String username;
+@override@JsonKey(name: 'user', readValue: _readUsername) final  String? username;
 @override final  String status;
 @override@JsonKey(name: 'created_at') final  DateTime? createdAt;
 @override@JsonKey(name: 'updated_at') final  DateTime? updatedAt;
@@ -267,7 +267,7 @@ abstract mixin class _$SupportConversationModelCopyWith<$Res> implements $Suppor
   factory _$SupportConversationModelCopyWith(_SupportConversationModel value, $Res Function(_SupportConversationModel) _then) = __$SupportConversationModelCopyWithImpl;
 @override @useResult
 $Res call({
- int id,@JsonKey(name: 'user_id') int userId, String username, String status,@JsonKey(name: 'created_at') DateTime? createdAt,@JsonKey(name: 'updated_at') DateTime? updatedAt,@JsonKey(name: 'unread_count') int unreadCount
+ int id,@JsonKey(name: 'user_id') int userId,@JsonKey(name: 'user', readValue: _readUsername) String? username, String status,@JsonKey(name: 'created_at') DateTime? createdAt,@JsonKey(name: 'updated_at') DateTime? updatedAt,@JsonKey(name: 'unread_count') int unreadCount
 });
 
 
@@ -284,12 +284,12 @@ class __$SupportConversationModelCopyWithImpl<$Res>
 
 /// Create a copy of SupportConversationModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? userId = null,Object? username = null,Object? status = null,Object? createdAt = freezed,Object? updatedAt = freezed,Object? unreadCount = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? userId = null,Object? username = freezed,Object? status = null,Object? createdAt = freezed,Object? updatedAt = freezed,Object? unreadCount = null,}) {
   return _then(_SupportConversationModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
-as int,username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
-as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as int,username: freezed == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
+as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,unreadCount: null == unreadCount ? _self.unreadCount : unreadCount // ignore: cast_nullable_to_non_nullable

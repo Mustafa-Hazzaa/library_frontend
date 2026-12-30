@@ -35,7 +35,7 @@ class _SupportScreenState extends ConsumerState<SupportScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!_scrollController.hasClients) return;
       _scrollController.animateTo(
-        _scrollController.position.maxScrollExtent,
+        0,
         duration: const Duration(milliseconds: 250),
         curve: Curves.easeOut,
       );
@@ -48,9 +48,9 @@ class _SupportScreenState extends ConsumerState<SupportScreen> {
       final before = previous?.value;
       final after = next.value;
       if (after == null) return;
-      final oldCount =
-          (before?.messages.length ?? 0) + (before?.pending.length ?? 0);
-      if (after.messages.length + after.pending.length > oldCount) {
+      // Only new messages scroll down, not older pages added at the top.
+      if (after.messages.lastOrNull?.id != before?.messages.lastOrNull?.id ||
+          after.pending.length > (before?.pending.length ?? 0)) {
         _scrollToBottom();
       }
     });
@@ -97,9 +97,17 @@ class _SupportScreenState extends ConsumerState<SupportScreen> {
                       )
                     : ListView.builder(
                         controller: _scrollController,
+                        reverse: true,
                         padding: const EdgeInsets.all(16),
                         itemCount: data.messages.length + data.pending.length,
-                        itemBuilder: (context, index) {
+                        itemBuilder: (context, reversedIndex) {
+                          final count =
+                              data.messages.length + data.pending.length;
+                          // Building the oldest item means we reached the top.
+                          if (reversedIndex == count - 1) {
+                            ref.read(supportControllerProvider.notifier).loadOlder();
+                          }
+                          final index = count - 1 - reversedIndex;
                           if (index < data.messages.length) {
                             final message = data.messages[index];
                             return MessageBubble(

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SupportConversation {
 
- int get id; int get userId; String get status; DateTime? get createdAt; DateTime? get updatedAt; int get unreadCount; String get username;
+ int get id; int get userId; String get status; DateTime? get createdAt; DateTime? get updatedAt; int get unreadCount; String? get username;
 /// Create a copy of SupportConversation
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -51,7 +51,7 @@ abstract mixin class $SupportConversationCopyWith<$Res>  {
   factory $SupportConversationCopyWith(SupportConversation value, $Res Function(SupportConversation) _then) = _$SupportConversationCopyWithImpl;
 @useResult
 $Res call({
- int id, int userId, String status, DateTime? createdAt, DateTime? updatedAt, int unreadCount, String username
+ int id, int userId, String status, DateTime? createdAt, DateTime? updatedAt, int unreadCount, String? username
 });
 
 
@@ -68,7 +68,7 @@ class _$SupportConversationCopyWithImpl<$Res>
 
 /// Create a copy of SupportConversation
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? userId = null,Object? status = null,Object? createdAt = freezed,Object? updatedAt = freezed,Object? unreadCount = null,Object? username = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? userId = null,Object? status = null,Object? createdAt = freezed,Object? updatedAt = freezed,Object? unreadCount = null,Object? username = freezed,}) {
   return _then(SupportConversation(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
@@ -76,8 +76,8 @@ as int,status: null == status ? _self.status : status // ignore: cast_nullable_t
 as String,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,unreadCount: null == unreadCount ? _self.unreadCount : unreadCount // ignore: cast_nullable_to_non_nullable
-as int,username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
-as String,
+as int,username: freezed == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -162,7 +162,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int userId,  String status,  DateTime? createdAt,  DateTime? updatedAt,  int unreadCount,  String username)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int userId,  String status,  DateTime? createdAt,  DateTime? updatedAt,  int unreadCount,  String? username)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SupportConversation() when $default != null:
 return $default(_that.id,_that.userId,_that.status,_that.createdAt,_that.updatedAt,_that.unreadCount,_that.username);case _:
@@ -183,7 +183,7 @@ return $default(_that.id,_that.userId,_that.status,_that.createdAt,_that.updated
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int userId,  String status,  DateTime? createdAt,  DateTime? updatedAt,  int unreadCount,  String username)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int userId,  String status,  DateTime? createdAt,  DateTime? updatedAt,  int unreadCount,  String? username)  $default,) {final _that = this;
 switch (_that) {
 case _SupportConversation():
 return $default(_that.id,_that.userId,_that.status,_that.createdAt,_that.updatedAt,_that.unreadCount,_that.username);case _:
@@ -203,7 +203,7 @@ return $default(_that.id,_that.userId,_that.status,_that.createdAt,_that.updated
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int userId,  String status,  DateTime? createdAt,  DateTime? updatedAt,  int unreadCount,  String username)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int userId,  String status,  DateTime? createdAt,  DateTime? updatedAt,  int unreadCount,  String? username)?  $default,) {final _that = this;
 switch (_that) {
 case _SupportConversation() when $default != null:
 return $default(_that.id,_that.userId,_that.status,_that.createdAt,_that.updatedAt,_that.unreadCount,_that.username);case _:
@@ -218,7 +218,7 @@ return $default(_that.id,_that.userId,_that.status,_that.createdAt,_that.updated
 
 
 class _SupportConversation implements SupportConversation {
-  const _SupportConversation({required this.id, required this.userId, required this.status, this.createdAt, this.updatedAt, required this.unreadCount, required this.username});
+  const _SupportConversation({required this.id, required this.userId, required this.status, this.createdAt, this.updatedAt, required this.unreadCount, this.username});
   
 
 @override final  int id;
@@ -227,7 +227,7 @@ class _SupportConversation implements SupportConversation {
 @override final  DateTime? createdAt;
 @override final  DateTime? updatedAt;
 @override final  int unreadCount;
-@override final  String username;
+@override final  String? username;
 
 /// Create a copy of SupportConversation
 /// with the given fields replaced by the non-null parameter values.
@@ -261,7 +261,7 @@ abstract mixin class _$SupportConversationCopyWith<$Res> implements $SupportConv
   factory _$SupportConversationCopyWith(_SupportConversation value, $Res Function(_SupportConversation) _then) = __$SupportConversationCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int userId, String status, DateTime? createdAt, DateTime? updatedAt, int unreadCount, String username
+ int id, int userId, String status, DateTime? createdAt, DateTime? updatedAt, int unreadCount, String? username
 });
 
 
@@ -278,7 +278,7 @@ class __$SupportConversationCopyWithImpl<$Res>
 
 /// Create a copy of SupportConversation
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? userId = null,Object? status = null,Object? createdAt = freezed,Object? updatedAt = freezed,Object? unreadCount = null,Object? username = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? userId = null,Object? status = null,Object? createdAt = freezed,Object? updatedAt = freezed,Object? unreadCount = null,Object? username = freezed,}) {
   return _then(_SupportConversation(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
@@ -286,8 +286,8 @@ as int,status: null == status ? _self.status : status // ignore: cast_nullable_t
 as String,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,unreadCount: null == unreadCount ? _self.unreadCount : unreadCount // ignore: cast_nullable_to_non_nullable
-as int,username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
-as String,
+as int,username: freezed == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../data/support_realtime.dart';
@@ -10,6 +11,10 @@ part 'support_controller.g.dart';
 @riverpod
 class SupportController extends _$SupportController {
   int _nextLocalId = 0;
+  // Page 1 holds the newest messages; higher pages are older.
+  int _page = 1;
+  int _lastPage = 1;
+  bool _loadingOlder = false;
 
   @override
   Future<SupportState> build() async {
@@ -40,11 +45,13 @@ class SupportController extends _$SupportController {
     });
 
     final history = await repository.getMessages(conversation.id);
+    _page = history.currentPage;
+    _lastPage = history.lastPage;
     repository.markAsRead(conversation.id).ignore();
 
     return SupportState(
       conversation: conversation,
-      messages: merge(history, early),
+      messages: merge(history.items, early),
     );
   }
 
@@ -66,14 +73,39 @@ class SupportController extends _$SupportController {
   Future<void> refreshMessages() async {
     final current = state.value;
     if (current == null) return;
-    final messages = await ref
+    final result = await ref
         .read(supportRepositoryProvider)
         .getMessages(current.conversation.id);
     final latest = ref.mounted ? state.value : null;
     if (latest == null) return;
     state = AsyncData(
-      latest.copyWith(messages: merge(latest.messages, messages)),
+      latest.copyWith(messages: merge(latest.messages, result.items)),
     );
+    // shortcut: only the newest page is refetched; page until a known id if
+    // reconnect gaps can exceed one page.
+    _lastPage = result.lastPage;
+  }
+
+  Future<void> loadOlder() async {
+    final current = state.value;
+    if (current == null || _loadingOlder || _page >= _lastPage) return;
+    _loadingOlder = true;
+    try {
+      final result = await ref
+          .read(supportRepositoryProvider)
+          .getMessages(current.conversation.id, page: _page + 1);
+      final latest = ref.mounted ? state.value : null;
+      if (latest == null) return;
+      _page = result.currentPage;
+      _lastPage = result.lastPage;
+      state = AsyncData(
+        latest.copyWith(messages: merge(latest.messages, result.items)),
+      );
+    } catch (e) {
+      debugPrint('Load older messages failed: $e');
+    } finally {
+      _loadingOlder = false;
+    }
   }
 
   Future<void> _deliver(PendingMessage item) async {

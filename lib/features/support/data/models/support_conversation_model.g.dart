@@ -11,7 +11,7 @@ _SupportConversationModel _$SupportConversationModelFromJson(
 ) => _SupportConversationModel(
   id: (json['id'] as num).toInt(),
   userId: (json['user_id'] as num).toInt(),
-  username: json['username'] as String,
+  username: _readUsername(json, 'user') as String?,
   status: json['status'] as String,
   createdAt: json['created_at'] == null
       ? null
@@ -27,7 +27,7 @@ Map<String, dynamic> _$SupportConversationModelToJson(
 ) => <String, dynamic>{
   'id': instance.id,
   'user_id': instance.userId,
-  'username': instance.username,
+  'user': instance.username,
   'status': instance.status,
   'created_at': instance.createdAt?.toIso8601String(),
   'updated_at': instance.updatedAt?.toIso8601String(),
