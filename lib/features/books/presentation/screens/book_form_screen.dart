@@ -67,6 +67,7 @@ class _BookFormBody extends ConsumerStatefulWidget {
 
 class _BookFormBodyState extends ConsumerState<_BookFormBody> {
   final _formKey = GlobalKey<FormState>();
+  bool _pickingImage = false;
 
   late final TextEditingController _titleAr;
   late final TextEditingController _descAr;
@@ -75,6 +76,7 @@ class _BookFormBodyState extends ConsumerState<_BookFormBody> {
   late final TextEditingController _year;
   late final TextEditingController _total;
   late final TextEditingController _available;
+  
 
   String _language = 'ar';
   int? _authorId;
@@ -192,22 +194,39 @@ class _BookFormBodyState extends ConsumerState<_BookFormBody> {
   }
 
   Future<void> _pickImage() async {
+  if (_pickingImage) return;
+
+  _pickingImage = true;
+
+  try {
     final picked = await ImagePicker().pickImage(
       source: ImageSource.gallery,
       maxWidth: 1600,
       imageQuality: 85,
     );
+
     if (picked == null || !mounted) return;
 
     final size = await File(picked.path).length();
+
     if (!mounted) return;
 
     if (size > _maxImageBytes) {
       _snack(context.l10n.bookFormImageTooLarge);
       return;
     }
+
     setState(() => _imagePath = picked.path);
+  } catch (error) {
+    debugPrint('Image picker failed: $error');
+
+    if (mounted) {
+      _snack('Could not open gallery. Please try again.');
+    }
+  } finally {
+    _pickingImage = false;
   }
+}
 
   Future<Author?> _createAuthor(String name) async {
     try {
@@ -248,28 +267,35 @@ class _BookFormBodyState extends ConsumerState<_BookFormBody> {
     });
   }
 
-   Future<void> _pickGenre() async {
-    final List<String> genres;
-    try {
-      genres = await ref.read(genresProvider.future as ProviderListenable<FutureOr<List<String>>>);
-    } catch (_) {
-      if (mounted) _snack(context.l10n.retry);
-      return;
+  Future<void> _pickGenre() async {
+  final List<Genre> genres;
+
+  try {
+    genres = await ref.read(genresProvider.future);
+  } catch (error, stackTrace) {
+    debugPrint('Load genres failed: $error');
+    debugPrintStack(stackTrace: stackTrace);
+
+    if (mounted) {
+      _snack(_errorMessage(error));
     }
-    if (!mounted) return;
-
-    final picked = await showSelectSheet<String>(
-      context: context,
-      title: context.l10n.bookFormSelectGenre,
-      items: genres,
-      labelOf: (g) => g,
-      isSelected:(g) => g == _genre?.key,
-    );
-    if (picked == null) return;
-
-    setState(() => _genre = Genre(key: picked, name: picked));
-
+    return;
   }
+
+  if (!mounted) return;
+
+  final picked = await showSelectSheet<Genre>(
+    context: context,
+    title: context.l10n.bookFormSelectGenre,
+    items: genres,
+    labelOf: (genre) => genre.name,
+    isSelected: (genre) => genre.key == _genre?.key,
+  );
+
+  if (picked == null) return;
+
+  setState(() => _genre = picked);
+}
 
   Future<void> _save() async {
     if (_saving) return;

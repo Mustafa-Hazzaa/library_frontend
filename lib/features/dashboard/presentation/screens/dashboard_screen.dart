@@ -297,9 +297,10 @@ class _SummaryCards extends StatelessWidget {
     final scheme = theme.colorScheme;
     final l10n = context.l10n;
 
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
+     return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
         Expanded(
           flex: 3,
           child: Container(
@@ -366,7 +367,8 @@ class _SummaryCards extends StatelessWidget {
           ),
         ),
       ],
-    );
+    )
+   );
   }
 }
 

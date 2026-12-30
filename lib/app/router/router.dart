@@ -18,7 +18,6 @@ import 'splash_screen.dart';
 
 import '../../features/cart/presentation/screens/cart_screen.dart';
 
-import '../../features/home/presentation/screens/home_screen.dart';
 
 
 final ordersNavigatorKey = GlobalKey<NavigatorState>();

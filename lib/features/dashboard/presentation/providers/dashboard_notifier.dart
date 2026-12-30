@@ -30,7 +30,7 @@ Future<List<BorrowRecord>> rangeBorrowings(Ref ref) async {
     );
     records.addAll(result.records);
 
-    if (!result.hasMore || page >= 50) break;
+       if (!result.hasMore || page >= 40) break;
     page++;
   }
 
