@@ -7,9 +7,7 @@ import '../../domain/repositories/support_repository.dart';
 import '../data_source/support_remote_data_source.dart';
 
 class SupportRepositoryImpl implements SupportRepository {
-  const SupportRepositoryImpl({
-    required SupportRemoteDataSource remoteDataSource,
-  }) : _remoteDataSource = remoteDataSource;
+  const SupportRepositoryImpl({required this._remoteDataSource});
 
   final SupportRemoteDataSource _remoteDataSource;
 
@@ -22,12 +20,10 @@ class SupportRepositoryImpl implements SupportRepository {
   }
 
   @override
-  Future<SupportConversation> openConversation() =>
-      _guard(() async {
-        final result =
-            await _remoteDataSource.openConversation();
-        return result.toEntity();
-      });
+  Future<SupportConversation> openConversation() => _guard(() async {
+    final result = await _remoteDataSource.openConversation();
+    return result.toEntity();
+  });
 
   @override
   Future<List<SupportMessage>> getMessages(
@@ -43,19 +39,24 @@ class SupportRepositoryImpl implements SupportRepository {
   });
 
   @override
-  Future<SupportMessage> sendMessage(
-    int conversationId,
-    String message,
-  ) => _guard(() async {
-    final result = await _remoteDataSource.sendMessage(
-      conversationId,
-      message,
-    );
+  Future<SupportMessage> sendMessage(int conversationId, String message) =>
+      _guard(() async {
+        final result = await _remoteDataSource.sendMessage(
+          conversationId,
+          message,
+        );
 
-    return result.toEntity();
-  });
+        return result.toEntity();
+      });
 
   @override
   Future<void> markAsRead(int conversationId) =>
       _guard(() => _remoteDataSource.markAsRead(conversationId));
+
+  @override
+  Future<List<SupportConversation>> getAdminConversations() => _guard(() async {
+    final result = await _remoteDataSource.getAdminConversations();
+
+    return result.map((model) => model.toEntity()).toList();
+  });
 }

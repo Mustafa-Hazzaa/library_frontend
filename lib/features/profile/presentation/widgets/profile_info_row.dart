@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/widgets/l10n.dart';
+import '../../../../../../core/widgets/l10n.dart';
 
 class ProfileInfoRow extends StatelessWidget {
   const ProfileInfoRow({

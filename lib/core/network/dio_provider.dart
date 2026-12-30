@@ -5,13 +5,14 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../features/profile/presentation/widgets/language_selector.dart';
 
+
 part 'dio_provider.g.dart';
 
 @Riverpod(keepAlive: true)
 Dio dio(Ref ref) {
   final dio = Dio(
     BaseOptions(
-      baseUrl: 'https://biographies-raid-resorts-thousand.trycloudflare.com/api',
+      baseUrl: 'https://telling-physics-trailers-behind.trycloudflare.com/api',
       connectTimeout: const Duration(seconds: 60),
       receiveTimeout: const Duration(seconds: 60),
       sendTimeout: const Duration(seconds: 60),

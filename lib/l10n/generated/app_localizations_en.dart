@@ -1057,4 +1057,36 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notificationsError =>
       'Couldn\'t load notifications. Please try again.';
+
+  @override
+  String get noConversationsFound => 'No conversations found';
+
+  @override
+  String get support => 'Support';
+
+  @override
+  String get failedToRefreshMessages => 'Failed to refresh messages';
+
+  @override
+  String get startConversationWithSupport =>
+      'Start a conversation with support';
+
+  @override
+  String get writeMessage => 'Write a message...';
+
+  @override
+  String get send => 'Send';
+
+  @override
+  String supportUser(int userId) {
+    return 'User #$userId';
+  }
+
+  @override
+  String supportConversation(int id, String status) {
+    return 'Conversation #$id • $status';
+  }
+
+  @override
+  String get noMessagesYet => 'No messages yet';
 }

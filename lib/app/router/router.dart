@@ -1,7 +1,5 @@
 import 'package:library_frontend/features/books/presentation/screens/books_screen.dart';
 import 'package:library_frontend/features/orders/presentation/screens/orders_screen.dart';
-import 'package:library_frontend/features/profile/presentation/screens/profile_screen.dart';
-import 'package:library_frontend/features/profile/presentation/screens/setting_screen.dart';
 import 'package:library_frontend/features/support/presentation/screens/support_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
@@ -14,6 +12,8 @@ import '../../features/auth/presentation/pages/complete_profile_page.dart';
 import '../../features/auth/presentation/screens/auth_book_screen.dart';
 import '../../features/books/domain/entities/book.dart';
 import '../../features/books/presentation/screens/book_details_screen.dart';
+import '../../features/profile/presentation/screens/profile_screen.dart';
+import '../../features/profile/presentation/screens/setting_screen.dart';
 import '../../features/support/presentation/screens/admin_support_chat_screen.dart';
 import '../../features/support/presentation/screens/admin_support_screen.dart';
 import 'splash_screen.dart';

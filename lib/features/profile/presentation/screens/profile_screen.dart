@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:library_frontend/features/profile/presentation/screens/avatar_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/widgets/l10n.dart';
+import '../../../../../../core/widgets/l10n.dart';
 import '../../domain/entities/profile.dart';
 import '../providers/profile_notifier.dart';
 import '../widgets/profile_avatar.dart';

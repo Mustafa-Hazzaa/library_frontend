@@ -1990,6 +1990,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t load notifications. Please try again.'**
   String get notificationsError;
+
+  /// No description provided for @noConversationsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No conversations found'**
+  String get noConversationsFound;
+
+  /// No description provided for @support.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get support;
+
+  /// No description provided for @failedToRefreshMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to refresh messages'**
+  String get failedToRefreshMessages;
+
+  /// No description provided for @startConversationWithSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a conversation with support'**
+  String get startConversationWithSupport;
+
+  /// No description provided for @writeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message...'**
+  String get writeMessage;
+
+  /// No description provided for @send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send;
+
+  /// No description provided for @supportUser.
+  ///
+  /// In en, this message translates to:
+  /// **'User #{userId}'**
+  String supportUser(int userId);
+
+  /// No description provided for @supportConversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation #{id} • {status}'**
+  String supportConversation(int id, String status);
+
+  /// No description provided for @noMessagesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet'**
+  String get noMessagesYet;
 }
 
 class _AppLocalizationsDelegate

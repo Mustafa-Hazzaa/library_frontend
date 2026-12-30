@@ -387,5 +387,14 @@
   "read": "مقروءة",
   "markAllAsRead": "تحديد الكل كمقروء",
   "noNotifications": "لا توجد إشعارات هنا",
-  "notificationsError": "تعذر تحميل الإشعارات. يرجى المحاولة مرة أخرى."
+  "notificationsError": "تعذر تحميل الإشعارات. يرجى المحاولة مرة أخرى.",
+  "noConversationsFound": "لم يتم العثور على محادثات",
+  "support": "الدعم",
+  "failedToRefreshMessages": "تعذر تحديث الرسائل",
+  "startConversationWithSupport": "ابدأ محادثة مع الدعم",
+  "writeMessage": "اكتب رسالة...",
+  "send": "إرسال",
+  "supportUser": "المستخدم رقم {userId}",
+  "supportConversation": "المحادثة رقم {id} • {status}",
+  "noMessagesYet": "لا توجد رسائل بعد"
 }

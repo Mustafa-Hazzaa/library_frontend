@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/widgets/l10n.dart';
+import '../../domain/entities/support_message.dart';
 import '../providers/support_controller.dart';
 import '../widgets/message_bubble.dart';
 
@@ -8,8 +10,7 @@ class SupportScreen extends ConsumerStatefulWidget {
   const SupportScreen({super.key});
 
   @override
-  ConsumerState<SupportScreen> createState() =>
-      _SupportScreenState();
+  ConsumerState<SupportScreen> createState() => _SupportScreenState();
 }
 
 class _SupportScreenState extends ConsumerState<SupportScreen> {
@@ -23,48 +24,43 @@ class _SupportScreenState extends ConsumerState<SupportScreen> {
     super.dispose();
   }
 
-  Future<void> _sendMessage() async {
+  void _sendMessage() {
     final text = _messageController.text.trim();
-
     if (text.isEmpty) return;
+    _messageController.clear();
+    ref.read(supportControllerProvider.notifier).sendMessage(text);
+  }
 
-    try {
-      await ref
-          .read(supportControllerProvider.notifier)
-          .sendMessage(text);
-
-      if (!mounted) return;
-
-      _messageController.clear();
-
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!_scrollController.hasClients) return;
-
-        _scrollController.animateTo(
-          _scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 250),
-          curve: Curves.easeOut,
-        );
-      });
-    } catch (e) {
-      if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Failed to send message'),
-        ),
+  void _scrollToBottom() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_scrollController.hasClients) return;
+      _scrollController.animateTo(
+        _scrollController.position.maxScrollExtent,
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeOut,
       );
-    }
+    });
   }
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(supportControllerProvider, (previous, next) {
+      final before = previous?.value;
+      final after = next.value;
+      if (after == null) return;
+      final oldCount =
+          (before?.messages.length ?? 0) + (before?.pending.length ?? 0);
+      if (after.messages.length + after.pending.length > oldCount) {
+        _scrollToBottom();
+      }
+    });
+
     final support = ref.watch(supportControllerProvider);
     final scheme = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Support'),
+        title: Text(context.l10n.support),
         actions: [
           IconButton(
             onPressed: () async {
@@ -75,9 +71,7 @@ class _SupportScreenState extends ConsumerState<SupportScreen> {
               } catch (e) {
                 if (!context.mounted) return;
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Failed to refresh messages'),
-                  ),
+                  SnackBar(content: Text(context.l10n.failedToRefreshMessages)),
                 );
               }
             },
@@ -86,37 +80,51 @@ class _SupportScreenState extends ConsumerState<SupportScreen> {
         ],
       ),
       body: support.when(
-        loading: () => const Center(
-          child: CircularProgressIndicator(),
-        ),
+        loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stackTrace) => Center(
           child: FilledButton(
-            onPressed: () =>
-                ref.invalidate(supportControllerProvider),
-            child: const Text('Retry'),
+            onPressed: () => ref.invalidate(supportControllerProvider),
+            child: Text(context.l10n.retry),
           ),
         ),
         data: (data) => SafeArea(
           child: Column(
             children: [
               Expanded(
-                child: data.messages.isEmpty
-                    ? const Center(
-                        child: Text(
-                          'Start a conversation with support',
-                        ),
+                child: data.messages.isEmpty && data.pending.isEmpty
+                    ? Center(
+                        child: Text(context.l10n.startConversationWithSupport),
                       )
                     : ListView.builder(
                         controller: _scrollController,
                         padding: const EdgeInsets.all(16),
-                        itemCount: data.messages.length,
+                        itemCount: data.messages.length + data.pending.length,
                         itemBuilder: (context, index) {
-                          final message = data.messages[index];
-
+                          if (index < data.messages.length) {
+                            final message = data.messages[index];
+                            return MessageBubble(
+                              message: message,
+                              isMine:
+                                  message.senderId == data.conversation.userId,
+                            );
+                          }
+                          final item =
+                              data.pending[index - data.messages.length];
                           return MessageBubble(
-                            message: message,
-                            isMine: message.senderId ==
-                                data.conversation.userId,
+                            message: SupportMessage(
+                              id: -1 - item.localId,
+                              conversationId: data.conversation.id,
+                              senderId: data.conversation.userId,
+                              message: item.text,
+                              isRead: false,
+                            ),
+                            isMine: true,
+                            status: item.failed
+                                ? MessageStatus.failed
+                                : MessageStatus.sending,
+                            onRetry: () => ref
+                                .read(supportControllerProvider.notifier)
+                                .retry(item),
                           );
                         },
                       ),
@@ -132,12 +140,10 @@ class _SupportScreenState extends ConsumerState<SupportScreen> {
                         minLines: 1,
                         maxLines: 4,
                         decoration: InputDecoration(
-                          hintText: 'Write a message...',
-                          counterText: '',
+                          hintText: context.l10n.writeMessage,
                           filled: true,
                           border: OutlineInputBorder(
-                            borderRadius:
-                                BorderRadius.circular(24),
+                            borderRadius: BorderRadius.circular(24),
                             borderSide: BorderSide.none,
                           ),
                         ),
@@ -145,17 +151,8 @@ class _SupportScreenState extends ConsumerState<SupportScreen> {
                     ),
                     const SizedBox(width: 8),
                     IconButton.filled(
-                      onPressed:
-                          data.isSending ? null : _sendMessage,
-                      icon: data.isSending
-                          ? const SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                              ),
-                            )
-                          : const Icon(Icons.send_rounded),
+                      onPressed: _sendMessage,
+                      icon: const Icon(Icons.send_rounded),
                       style: IconButton.styleFrom(
                         backgroundColor: scheme.primary,
                         foregroundColor: scheme.onPrimary,

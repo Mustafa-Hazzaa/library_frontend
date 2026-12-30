@@ -1,9 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/widgets/l10n.dart';
+import '../../domain/entities/support_message.dart';
 import '../providers/admin_support_controller.dart';
 import '../widgets/message_bubble.dart';
-import 'admin_support_screen.dart';
 
 class AdminSupportChatScreen extends ConsumerStatefulWidget {
   const AdminSupportChatScreen({
@@ -44,57 +45,63 @@ class _AdminSupportChatScreenState
     });
   }
 
-  Future<void> _sendMessage() async {
+  void _sendMessage() {
     final text = _messageController.text.trim();
-
     if (text.isEmpty) return;
-
-    try {
-      await ref
-          .read(adminSupportControllerProvider(widget.conversationId).notifier)
-          .sendMessage(text);
-
-      if (!mounted) return;
-
-      _messageController.clear();
-      _scrollToBottom();
-    } catch (e) {
-      if (!mounted) return;
-
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Failed to send message')));
-    }
+    _messageController.clear();
+    ref
+        .read(
+          adminSupportControllerProvider(
+            widget.conversationId,
+            widget.userId,
+          ).notifier,
+        )
+        .sendMessage(text);
   }
 
   Future<void> _refreshMessages() async {
     try {
       await ref
-          .read(adminSupportControllerProvider(widget.conversationId).notifier)
+          .read(
+            adminSupportControllerProvider(
+              widget.conversationId,
+              widget.userId,
+            ).notifier,
+          )
           .refreshMessages();
-
-      if (!mounted) return;
-
-      _scrollToBottom();
     } catch (e) {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Failed to refresh messages')),
+        SnackBar(content: Text(context.l10n.failedToRefreshMessages)),
       );
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final provider = adminSupportControllerProvider(widget.conversationId);
+    final provider = adminSupportControllerProvider(
+      widget.conversationId,
+      widget.userId,
+    );
+
+    ref.listen(provider, (previous, next) {
+      final before = previous?.value;
+      final after = next.value;
+      if (after == null) return;
+      final oldCount =
+          (before?.messages.length ?? 0) + (before?.pending.length ?? 0);
+      if (after.messages.length + after.pending.length > oldCount) {
+        _scrollToBottom();
+      }
+    });
 
     final support = ref.watch(provider);
     final scheme = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('User #${widget.userId}'),
+        title: Text(context.l10n.supportUser(widget.userId)),
         actions: [
           IconButton(
             onPressed: _refreshMessages,
@@ -112,11 +119,11 @@ class _AdminSupportChatScreenState
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text('Error: $error'),
+                Text(context.l10n.authErrorGeneric),
                 const SizedBox(height: 12),
                 FilledButton(
-                  onPressed: () => ref.invalidate(adminConversationsProvider),
-                  child: const Text('Retry'),
+                  onPressed: () => ref.invalidate(provider),
+                  child: Text(context.l10n.retry),
                 ),
               ],
             ),
@@ -126,18 +133,38 @@ class _AdminSupportChatScreenState
           child: Column(
             children: [
               Expanded(
-                child: data.messages.isEmpty
-                    ? const Center(child: Text('No messages yet'))
+                child: data.messages.isEmpty && data.pending.isEmpty
+                    ? Center(
+                        child: Text(context.l10n.startConversationWithSupport),
+                      )
                     : ListView.builder(
                         controller: _scrollController,
                         padding: const EdgeInsets.all(16),
-                        itemCount: data.messages.length,
+                        itemCount: data.messages.length + data.pending.length,
                         itemBuilder: (context, index) {
-                          final message = data.messages[index];
-
+                          if (index < data.messages.length) {
+                            final message = data.messages[index];
+                            return MessageBubble(
+                              message: message,
+                              isMine: message.senderId != widget.userId,
+                            );
+                          }
+                          final item =
+                              data.pending[index - data.messages.length];
                           return MessageBubble(
-                            message: message,
-                            isMine: message.senderId != widget.userId,
+                            message: SupportMessage(
+                              id: -1 - item.localId,
+                              conversationId: widget.conversationId,
+                              senderId: 0,
+                              message: item.text,
+                              isRead: false,
+                            ),
+                            isMine: true,
+                            status: item.failed
+                                ? MessageStatus.failed
+                                : MessageStatus.sending,
+                            onRetry: () =>
+                                ref.read(provider.notifier).retry(item),
                           );
                         },
                       ),
@@ -153,8 +180,8 @@ class _AdminSupportChatScreenState
                         minLines: 1,
                         maxLines: 4,
                         decoration: InputDecoration(
-                          hintText: 'Write a reply...',
-                          counterText: '',
+                          hintText: context.l10n.writeMessage,
+                          counterText: context.l10n.noMessagesYet,
                           filled: true,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(24),
@@ -165,14 +192,8 @@ class _AdminSupportChatScreenState
                     ),
                     const SizedBox(width: 8),
                     IconButton.filled(
-                      onPressed: data.isSending ? null : _sendMessage,
-                      icon: data.isSending
-                          ? const SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Icon(Icons.send_rounded),
+                      onPressed: _sendMessage,
+                      icon: const Icon(Icons.send_rounded),
                       style: IconButton.styleFrom(
                         backgroundColor: scheme.primary,
                         foregroundColor: scheme.onPrimary,

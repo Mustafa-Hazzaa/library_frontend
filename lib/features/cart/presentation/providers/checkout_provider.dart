@@ -7,8 +7,9 @@ import 'package:library_frontend/features/cart/presentation/providers/cart_provi
 import 'package:library_frontend/features/orders/data/repositories/orders_repository_provider.dart';
 import 'package:library_frontend/features/orders/domain/entities/create_order_item.dart';
 import 'package:library_frontend/features/orders/presentation/providers/orders_provider.dart';
-import 'package:library_frontend/features/profile/presentation/providers/profile_notifier.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import '../../../profile/presentation/providers/profile_notifier.dart';
  
 // Run: dart run build_runner build --delete-conflicting-outputs
 // -> creates checkout_provider.g.dart (and `checkoutProvider`)

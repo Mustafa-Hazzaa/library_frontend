@@ -16,7 +16,7 @@ final class AdminSupportControllerProvider
     extends $AsyncNotifierProvider<AdminSupportController, AdminSupportState> {
   AdminSupportControllerProvider._({
     required AdminSupportControllerFamily super.from,
-    required int super.argument,
+    required (int, int) super.argument,
   }) : super(
          retry: null,
          name: r'adminSupportControllerProvider',
@@ -32,7 +32,7 @@ final class AdminSupportControllerProvider
   String toString() {
     return r'adminSupportControllerProvider'
         ''
-        '($argument)';
+        '$argument';
   }
 
   @$internal
@@ -52,7 +52,7 @@ final class AdminSupportControllerProvider
 }
 
 String _$adminSupportControllerHash() =>
-    r'd696a015f03c8a2d4ff09a8aec3b6b151d6db171';
+    r'490383d4eeeff2f6b9e9882b3da2bb8a68811911';
 
 final class AdminSupportControllerFamily extends $Family
     with
@@ -61,7 +61,7 @@ final class AdminSupportControllerFamily extends $Family
           AsyncValue<AdminSupportState>,
           AdminSupportState,
           FutureOr<AdminSupportState>,
-          int
+          (int, int)
         > {
   AdminSupportControllerFamily._()
     : super(
@@ -72,8 +72,11 @@ final class AdminSupportControllerFamily extends $Family
         isAutoDispose: true,
       );
 
-  AdminSupportControllerProvider call(int conversationId) =>
-      AdminSupportControllerProvider._(argument: conversationId, from: this);
+  AdminSupportControllerProvider call(int conversationId, int userId) =>
+      AdminSupportControllerProvider._(
+        argument: (conversationId, userId),
+        from: this,
+      );
 
   @override
   String toString() => r'adminSupportControllerProvider';
@@ -81,10 +84,11 @@ final class AdminSupportControllerFamily extends $Family
 
 abstract class _$AdminSupportController
     extends $AsyncNotifier<AdminSupportState> {
-  late final _$args = ref.$arg as int;
-  int get conversationId => _$args;
+  late final _$args = ref.$arg as (int, int);
+  int get conversationId => _$args.$1;
+  int get userId => _$args.$2;
 
-  FutureOr<AdminSupportState> build(int conversationId);
+  FutureOr<AdminSupportState> build(int conversationId, int userId);
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
@@ -98,6 +102,6 @@ abstract class _$AdminSupportController
               Object?,
               Object?
             >;
-    return element.handleCreate(ref, () => build(_$args));
+    return element.handleCreate(ref, () => build(_$args.$1, _$args.$2));
   }
 }

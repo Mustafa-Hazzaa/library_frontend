@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/widgets/l10n.dart';
+import '../../../../../../core/widgets/l10n.dart';
 import '../avatar_assets.dart';
 import '../providers/profile_notifier.dart';
 

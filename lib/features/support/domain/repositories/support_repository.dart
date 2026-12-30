@@ -15,4 +15,6 @@ abstract class SupportRepository {
   );
 
   Future<void> markAsRead(int conversationId);
+
+  Future<List<SupportConversation>> getAdminConversations();
 }

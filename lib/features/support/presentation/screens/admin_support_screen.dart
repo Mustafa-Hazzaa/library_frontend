@@ -2,17 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/network/dio_provider.dart';
-
-final adminConversationsProvider = FutureProvider.autoDispose<List<dynamic>>((
-  ref,
-) async {
-  final dio = ref.watch(dioProvider);
-
-  final response = await dio.get('/support/conversations');
-
-  return response.data['data'] as List<dynamic>;
-});
+import '../../../../core/widgets/l10n.dart';
+import '../providers/admin_conversations_provider.dart';
 
 class AdminSupportScreen extends ConsumerWidget {
   const AdminSupportScreen({super.key});
@@ -23,7 +14,7 @@ class AdminSupportScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Support Conversations'),
+        title: Text(context.l10n.support),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
@@ -47,7 +38,7 @@ class AdminSupportScreen extends ConsumerWidget {
                 const SizedBox(height: 12),
                 FilledButton(
                   onPressed: () => ref.invalidate(adminConversationsProvider),
-                  child: const Text('Retry'),
+                  child: Text(context.l10n.retry),
                 ),
               ],
             ),
@@ -55,12 +46,12 @@ class AdminSupportScreen extends ConsumerWidget {
         },
         data: (items) {
           if (items.isEmpty) {
-            return const Center(child: Text('No conversations yet'));
+            return Center(child: Text(context.l10n.noConversationsFound));
           }
 
           return RefreshIndicator(
             onRefresh: () async {
-              await ref.refresh(adminConversationsProvider.future);
+              ref.invalidate(adminConversationsProvider);
             },
             child: ListView.separated(
               physics: const AlwaysScrollableScrollPhysics(),
@@ -70,15 +61,17 @@ class AdminSupportScreen extends ConsumerWidget {
               itemBuilder: (context, index) {
                 final conversation = items[index];
 
-                final id = conversation['id'];
-                final userId = conversation['user_id'];
-                final status = conversation['status'];
+                final id = conversation.id;
+                final userId = conversation.userId;
+                final status = conversation.status;
 
                 return Card(
                   child: ListTile(
                     leading: const CircleAvatar(child: Icon(Icons.person)),
-                    title: Text('User #$userId'),
-                    subtitle: Text('Conversation #$id • $status'),
+                    title: Text(context.l10n.supportUser(userId)),
+                    subtitle: Text(
+                      context.l10n.supportConversation(id, status),
+                    ),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () {
                       context.push('/admin/support/$id?userId=$userId');

@@ -1,8 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:library_frontend/core/widgets/l10n.dart';
 import 'package:library_frontend/features/cart/domain/entities/wallet_check.dart';
-import 'package:library_frontend/features/profile/presentation/providers/profile_notifier.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../../profile/presentation/providers/profile_notifier.dart';
  
 String _money(double value) => '\$${value.toStringAsFixed(2)}';
 

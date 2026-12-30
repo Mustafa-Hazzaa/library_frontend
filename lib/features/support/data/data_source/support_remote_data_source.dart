@@ -4,17 +4,14 @@ import '../models/support_conversation_model.dart';
 import '../models/support_message_model.dart';
 
 class SupportRemoteDataSource {
-  const SupportRemoteDataSource({required Dio dio})
-      : _dio = dio;
+  const SupportRemoteDataSource({required this._dio});
 
   final Dio _dio;
 
   Future<SupportConversationModel> openConversation() async {
     final result = await _dio.post('/support');
 
-    return SupportConversationModel.fromJson(
-      result.data['conversation'],
-    );
+    return SupportConversationModel.fromJson(result.data['conversation']);
   }
 
   Future<List<SupportMessageModel>> getMessages(
@@ -40,12 +37,18 @@ class SupportRemoteDataSource {
       data: {'message': message},
     );
 
-    return SupportMessageModel.fromJson(
-      result.data['message'],
-    );
+    return SupportMessageModel.fromJson(result.data['message']);
   }
 
   Future<void> markAsRead(int conversationId) async {
     await _dio.patch('/support/$conversationId/read');
+  }
+
+  Future<List<SupportConversationModel>> getAdminConversations() async {
+    final result = await _dio.get('/support/conversations');
+
+    return (result.data['data'] as List)
+        .map((json) => SupportConversationModel.fromJson(json))
+        .toList();
   }
 }

@@ -1053,4 +1053,35 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get notificationsError =>
       'تعذر تحميل الإشعارات. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get noConversationsFound => 'لم يتم العثور على محادثات';
+
+  @override
+  String get support => 'الدعم';
+
+  @override
+  String get failedToRefreshMessages => 'تعذر تحديث الرسائل';
+
+  @override
+  String get startConversationWithSupport => 'ابدأ محادثة مع الدعم';
+
+  @override
+  String get writeMessage => 'اكتب رسالة...';
+
+  @override
+  String get send => 'إرسال';
+
+  @override
+  String supportUser(int userId) {
+    return 'المستخدم رقم $userId';
+  }
+
+  @override
+  String supportConversation(int id, String status) {
+    return 'المحادثة رقم $id • $status';
+  }
+
+  @override
+  String get noMessagesYet => 'لا توجد رسائل بعد';
 }

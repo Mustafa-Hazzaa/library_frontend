@@ -219,7 +219,6 @@
       }
     }
   },
-
   "cart": "Cart",
   "emptyCartMessage": "No books in your cart yet, start adding some",
   "select": "Select",
@@ -227,7 +226,9 @@
   "selectAll": "Select all ({count})",
   "@selectAll": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "bookRemoved": "Book removed",
@@ -235,25 +236,26 @@
   "orderSelected": "Order selected ({count})",
   "@orderSelected": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "orderFailedMessage": "Could not send the order, try again",
   "orderSentMessage": "Order sent, waiting for approval",
   "view": "View",
-
   "unavailableMessage": "This book is not available right now",
   "thereMessage": "Already in your cart",
   "addedMessage": "Added to cart",
-
   "orderNow": "Order Now",
   "price": "Price {price}",
   "@price": {
     "placeholders": {
-      "price": { "type": "String" }
+      "price": {
+        "type": "String"
+      }
     }
   },
-
   "orderConfirm": "Confirm your order",
   "daysChoosing": "Choose how many days you want to keep each book. ",
   "aboutTheDays": "The days start counting when you receive it. ",
@@ -266,19 +268,20 @@
   "confirmingBorrow": "Confirm borrow ({count})",
   "@confirmingBorrow": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
-
-  "balanceReadingError":"We could not read your balance. Try again.",
-  "ok":"OK",
-  "payLubab":"Pay with Lubab Pay?",
-  "balance":"Your balance",
-  "orderTotal":"Order total",
-  "afterPay":"Balance after paying",
-  "pay":"Pay",
-  "imbalance":"Not enough balance",
-  "need":"You need",
+  "balanceReadingError": "We could not read your balance. Try again.",
+  "ok": "OK",
+  "payLubab": "Pay with Lubab Pay?",
+  "balance": "Your balance",
+  "orderTotal": "Order total",
+  "afterPay": "Balance after paying",
+  "pay": "Pay",
+  "imbalance": "Not enough balance",
+  "need": "You need",
   "passwordsDoNotMatch": "Passwords do not match",
   "authConfirmPasswordLabel": "Confirm password",
   "authConfirmPasswordHint": "Enter your password again",
@@ -386,38 +389,64 @@
   "errorAlreadyReviewed": "You have already reviewed this book.",
   "reviewSubmittedSuccessfully": "Review submitted successfully",
   "reviewCommentHint": "Share your thoughts about this book...",
-  "yourComment" : "Your comment (optional)",
-  "submitReview" :" Submit review",
+  "yourComment": "Your comment (optional)",
+  "submitReview": " Submit review",
   "howWouldYouRateThisBook": "How would you rate this book?",
   "yourReview": "Your review",
-"reviewBy": "Review by {name}",
-"@reviewBy": {
-  "placeholders": {
-    "name": {
-      "type": "String"
+  "reviewBy": "Review by {name}",
+  "@reviewBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
     }
-  }
-},
-"deleteReview": "Delete review",
-"delete" : "delete",
-"deleteReviewConfirmTitle": "Delete your review?",
-"deleteReviewConfirmMessage": "Your review will be permanently deleted. This action cannot be undone.",
-"cancelReviewDelete": "Cancel",
-"deleteReviewFailed": "Could not delete the review. Please try again.",
-"emailAlreadyExists": "Already have an account? Log in from the login screen.",
-"logInIdHint": "Phone number or email",
-"deliveryStatus" : "Delivery status",
-"cancelOrder": "Cancel order",
-"paymentStatusPaid" :"Paid",
-"paymentStatusUnpaid" :"Unpaid",
-"cancelOrderTitle"  : "Cancel order?",
-"cancelOrderConfirmation" : "Are you sure you want to cancel this order? This action cannot be undone.",
-"cancelOrderFailed" : "Could not cancel the order. Please try again.",
-"goBack" : "Go back",
+  },
+  "deleteReview": "Delete review",
+  "delete": "delete",
+  "deleteReviewConfirmTitle": "Delete your review?",
+  "deleteReviewConfirmMessage": "Your review will be permanently deleted. This action cannot be undone.",
+  "cancelReviewDelete": "Cancel",
+  "deleteReviewFailed": "Could not delete the review. Please try again.",
+  "emailAlreadyExists": "Already have an account? Log in from the login screen.",
+  "logInIdHint": "Phone number or email",
+  "deliveryStatus": "Delivery status",
+  "cancelOrder": "Cancel order",
+  "paymentStatusPaid": "Paid",
+  "paymentStatusUnpaid": "Unpaid",
+  "cancelOrderTitle": "Cancel order?",
+  "cancelOrderConfirmation": "Are you sure you want to cancel this order? This action cannot be undone.",
+  "cancelOrderFailed": "Could not cancel the order. Please try again.",
+  "goBack": "Go back",
   "notifications": "Notifications",
   "unread": "Unread",
   "read": "Read",
   "markAllAsRead": "Mark all as read",
   "noNotifications": "No notifications here",
-  "notificationsError": "Couldn't load notifications. Please try again."
+  "notificationsError": "Couldn't load notifications. Please try again.",
+  "noConversationsFound": "No conversations found",
+  "support": "Support",
+  "failedToRefreshMessages": "Failed to refresh messages",
+  "startConversationWithSupport": "Start a conversation with support",
+  "writeMessage": "Write a message...",
+  "send": "Send",
+  "supportUser": "User #{userId}",
+  "@supportUser": {
+    "placeholders": {
+      "userId": {
+        "type": "int"
+      }
+    }
+  },
+  "supportConversation": "Conversation #{id} • {status}",
+  "@supportConversation": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "noMessagesYet": "No messages yet"
 }
