@@ -12,7 +12,7 @@ part 'dio_provider.g.dart';
 Dio dio(Ref ref) {
   final dio = Dio(
     BaseOptions(
-      baseUrl: 'https://telling-physics-trailers-behind.trycloudflare.com/api',
+      baseUrl: 'https://villa-asking-poison-immigrants.trycloudflare.com/api',
       connectTimeout: const Duration(seconds: 60),
       receiveTimeout: const Duration(seconds: 60),
       sendTimeout: const Duration(seconds: 60),

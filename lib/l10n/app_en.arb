@@ -433,7 +433,7 @@
   "@supportUser": {
     "placeholders": {
       "userId": {
-        "type": "int"
+        "type": "String"
       }
     }
   },

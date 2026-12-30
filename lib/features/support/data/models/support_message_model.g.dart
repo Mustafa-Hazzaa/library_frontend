@@ -12,7 +12,7 @@ _SupportMessageModel _$SupportMessageModelFromJson(Map<String, dynamic> json) =>
       conversationId: (json['conversation_id'] as num).toInt(),
       senderId: (json['sender_id'] as num).toInt(),
       message: json['message'] as String,
-      isRead: json['is_read'] as bool,
+      isRead: json['is_read'] as bool? ?? false,
       createdAt: json['created_at'] == null
           ? null
           : DateTime.parse(json['created_at'] as String),

@@ -1073,7 +1073,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get send => 'إرسال';
 
   @override
-  String supportUser(int userId) {
+  String supportUser(String userId) {
     return 'المستخدم رقم $userId';
   }
 

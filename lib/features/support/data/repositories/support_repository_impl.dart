@@ -25,8 +25,8 @@ class SupportRepositoryImpl implements SupportRepository {
     return result.toEntity();
   });
 
-  @override
-  Future<List<SupportMessage>> getMessages(
+   @override
+  Future<PaginatedResult<SupportMessage>> getMessages(
     int conversationId, {
     int page = 1,
   }) => _guard(() async {
@@ -35,7 +35,15 @@ class SupportRepositoryImpl implements SupportRepository {
       page: page,
     );
 
-    return result.map((message) => message.toEntity()).toList();
+    return PaginatedResult<SupportMessage>(
+      items: result.data
+          .map((message) => message.toEntity())
+          .toList(),
+      currentPage: result.currentPage,
+      lastPage: result.lastPage,
+      total: result.total,
+      perPage: result.perPage,
+    );
   });
 
   @override

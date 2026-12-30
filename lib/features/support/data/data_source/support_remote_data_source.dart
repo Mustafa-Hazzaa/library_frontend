@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 
 import '../models/support_conversation_model.dart';
 import '../models/support_message_model.dart';
+import '../models/support_messages_response_model.dart';
 
 class SupportRemoteDataSource {
   const SupportRemoteDataSource({required this._dio});
@@ -14,7 +15,7 @@ class SupportRemoteDataSource {
     return SupportConversationModel.fromJson(result.data['conversation']);
   }
 
-  Future<List<SupportMessageModel>> getMessages(
+  Future<SupportMessagesResponseModel> getMessages(
     int conversationId, {
     int page = 1,
   }) async {
@@ -23,9 +24,7 @@ class SupportRemoteDataSource {
       queryParameters: {'page': page},
     );
 
-    return (result.data['data'] as List)
-        .map((json) => SupportMessageModel.fromJson(json))
-        .toList();
+    return SupportMessagesResponseModel.fromJson(result.data);
   }
 
   Future<SupportMessageModel> sendMessage(
@@ -36,8 +35,10 @@ class SupportRemoteDataSource {
       '/support/$conversationId/messages',
       data: {'message': message},
     );
+    final json = Map<String, dynamic>.from(result.data['message']);
+    json['is_read'] = true;
 
-    return SupportMessageModel.fromJson(result.data['message']);
+    return SupportMessageModel.fromJson(json);
   }
 
   Future<void> markAsRead(int conversationId) async {

@@ -2031,7 +2031,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'User #{userId}'**
-  String supportUser(int userId);
+  String supportUser(String userId);
 
   /// No description provided for @supportConversation.
   ///

@@ -11,18 +11,16 @@ abstract class SupportMessageModel with _$SupportMessageModel {
 
   const factory SupportMessageModel({
     required int id,
-    @JsonKey(name: 'conversation_id')
-    required int conversationId,
+    @JsonKey(name: 'conversation_id') required int conversationId,
     @JsonKey(name: 'sender_id') required int senderId,
     required String message,
-    @JsonKey(name: 'is_read') required bool isRead,
+    @JsonKey(name: 'is_read', defaultValue: false) @Default(false) bool isRead,
     @JsonKey(name: 'created_at') DateTime? createdAt,
     @JsonKey(name: 'updated_at') DateTime? updatedAt,
   }) = _SupportMessageModel;
 
-  factory SupportMessageModel.fromJson(
-    Map<String, dynamic> json,
-  ) => _$SupportMessageModelFromJson(json);
+  factory SupportMessageModel.fromJson(Map<String, dynamic> json) =>
+      _$SupportMessageModelFromJson(json);
 
   SupportMessage toEntity() => SupportMessage(
     id: id,

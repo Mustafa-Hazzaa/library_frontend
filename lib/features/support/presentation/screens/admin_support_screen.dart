@@ -68,11 +68,21 @@ class AdminSupportScreen extends ConsumerWidget {
                 return Card(
                   child: ListTile(
                     leading: const CircleAvatar(child: Icon(Icons.person)),
-                    title: Text(context.l10n.supportUser(userId)),
+                    title: Text(context.l10n.supportUser(conversation.username)),
                     subtitle: Text(
                       context.l10n.supportConversation(id, status),
                     ),
-                    trailing: const Icon(Icons.chevron_right),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if ((conversation.unreadCount as num? ?? 0) >
+                            0) ...[
+                          Badge(label: Text('${conversation.unreadCount}')),
+                          const SizedBox(width: 8),
+                        ],
+                        const Icon(Icons.chevron_right),
+                      ],
+                    ),
                     onTap: () {
                       context.push('/admin/support/$id?userId=$userId');
                     },

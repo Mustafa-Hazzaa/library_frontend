@@ -1078,7 +1078,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get send => 'Send';
 
   @override
-  String supportUser(int userId) {
+  String supportUser(String userId) {
     return 'User #$userId';
   }
 

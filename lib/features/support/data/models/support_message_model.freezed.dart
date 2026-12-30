@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SupportMessageModel {
 
- int get id;@JsonKey(name: 'conversation_id') int get conversationId;@JsonKey(name: 'sender_id') int get senderId; String get message;@JsonKey(name: 'is_read') bool get isRead;@JsonKey(name: 'created_at') DateTime? get createdAt;@JsonKey(name: 'updated_at') DateTime? get updatedAt;
+ int get id;@JsonKey(name: 'conversation_id') int get conversationId;@JsonKey(name: 'sender_id') int get senderId; String get message;@JsonKey(name: 'is_read', defaultValue: false) bool get isRead;@JsonKey(name: 'created_at') DateTime? get createdAt;@JsonKey(name: 'updated_at') DateTime? get updatedAt;
 /// Create a copy of SupportMessageModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,7 +54,7 @@ abstract mixin class $SupportMessageModelCopyWith<$Res>  {
   factory $SupportMessageModelCopyWith(SupportMessageModel value, $Res Function(SupportMessageModel) _then) = _$SupportMessageModelCopyWithImpl;
 @useResult
 $Res call({
- int id,@JsonKey(name: 'conversation_id') int conversationId,@JsonKey(name: 'sender_id') int senderId, String message,@JsonKey(name: 'is_read') bool isRead,@JsonKey(name: 'created_at') DateTime? createdAt,@JsonKey(name: 'updated_at') DateTime? updatedAt
+ int id,@JsonKey(name: 'conversation_id') int conversationId,@JsonKey(name: 'sender_id') int senderId, String message,@JsonKey(name: 'is_read', defaultValue: false) bool isRead,@JsonKey(name: 'created_at') DateTime? createdAt,@JsonKey(name: 'updated_at') DateTime? updatedAt
 });
 
 
@@ -165,7 +165,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id, @JsonKey(name: 'conversation_id')  int conversationId, @JsonKey(name: 'sender_id')  int senderId,  String message, @JsonKey(name: 'is_read')  bool isRead, @JsonKey(name: 'created_at')  DateTime? createdAt, @JsonKey(name: 'updated_at')  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id, @JsonKey(name: 'conversation_id')  int conversationId, @JsonKey(name: 'sender_id')  int senderId,  String message, @JsonKey(name: 'is_read', defaultValue: false)  bool isRead, @JsonKey(name: 'created_at')  DateTime? createdAt, @JsonKey(name: 'updated_at')  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SupportMessageModel() when $default != null:
 return $default(_that.id,_that.conversationId,_that.senderId,_that.message,_that.isRead,_that.createdAt,_that.updatedAt);case _:
@@ -186,7 +186,7 @@ return $default(_that.id,_that.conversationId,_that.senderId,_that.message,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id, @JsonKey(name: 'conversation_id')  int conversationId, @JsonKey(name: 'sender_id')  int senderId,  String message, @JsonKey(name: 'is_read')  bool isRead, @JsonKey(name: 'created_at')  DateTime? createdAt, @JsonKey(name: 'updated_at')  DateTime? updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id, @JsonKey(name: 'conversation_id')  int conversationId, @JsonKey(name: 'sender_id')  int senderId,  String message, @JsonKey(name: 'is_read', defaultValue: false)  bool isRead, @JsonKey(name: 'created_at')  DateTime? createdAt, @JsonKey(name: 'updated_at')  DateTime? updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _SupportMessageModel():
 return $default(_that.id,_that.conversationId,_that.senderId,_that.message,_that.isRead,_that.createdAt,_that.updatedAt);case _:
@@ -206,7 +206,7 @@ return $default(_that.id,_that.conversationId,_that.senderId,_that.message,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id, @JsonKey(name: 'conversation_id')  int conversationId, @JsonKey(name: 'sender_id')  int senderId,  String message, @JsonKey(name: 'is_read')  bool isRead, @JsonKey(name: 'created_at')  DateTime? createdAt, @JsonKey(name: 'updated_at')  DateTime? updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id, @JsonKey(name: 'conversation_id')  int conversationId, @JsonKey(name: 'sender_id')  int senderId,  String message, @JsonKey(name: 'is_read', defaultValue: false)  bool isRead, @JsonKey(name: 'created_at')  DateTime? createdAt, @JsonKey(name: 'updated_at')  DateTime? updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _SupportMessageModel() when $default != null:
 return $default(_that.id,_that.conversationId,_that.senderId,_that.message,_that.isRead,_that.createdAt,_that.updatedAt);case _:
@@ -221,14 +221,14 @@ return $default(_that.id,_that.conversationId,_that.senderId,_that.message,_that
 @JsonSerializable()
 
 class _SupportMessageModel extends SupportMessageModel {
-  const _SupportMessageModel({required this.id, @JsonKey(name: 'conversation_id') required this.conversationId, @JsonKey(name: 'sender_id') required this.senderId, required this.message, @JsonKey(name: 'is_read') required this.isRead, @JsonKey(name: 'created_at') this.createdAt, @JsonKey(name: 'updated_at') this.updatedAt}): super._();
+  const _SupportMessageModel({required this.id, @JsonKey(name: 'conversation_id') required this.conversationId, @JsonKey(name: 'sender_id') required this.senderId, required this.message, @JsonKey(name: 'is_read', defaultValue: false) this.isRead = false, @JsonKey(name: 'created_at') this.createdAt, @JsonKey(name: 'updated_at') this.updatedAt}): super._();
   factory _SupportMessageModel.fromJson(Map<String, dynamic> json) => _$SupportMessageModelFromJson(json);
 
 @override final  int id;
 @override@JsonKey(name: 'conversation_id') final  int conversationId;
 @override@JsonKey(name: 'sender_id') final  int senderId;
 @override final  String message;
-@override@JsonKey(name: 'is_read') final  bool isRead;
+@override@JsonKey(name: 'is_read', defaultValue: false) final  bool isRead;
 @override@JsonKey(name: 'created_at') final  DateTime? createdAt;
 @override@JsonKey(name: 'updated_at') final  DateTime? updatedAt;
 
@@ -267,7 +267,7 @@ abstract mixin class _$SupportMessageModelCopyWith<$Res> implements $SupportMess
   factory _$SupportMessageModelCopyWith(_SupportMessageModel value, $Res Function(_SupportMessageModel) _then) = __$SupportMessageModelCopyWithImpl;
 @override @useResult
 $Res call({
- int id,@JsonKey(name: 'conversation_id') int conversationId,@JsonKey(name: 'sender_id') int senderId, String message,@JsonKey(name: 'is_read') bool isRead,@JsonKey(name: 'created_at') DateTime? createdAt,@JsonKey(name: 'updated_at') DateTime? updatedAt
+ int id,@JsonKey(name: 'conversation_id') int conversationId,@JsonKey(name: 'sender_id') int senderId, String message,@JsonKey(name: 'is_read', defaultValue: false) bool isRead,@JsonKey(name: 'created_at') DateTime? createdAt,@JsonKey(name: 'updated_at') DateTime? updatedAt
 });
 
 
