@@ -1,3 +1,4 @@
+import 'package:library_frontend/app/router/home_entry.dart';
 import 'package:library_frontend/features/books/presentation/screens/books_screen.dart';
 import 'package:library_frontend/features/orders/presentation/screens/orders_screen.dart';
 import 'package:library_frontend/features/profile/presentation/screens/profile_screen.dart';
@@ -48,8 +49,8 @@ GoRouter createRouter({
 
         case AuthStatus.authenticated:
           final onSetup = path == '/complete-profile';
-          if (auth.user!.needsSetup) {
-            return onSetup ? null : '/complete-profile';
+         if (auth.user!.needsSetup) {
+          return onSetup ? null : '/complete-profile';
           }
           if (isSplash || isPublic || onSetup) return '/';
           return null;
@@ -85,7 +86,7 @@ GoRouter createRouter({
             routes: [
               GoRoute(
                 path: '/',
-                builder: (context, state) => const HomeScreen(),
+                               builder: (context, state) => const HomeEntry(),
               ),
             ],
           ),

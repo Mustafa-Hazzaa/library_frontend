@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:library_frontend/features/profile/presentation/screens/avatar_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/widgets/l10n.dart';
@@ -9,6 +8,7 @@ import '../providers/profile_notifier.dart';
 import '../widgets/profile_avatar.dart';
 import '../widgets/profile_info_card.dart';
 import '../widgets/profile_menu_tile.dart';
+import 'avatar_screen.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -56,18 +56,16 @@ class _ProfileContent extends StatelessWidget {
     return ListView(
       padding: EdgeInsets.fromLTRB(16, 8, 16, bottomInset),
       children: [
-       Center(
-  child: ProfileAvatar(
-    avatarIndex: profile.avatarIndex,
-    onEdit: () {
-      Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => const AvatarScreen(),
+        Center(
+          child: ProfileAvatar(
+            avatarIndex: profile.avatarIndex,
+            onEdit: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const AvatarScreen()),
+              );
+            },
+          ),
         ),
-      );
-    },
-  ),
-),
         const SizedBox(height: 12),
         Text(
           profile.name,
@@ -103,7 +101,7 @@ class _ProfileContent extends StatelessWidget {
                   iconColor: scheme.onTertiary,
                   title: context.l10n.favoriteBooks,
                   onTap: () {
-                   
+                    // TODO: شاشة المفضلة (الباك لسا ما جهّز endpoint)
                   },
                 ),
                 divider,
@@ -112,7 +110,7 @@ class _ProfileContent extends StatelessWidget {
                   iconBackground: scheme.secondaryContainer,
                   iconColor: scheme.onSecondaryContainer,
                   title: context.l10n.settingsTitle,
-                 onTap: () => context.push('/settings'),
+                  onTap: () => context.push('/settings'),
                 ),
                 divider,
                 ProfileMenuTile(
@@ -121,14 +119,14 @@ class _ProfileContent extends StatelessWidget {
                   iconColor: scheme.onSecondary,
                   title: context.l10n.lubabPayBalance,
                   trailing: Text(
-                  profile.balance == null
-                      ? '—'
-                      : '${profile.balance!.toStringAsFixed(2)} ${profile.currency}',
-                  style: theme.textTheme.bodyLarge?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: scheme.primary,
+                    profile.balance == null
+                        ? '—'
+                        : '${profile.balance!.toStringAsFixed(2)} ${profile.currency}',
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: scheme.primary,
+                    ),
                   ),
-                ),
                 ),
               ],
             ),

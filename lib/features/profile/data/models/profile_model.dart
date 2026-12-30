@@ -16,13 +16,13 @@ abstract class ProfileModel with _$ProfileModel {
     @JsonKey(name: 'phone_number') String? phone,
     @JsonKey(name: 'birth_date') DateTime? birthDate,
     String? address,
+    @Default(0) int avatar,
   }) = _ProfileModel;
 
   factory ProfileModel.fromJson(Map<String, dynamic> json) =>
       _$ProfileModelFromJson(json);
 
   Profile toEntity({
-    int avatarIndex = 0,
     double? balance,
     String currency = 'USD',
   }) {
@@ -33,7 +33,7 @@ abstract class ProfileModel with _$ProfileModel {
       phone: phone,
       birthDate: birthDate,
       address: address,
-      avatarIndex: avatarIndex,
+      avatarIndex: avatar,
       balance: balance,
       currency: currency,
     );

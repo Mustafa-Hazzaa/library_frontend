@@ -1969,6 +1969,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not delete the book.'**
   String get bookDeleteFailed;
+
+  /// No description provided for @dashboardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get dashboardTitle;
+
+  /// No description provided for @dashboardFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get dashboardFrom;
+
+  /// No description provided for @dashboardTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get dashboardTo;
+
+  /// No description provided for @dashboardNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get dashboardNow;
+
+  /// No description provided for @dashboardUntilNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Until now'**
+  String get dashboardUntilNow;
+
+  /// No description provided for @dashboardLast7.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days'**
+  String get dashboardLast7;
+
+  /// No description provided for @dashboardLast30.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days'**
+  String get dashboardLast30;
+
+  /// No description provided for @dashboardThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get dashboardThisMonth;
+
+  /// No description provided for @dashboardProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit'**
+  String get dashboardProfit;
+
+  /// No description provided for @dashboardEstimated.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated from borrowings'**
+  String get dashboardEstimated;
+
+  /// No description provided for @dashboardBorrowings.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrowings'**
+  String get dashboardBorrowings;
+
+  /// No description provided for @dashboardNoRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'No borrowings in this period'**
+  String get dashboardNoRecords;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

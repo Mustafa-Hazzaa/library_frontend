@@ -27,4 +27,17 @@ class ProfileRemoteDataSource {
 
     return WalletModel.fromJson(_unwrap(result.data, 'data'));
   }
+
+  Future<ProfileModel> updateAvatar(int avatarIndex) async {
+  final result = await _dio.post(
+    '/profile/avatar',
+    data: {
+      'avatar': avatarIndex,
+    },
+  );
+
+  return ProfileModel.fromJson(
+    _unwrap(result.data, 'user'),
+  );
+}
 }

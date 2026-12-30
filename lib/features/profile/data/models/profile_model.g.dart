@@ -16,6 +16,7 @@ _ProfileModel _$ProfileModelFromJson(Map<String, dynamic> json) =>
           ? null
           : DateTime.parse(json['birth_date'] as String),
       address: json['address'] as String?,
+      avatar: (json['avatar'] as num?)?.toInt() ?? 0,
     );
 
 Map<String, dynamic> _$ProfileModelToJson(_ProfileModel instance) =>
@@ -26,4 +27,5 @@ Map<String, dynamic> _$ProfileModelToJson(_ProfileModel instance) =>
       'phone_number': instance.phone,
       'birth_date': instance.birthDate?.toIso8601String(),
       'address': instance.address,
+      'avatar': instance.avatar,
     };

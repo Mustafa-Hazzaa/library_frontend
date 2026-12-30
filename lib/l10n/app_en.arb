@@ -425,5 +425,17 @@
       "title": { "type": "String" }
     }
   },
-  "bookDeleteFailed": "Could not delete the book."
+  "bookDeleteFailed": "Could not delete the book.",
+  "dashboardTitle": "Dashboard",
+  "dashboardFrom": "From",
+  "dashboardTo": "To",
+  "dashboardNow": "Now",
+  "dashboardUntilNow": "Until now",
+  "dashboardLast7": "7 days",
+  "dashboardLast30": "30 days",
+  "dashboardThisMonth": "This month",
+  "dashboardProfit": "Profit",
+  "dashboardEstimated": "Estimated from borrowings",
+  "dashboardBorrowings": "Borrowings",
+  "dashboardNoRecords": "No borrowings in this period"
 }

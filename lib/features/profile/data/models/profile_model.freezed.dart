@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ProfileModel {
 
- int get id; String get name; String get email;@JsonKey(name: 'phone_number') String? get phone;@JsonKey(name: 'birth_date') DateTime? get birthDate; String? get address;
+ int get id; String get name; String get email;@JsonKey(name: 'phone_number') String? get phone;@JsonKey(name: 'birth_date') DateTime? get birthDate; String? get address; int get avatar;
 /// Create a copy of ProfileModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $ProfileModelCopyWith<ProfileModel> get copyWith => _$ProfileModelCopyWithImpl<P
 @override
 bool operator ==(Object other) {
   final _this = this as ProfileModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.phone, _this.phone) || other.phone == _this.phone)&&(identical(other.birthDate, _this.birthDate) || other.birthDate == _this.birthDate)&&(identical(other.address, _this.address) || other.address == _this.address));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.phone, _this.phone) || other.phone == _this.phone)&&(identical(other.birthDate, _this.birthDate) || other.birthDate == _this.birthDate)&&(identical(other.address, _this.address) || other.address == _this.address)&&(identical(other.avatar, _this.avatar) || other.avatar == _this.avatar));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ProfileModel;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.email,_this.phone,_this.birthDate,_this.address);
+  return Object.hash(runtimeType,_this.id,_this.name,_this.email,_this.phone,_this.birthDate,_this.address,_this.avatar);
 }
 
 @override
 String toString() {
   final _this = this as ProfileModel;
-  return 'ProfileModel(id: ${_this.id}, name: ${_this.name}, email: ${_this.email}, phone: ${_this.phone}, birthDate: ${_this.birthDate}, address: ${_this.address})';
+  return 'ProfileModel(id: ${_this.id}, name: ${_this.name}, email: ${_this.email}, phone: ${_this.phone}, birthDate: ${_this.birthDate}, address: ${_this.address}, avatar: ${_this.avatar})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $ProfileModelCopyWith<$Res>  {
   factory $ProfileModelCopyWith(ProfileModel value, $Res Function(ProfileModel) _then) = _$ProfileModelCopyWithImpl;
 @useResult
 $Res call({
- int id, String name, String email,@JsonKey(name: 'phone_number') String? phone,@JsonKey(name: 'birth_date') DateTime? birthDate, String? address
+ int id, String name, String email,@JsonKey(name: 'phone_number') String? phone,@JsonKey(name: 'birth_date') DateTime? birthDate, String? address, int avatar
 });
 
 
@@ -71,7 +71,7 @@ class _$ProfileModelCopyWithImpl<$Res>
 
 /// Create a copy of ProfileModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? email = null,Object? phone = freezed,Object? birthDate = freezed,Object? address = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? email = null,Object? phone = freezed,Object? birthDate = freezed,Object? address = freezed,Object? avatar = null,}) {
   return _then(ProfileModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -79,7 +79,8 @@ as String,email: null == email ? _self.email : email // ignore: cast_nullable_to
 as String,phone: freezed == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
 as String?,birthDate: freezed == birthDate ? _self.birthDate : birthDate // ignore: cast_nullable_to_non_nullable
 as DateTime?,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,avatar: null == avatar ? _self.avatar : avatar // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 
@@ -164,10 +165,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String email, @JsonKey(name: 'phone_number')  String? phone, @JsonKey(name: 'birth_date')  DateTime? birthDate,  String? address)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String email, @JsonKey(name: 'phone_number')  String? phone, @JsonKey(name: 'birth_date')  DateTime? birthDate,  String? address,  int avatar)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProfileModel() when $default != null:
-return $default(_that.id,_that.name,_that.email,_that.phone,_that.birthDate,_that.address);case _:
+return $default(_that.id,_that.name,_that.email,_that.phone,_that.birthDate,_that.address,_that.avatar);case _:
   return orElse();
 
 }
@@ -185,10 +186,10 @@ return $default(_that.id,_that.name,_that.email,_that.phone,_that.birthDate,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String email, @JsonKey(name: 'phone_number')  String? phone, @JsonKey(name: 'birth_date')  DateTime? birthDate,  String? address)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String email, @JsonKey(name: 'phone_number')  String? phone, @JsonKey(name: 'birth_date')  DateTime? birthDate,  String? address,  int avatar)  $default,) {final _that = this;
 switch (_that) {
 case _ProfileModel():
-return $default(_that.id,_that.name,_that.email,_that.phone,_that.birthDate,_that.address);case _:
+return $default(_that.id,_that.name,_that.email,_that.phone,_that.birthDate,_that.address,_that.avatar);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -205,10 +206,10 @@ return $default(_that.id,_that.name,_that.email,_that.phone,_that.birthDate,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String email, @JsonKey(name: 'phone_number')  String? phone, @JsonKey(name: 'birth_date')  DateTime? birthDate,  String? address)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String email, @JsonKey(name: 'phone_number')  String? phone, @JsonKey(name: 'birth_date')  DateTime? birthDate,  String? address,  int avatar)?  $default,) {final _that = this;
 switch (_that) {
 case _ProfileModel() when $default != null:
-return $default(_that.id,_that.name,_that.email,_that.phone,_that.birthDate,_that.address);case _:
+return $default(_that.id,_that.name,_that.email,_that.phone,_that.birthDate,_that.address,_that.avatar);case _:
   return null;
 
 }
@@ -220,7 +221,7 @@ return $default(_that.id,_that.name,_that.email,_that.phone,_that.birthDate,_tha
 @JsonSerializable()
 
 class _ProfileModel extends ProfileModel {
-  const _ProfileModel({required this.id, required this.name, required this.email, @JsonKey(name: 'phone_number') this.phone, @JsonKey(name: 'birth_date') this.birthDate, this.address}): super._();
+  const _ProfileModel({required this.id, required this.name, required this.email, @JsonKey(name: 'phone_number') this.phone, @JsonKey(name: 'birth_date') this.birthDate, this.address, this.avatar = 0}): super._();
   factory _ProfileModel.fromJson(Map<String, dynamic> json) => _$ProfileModelFromJson(json);
 
 @override final  int id;
@@ -229,6 +230,7 @@ class _ProfileModel extends ProfileModel {
 @override@JsonKey(name: 'phone_number') final  String? phone;
 @override@JsonKey(name: 'birth_date') final  DateTime? birthDate;
 @override final  String? address;
+@override@JsonKey() final  int avatar;
 
 /// Create a copy of ProfileModel
 /// with the given fields replaced by the non-null parameter values.
@@ -243,18 +245,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.birthDate, birthDate) || other.birthDate == birthDate)&&(identical(other.address, address) || other.address == address));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.birthDate, birthDate) || other.birthDate == birthDate)&&(identical(other.address, address) || other.address == address)&&(identical(other.avatar, avatar) || other.avatar == avatar));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,email,phone,birthDate,address);
+    return Object.hash(runtimeType,id,name,email,phone,birthDate,address,avatar);
 }
 
 @override
 String toString() {
-    return 'ProfileModel(id: $id, name: $name, email: $email, phone: $phone, birthDate: $birthDate, address: $address)';
+    return 'ProfileModel(id: $id, name: $name, email: $email, phone: $phone, birthDate: $birthDate, address: $address, avatar: $avatar)';
 }
 
 
@@ -265,7 +267,7 @@ abstract mixin class _$ProfileModelCopyWith<$Res> implements $ProfileModelCopyWi
   factory _$ProfileModelCopyWith(_ProfileModel value, $Res Function(_ProfileModel) _then) = __$ProfileModelCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String name, String email,@JsonKey(name: 'phone_number') String? phone,@JsonKey(name: 'birth_date') DateTime? birthDate, String? address
+ int id, String name, String email,@JsonKey(name: 'phone_number') String? phone,@JsonKey(name: 'birth_date') DateTime? birthDate, String? address, int avatar
 });
 
 
@@ -282,7 +284,7 @@ class __$ProfileModelCopyWithImpl<$Res>
 
 /// Create a copy of ProfileModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? email = null,Object? phone = freezed,Object? birthDate = freezed,Object? address = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? email = null,Object? phone = freezed,Object? birthDate = freezed,Object? address = freezed,Object? avatar = null,}) {
   return _then(_ProfileModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -290,7 +292,8 @@ as String,email: null == email ? _self.email : email // ignore: cast_nullable_to
 as String,phone: freezed == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
 as String?,birthDate: freezed == birthDate ? _self.birthDate : birthDate // ignore: cast_nullable_to_non_nullable
 as DateTime?,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,avatar: null == avatar ? _self.avatar : avatar // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 

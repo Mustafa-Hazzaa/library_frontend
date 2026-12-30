@@ -400,5 +400,18 @@
   },
   "bookDeleteFailed": "تعذّر حذف الكتاب.",
   "customerReviews": "تقييمات القراء",
-"reviewFormComingSoon": "نموذج التقييم قريباً."
+  "reviewFormComingSoon": "نموذج التقييم قريباً.",
+  "dashboardTitle": "لوحة التحكم",
+  "dashboardFrom": "من",
+  "dashboardTo": "إلى",
+  "dashboardNow": "الآن",
+  "dashboardUntilNow": "حتى الآن",
+  "dashboardLast7": "7 أيام",
+  "dashboardLast30": "30 يوماً",
+  "dashboardThisMonth": "هذا الشهر",
+  "dashboardProfit": "الأرباح",
+  "dashboardEstimated": "تقديري من الاستعارات",
+  "dashboardBorrowings": "الاستعارات",
+  "dashboardNoRecords": "لا توجد استعارات في هذه الفترة"
+
 }

@@ -1038,4 +1038,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookDeleteFailed => 'Could not delete the book.';
+
+  @override
+  String get dashboardTitle => 'Dashboard';
+
+  @override
+  String get dashboardFrom => 'From';
+
+  @override
+  String get dashboardTo => 'To';
+
+  @override
+  String get dashboardNow => 'Now';
+
+  @override
+  String get dashboardUntilNow => 'Until now';
+
+  @override
+  String get dashboardLast7 => '7 days';
+
+  @override
+  String get dashboardLast30 => '30 days';
+
+  @override
+  String get dashboardThisMonth => 'This month';
+
+  @override
+  String get dashboardProfit => 'Profit';
+
+  @override
+  String get dashboardEstimated => 'Estimated from borrowings';
+
+  @override
+  String get dashboardBorrowings => 'Borrowings';
+
+  @override
+  String get dashboardNoRecords => 'No borrowings in this period';
 }

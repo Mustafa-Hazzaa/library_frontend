@@ -1055,4 +1055,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get bookDeleteFailed => 'تعذّر حذف الكتاب.';
+
+  @override
+  String get dashboardTitle => 'لوحة التحكم';
+
+  @override
+  String get dashboardFrom => 'من';
+
+  @override
+  String get dashboardTo => 'إلى';
+
+  @override
+  String get dashboardNow => 'الآن';
+
+  @override
+  String get dashboardUntilNow => 'حتى الآن';
+
+  @override
+  String get dashboardLast7 => '7 أيام';
+
+  @override
+  String get dashboardLast30 => '30 يوماً';
+
+  @override
+  String get dashboardThisMonth => 'هذا الشهر';
+
+  @override
+  String get dashboardProfit => 'الأرباح';
+
+  @override
+  String get dashboardEstimated => 'تقديري من الاستعارات';
+
+  @override
+  String get dashboardBorrowings => 'الاستعارات';
+
+  @override
+  String get dashboardNoRecords => 'لا توجد استعارات في هذه الفترة';
 }
