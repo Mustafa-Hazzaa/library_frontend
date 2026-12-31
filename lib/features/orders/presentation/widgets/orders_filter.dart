@@ -1,4 +1,3 @@
-
 import 'package:library_frontend/core/widgets/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -22,17 +21,16 @@ class OrdersFilter extends StatelessWidget {
   static const _accent = Color(0xFF4F7A5A);
 
   Color _statusColor(Enum status) => switch (status) {
-        OrderStatus s => s.color,
-        ItemStatus s => s.color,
-        _ => Colors.grey,
-      };
+    OrderStatus s => s.color,
+    ItemStatus s => s.color,
+    _ => Colors.grey,
+  };
 
-  String _statusLabel(Enum status, BuildContext context) =>
-      switch (status) {
-        OrderStatus s => s.label(context.l10n),
-        ItemStatus s => s.label(context.l10n),
-        _ => status.name,
-      };
+  String _statusLabel(Enum status, BuildContext context) => switch (status) {
+    OrderStatus s => s.label(context.l10n),
+    ItemStatus s => s.label(context.l10n),
+    _ => status.name,
+  };
 
   Widget _buildDropdown({
     required BuildContext context,
@@ -43,34 +41,42 @@ class OrdersFilter extends StatelessWidget {
     required ValueChanged<String?> onChanged,
   }) {
     final active = value != null;
-    final radius = BorderRadius.circular(16);
+    final radius = BorderRadius.circular(10);
 
     return Expanded(
       child: DropdownButtonFormField<String?>(
         key: ValueKey(value),
         initialValue: value,
         isExpanded: true,
+        isDense: true,
         borderRadius: radius,
         dropdownColor: const Color(0xFFFBFAF4),
+        iconSize: 18,
         icon: Icon(
           Icons.keyboard_arrow_down_rounded,
           color: active ? _accent : Colors.black54,
         ),
         decoration: InputDecoration(
+          isDense: true,
           labelText: label,
           labelStyle: TextStyle(
+            fontSize: 12,
             color: active ? _accent : Colors.black54,
           ),
           prefixIcon: Icon(
             icon,
-            size: 20,
+            size: 16,
             color: active ? _accent : Colors.black45,
+          ),
+          prefixIconConstraints: const BoxConstraints(
+            minWidth: 32,
+            minHeight: 32,
           ),
           filled: true,
           fillColor: active ? const Color(0xFFEAF3EC) : Colors.white,
           contentPadding: const EdgeInsets.symmetric(
-            horizontal: 12,
-            vertical: 12,
+            horizontal: 8,
+            vertical: 8,
           ),
           border: OutlineInputBorder(
             borderRadius: radius,
@@ -79,33 +85,30 @@ class OrdersFilter extends StatelessWidget {
           enabledBorder: OutlineInputBorder(
             borderRadius: radius,
             borderSide: active
-                ? const BorderSide(color: _accent, width: 1.5)
+                ? const BorderSide(color: _accent)
                 : BorderSide.none,
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: radius,
-            borderSide: const BorderSide(color: _accent, width: 1.5),
+            borderSide: const BorderSide(color: _accent),
           ),
         ),
         items: [
-          DropdownMenuItem<String?>(
-            value: null,
-            child: Text(context.l10n.all),
-          ),
+          DropdownMenuItem<String?>(value: null, child: Text(context.l10n.all)),
           ...statuses.map(
             (status) => DropdownMenuItem<String?>(
               value: status.name,
               child: Row(
                 children: [
                   Container(
-                    width: 9,
-                    height: 9,
+                    width: 7,
+                    height: 7,
                     decoration: BoxDecoration(
                       color: _statusColor(status),
                       shape: BoxShape.circle,
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: 5),
                   Flexible(
                     child: Text(
                       _statusLabel(status, context),

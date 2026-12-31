@@ -116,7 +116,7 @@
   "authBack": "رجوع",
   "authWelcomeBack": "أهلاً بعودتك.",
   "authWelcomeBackSub": "أكمل من حيث توقفت.",
-  "authIdLabel": "رقم الهاتف",
+  "authIdLabel": "المعرف الخاص بك",
   "authPasswordLabel": "كلمة المرور",
   "authPasswordHint": "كلمة المرور الخاصة بك",
   "authPasswordHint8": "8 أحرف على الأقل",
@@ -197,8 +197,6 @@
   "save": "حفظ",
   "chooseAvatarTitle": "اختر صورتك",
   "save": "حفظ",
-
-
   "cart": "العربة",
   "emptyCartMessage": "ليس هناك كتب في عربة التسوق، أضف البعض",
   "select": "اختر",
@@ -207,7 +205,9 @@
   "selectAll": "تحديد الكل ({count})",
   "@selectAll": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "bookRemoved": "تمت ازالة الكتاب",
@@ -215,25 +215,26 @@
   "orderSelected": "الطلب المحدد({count})",
   "@orderSelected": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "orderFailedMessage": "لم نتمكن من ارسال الطلب، الرجاء اعادة المحاولة",
   "orderSentMessage": "تم ارسال الطلب، في انتظار الموافقة",
   "view": "القي نظرة",
-
   "unavailableMessage": "هذا الكتاب غير متوفر حاليا",
   "thereMessage": "الكتاب موجود مسبقا بالعربة",
   "addedMessage": "تم اضافة الكتاب للعربة",
-
   "orderNow": "اطلب الان",
   "price": "السعر {price}",
   "@price": {
     "placeholders": {
-      "price": { "type": "String" }
+      "price": {
+        "type": "String"
+      }
     }
   },
-
   "orderConfirm": "تأكيد الطلب",
   "daysChoosing": "حدد أيام استعارة كل كتاب. ",
   "aboutTheDays": "يبدأ حساب أيام الاستعارة من يوم الاستلام. ",
@@ -246,20 +247,20 @@
   "confirmingBorrow": "تأكيد الاستعارة ({count})",
   "@confirmingBorrow": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
-
-  "balanceReadingError":"لم نتمكنمن قراءة رصيدك الحالي، الرجاء اعادة المحاولة. ",
-  "ok":"تم",
-  "payLubab":"الدفع باستخدام محفظة لباب؟",
-  "balance":"رصيدك",
-  "orderTotal":"المبلغ الكامل",
-  "afterPay":"رصيدك بعد الدفع",
-  "pay":"دفع",
-  "imbalance":"لا يوجد رصيد كاف",
-  "need":"ينقصك",
-
+  "balanceReadingError": "لم نتمكنمن قراءة رصيدك الحالي، الرجاء اعادة المحاولة. ",
+  "ok": "تم",
+  "payLubab": "الدفع باستخدام محفظة لباب؟",
+  "balance": "رصيدك",
+  "orderTotal": "المبلغ الكامل",
+  "afterPay": "رصيدك بعد الدفع",
+  "pay": "دفع",
+  "imbalance": "لا يوجد رصيد كاف",
+  "need": "ينقصك",
   "passwordsDoNotMatch": "كلمتا المرور غير متطابقتين",
   "authConfirmPasswordLabel": "تأكيد كلمة المرور",
   "authConfirmPasswordHint": "أدخل كلمة المرور مرة أخرى",
@@ -350,25 +351,35 @@
   "bookFormSaveFailed": "حدث خطأ، حاول مرة أخرى.",
   "bookFormSaved": "تم حفظ الكتاب",
   "errorAlreadyReviewed": "لقد قمت بتقييم هذا الكتاب مسبقاً.",
-  "reviewSubmittedSuccessfully" : "تم إرسال التقييم بنجاح",
-  "writeReview" : "أضف تقييماً",
-  "reviewCommentHint" : "شاركنا رأيك حول هذا الكتاب...",
-  "yourComment" : "تعليقك (اختياري)",
-  "submitReview" : "إرسال التقييم",
-  "howWouldYouRateThisBook" : "كيف تقيم هذا الكتاب؟",
-
+  "reviewSubmittedSuccessfully": "تم إرسال التقييم بنجاح",
+  "writeReview": "أضف تقييماً",
+  "reviewCommentHint": "شاركنا رأيك حول هذا الكتاب...",
+  "yourComment": "تعليقك (اختياري)",
+  "submitReview": "إرسال التقييم",
+  "howWouldYouRateThisBook": "كيف تقيم هذا الكتاب؟",
   "homeGreeting": "مرحباً،",
   "homeReturnSoon": "اقترب موعد الإرجاع",
   "homeReturnOverdue": "تأخرت عن موعد الإرجاع",
   "homeDaysLeft": "{days, plural, =0{آخر موعد اليوم} =1{متبقٍ يوم واحد} =2{متبقٍ يومان} few{متبقٍ {days} أيام} many{متبقٍ {days} يوماً} other{متبقٍ {days} يوم}}",
-  "@homeDaysLeft": { "placeholders": { "days": { "type": "int" } } },
+  "@homeDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "homeOverdueBy": "{days, plural, =1{متأخر بيوم واحد} =2{متأخر بيومين} few{متأخر بـ {days} أيام} many{متأخر بـ {days} يوماً} other{متأخر بـ {days} يوم}}",
-  "@homeOverdueBy": { "placeholders": { "days": { "type": "int" } } },
+  "@homeOverdueBy": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "homeGenres": "تصفّح حسب التصنيف",
   "homeRecent": "صدرت حديثاً",
   "homeTopRated": "الأعلى تقييماً",
   "homeSeeAll": "عرض الكل",
-
   "reviewSubmittedSuccessfully": "تم إرسال التقييم بنجاح",
   "writeReview": "أضف تقييماً",
   "reviewCommentHint": "شاركنا رأيك حول هذا الكتاب...",
@@ -389,13 +400,15 @@
   "deleteReviewConfirmMessage": "سيتم حذف تقييمك نهائياً. لا يمكن التراجع عن هذا الإجراء.",
   "cancelReviewDelete": "إلغاء",
   "deleteReviewFailed": "تعذر حذف التقييم. يرجى المحاولة مرة أخرى.",
-  "delete" : "حذف",
+  "delete": "حذف",
   "emailAlreadyExists": "لديك بالفعل حساب؟ سجل الدخول من شاشة تسجيل الدخول.",
-    "bookDeleteTitle": "حذف الكتاب",
+  "bookDeleteTitle": "حذف الكتاب",
   "bookDeleteConfirmNamed": "هل أنت متأكد من حذف «{title}»؟",
   "@bookDeleteConfirmNamed": {
     "placeholders": {
-      "title": { "type": "String" }
+      "title": {
+        "type": "String"
+      }
     }
   },
   "bookDeleteFailed": "تعذّر حذف الكتاب.",
@@ -412,6 +425,31 @@
   "dashboardProfit": "الأرباح",
   "dashboardEstimated": "تقديري من الاستعارات",
   "dashboardBorrowings": "الاستعارات",
-  "dashboardNoRecords": "لا توجد استعارات في هذه الفترة"
-
+  "dashboardNoRecords": "لا توجد استعارات في هذه الفترة",
+  "delete": "حذف",
+  "emailAlreadyExists": "لديك بالفعل حساب؟ سجل الدخول من شاشة تسجيل الدخول.",
+  "logInIdHint": "رقم الهاتف أو البريد الإلكتروني",
+  "deliveryStatus": "حالة التوصيل",
+  "cancelOrder": "إلغاء الطلب",
+  "paymentStatusPaid": "مدفوع",
+  "paymentStatusUnpaid": "غير مدفوع",
+  "cancelOrderTitle": "إلغاء الطلب؟",
+  "cancelOrderConfirmation": "هل أنت متأكد أنك تريد إلغاء هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء.",
+  "cancelOrderFailed": "تعذر إلغاء الطلب. يرجى المحاولة مرة أخرى.",
+  "goBack": "العودة",
+  "notifications": "الإشعارات",
+  "unread": "غير مقروءة",
+  "read": "مقروءة",
+  "markAllAsRead": "تحديد الكل كمقروء",
+  "noNotifications": "لا توجد إشعارات هنا",
+  "notificationsError": "تعذر تحميل الإشعارات. يرجى المحاولة مرة أخرى.",
+  "noConversationsFound": "لم يتم العثور على محادثات",
+  "support": "الدعم",
+  "failedToRefreshMessages": "تعذر تحديث الرسائل",
+  "startConversationWithSupport": "ابدأ محادثة مع الدعم",
+  "writeMessage": "اكتب رسالة...",
+  "send": "إرسال",
+  "supportUser": "المستخدم رقم {userId}",
+  "supportConversation": "المحادثة رقم {id} • {status}",
+  "noMessagesYet": "لا توجد رسائل بعد"
 }

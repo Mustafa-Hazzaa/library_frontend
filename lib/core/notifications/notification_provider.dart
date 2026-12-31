@@ -1,7 +1,11 @@
-// import 'package:riverpod_annotation/riverpod_annotation.dart';
-// import 'notification_service.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-// part 'notification_provider.g.dart';
+import '../network/dio_provider.dart';
+import 'notification_service.dart';
 
-// @Riverpod(keepAlive: true)
-// NotificationService notificationService(Ref ref) => NotificationService();
+part 'notification_provider.g.dart';
+
+@Riverpod(keepAlive: true)
+NotificationService notificationService(Ref ref) {
+  return NotificationService(ref.watch(dioProvider));
+}

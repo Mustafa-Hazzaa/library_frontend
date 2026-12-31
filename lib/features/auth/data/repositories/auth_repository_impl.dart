@@ -52,8 +52,8 @@ Future<void> _initGoogle() =>
 
 
   @override
-  Future<String> signIn(String phone, String password) =>
-      _guard(() => _remote.signIn(phone, password));
+  Future<String> signIn({String? phone , String? email,required String password}) =>
+      _guard(() => _remote.signIn(phone: phone, email: email, password: password));
 
   @override
   Future<String> verifyCode(String otp, String phoneNumber) =>

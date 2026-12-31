@@ -1,0 +1,297 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'support_conversation.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
+T _$identity<T>(T value) => value;
+/// @nodoc
+mixin _$SupportConversation {
+
+ int get id; int get userId; String get status; DateTime? get createdAt; DateTime? get updatedAt; int get unreadCount; String? get username;
+/// Create a copy of SupportConversation
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SupportConversationCopyWith<SupportConversation> get copyWith => _$SupportConversationCopyWithImpl<SupportConversation>(this as SupportConversation, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as SupportConversation;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SupportConversation&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.unreadCount, _this.unreadCount) || other.unreadCount == _this.unreadCount)&&(identical(other.username, _this.username) || other.username == _this.username));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as SupportConversation;
+  return Object.hash(runtimeType,_this.id,_this.userId,_this.status,_this.createdAt,_this.updatedAt,_this.unreadCount,_this.username);
+}
+
+@override
+String toString() {
+  final _this = this as SupportConversation;
+  return 'SupportConversation(id: ${_this.id}, userId: ${_this.userId}, status: ${_this.status}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, unreadCount: ${_this.unreadCount}, username: ${_this.username})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SupportConversationCopyWith<$Res>  {
+  factory $SupportConversationCopyWith(SupportConversation value, $Res Function(SupportConversation) _then) = _$SupportConversationCopyWithImpl;
+@useResult
+$Res call({
+ int id, int userId, String status, DateTime? createdAt, DateTime? updatedAt, int unreadCount, String? username
+});
+
+
+
+
+}
+/// @nodoc
+class _$SupportConversationCopyWithImpl<$Res>
+    implements $SupportConversationCopyWith<$Res> {
+  _$SupportConversationCopyWithImpl(this._self, this._then);
+
+  final SupportConversation _self;
+  final $Res Function(SupportConversation) _then;
+
+/// Create a copy of SupportConversation
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? userId = null,Object? status = null,Object? createdAt = freezed,Object? updatedAt = freezed,Object? unreadCount = null,Object? username = freezed,}) {
+  return _then(SupportConversation(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
+as int,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,unreadCount: null == unreadCount ? _self.unreadCount : unreadCount // ignore: cast_nullable_to_non_nullable
+as int,username: freezed == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [SupportConversation].
+extension SupportConversationPatterns on SupportConversation {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _SupportConversation value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _SupportConversation() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _SupportConversation value)  $default,){
+final _that = this;
+switch (_that) {
+case _SupportConversation():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _SupportConversation value)?  $default,){
+final _that = this;
+switch (_that) {
+case _SupportConversation() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int userId,  String status,  DateTime? createdAt,  DateTime? updatedAt,  int unreadCount,  String? username)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _SupportConversation() when $default != null:
+return $default(_that.id,_that.userId,_that.status,_that.createdAt,_that.updatedAt,_that.unreadCount,_that.username);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int userId,  String status,  DateTime? createdAt,  DateTime? updatedAt,  int unreadCount,  String? username)  $default,) {final _that = this;
+switch (_that) {
+case _SupportConversation():
+return $default(_that.id,_that.userId,_that.status,_that.createdAt,_that.updatedAt,_that.unreadCount,_that.username);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int userId,  String status,  DateTime? createdAt,  DateTime? updatedAt,  int unreadCount,  String? username)?  $default,) {final _that = this;
+switch (_that) {
+case _SupportConversation() when $default != null:
+return $default(_that.id,_that.userId,_that.status,_that.createdAt,_that.updatedAt,_that.unreadCount,_that.username);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _SupportConversation implements SupportConversation {
+  const _SupportConversation({required this.id, required this.userId, required this.status, this.createdAt, this.updatedAt, required this.unreadCount, this.username});
+  
+
+@override final  int id;
+@override final  int userId;
+@override final  String status;
+@override final  DateTime? createdAt;
+@override final  DateTime? updatedAt;
+@override final  int unreadCount;
+@override final  String? username;
+
+/// Create a copy of SupportConversation
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SupportConversationCopyWith<_SupportConversation> get copyWith => __$SupportConversationCopyWithImpl<_SupportConversation>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SupportConversation&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.status, status) || other.status == status)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.unreadCount, unreadCount) || other.unreadCount == unreadCount)&&(identical(other.username, username) || other.username == username));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,userId,status,createdAt,updatedAt,unreadCount,username);
+}
+
+@override
+String toString() {
+    return 'SupportConversation(id: $id, userId: $userId, status: $status, createdAt: $createdAt, updatedAt: $updatedAt, unreadCount: $unreadCount, username: $username)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$SupportConversationCopyWith<$Res> implements $SupportConversationCopyWith<$Res> {
+  factory _$SupportConversationCopyWith(_SupportConversation value, $Res Function(_SupportConversation) _then) = __$SupportConversationCopyWithImpl;
+@override @useResult
+$Res call({
+ int id, int userId, String status, DateTime? createdAt, DateTime? updatedAt, int unreadCount, String? username
+});
+
+
+
+
+}
+/// @nodoc
+class __$SupportConversationCopyWithImpl<$Res>
+    implements _$SupportConversationCopyWith<$Res> {
+  __$SupportConversationCopyWithImpl(this._self, this._then);
+
+  final _SupportConversation _self;
+  final $Res Function(_SupportConversation) _then;
+
+/// Create a copy of SupportConversation
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? userId = null,Object? status = null,Object? createdAt = freezed,Object? updatedAt = freezed,Object? unreadCount = null,Object? username = freezed,}) {
+  return _then(_SupportConversation(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
+as int,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,unreadCount: null == unreadCount ? _self.unreadCount : unreadCount // ignore: cast_nullable_to_non_nullable
+as int,username: freezed == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+// dart format on

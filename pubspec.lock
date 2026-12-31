@@ -989,6 +989,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.15.2"
+  laravel_reverb:
+    dependency: "direct main"
+    description:
+      name: laravel_reverb
+      sha256: "4ab5053e3dac4f958b66a62b571762771a3a9643b00f06d7de15ff4471b491da"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.7.1"
   latlong2:
     dependency: "direct main"
     description:
@@ -1563,7 +1571,7 @@ packages:
     source: hosted
     version: "2.3.1"
   uuid:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: uuid
       sha256: "83dbef912bd344d484f1fabbde8e38e83c81b1a78d77f15d22017325e12ba013"

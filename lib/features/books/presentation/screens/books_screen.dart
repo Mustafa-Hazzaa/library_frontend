@@ -71,17 +71,15 @@ class _BooksScreenState extends ConsumerState<BooksScreen>
     if (mounted && _filterAnim.isDismissed) _overlayController.hide();
   }
 
-    Future<void> _openAddBook() async {
-  
+  Future<void> _openAddBook() async {
     final result = await Navigator.of(context, rootNavigator: true)
         .push<BookFormResult>(
-      MaterialPageRoute(builder: (_) => const BookFormScreen()),
-    );
+          MaterialPageRoute(builder: (_) => const BookFormScreen()),
+        );
 
     if (result == BookFormResult.saved && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.bookFormSaved)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.l10n.bookFormSaved)));
     }
   }
 
@@ -102,7 +100,7 @@ class _BooksScreenState extends ConsumerState<BooksScreen>
     final isAdmin = ref.watch(authProvider).isAdmin;
     final scheme = Theme.of(context).colorScheme;
 
-        return Scaffold(
+    return Scaffold(
       floatingActionButton: isAdmin
           ? Padding(
               padding: const EdgeInsets.only(bottom: 80),
@@ -158,13 +156,16 @@ class _BooksScreenState extends ConsumerState<BooksScreen>
             ActiveFilters(filters: filters, onChanged: notifier.applyFilters),
 
             Expanded(
-              child: BooksContent(
-                state: state,
-                scrollController: _scrollController,
-                onRetry: notifier.loadBooks,
-                onRetryLoadMore: notifier.loadMore,
-                onBookTap: (book) =>
-                    context.push('/book/${book.id}', extra: book),
+              child: RefreshIndicator(
+                onRefresh: notifier.refresh,
+                child: BooksContent(
+                  state: state,
+                  scrollController: _scrollController,
+                  onRetry: notifier.loadBooks,
+                  onRetryLoadMore: notifier.loadMore,
+                  onBookTap: (book) =>
+                      context.push('/book/${book.id}', extra: book),
+                ),
               ),
             ),
           ],

@@ -3,6 +3,7 @@ import '../../../../core/errors/app_exception.dart';
 import '../../../../core/errors/error_code.dart';
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:smart_auth/smart_auth.dart';
 
 import '../../../../core/constants/enums.dart';
 import '../../../../core/storage/token_storage.dart';
@@ -20,10 +21,6 @@ class AuthController extends _$AuthController {
   @override
   bool build() => false;
 
-  // ==========================
-  // FLOW STATE
-  // ==========================
-
   String? _registeredPhoneNumber;
   String? _resetToken;
 
@@ -36,9 +33,19 @@ class AuthController extends _$AuthController {
 
   bool get isResetting => _otpPurpose == OtpPurpose.resetPassword;
 
-  // ==========================
-  // REQUEST HANDLER
-  // ==========================
+
+
+  /// The code from the SMS of the latest OTP request (Android only).
+  Future<String?> smsCode = Future.value();
+
+  // Must start before the request: an SMS that arrives earlier is never seen.
+  void _listenForSms() {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+
+    smsCode = SmartAuth.instance
+        .getSmsWithUserConsentApi(matcher: r'\d{6}')
+        .then((result) => result.data?.code);
+  }
 
   Future<AuthResult> _run(
     Future<User?> Function(AuthRepository repository) job,
@@ -60,9 +67,6 @@ class AuthController extends _$AuthController {
     }
   }
 
-  // ==========================
-  // SESSION
-  // ==========================
 
   Future<User> _startSession(
     AuthRepository r,
@@ -87,21 +91,16 @@ class AuthController extends _$AuthController {
     }
   }
 
-  // ==========================
-  // LOGIN
-  // ==========================
 
-  Future<AuthResult> signIn({required String phone, required String password}) {
+  Future<AuthResult> signIn({String? phone, String? email, required String password}) {
     return _run((r) async {
-      final token = await r.signIn(phone, password);
+      final token = await r.signIn(phone: phone, email: email, password: password);
 
       return _startSession(r, token, animate: true);
     });
   }
 
-  // ==========================
-  // REGISTER
-  // ==========================
+
 
   Future<AppError?> register({
     required String name,
@@ -113,6 +112,7 @@ class AuthController extends _$AuthController {
     String? address,
   }) async {
     final result = await _run((r) async {
+      _listenForSms();
       final phone = await r.register(
         name: name,
         email: email,
@@ -133,10 +133,6 @@ class AuthController extends _$AuthController {
 
     return result.error;
   }
-
-  // ==========================
-  // GOOGLE LOGIN
-  // ==========================
 
   Future<AuthResult> signInWithGoogle({bool animate = false}) async {
     var needsRegistration = false;
@@ -162,9 +158,6 @@ class AuthController extends _$AuthController {
     );
   }
 
-  // ==========================
-  // GOOGLE REGISTRATION
-  // ==========================
 
   void startGoogleOtp(String phone) {
     _registeredPhoneNumber = phone;
@@ -173,12 +166,9 @@ class AuthController extends _$AuthController {
     _resetToken = null;
   }
 
-  // ==========================
-  // FORGOT PASSWORD
-  // ==========================
-
   Future<AppError?> sendResetCode(String phone) async {
     final result = await _run((r) async {
+      _listenForSms();
       await r.sendResetCode(phone);
 
       _registeredPhoneNumber = phone;
@@ -192,12 +182,7 @@ class AuthController extends _$AuthController {
     return result.error;
   }
 
-  // ==========================
-  // VERIFY OTP
-  // ==========================
-
-  /// With [animate], the returned user's session is left for the book
-  /// animation to start.
+  
   Future<AuthResult> verifyCode(String otp, {bool animate = false}) {
     return _run((r) async {
       final phone = _registeredPhoneNumber;
@@ -230,11 +215,6 @@ class AuthController extends _$AuthController {
       }
     });
   }
-
-  // ==========================
-  // RESEND OTP
-  // ==========================
-
   Future<AppError?> resendCode() async {
     final result = await _run((r) async {
       final phone = _registeredPhoneNumber;
@@ -242,6 +222,8 @@ class AuthController extends _$AuthController {
       if (phone == null) {
         throw AuthException(ErrorCode.missingPhoneNumber);
       }
+
+      _listenForSms();
 
       switch (_otpPurpose) {
         case OtpPurpose.register:
@@ -263,9 +245,6 @@ class AuthController extends _$AuthController {
     return result.error;
   }
 
-  // ==========================
-  // RESET PASSWORD
-  // ==========================
 
   Future<AppError?> setNewPassword(String password) async {
     final result = await _run((r) async {
@@ -281,9 +260,6 @@ class AuthController extends _$AuthController {
     return result.error;
   }
 
-  // ==========================
-  // COMPLETE GOOGLE PROFILE
-  // ==========================
 
   Future<AppError?> completeProfile(
     String phone,
@@ -291,6 +267,7 @@ class AuthController extends _$AuthController {
     String? address,
   ]) async {
     final result = await _run((r) async {
+      _listenForSms();
       await r.completeProfile(phone, birthDate, address);
       startGoogleOtp(phone);
 

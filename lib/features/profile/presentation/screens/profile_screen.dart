@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/widgets/l10n.dart';
+import '../../../../../../core/widgets/l10n.dart';
 import '../../domain/entities/profile.dart';
 import '../providers/profile_notifier.dart';
 import '../widgets/profile_avatar.dart';
@@ -100,9 +100,7 @@ class _ProfileContent extends StatelessWidget {
                   iconBackground: scheme.tertiary,
                   iconColor: scheme.onTertiary,
                   title: context.l10n.favoriteBooks,
-                  onTap: () {
-                   
-                  },
+                  onTap: () {},
                 ),
                 divider,
                 ProfileMenuTile(
@@ -128,6 +126,21 @@ class _ProfileContent extends StatelessWidget {
                     ),
                   ),
                 ),
+                divider,
+                ProfileMenuTile(
+                  icon: Icons.headset_mic_rounded,
+                  iconBackground: scheme.primaryContainer,
+                  iconColor: scheme.onPrimaryContainer,
+                  title: 'Support',
+                  onTap: () => context.push('/support'),
+                ),
+                ProfileMenuTile(
+                  icon: Icons.headset_mic_rounded,
+                  iconBackground: scheme.primaryContainer,
+                  iconColor: scheme.onPrimaryContainer,
+                  title:  'Support Conversations',
+                  onTap: () => context.push('/admin/support'),
+                ),
               ],
             ),
           ),
@@ -136,4 +149,3 @@ class _ProfileContent extends StatelessWidget {
     );
   }
 }
-                

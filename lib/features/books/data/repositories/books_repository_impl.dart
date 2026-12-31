@@ -145,4 +145,13 @@ Future<List<Genre>> getGenres() async {
     return _remoteDataSource.deleteReview(bookId: bookId, reviewId: reviewId);
   }
 
+  @override
+  Future<void> addToFavorites(int bookId) {
+    return _remoteDataSource.addToFavorites(bookId);
+  }
+  @override
+  Future<void> removeFromFavorites(int bookId) {
+    return _remoteDataSource.removeFromFavorites(bookId);
+  }
+
 }

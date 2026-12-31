@@ -385,7 +385,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authWelcomeBackSub => 'أكمل من حيث توقفت.';
 
   @override
-  String get authIdLabel => 'رقم الهاتف';
+  String get authIdLabel => 'المعرف الخاص بك';
 
   @override
   String get authPasswordLabel => 'كلمة المرور';
@@ -1091,4 +1091,80 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashboardNoRecords => 'لا توجد استعارات في هذه الفترة';
+
+  @override
+  String get logInIdHint => 'رقم الهاتف أو البريد الإلكتروني';
+
+  @override
+  String get deliveryStatus => 'حالة التوصيل';
+
+  @override
+  String get cancelOrder => 'إلغاء الطلب';
+
+  @override
+  String get paymentStatusPaid => 'مدفوع';
+
+  @override
+  String get paymentStatusUnpaid => 'غير مدفوع';
+
+  @override
+  String get cancelOrderTitle => 'إلغاء الطلب؟';
+
+  @override
+  String get cancelOrderConfirmation => 'هل أنت متأكد أنك تريد إلغاء هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get cancelOrderFailed => 'تعذر إلغاء الطلب. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get goBack => 'العودة';
+
+  @override
+  String get notifications => 'الإشعارات';
+
+  @override
+  String get unread => 'غير مقروءة';
+
+  @override
+  String get read => 'مقروءة';
+
+  @override
+  String get markAllAsRead => 'تحديد الكل كمقروء';
+
+  @override
+  String get noNotifications => 'لا توجد إشعارات هنا';
+
+  @override
+  String get notificationsError => 'تعذر تحميل الإشعارات. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get noConversationsFound => 'لم يتم العثور على محادثات';
+
+  @override
+  String get support => 'الدعم';
+
+  @override
+  String get failedToRefreshMessages => 'تعذر تحديث الرسائل';
+
+  @override
+  String get startConversationWithSupport => 'ابدأ محادثة مع الدعم';
+
+  @override
+  String get writeMessage => 'اكتب رسالة...';
+
+  @override
+  String get send => 'إرسال';
+
+  @override
+  String supportUser(String userId) {
+    return 'المستخدم رقم $userId';
+  }
+
+  @override
+  String supportConversation(int id, String status) {
+    return 'المحادثة رقم $id • $status';
+  }
+
+  @override
+  String get noMessagesYet => 'لا توجد رسائل بعد';
 }

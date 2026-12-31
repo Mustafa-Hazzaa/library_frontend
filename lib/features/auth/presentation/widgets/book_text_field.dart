@@ -18,6 +18,8 @@ class BookTextField extends StatefulWidget {
     this.validator,
     this.autofillHints,
     this.suffix,
+    this.focusNode,
+    this.onSubmitted,
   });
 
   final String name;
@@ -30,8 +32,9 @@ class BookTextField extends StatefulWidget {
   final TextInputAction? textInputAction;
   final String? Function(String?)? validator;
   final Iterable<String>? autofillHints;
+  final FocusNode? focusNode;
+  final ValueChanged<String?>? onSubmitted;
 
-  /// Trailing button; ignored for password fields.
   final Widget? suffix;
 
   @override
@@ -64,6 +67,9 @@ class _BookTextFieldState extends State<BookTextField> {
 
         FormBuilderTextField(
           autofillHints: widget.autofillHints,
+
+          focusNode: widget.focusNode,
+          onSubmitted: widget.onSubmitted,
 
           name: widget.name,
           controller: widget.controller,

@@ -32,6 +32,7 @@ class BooksGrid extends StatelessWidget {
 
     return GridView.builder(
       controller: controller,
+      physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.all(16),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,

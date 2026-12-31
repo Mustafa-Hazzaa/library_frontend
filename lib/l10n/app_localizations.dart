@@ -719,7 +719,7 @@ abstract class AppLocalizations {
   /// No description provided for @authIdLabel.
   ///
   /// In en, this message translates to:
-  /// **'Phone number'**
+  /// **'Identifier'**
   String get authIdLabel;
 
   /// No description provided for @authPasswordLabel.
@@ -2041,6 +2041,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No borrowings in this period'**
   String get dashboardNoRecords;
+
+  /// No description provided for @logInIdHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number or email'**
+  String get logInIdHint;
+
+  /// No description provided for @deliveryStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery status'**
+  String get deliveryStatus;
+
+  /// No description provided for @cancelOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel order'**
+  String get cancelOrder;
+
+  /// No description provided for @paymentStatusPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get paymentStatusPaid;
+
+  /// No description provided for @paymentStatusUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid'**
+  String get paymentStatusUnpaid;
+
+  /// No description provided for @cancelOrderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel order?'**
+  String get cancelOrderTitle;
+
+  /// No description provided for @cancelOrderConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to cancel this order? This action cannot be undone.'**
+  String get cancelOrderConfirmation;
+
+  /// No description provided for @cancelOrderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not cancel the order. Please try again.'**
+  String get cancelOrderFailed;
+
+  /// No description provided for @goBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get goBack;
+
+  /// No description provided for @notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
+
+  /// No description provided for @unread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get unread;
+
+  /// No description provided for @read.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get read;
+
+  /// No description provided for @markAllAsRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get markAllAsRead;
+
+  /// No description provided for @noNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications here'**
+  String get noNotifications;
+
+  /// No description provided for @notificationsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load notifications. Please try again.'**
+  String get notificationsError;
+
+  /// No description provided for @noConversationsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No conversations found'**
+  String get noConversationsFound;
+
+  /// No description provided for @support.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get support;
+
+  /// No description provided for @failedToRefreshMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to refresh messages'**
+  String get failedToRefreshMessages;
+
+  /// No description provided for @startConversationWithSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a conversation with support'**
+  String get startConversationWithSupport;
+
+  /// No description provided for @writeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message...'**
+  String get writeMessage;
+
+  /// No description provided for @send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send;
+
+  /// No description provided for @supportUser.
+  ///
+  /// In en, this message translates to:
+  /// **'User #{userId}'**
+  String supportUser(String userId);
+
+  /// No description provided for @supportConversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation #{id} • {status}'**
+  String supportConversation(int id, String status);
+
+  /// No description provided for @noMessagesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet'**
+  String get noMessagesYet;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

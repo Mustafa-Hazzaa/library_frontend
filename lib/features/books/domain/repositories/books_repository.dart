@@ -30,4 +30,6 @@ abstract class BooksRepository {
   Future<void> updateBook(int id, BookInput input);
   Future<void> deleteBook(int id);
   Future<void> deleteReview({required int reviewId,required int bookId});
+  Future<void> addToFavorites(int bookId);
+  Future<void> removeFromFavorites(int bookId);
 }

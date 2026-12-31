@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -12,7 +14,7 @@ class BookCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Opacity(
-      opacity: book.available ? 0.55 : 1,
+      opacity: book.available ? 1 : 0.55,
       child: Material(
         color: Colors.transparent,
         child: InkWell(
@@ -52,8 +54,12 @@ class BookCard extends StatelessWidget {
                                   fit: BoxFit.cover,
                                   placeholder: (_, _) =>
                                       const _CoverPlaceholder(),
-                                  errorWidget: (_, _, _) =>
-                                      const _CoverPlaceholder(),
+                                  errorWidget: (context, url, error) {
+                                    debugPrint('Image URL: $url');
+                                    debugPrint('Image error: $error');
+
+                                    return const _CoverPlaceholder();
+                                  },
                                 )
                               else
                                 const _CoverPlaceholder(),
@@ -87,9 +93,8 @@ class BookCard extends StatelessWidget {
                   book.title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
+                  style: Theme.of(context).textTheme.titleSmall
+                      ?.copyWith(fontWeight: FontWeight.w600),
                 ),
 
                 const SizedBox(height: 3),
@@ -98,9 +103,8 @@ class BookCard extends StatelessWidget {
                   book.author,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Colors.grey.shade600,
-                      ),
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: Colors.grey.shade600),
                 ),
 
                 const SizedBox(height: 6),

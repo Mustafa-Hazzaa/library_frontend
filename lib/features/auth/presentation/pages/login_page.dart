@@ -1,5 +1,6 @@
 import '../../domain/entities/user.dart';
 import '../../../../core/errors/app_error.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -26,12 +27,13 @@ class LoginPage extends ConsumerStatefulWidget {
 }
 
 class _LoginPageState extends ConsumerState<LoginPage> {
-  final _phone = TextEditingController();
+  final _id = TextEditingController();
   final _password = TextEditingController();
-  final _spineKey = GlobalKey(); // lets us find the book that will drop
+  final _spineKey = GlobalKey();
   bool _spineHidden = false;
   AppError? _error;
   BookNavigator? _nav;
+  final _passwordFocus = FocusNode();
 
   @override
   void didChangeDependencies() {
@@ -43,19 +45,28 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     }
   }
 
-  /// Someone signed in on another page and was sent here for the animation.
+  void _login() {
+    if (ref.read(authControllerProvider)) return;
+
+    final auth = ref.read(authControllerProvider.notifier);
+
+    if (_id.text.contains('@')) {
+      _finish(auth.signIn(email: _id.text.trim(), password: _password.text));
+    } else {
+      _finish(auth.signIn(phone: _id.text.trim(), password: _password.text));
+    }
+  }
+
   Future<void> _onPageChanged() async {
     final nav = _nav!;
     final user = nav.arriving.value;
     if (user == null || nav.currentPage.value != BookPage.login) return;
     nav.arriving.value = null;
 
-    // Let the shelf settle before measuring where the book is.
     await WidgetsBinding.instance.endOfFrame;
     if (mounted) await _open(user);
   }
 
-  /// The book leaves the shelf and opens into the app.
   Future<void> _open(User user) async {
     final rect = _spineRect();
     setState(() {
@@ -68,12 +79,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   @override
   void dispose() {
     _nav?.currentPage.removeListener(_onPageChanged);
-    _phone.dispose();
+    _id.dispose();
     _password.dispose();
+    _passwordFocus.dispose();
     super.dispose();
   }
 
-  /// Screen position of the book on the shelf.
   Rect _spineRect() {
     final box = _spineKey.currentContext!.findRenderObject()! as RenderBox;
     final topLeft = box.localToGlobal(Offset.zero);
@@ -81,7 +92,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     return Rect.fromPoints(topLeft, bottomRight);
   }
 
-  /// Runs a login job; on success the book leaves the shelf.
   Future<void> _finish(Future<AuthResult> job) async {
     FocusScope.of(context).unfocus();
     final result = await job;
@@ -124,12 +134,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         const SizedBox(height: 20),
         BookTextField(
           label: l10n.authIdLabel,
-          hint: '09xxxxxxxx',
+          hint: context.l10n.logInIdHint,
           icon: Icons.phone_outlined,
-          controller: _phone,
-          keyboardType: TextInputType.phone,
+          controller: _id,
           textInputAction: TextInputAction.next,
-          name: "phone",
+          onSubmitted: (_) => _passwordFocus.requestFocus(),
+          name: "id",
         ),
         const SizedBox(height: 14),
         BookTextField(
@@ -140,6 +150,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           controller: _password,
           obscure: true,
           textInputAction: TextInputAction.done,
+          focusNode: _passwordFocus,
+          onSubmitted: (_) => _login(),
         ),
         Align(
           alignment: Alignment.centerRight,
@@ -165,9 +177,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         BookButton(
           label: l10n.authOpenShelf,
           loading: busy,
-          onPressed: () => _finish(
-            auth.signIn(phone: _phone.text.trim(), password: _password.text),
-          ),
+            onPressed: () => _login(),
         ),
         const SizedBox(height: 14),
         BookOrDivider(l10n.authOrContinueWith),

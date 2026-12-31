@@ -7,6 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:liquid_glass_floating_tab_bar/liquid_glass_floating_tab_bar.dart';
 
+import '../../features/notifications/presentation/widgets/notifications_button.dart';
+
 
 class MainShell extends ConsumerStatefulWidget {
   const MainShell({super.key, required this.navigationShell});
@@ -65,6 +67,7 @@ class _MainShellState extends ConsumerState<MainShell> {
         appBar: AppBar(
           title: Text(context.l10n.appTitle,style: Theme.of(context).textTheme.titleLarge),
           actions: [
+            const NotificationsButton(),
             IconButton(
               icon: const Icon(Icons.shopping_cart_outlined),
               onPressed: () => context.push('/cart'),

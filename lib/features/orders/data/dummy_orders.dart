@@ -114,11 +114,12 @@ Order _order({
     userId: 1,
     address: 'Damascus, Syria',
     status: status,
-    borrowedAt: date,
-    dailyRate: 10,
+    orderedAt: date,
     totalAmount: total,
     isPaid: isPaid,
     items: items,
+    paymentMethod: isPaid ? 'paid' : 'unpaid',
+    deliveryStatus: 'delivered',
   );
 }
 
@@ -132,7 +133,8 @@ OrderItem _item(
   return OrderItem(
     id: id,
     borrowingDays: days,
-    subtotal: subtotal,
+    subtotal: subtotal.toDouble(),
+    dailyRate: 10,
     status: status,
     dueAt: '2026-12-25',
     book: BookModel(

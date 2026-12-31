@@ -29,7 +29,24 @@ class _NewPasswordPageState extends ConsumerState<NewPasswordPage> {
   final _confirm = TextEditingController();
   final _formKey = GlobalKey<FormBuilderState>();
 
+  // Keyboard navigation
+  final _confirmFocus = FocusNode();
+
   AppError? _error;
+  BookNavigator? _nav;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    final nav = BookScope.of(context);
+
+    if (!identical(_nav, nav)) {
+      _nav?.formReset.removeListener(_resetForm);
+      _nav = nav;
+      nav.formReset.addListener(_resetForm);
+    }
+  }
 
   @override
   void dispose() {
@@ -37,11 +54,23 @@ class _NewPasswordPageState extends ConsumerState<NewPasswordPage> {
 
     _password.dispose();
     _confirm.dispose();
+    _confirmFocus.dispose();
 
     super.dispose();
   }
 
+  void _resetForm() {
+    _password.clear();
+    _confirm.clear();
+
+    setState(() {
+      _error = null;
+    });
+  }
+
   Future<void> _save() async {
+    if (ref.read(authControllerProvider)) return;
+
     FocusScope.of(context).unfocus();
 
     setState(() => _error = null);
@@ -68,32 +97,9 @@ class _NewPasswordPageState extends ConsumerState<NewPasswordPage> {
       setState(() => _error = error);
       return;
     }
+
     TextInput.finishAutofillContext();
     BookScope.of(context).goTo(BookPage.done);
-  }
-
-  BookNavigator? _nav;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-
-    final nav = BookScope.of(context);
-
-    if (!identical(_nav, nav)) {
-      _nav?.formReset.removeListener(_resetForm);
-      _nav = nav;
-      nav.formReset.addListener(_resetForm);
-    }
-  }
-
-  void _resetForm() {
-    _password.clear();
-    _confirm.clear();
-
-    setState(() {
-      _error = null;
-    });
   }
 
   @override
@@ -117,6 +123,7 @@ class _NewPasswordPageState extends ConsumerState<NewPasswordPage> {
             Text(l10n.authNewPassSub, style: BookText.sans(height: 1.4)),
             const SizedBox(height: 20),
 
+            // New password → Confirm password
             BookPasswordField(
               name: 'new_password',
               label: l10n.authNewPasswordLabel,
@@ -124,10 +131,12 @@ class _NewPasswordPageState extends ConsumerState<NewPasswordPage> {
               controller: _password,
               textInputAction: TextInputAction.next,
               showStrength: true,
+              onSubmitted: (_) => _confirmFocus.requestFocus(),
             ),
 
             const SizedBox(height: 14),
 
+            // Confirm password → Save
             BookPasswordField(
               name: 'confirm_password',
               label: l10n.authConfirmLabel,
@@ -135,6 +144,8 @@ class _NewPasswordPageState extends ConsumerState<NewPasswordPage> {
               controller: _confirm,
               textInputAction: TextInputAction.done,
               isNewPassword: true,
+              focusNode: _confirmFocus,
+              onSubmitted: (_) => _save(),
             ),
 
             const SizedBox(height: 14),
@@ -142,7 +153,10 @@ class _NewPasswordPageState extends ConsumerState<NewPasswordPage> {
             if (_error != null) ...[
               Text(
                 _error!.resolve(l10n),
-                style: BookText.sans(size: 13, color: BookColors.terracotta),
+                style: BookText.sans(
+                  size: 13,
+                  color: BookColors.terracotta,
+                ),
               ),
               const SizedBox(height: 10),
             ],

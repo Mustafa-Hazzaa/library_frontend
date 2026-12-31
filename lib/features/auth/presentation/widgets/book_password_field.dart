@@ -15,6 +15,8 @@ class BookPasswordField extends StatelessWidget {
     this.textInputAction,
     this.showStrength = false,
     this.isNewPassword = true,
+    this.focusNode,
+    this.onSubmitted,
   });
 
   final String name;
@@ -24,6 +26,8 @@ class BookPasswordField extends StatelessWidget {
   final TextInputAction? textInputAction;
   final bool showStrength;
   final bool isNewPassword;
+  final FocusNode? focusNode;
+  final ValueChanged<String?>? onSubmitted;
 
   int _getScore(String password) {
     if (password.isEmpty) return 0;
@@ -39,13 +43,10 @@ class BookPasswordField extends StatelessWidget {
 
     if (RegExp('[0-9]').hasMatch(password)) score++;
 
-    // Same symbol rule as AppValidators.password.
     if (RegExp(r'[^\w\s]').hasMatch(password)) score++;
 
-    // Too short to be accepted, so never rate it above level 2.
     if (password.length < 8) return score.clamp(1, 2);
 
-    // At 8+ the length point is already counted, so score is at least 1.
     return score;
   }
 
@@ -68,6 +69,8 @@ class BookPasswordField extends StatelessWidget {
           autofillHints: [
             isNewPassword ? AutofillHints.newPassword : AutofillHints.password,
           ],
+          focusNode: focusNode,
+          onSubmitted: onSubmitted,
         ),
 
         if (showStrength)

@@ -1,3 +1,5 @@
+import 'dart:core';
+
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/network/dio_provider.dart';

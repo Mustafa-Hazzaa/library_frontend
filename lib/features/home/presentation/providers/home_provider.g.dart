@@ -84,4 +84,4 @@ final class ReturnReminderProvider
   }
 }
 
-String _$returnReminderHash() => r'122569d1e3873d64c4fc97fa8fb24bcf05657390';
+String _$returnReminderHash() => r'b52eff09e675ee1a0c2fc8ed25bee6797e83130d';

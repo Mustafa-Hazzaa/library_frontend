@@ -1,3 +1,4 @@
+
 import 'package:library_frontend/features/profile/domain/entities/profile.dart';
 
 final List<Profile> dummyProfiles = [

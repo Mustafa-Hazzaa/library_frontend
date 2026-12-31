@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:library_frontend/features/profile/presentation/widgets/language_selector.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/widgets/l10n.dart';
+import '../../../../../../core/widgets/l10n.dart';
 import '../../../auth/presentation/providers/auth_notifier.dart';
 
 class SettingScreen extends ConsumerWidget {

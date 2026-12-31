@@ -21,7 +21,7 @@ Future<HomeBooks> homeBooks(Ref ref) async {
 // Real data: comes from the orders the backend sends.
 @riverpod
 Future<ReturnReminder?> returnReminder(Ref ref) async {
-  final orders = await ref.watch(ordersProvider.future);
+  final orders = await ref.watch(orderControllerProvider.future);
   return ReturnReminder.fromOrders(orders);
 }
  

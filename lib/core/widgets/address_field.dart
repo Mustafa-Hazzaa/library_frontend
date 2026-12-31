@@ -8,7 +8,9 @@ import 'address_picker_screen.dart';
 import 'l10n.dart';
 
 class AddressField extends StatelessWidget {
-  const AddressField({super.key});
+  const AddressField({super.key, this.onSubmitted});
+
+  final ValueChanged<String?>? onSubmitted;
 
   Future<void> _pick(BuildContext context) async {
     final form = FormBuilder.of(context);
@@ -33,14 +35,20 @@ class AddressField extends StatelessWidget {
           hint: l10n.enterYourAddress,
           icon: Icons.location_on_outlined,
           validator: AppValidators.address(context),
+          textInputAction: TextInputAction.done,
+          onSubmitted: onSubmitted,
           suffix: IconButton(
             tooltip: l10n.chooseOnMap,
             icon: const Icon(Icons.map_outlined, color: BookColors.muted),
             onPressed: () => _pick(context),
           ),
         ),
-        SizedBox(height: 4,),
-        Text(l10n.addressHelper, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: BookColors.muted)),
+        SizedBox(height: 4),
+        Text(
+          l10n.addressHelper,
+          style: Theme.of(context).textTheme.bodySmall
+              ?.copyWith(color: BookColors.muted),
+        ),
       ],
     );
   }

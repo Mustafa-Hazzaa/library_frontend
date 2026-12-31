@@ -19,7 +19,7 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       body: RefreshIndicator(
         onRefresh: () async {
-          ref.invalidate(ordersProvider);
+          ref.invalidate(orderControllerProvider);
           ref.invalidate(homeBooksProvider);
           await ref.read(homeBooksProvider.future);
         },

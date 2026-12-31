@@ -374,7 +374,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authWelcomeBackSub => 'Pick up where you left off.';
 
   @override
-  String get authIdLabel => 'Phone number';
+  String get authIdLabel => 'Identifier';
 
   @override
   String get authPasswordLabel => 'Password';
@@ -1074,4 +1074,80 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashboardNoRecords => 'No borrowings in this period';
+
+  @override
+  String get logInIdHint => 'Phone number or email';
+
+  @override
+  String get deliveryStatus => 'Delivery status';
+
+  @override
+  String get cancelOrder => 'Cancel order';
+
+  @override
+  String get paymentStatusPaid => 'Paid';
+
+  @override
+  String get paymentStatusUnpaid => 'Unpaid';
+
+  @override
+  String get cancelOrderTitle => 'Cancel order?';
+
+  @override
+  String get cancelOrderConfirmation => 'Are you sure you want to cancel this order? This action cannot be undone.';
+
+  @override
+  String get cancelOrderFailed => 'Could not cancel the order. Please try again.';
+
+  @override
+  String get goBack => 'Go back';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get unread => 'Unread';
+
+  @override
+  String get read => 'Read';
+
+  @override
+  String get markAllAsRead => 'Mark all as read';
+
+  @override
+  String get noNotifications => 'No notifications here';
+
+  @override
+  String get notificationsError => 'Couldn\'t load notifications. Please try again.';
+
+  @override
+  String get noConversationsFound => 'No conversations found';
+
+  @override
+  String get support => 'Support';
+
+  @override
+  String get failedToRefreshMessages => 'Failed to refresh messages';
+
+  @override
+  String get startConversationWithSupport => 'Start a conversation with support';
+
+  @override
+  String get writeMessage => 'Write a message...';
+
+  @override
+  String get send => 'Send';
+
+  @override
+  String supportUser(String userId) {
+    return 'User #$userId';
+  }
+
+  @override
+  String supportConversation(int id, String status) {
+    return 'Conversation #$id • $status';
+  }
+
+  @override
+  String get noMessagesYet => 'No messages yet';
 }

@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$OrderItemModel {
 
- int get id;@JsonKey(name: "borrowing_days") int get borrowingDays; int get subtotal; String get status;@JsonKey(name: "borrowed_at") String get borrowedAt;@JsonKey(name: "due_at") String get dueAt;@JsonKey(name: "book") BookModel get bookModel;
+ int get id;@JsonKey(name: "borrowing_days") int get borrowingDays;@JsonKey(fromJson: toDouble) double get subtotal;@JsonKey(name: 'daily_rate', fromJson: toDouble) double get dailyRate; String get status;@JsonKey(name: "borrowed_at") String? get borrowedAt;@JsonKey(name: "due_at") String? get dueAt;@JsonKey(name: "book") BookModel get bookModel;
 /// Create a copy of OrderItemModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $OrderItemModelCopyWith<OrderItemModel> get copyWith => _$OrderItemModelCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as OrderItemModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderItemModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.borrowingDays, _this.borrowingDays) || other.borrowingDays == _this.borrowingDays)&&(identical(other.subtotal, _this.subtotal) || other.subtotal == _this.subtotal)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.borrowedAt, _this.borrowedAt) || other.borrowedAt == _this.borrowedAt)&&(identical(other.dueAt, _this.dueAt) || other.dueAt == _this.dueAt)&&(identical(other.bookModel, _this.bookModel) || other.bookModel == _this.bookModel));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderItemModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.borrowingDays, _this.borrowingDays) || other.borrowingDays == _this.borrowingDays)&&(identical(other.subtotal, _this.subtotal) || other.subtotal == _this.subtotal)&&(identical(other.dailyRate, _this.dailyRate) || other.dailyRate == _this.dailyRate)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.borrowedAt, _this.borrowedAt) || other.borrowedAt == _this.borrowedAt)&&(identical(other.dueAt, _this.dueAt) || other.dueAt == _this.dueAt)&&(identical(other.bookModel, _this.bookModel) || other.bookModel == _this.bookModel));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as OrderItemModel;
-  return Object.hash(runtimeType,_this.id,_this.borrowingDays,_this.subtotal,_this.status,_this.borrowedAt,_this.dueAt,_this.bookModel);
+  return Object.hash(runtimeType,_this.id,_this.borrowingDays,_this.subtotal,_this.dailyRate,_this.status,_this.borrowedAt,_this.dueAt,_this.bookModel);
 }
 
 @override
 String toString() {
   final _this = this as OrderItemModel;
-  return 'OrderItemModel(id: ${_this.id}, borrowingDays: ${_this.borrowingDays}, subtotal: ${_this.subtotal}, status: ${_this.status}, borrowedAt: ${_this.borrowedAt}, dueAt: ${_this.dueAt}, bookModel: ${_this.bookModel})';
+  return 'OrderItemModel(id: ${_this.id}, borrowingDays: ${_this.borrowingDays}, subtotal: ${_this.subtotal}, dailyRate: ${_this.dailyRate}, status: ${_this.status}, borrowedAt: ${_this.borrowedAt}, dueAt: ${_this.dueAt}, bookModel: ${_this.bookModel})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $OrderItemModelCopyWith<$Res>  {
   factory $OrderItemModelCopyWith(OrderItemModel value, $Res Function(OrderItemModel) _then) = _$OrderItemModelCopyWithImpl;
 @useResult
 $Res call({
- int id,@JsonKey(name: "borrowing_days") int borrowingDays, int subtotal, String status,@JsonKey(name: "borrowed_at") String borrowedAt,@JsonKey(name: "due_at") String dueAt,@JsonKey(name: "book") BookModel bookModel
+ int id,@JsonKey(name: "borrowing_days") int borrowingDays,@JsonKey(fromJson: toDouble) double subtotal,@JsonKey(name: 'daily_rate', fromJson: toDouble) double dailyRate, String status,@JsonKey(name: "borrowed_at") String? borrowedAt,@JsonKey(name: "due_at") String? dueAt,@JsonKey(name: "book") BookModel bookModel
 });
 
 
@@ -71,15 +71,16 @@ class _$OrderItemModelCopyWithImpl<$Res>
 
 /// Create a copy of OrderItemModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? borrowingDays = null,Object? subtotal = null,Object? status = null,Object? borrowedAt = null,Object? dueAt = null,Object? bookModel = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? borrowingDays = null,Object? subtotal = null,Object? dailyRate = null,Object? status = null,Object? borrowedAt = freezed,Object? dueAt = freezed,Object? bookModel = null,}) {
   return _then(OrderItemModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,borrowingDays: null == borrowingDays ? _self.borrowingDays : borrowingDays // ignore: cast_nullable_to_non_nullable
 as int,subtotal: null == subtotal ? _self.subtotal : subtotal // ignore: cast_nullable_to_non_nullable
-as int,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as String,borrowedAt: null == borrowedAt ? _self.borrowedAt : borrowedAt // ignore: cast_nullable_to_non_nullable
-as String,dueAt: null == dueAt ? _self.dueAt : dueAt // ignore: cast_nullable_to_non_nullable
-as String,bookModel: null == bookModel ? _self.bookModel : bookModel // ignore: cast_nullable_to_non_nullable
+as double,dailyRate: null == dailyRate ? _self.dailyRate : dailyRate // ignore: cast_nullable_to_non_nullable
+as double,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String,borrowedAt: freezed == borrowedAt ? _self.borrowedAt : borrowedAt // ignore: cast_nullable_to_non_nullable
+as String?,dueAt: freezed == dueAt ? _self.dueAt : dueAt // ignore: cast_nullable_to_non_nullable
+as String?,bookModel: null == bookModel ? _self.bookModel : bookModel // ignore: cast_nullable_to_non_nullable
 as BookModel,
   ));
 }
@@ -174,10 +175,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id, @JsonKey(name: "borrowing_days")  int borrowingDays,  int subtotal,  String status, @JsonKey(name: "borrowed_at")  String borrowedAt, @JsonKey(name: "due_at")  String dueAt, @JsonKey(name: "book")  BookModel bookModel)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id, @JsonKey(name: "borrowing_days")  int borrowingDays, @JsonKey(fromJson: toDouble)  double subtotal, @JsonKey(name: 'daily_rate', fromJson: toDouble)  double dailyRate,  String status, @JsonKey(name: "borrowed_at")  String? borrowedAt, @JsonKey(name: "due_at")  String? dueAt, @JsonKey(name: "book")  BookModel bookModel)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OrderItemModel() when $default != null:
-return $default(_that.id,_that.borrowingDays,_that.subtotal,_that.status,_that.borrowedAt,_that.dueAt,_that.bookModel);case _:
+return $default(_that.id,_that.borrowingDays,_that.subtotal,_that.dailyRate,_that.status,_that.borrowedAt,_that.dueAt,_that.bookModel);case _:
   return orElse();
 
 }
@@ -195,10 +196,10 @@ return $default(_that.id,_that.borrowingDays,_that.subtotal,_that.status,_that.b
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id, @JsonKey(name: "borrowing_days")  int borrowingDays,  int subtotal,  String status, @JsonKey(name: "borrowed_at")  String borrowedAt, @JsonKey(name: "due_at")  String dueAt, @JsonKey(name: "book")  BookModel bookModel)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id, @JsonKey(name: "borrowing_days")  int borrowingDays, @JsonKey(fromJson: toDouble)  double subtotal, @JsonKey(name: 'daily_rate', fromJson: toDouble)  double dailyRate,  String status, @JsonKey(name: "borrowed_at")  String? borrowedAt, @JsonKey(name: "due_at")  String? dueAt, @JsonKey(name: "book")  BookModel bookModel)  $default,) {final _that = this;
 switch (_that) {
 case _OrderItemModel():
-return $default(_that.id,_that.borrowingDays,_that.subtotal,_that.status,_that.borrowedAt,_that.dueAt,_that.bookModel);case _:
+return $default(_that.id,_that.borrowingDays,_that.subtotal,_that.dailyRate,_that.status,_that.borrowedAt,_that.dueAt,_that.bookModel);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -215,10 +216,10 @@ return $default(_that.id,_that.borrowingDays,_that.subtotal,_that.status,_that.b
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id, @JsonKey(name: "borrowing_days")  int borrowingDays,  int subtotal,  String status, @JsonKey(name: "borrowed_at")  String borrowedAt, @JsonKey(name: "due_at")  String dueAt, @JsonKey(name: "book")  BookModel bookModel)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id, @JsonKey(name: "borrowing_days")  int borrowingDays, @JsonKey(fromJson: toDouble)  double subtotal, @JsonKey(name: 'daily_rate', fromJson: toDouble)  double dailyRate,  String status, @JsonKey(name: "borrowed_at")  String? borrowedAt, @JsonKey(name: "due_at")  String? dueAt, @JsonKey(name: "book")  BookModel bookModel)?  $default,) {final _that = this;
 switch (_that) {
 case _OrderItemModel() when $default != null:
-return $default(_that.id,_that.borrowingDays,_that.subtotal,_that.status,_that.borrowedAt,_that.dueAt,_that.bookModel);case _:
+return $default(_that.id,_that.borrowingDays,_that.subtotal,_that.dailyRate,_that.status,_that.borrowedAt,_that.dueAt,_that.bookModel);case _:
   return null;
 
 }
@@ -230,15 +231,16 @@ return $default(_that.id,_that.borrowingDays,_that.subtotal,_that.status,_that.b
 @JsonSerializable()
 
 class _OrderItemModel extends OrderItemModel {
-  const _OrderItemModel({required this.id, @JsonKey(name: "borrowing_days") required this.borrowingDays, required this.subtotal, required this.status, @JsonKey(name: "borrowed_at") required this.borrowedAt, @JsonKey(name: "due_at") required this.dueAt, @JsonKey(name: "book") required this.bookModel}): super._();
+  const _OrderItemModel({required this.id, @JsonKey(name: "borrowing_days") required this.borrowingDays, @JsonKey(fromJson: toDouble) required this.subtotal, @JsonKey(name: 'daily_rate', fromJson: toDouble) required this.dailyRate, required this.status, @JsonKey(name: "borrowed_at") this.borrowedAt, @JsonKey(name: "due_at") this.dueAt, @JsonKey(name: "book") required this.bookModel}): super._();
   factory _OrderItemModel.fromJson(Map<String, dynamic> json) => _$OrderItemModelFromJson(json);
 
 @override final  int id;
 @override@JsonKey(name: "borrowing_days") final  int borrowingDays;
-@override final  int subtotal;
+@override@JsonKey(fromJson: toDouble) final  double subtotal;
+@override@JsonKey(name: 'daily_rate', fromJson: toDouble) final  double dailyRate;
 @override final  String status;
-@override@JsonKey(name: "borrowed_at") final  String borrowedAt;
-@override@JsonKey(name: "due_at") final  String dueAt;
+@override@JsonKey(name: "borrowed_at") final  String? borrowedAt;
+@override@JsonKey(name: "due_at") final  String? dueAt;
 @override@JsonKey(name: "book") final  BookModel bookModel;
 
 /// Create a copy of OrderItemModel
@@ -254,18 +256,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderItemModel&&(identical(other.id, id) || other.id == id)&&(identical(other.borrowingDays, borrowingDays) || other.borrowingDays == borrowingDays)&&(identical(other.subtotal, subtotal) || other.subtotal == subtotal)&&(identical(other.status, status) || other.status == status)&&(identical(other.borrowedAt, borrowedAt) || other.borrowedAt == borrowedAt)&&(identical(other.dueAt, dueAt) || other.dueAt == dueAt)&&(identical(other.bookModel, bookModel) || other.bookModel == bookModel));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderItemModel&&(identical(other.id, id) || other.id == id)&&(identical(other.borrowingDays, borrowingDays) || other.borrowingDays == borrowingDays)&&(identical(other.subtotal, subtotal) || other.subtotal == subtotal)&&(identical(other.dailyRate, dailyRate) || other.dailyRate == dailyRate)&&(identical(other.status, status) || other.status == status)&&(identical(other.borrowedAt, borrowedAt) || other.borrowedAt == borrowedAt)&&(identical(other.dueAt, dueAt) || other.dueAt == dueAt)&&(identical(other.bookModel, bookModel) || other.bookModel == bookModel));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,borrowingDays,subtotal,status,borrowedAt,dueAt,bookModel);
+    return Object.hash(runtimeType,id,borrowingDays,subtotal,dailyRate,status,borrowedAt,dueAt,bookModel);
 }
 
 @override
 String toString() {
-    return 'OrderItemModel(id: $id, borrowingDays: $borrowingDays, subtotal: $subtotal, status: $status, borrowedAt: $borrowedAt, dueAt: $dueAt, bookModel: $bookModel)';
+    return 'OrderItemModel(id: $id, borrowingDays: $borrowingDays, subtotal: $subtotal, dailyRate: $dailyRate, status: $status, borrowedAt: $borrowedAt, dueAt: $dueAt, bookModel: $bookModel)';
 }
 
 
@@ -276,7 +278,7 @@ abstract mixin class _$OrderItemModelCopyWith<$Res> implements $OrderItemModelCo
   factory _$OrderItemModelCopyWith(_OrderItemModel value, $Res Function(_OrderItemModel) _then) = __$OrderItemModelCopyWithImpl;
 @override @useResult
 $Res call({
- int id,@JsonKey(name: "borrowing_days") int borrowingDays, int subtotal, String status,@JsonKey(name: "borrowed_at") String borrowedAt,@JsonKey(name: "due_at") String dueAt,@JsonKey(name: "book") BookModel bookModel
+ int id,@JsonKey(name: "borrowing_days") int borrowingDays,@JsonKey(fromJson: toDouble) double subtotal,@JsonKey(name: 'daily_rate', fromJson: toDouble) double dailyRate, String status,@JsonKey(name: "borrowed_at") String? borrowedAt,@JsonKey(name: "due_at") String? dueAt,@JsonKey(name: "book") BookModel bookModel
 });
 
 
@@ -293,15 +295,16 @@ class __$OrderItemModelCopyWithImpl<$Res>
 
 /// Create a copy of OrderItemModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? borrowingDays = null,Object? subtotal = null,Object? status = null,Object? borrowedAt = null,Object? dueAt = null,Object? bookModel = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? borrowingDays = null,Object? subtotal = null,Object? dailyRate = null,Object? status = null,Object? borrowedAt = freezed,Object? dueAt = freezed,Object? bookModel = null,}) {
   return _then(_OrderItemModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,borrowingDays: null == borrowingDays ? _self.borrowingDays : borrowingDays // ignore: cast_nullable_to_non_nullable
 as int,subtotal: null == subtotal ? _self.subtotal : subtotal // ignore: cast_nullable_to_non_nullable
-as int,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as String,borrowedAt: null == borrowedAt ? _self.borrowedAt : borrowedAt // ignore: cast_nullable_to_non_nullable
-as String,dueAt: null == dueAt ? _self.dueAt : dueAt // ignore: cast_nullable_to_non_nullable
-as String,bookModel: null == bookModel ? _self.bookModel : bookModel // ignore: cast_nullable_to_non_nullable
+as double,dailyRate: null == dailyRate ? _self.dailyRate : dailyRate // ignore: cast_nullable_to_non_nullable
+as double,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String,borrowedAt: freezed == borrowedAt ? _self.borrowedAt : borrowedAt // ignore: cast_nullable_to_non_nullable
+as String?,dueAt: freezed == dueAt ? _self.dueAt : dueAt // ignore: cast_nullable_to_non_nullable
+as String?,bookModel: null == bookModel ? _self.bookModel : bookModel // ignore: cast_nullable_to_non_nullable
 as BookModel,
   ));
 }

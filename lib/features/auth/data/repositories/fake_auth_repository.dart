@@ -154,12 +154,11 @@ class FakeAuthRepository implements AuthRepository {
 
   @override
   Future<String> signIn(
-    String phone,
-    String password,
+    {String? phone, String? email, required String password}
   ) async {
     await _wait();
-    _checkPhone(phone);
-
+    _checkPhone(phone ?? '');
+  
     if (password != '12345678') {
       throw AuthException(
         ErrorCode.invalidCredentials,

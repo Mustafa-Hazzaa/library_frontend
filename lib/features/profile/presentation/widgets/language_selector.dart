@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../app/router/router.dart';
-import '../../../../core/widgets/l10n.dart';
+import '../../../../../../app/router/router.dart';
+import '../../../../../../core/widgets/l10n.dart';
 
 void closePopups() {
   void closeOnNavigator(NavigatorState? navigator) {
