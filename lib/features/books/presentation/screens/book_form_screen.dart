@@ -67,6 +67,8 @@ class _BookFormBody extends ConsumerStatefulWidget {
 
 class _BookFormBodyState extends ConsumerState<_BookFormBody> {
   final _formKey = GlobalKey<FormState>();
+  final _titleArFocus = FocusNode();
+  final _titleEnFocus = FocusNode();
   bool _pickingImage = false;
 
   late final TextEditingController _titleAr;
@@ -75,7 +77,6 @@ class _BookFormBodyState extends ConsumerState<_BookFormBody> {
   late final TextEditingController _descEn;
   late final TextEditingController _year;
   late final TextEditingController _total;
-  late final TextEditingController _available;
   
 
   String _language = 'ar';
@@ -90,6 +91,17 @@ class _BookFormBodyState extends ConsumerState<_BookFormBody> {
   bool _saving = false;
 
   bool get _isEdit => widget.bookId != null;
+  bool get _isArabic => _language == 'ar';
+
+  TextDirection get _fieldDirection =>
+    _isArabic ? TextDirection.rtl : TextDirection.ltr;
+
+  TextAlign get _fieldAlignment =>
+    _isArabic ? TextAlign.right : TextAlign.left;
+
+  String _localized(String ar, String en) {
+    return _isArabic ? ar : en;
+}
 
   @override
   void initState() {
@@ -108,10 +120,7 @@ class _BookFormBodyState extends ConsumerState<_BookFormBody> {
        _total = TextEditingController(
       text: initial?.totalCopies?.toString() ?? '',
     );
-    _available = TextEditingController(
-      text: initial?.availableCopies?.toString() ?? '',
-    );
-
+   
        _authorId = initial?.authorId;
     _initialAuthorName = initial?.authorName;
     _initialGenre = (initial?.genre ?? '').isEmpty ? null : initial!.genre;
@@ -157,7 +166,8 @@ class _BookFormBodyState extends ConsumerState<_BookFormBody> {
     _descEn.dispose();
     _year.dispose();
     _total.dispose();
-    _available.dispose();
+    _titleArFocus.dispose();
+    _titleEnFocus.dispose();
     super.dispose();
   }
 
@@ -166,6 +176,24 @@ class _BookFormBodyState extends ConsumerState<_BookFormBody> {
       SnackBar(content: Text(message)),
     );
   }
+
+  void _changeLanguage(String language) {
+  if (_language == language) return;
+
+  setState(() {
+    _language = language;
+  });
+
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (!mounted) return;
+
+    if (language == 'ar') {
+      _titleArFocus.requestFocus();
+    } else {
+      _titleEnFocus.requestFocus();
+    }
+  });
+}
 
   String? _authorLabel(List<Author>? authors) {
     if (_authorName != null) return _authorName;
@@ -312,6 +340,7 @@ class _BookFormBodyState extends ConsumerState<_BookFormBody> {
       }
     });
 
+    final totalCopies = int.parse(_total.text.trim());
     final formOk = _formKey.currentState?.validate() ?? false;
     if (!formOk || _authorId == null || _genre == null) return;
 
@@ -319,8 +348,10 @@ class _BookFormBodyState extends ConsumerState<_BookFormBody> {
       authorId: _authorId,
            genre: _genre!.key,
       publishedYear: int.tryParse(_year.text.trim()),
-      totalCopies: int.parse(_total.text.trim()),
-      availableCopies: int.parse(_available.text.trim()),
+      totalCopies: totalCopies,
+      availableCopies: _isEdit
+    ? (widget.initial?.availableCopies ?? totalCopies)
+    : totalCopies,
       imagePath: _imagePath,
       translations: [
         BookTranslation(
@@ -453,8 +484,9 @@ class _BookFormBodyState extends ConsumerState<_BookFormBody> {
       color: scheme.primary,
       fontWeight: FontWeight.w600,
     );
-
-    return Scaffold(
+    return Directionality(
+      textDirection: _fieldDirection,
+      child: Scaffold(
       appBar: AppBar(
         title: Text(_isEdit ? l10n.bookFormEditTitle : l10n.bookFormAddTitle),
       ),
@@ -466,13 +498,13 @@ class _BookFormBodyState extends ConsumerState<_BookFormBody> {
             _CoverPicker(
               imagePath: _imagePath,
               imageUrl: _imageUrl,
-              label: l10n.bookFormCover,
-              hint: l10n.bookFormCoverHint,
+              label: _localized('غلاف الكتاب', 'Book cover'),
+              hint: _localized('اختر صورة الغلاف', 'Select book cover image'),
               onTap: _pickImage,
             ),
             const SizedBox(height: 20),
 
-            Text(l10n.bookFormDetails, style: sectionStyle),
+            Text(_localized('تفاصيل الكتاب', 'Book details'), style: sectionStyle),
             const SizedBox(height: 8),
             SizedBox(
               width: double.infinity,
@@ -491,7 +523,7 @@ class _BookFormBodyState extends ConsumerState<_BookFormBody> {
                   ),
                 ],
                 selected: {_language},
-                onSelectionChanged: (s) => setState(() => _language = s.first),
+                onSelectionChanged: (s) => _changeLanguage(s.first),
               ),
             ),
             const SizedBox(height: 12),
@@ -503,8 +535,10 @@ class _BookFormBodyState extends ConsumerState<_BookFormBody> {
                 title: _titleAr,
                 description: _descAr,
                 direction: TextDirection.rtl,
-                titleLabel: l10n.bookFormTitle,
-                descriptionLabel: l10n.bookFormDescription,
+                focusNode: _titleArFocus,
+                keyboardLanguage: 'ar',
+                titleLabel: _localized('عنوان الكتاب', 'Book title'),
+                descriptionLabel: _localized('وصف الكتاب', 'Book description'),
                 validator: _requiredValidator,
                 onChanged: () => setState(() {}),
               ),
@@ -512,35 +546,37 @@ class _BookFormBodyState extends ConsumerState<_BookFormBody> {
             Offstage(
               offstage: _language != 'en',
               child: _TranslationFields(
-                title: _titleEn,
-                description: _descEn,
-                direction: TextDirection.ltr,
-                titleLabel: l10n.bookFormTitle,
-                descriptionLabel: l10n.bookFormDescription,
-                validator: _requiredValidator,
-                onChanged: () => setState(() {}),
-              ),
+                  title: _titleEn,
+                  description: _descEn,
+                  direction: TextDirection.ltr,
+                  focusNode: _titleEnFocus,
+                  keyboardLanguage: 'en',
+                  titleLabel: _localized('عنوان الكتاب', 'Book title'),
+                  descriptionLabel: _localized('وصف الكتاب', 'Book description'),
+                  validator: _requiredValidator,
+                  onChanged: () => setState(() {}),
+                ),
             ),
 
             const SizedBox(height: 8),
-            Text(l10n.bookFormInfo, style: sectionStyle),
+            Text(_localized('معلومات الكتاب', 'Book information'), style: sectionStyle),
             const SizedBox(height: 12),
 
             _PickerField(
-              label: l10n.bookFormAuthor,
+              label: _localized('المؤلف', 'Author'),
               value: authorLabel,
               onTap: _pickAuthor,
               errorText: _submitted && _authorId == null
-                  ? l10n.bookFormRequired
+                  ? _localized('هذا الحقل مطلوب', 'This field is required')
                   : null,
             ),
             const SizedBox(height: 14),
             _PickerField(
-              label: l10n.genre,
-             value: _genre?.name,
+              label: _localized('النوع', 'Genre'),
+              value: _genre?.name,
               onTap: _pickGenre,
               errorText: _submitted && _genre == null
-                  ? l10n.bookFormRequired
+                  ? _localized('هذا الحقل مطلوب', 'This field is required')
                   : null,
             ),
             const SizedBox(height: 14),
@@ -549,35 +585,29 @@ class _BookFormBodyState extends ConsumerState<_BookFormBody> {
               controller: _year,
               keyboardType: TextInputType.number,
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-              decoration: _decoration(l10n.bookFormYear),
+              decoration: InputDecoration(
+              hintText: _localized(
+                'سنة النشر ',
+                'Publication year',
+              ),
+            ),
+            textDirection: _fieldDirection,
+            textAlign: _fieldAlignment,
               validator: _yearValidator,
             ),
             const SizedBox(height: 14),
 
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: TextFormField(
-                    controller: _total,
-                    keyboardType: TextInputType.number,
-                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                    decoration: _decoration(l10n.bookFormTotal),
-                    validator: _totalValidator,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: TextFormField(
-                    controller: _available,
-                    keyboardType: TextInputType.number,
-                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                    decoration: _decoration(l10n.bookFormAvailable),
-                    validator: _availableValidator,
-                  ),
-                ),
-              ],
+           TextFormField(
+            controller: _total,
+            keyboardType: TextInputType.number,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+            decoration: _decoration(
+              _localized('العدد الكلي للنسخ', 'Total copies'),
             ),
+            textDirection: _fieldDirection,
+            textAlign: _fieldAlignment,
+            validator: _totalValidator,
+          ),
           ],
         ),
       ),
@@ -613,7 +643,8 @@ class _BookFormBodyState extends ConsumerState<_BookFormBody> {
         ),
       ),
 
-    );
+    )
+);
   }
 }
 
@@ -626,6 +657,8 @@ class _TranslationFields extends StatelessWidget {
     required this.descriptionLabel,
     required this.validator,
     required this.onChanged,
+    required this.focusNode,
+    required this.keyboardLanguage,
   });
 
   final TextEditingController title;
@@ -635,6 +668,8 @@ class _TranslationFields extends StatelessWidget {
   final String descriptionLabel;
   final String? Function(String?) validator;
   final VoidCallback onChanged;
+  final FocusNode focusNode;
+  final String keyboardLanguage;
 
   @override
   Widget build(BuildContext context) {
@@ -647,11 +682,16 @@ class _TranslationFields extends StatelessWidget {
     return Column(
       children: [
         TextFormField(
-          controller: title,
-          textDirection: direction,
-          decoration: decoration(titleLabel),
-          validator: validator,
-          onChanged: (_) => onChanged(),
+         controller: title,
+         focusNode: focusNode,
+         textDirection: direction,
+         textAlign: direction == TextDirection.rtl
+          ? TextAlign.right
+          : TextAlign.left,
+         keyboardType: TextInputType.text,
+         decoration: decoration(titleLabel),
+         validator: validator,
+         onChanged: (_) => onChanged(),
         ),
         const SizedBox(height: 14),
         TextFormField(

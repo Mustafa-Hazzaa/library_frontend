@@ -50,6 +50,7 @@ class BookDetailsReviews extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+    final isAdmin = ref.watch(authProvider).isAdmin;
 
     final currentUserId = ref.watch(
       authProvider.select((state) => state.user?.id),
@@ -110,13 +111,14 @@ class BookDetailsReviews extends ConsumerWidget {
                 ],
               ),
             ),
-
             if (reviews.isEmpty)
+            if (!isAdmin)
               Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 20,
                   vertical: 16,
                 ),
+                
                 child: Center(
                   child: FilledButton.icon(
                     onPressed: () =>
@@ -130,6 +132,21 @@ class BookDetailsReviews extends ConsumerWidget {
                   ),
                 ),
               )
+               else
+               Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 16,
+                  ),
+                  child: Center(
+                    child: Text(
+                      'No reviews yet', 
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                )
             else
               CarouselSlider(
                 options: CarouselOptions(

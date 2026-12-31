@@ -102,6 +102,8 @@ class _ReviewsPageState extends ConsumerState<ReviewsPage> {
       bookReviewsProvider(book.id),
     );
 
+    final isAdmin = ref.watch(authProvider).isAdmin;
+
     return Scaffold(
       backgroundColor: colors.surface,
       appBar: AppBar(
@@ -224,7 +226,7 @@ class _ReviewsPageState extends ConsumerState<ReviewsPage> {
           },
         ),
       ),
-      bottomNavigationBar: SafeArea(
+        bottomNavigationBar: isAdmin ? null : SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Align(

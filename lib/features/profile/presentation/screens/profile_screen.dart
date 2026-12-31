@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../../core/widgets/l10n.dart';
+import '../../../auth/presentation/providers/auth_notifier.dart';
 import '../../domain/entities/profile.dart';
 import '../providers/profile_notifier.dart';
 import '../widgets/profile_avatar.dart';
@@ -16,6 +17,7 @@ class ProfileScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final profileAsync = ref.watch(profileProvider);
+    final isAdmin = ref.watch(authProvider).isAdmin;
 
     return profileAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
@@ -32,15 +34,16 @@ class ProfileScreen extends ConsumerWidget {
           ],
         ),
       ),
-      data: (profile) => _ProfileContent(profile: profile),
+      data: (profile) => _ProfileContent(profile: profile, isAdmin: isAdmin),
     );
   }
 }
 
 class _ProfileContent extends StatelessWidget {
-  const _ProfileContent({required this.profile});
+  const _ProfileContent({required this.profile, required this.isAdmin});
 
   final Profile profile;
+  final bool isAdmin;
 
   @override
   Widget build(BuildContext context) {
@@ -52,6 +55,53 @@ class _ProfileContent extends StatelessWidget {
       height: 1,
       color: scheme.outlineVariant.withValues(alpha: 0.6),
     );
+
+    final tiles = <Widget>[
+      // للاتنين
+      ProfileMenuTile(
+        icon: Icons.settings_outlined,
+        iconBackground: scheme.secondaryContainer,
+        iconColor: scheme.onSecondaryContainer,
+        title: context.l10n.settingsTitle,
+        onTap: () => context.push('/settings'),
+      ),
+
+      // المستخدم العادي فقط
+      if (!isAdmin) ...[
+        ProfileMenuTile(
+          icon: Icons.account_balance_wallet_outlined,
+          iconBackground: scheme.secondary,
+          iconColor: scheme.onSecondary,
+          title: context.l10n.lubabPayBalance,
+          trailing: Text(
+            profile.balance == null
+                ? '—'
+                : '${profile.balance!.toStringAsFixed(2)} ${profile.currency}',
+            style: theme.textTheme.bodyLarge?.copyWith(
+              fontWeight: FontWeight.w600,
+              color: scheme.primary,
+            ),
+          ),
+        ),
+        ProfileMenuTile(
+          icon: Icons.headset_mic_rounded,
+          iconBackground: scheme.primaryContainer,
+          iconColor: scheme.onPrimaryContainer,
+          title: 'Support',
+          onTap: () => context.push('/support'),
+        ),
+      ],
+
+      // الأدمن فقط
+      if (isAdmin)
+        ProfileMenuTile(
+          icon: Icons.forum_rounded,
+          iconBackground: scheme.primaryContainer,
+          iconColor: scheme.onPrimaryContainer,
+          title: 'Support Conversations',
+          onTap: () => context.push('/admin/support'),
+        ),
+    ];
 
     return ListView(
       padding: EdgeInsets.fromLTRB(16, 8, 16, bottomInset),
@@ -95,52 +145,10 @@ class _ProfileContent extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             child: Column(
               children: [
-                ProfileMenuTile(
-                  icon: Icons.favorite_rounded,
-                  iconBackground: scheme.tertiary,
-                  iconColor: scheme.onTertiary,
-                  title: context.l10n.favoriteBooks,
-                  onTap: () {},
-                ),
-                divider,
-                ProfileMenuTile(
-                  icon: Icons.settings_outlined,
-                  iconBackground: scheme.secondaryContainer,
-                  iconColor: scheme.onSecondaryContainer,
-                  title: context.l10n.settingsTitle,
-                  onTap: () => context.push('/settings'),
-                ),
-                divider,
-                ProfileMenuTile(
-                  icon: Icons.account_balance_wallet_outlined,
-                  iconBackground: scheme.secondary,
-                  iconColor: scheme.onSecondary,
-                  title: context.l10n.lubabPayBalance,
-                  trailing: Text(
-                    profile.balance == null
-                        ? '—'
-                        : '${profile.balance!.toStringAsFixed(2)} ${profile.currency}',
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: scheme.primary,
-                    ),
-                  ),
-                ),
-                divider,
-                ProfileMenuTile(
-                  icon: Icons.headset_mic_rounded,
-                  iconBackground: scheme.primaryContainer,
-                  iconColor: scheme.onPrimaryContainer,
-                  title: 'Support',
-                  onTap: () => context.push('/support'),
-                ),
-                ProfileMenuTile(
-                  icon: Icons.headset_mic_rounded,
-                  iconBackground: scheme.primaryContainer,
-                  iconColor: scheme.onPrimaryContainer,
-                  title:  'Support Conversations',
-                  onTap: () => context.push('/admin/support'),
-                ),
+                for (var i = 0; i < tiles.length; i++) ...[
+                  if (i > 0) divider,
+                  tiles[i],
+                ],
               ],
             ),
           ),

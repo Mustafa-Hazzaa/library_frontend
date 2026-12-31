@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:library_frontend/features/auth/presentation/providers/auth_notifier.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/app_colors.dart';
@@ -23,6 +24,7 @@ class BookDetailsHeader extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final topPadding = MediaQuery.paddingOf(context).top;
+    final isAdmin = ref.watch(authProvider).isAdmin;
 
     return Stack(
       clipBehavior: Clip.none,
@@ -100,6 +102,7 @@ class BookDetailsHeader extends ConsumerWidget {
                 ),
               ),
 
+              if (!isAdmin)
               Positioned(
                 top: topPadding + 4,
                 right: 8,

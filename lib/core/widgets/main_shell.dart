@@ -52,6 +52,16 @@ class _MainShellState extends ConsumerState<MainShell> {
     final shell = widget.navigationShell;
     final isAdmin = ref.watch(authProvider).isAdmin;
 
+    final itemCount = isAdmin ? 3 : 4;
+    final outOfRange = shell.currentIndex >= itemCount;
+
+    if (outOfRange) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) shell.goBranch(0);
+      });
+    }
+    final currentIndex = outOfRange ? 0 : shell.currentIndex;
+
     return PopScope(
       canPop: shell.currentIndex == 0,
       onPopInvokedWithResult: (didPop, _) {
@@ -64,14 +74,27 @@ class _MainShellState extends ConsumerState<MainShell> {
           child: shell,
         ),
 
-        appBar: AppBar(
-          title: Text(context.l10n.appTitle,style: Theme.of(context).textTheme.titleLarge),
+               appBar: AppBar(
+          title: Text(
+            context.l10n.appTitle,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           actions: [
-            const NotificationsButton(),
-            IconButton(
-              icon: const Icon(Icons.shopping_cart_outlined),
-              onPressed: () => context.push('/cart'),
-            ),
+            NotificationsButton(),
+            if (isAdmin) ...[
+              IconButton(
+                icon: const Icon(Icons.forum_outlined),
+                onPressed: () => context.push('/admin/support'),
+              ),
+              IconButton(
+                icon: const Icon(Icons.settings_outlined),
+                onPressed: () => context.push('/settings'),
+              ),
+            ] else
+              IconButton(
+                icon: const Icon(Icons.shopping_cart_outlined),
+                onPressed: () => context.push('/cart'),
+              ),
           ],
         ),
 
@@ -103,11 +126,12 @@ class _MainShellState extends ConsumerState<MainShell> {
               icon: CupertinoIcons.archivebox,
               label: context.l10n.orders,
             ),
-            LiquidGlassNavItem(
-              icon: CupertinoIcons.person,
-              activeIcon: CupertinoIcons.person_fill,
-              label: context.l10n.profile,
-            ),
+           if (!isAdmin)
+              LiquidGlassNavItem(
+                icon: CupertinoIcons.person,
+                activeIcon: CupertinoIcons.person_fill,
+                label: context.l10n.profile,
+              ),
           ],
         ),
       ),
