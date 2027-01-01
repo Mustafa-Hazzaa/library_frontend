@@ -1173,4 +1173,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminOrderRejectedMsg => 'Order rejected';
+
+  @override
+  String get adminOrderShip => 'Ship';
+
+  @override
+  String get adminOrderDeliver => 'Delivered';
+
+  @override
+  String get adminOrderShippedMsg => 'Order marked as shipped';
+
+  @override
+  String get adminOrderDeliveredMsg => 'Order marked as delivered';
+
+  @override
+  String get adminDeliveryPending => 'Waiting to be prepared';
+
+  @override
+  String get adminDeliveryPreparing => 'Preparing';
+
+  @override
+  String get adminDeliveryShipped => 'Shipped';
+
+  @override
+  String get adminDeliveryDelivered => 'Delivered';
 }

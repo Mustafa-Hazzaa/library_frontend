@@ -11,6 +11,8 @@ class AdminOrderCard extends StatelessWidget {
     required this.busy,
     this.onApprove,
     this.onReject,
+    this.onShip,
+    this.onDeliver,
   });
 
   final AdminOrder order;
@@ -19,6 +21,9 @@ class AdminOrderCard extends StatelessWidget {
   
   final VoidCallback? onApprove;
   final VoidCallback? onReject;
+
+  final VoidCallback? onShip;
+  final VoidCallback? onDeliver;
 
   @override
   Widget build(BuildContext context) {
@@ -50,6 +55,18 @@ class AdminOrderCard extends StatelessWidget {
 
     final address = order.address?.trim() ?? '';
     final showActions = onApprove != null && onReject != null;
+
+        final deliveryLabel = switch (order.deliveryStatus) {
+      'pending' => l10n.adminDeliveryPending,
+      'preparing' => l10n.adminDeliveryPreparing,
+      'shipped' => l10n.adminDeliveryShipped,
+      'delivered' => l10n.adminDeliveryDelivered,
+      _ => null,
+    };
+    final showDelivery = deliveryLabel != null &&
+        order.status != 'pending' &&
+        order.status != 'rejected' &&
+        order.status != 'cancelled';
 
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
@@ -174,6 +191,47 @@ class AdminOrderCard extends StatelessWidget {
               ),
             ],
           ),
+
+                    if (showDelivery) ...[
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Icon(
+                  Icons.local_shipping_outlined,
+                  size: 18,
+                  color: scheme.onSurfaceVariant,
+                ),
+                const SizedBox(width: 6),
+                Text(deliveryLabel, style: theme.textTheme.bodyMedium),
+                const Spacer(),
+               if (onShip != null)
+                  FilledButton.icon(
+                    onPressed: busy ? null : onShip,
+                    icon: const Icon(
+                      Icons.local_shipping_outlined,
+                      size: 18,
+                    ),
+                    label: Text(l10n.adminOrderShip),
+                    style: FilledButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                      shape: const StadiumBorder(),
+                    ),
+                  ),
+                if (onDeliver != null)
+                  FilledButton(
+                    onPressed: busy ? null : onDeliver,
+                    style: FilledButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                      backgroundColor: const Color(0xFF1E6B45),
+                      foregroundColor: Colors.white,
+                      shape: const StadiumBorder(),
+                    ),
+                    child: Text(l10n.adminOrderDeliver),
+                  ),
+              ],
+            ),
+          ],
+
           if (showActions) ...[
             const SizedBox(height: 12),
             Row(

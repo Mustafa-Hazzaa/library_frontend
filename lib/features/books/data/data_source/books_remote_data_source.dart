@@ -184,6 +184,18 @@ class BooksRemoteDataSource {
     );
   }
 
+  Future<void> updateBookPhoto(int id, String path) async {
+   
+    await _dio.post(
+      '/books/$id/photo',
+      data: FormData.fromMap({
+        '_method': 'PATCH',
+        'photo': await MultipartFile.fromFile(path),
+      }),
+      options: Options(contentType: 'multipart/form-data'),
+    );
+  }
+
   Future<void> deleteBook(int id) async {
     await _dio.delete('/books/$id');
   }

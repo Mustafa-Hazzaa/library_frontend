@@ -505,5 +505,13 @@
   "adminOrdersEmpty": "No orders here",
   "adminOrderFailed": "The action failed. Please try again.",
   "adminOrderApprovedMsg": "Order approved",
-  "adminOrderRejectedMsg": "Order rejected"
+  "adminOrderRejectedMsg": "Order rejected",
+    "adminOrderShip": "Ship",
+  "adminOrderDeliver": "Delivered",
+  "adminOrderShippedMsg": "Order marked as shipped",
+  "adminOrderDeliveredMsg": "Order marked as delivered",
+  "adminDeliveryPending": "Waiting to be prepared",
+  "adminDeliveryPreparing": "Preparing",
+  "adminDeliveryShipped": "Shipped",
+  "adminDeliveryDelivered": "Delivered"
 }

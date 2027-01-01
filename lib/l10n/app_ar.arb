@@ -463,5 +463,13 @@
   "adminOrdersEmpty": "لا توجد طلبات هنا",
   "adminOrderFailed": "فشلت العملية، حاول مرة أخرى.",
   "adminOrderApprovedMsg": "تمت الموافقة على الطلب",
-  "adminOrderRejectedMsg": "تم رفض الطلب"
+  "adminOrderRejectedMsg": "تم رفض الطلب",
+    "adminOrderShip": "شحن",
+  "adminOrderDeliver": "تم التسليم",
+  "adminOrderShippedMsg": "تم تعليم الطلب كمشحون",
+  "adminOrderDeliveredMsg": "تم تعليم الطلب كمسلَّم",
+  "adminDeliveryPending": "بانتظار التجهيز",
+  "adminDeliveryPreparing": "قيد التجهيز",
+  "adminDeliveryShipped": "تم الشحن",
+  "adminDeliveryDelivered": "تم التسليم"
 }

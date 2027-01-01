@@ -6,4 +6,8 @@ abstract class AdminOrdersRepository {
   Future<void> approve(int id);
 
   Future<void> reject(int id);
+
+  Future<void> ship(int id);
+
+  Future<void> deliver(int id);
 }

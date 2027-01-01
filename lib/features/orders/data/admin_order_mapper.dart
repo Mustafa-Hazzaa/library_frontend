@@ -27,11 +27,12 @@ class AdminOrderMapper {
         );
       }
     }
+   final rawName = json['user_name'] ?? (user is Map ? user['name'] : null);
 
     return AdminOrder(
       id: int.tryParse('${json['id']}') ?? 0,
       userId: int.tryParse('${json['user_id']}') ?? 0,
-      userName: user is Map ? '${user['name'] ?? ''}' : null,
+      userName: rawName == null ? null : '$rawName',
       status: '${json['status'] ?? ''}'.toLowerCase(),
       totalAmount: _number(json['total_amount']),
       isPaid: json['is_paid'] == true,

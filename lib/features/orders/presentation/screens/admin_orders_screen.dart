@@ -18,35 +18,30 @@ class AdminOrdersScreen extends ConsumerStatefulWidget {
 class _AdminOrdersScreenState extends ConsumerState<AdminOrdersScreen> {
   final Set<int> _busy = {};
 
-  Future<void> _decide(AdminOrder order, {required bool approve}) async {
+  Future<void> _run(
+    AdminOrder order,
+    Future<void> Function() action,
+    String successMessage,
+  ) async {
     if (_busy.contains(order.id)) return;
 
-    final l10n = context.l10n;
+    final failedMessage = context.l10n.adminOrderFailed;
     setState(() => _busy.add(order.id));
 
     try {
-      final repository = ref.read(adminOrdersRepositoryProvider);
-      if (approve) {
-        await repository.approve(order.id);
-      } else {
-        await repository.reject(order.id);
-      }
+      await action();
 
       ref.invalidate(adminOrdersProvider);
       ref.invalidate(rangeBorrowingsProvider);
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            approve ? l10n.adminOrderApprovedMsg : l10n.adminOrderRejectedMsg,
-          ),
-        ),
+        SnackBar(content: Text(successMessage)),
       );
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.adminOrderFailed)),
+        SnackBar(content: Text(failedMessage)),
       );
     } finally {
       if (mounted) setState(() => _busy.remove(order.id));
@@ -57,6 +52,7 @@ class _AdminOrdersScreenState extends ConsumerState<AdminOrdersScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final tab = ref.watch(adminOrderTabProvider);
+    final repository = ref.read(adminOrdersRepositoryProvider);
     final ordersAsync = ref.watch(adminOrdersProvider(tab));
 
     final pendingCount = ref
@@ -140,18 +136,38 @@ class _AdminOrdersScreenState extends ConsumerState<AdminOrdersScreen> {
                   physics: const AlwaysScrollableScrollPhysics(),
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 110),
                   itemCount: orders.length,
-                  itemBuilder: (_, i) {
+                                   itemBuilder: (_, i) {
                     final order = orders[i];
                     final isPending = order.status == 'pending';
+                    
+                    final isApproved =
+                        order.status == 'approved' || order.status == 'active';
+                    final delivery = order.deliveryStatus;
+                    final canShip = isApproved &&
+                        (delivery == 'pending' || delivery == 'preparing');
+                    final canDeliver = isApproved && delivery == 'shipped';
 
                     return AdminOrderCard(
                       order: order,
                       busy: _busy.contains(order.id),
                       onApprove: isPending
-                          ? () => _decide(order, approve: true)
+                          ? () => _run(order, () => repository.approve(order.id),
+                              l10n.adminOrderApprovedMsg)
                           : null,
                       onReject: isPending
-                          ? () => _decide(order, approve: false)
+                          ? () => _run(order, () => repository.reject(order.id),
+                              l10n.adminOrderRejectedMsg)
+                          : null,
+                     onShip: canShip
+                    ? () => _run(
+                        order,
+                        () => repository.ship(order.id),
+                        l10n.adminOrderShippedMsg,
+                      )
+                    : null,
+                      onDeliver: canDeliver
+                          ? () => _run(order, () => repository.deliver(order.id),
+                              l10n.adminOrderDeliveredMsg)
                           : null,
                     );
                   },

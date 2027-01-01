@@ -10,40 +10,47 @@ class AdminOrdersRepositoryImpl implements AdminOrdersRepository {
 
   final AdminOrdersRemoteDataSource _remoteDataSource;
 
-  static const _statusesByTab = {
-    AdminOrderTab.pending: {'pending'},
-    AdminOrderTab.approved: {'approved', 'active', 'completed'},
-    AdminOrderTab.rejected: {'rejected'},
+@override
+Future<List<AdminOrder>> getOrders(AdminOrderTab tab) async {
+  final statuses = switch (tab) {
+    AdminOrderTab.pending => ['pending'],
+    AdminOrderTab.approved => ['approved', 'active'],
+    AdminOrderTab.rejected => ['rejected'],
   };
 
+  final results = await Future.wait(
+    statuses.map(
+      (status) => _remoteDataSource.getOrders(status: status),
+    ),
+  );
+
+  final orders = results
+      .expand((list) => list)
+      .map(AdminOrderMapper.fromJson)
+      .toList();
+
+  orders.sort((a, b) {
+    final da = a.orderedAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+    final db = b.orderedAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+    return db.compareTo(da);
+  });
+
+  return orders;
+}
+
+
   @override
-  Future<List<AdminOrder>> getOrders(AdminOrderTab tab) async {
-       final raw = await _remoteDataSource.getOrders(
-      status: switch (tab) {
-        AdminOrderTab.pending => 'pending',
-        AdminOrderTab.approved => 'approved',
-        AdminOrderTab.rejected => 'rejected',
-      },
-    );
+  Future<void> ship(int id) => _remoteDataSource.ship(id);
 
-    final wanted = _statusesByTab[tab]!;
-    final orders = raw
-        .map(AdminOrderMapper.fromJson)
-        .where((order) => wanted.contains(order.status))
-        .toList();
-
-    orders.sort((a, b) {
-      final da = a.orderedAt ?? DateTime.fromMillisecondsSinceEpoch(0);
-      final db = b.orderedAt ?? DateTime.fromMillisecondsSinceEpoch(0);
-      return db.compareTo(da);
-    });
-
-    return orders;
-  }
+  @override
+  Future<void> deliver(int id) => _remoteDataSource.deliver(id);
 
   @override
   Future<void> approve(int id) => _remoteDataSource.approve(id);
 
   @override
   Future<void> reject(int id) => _remoteDataSource.reject(id);
+
+
+  
 }

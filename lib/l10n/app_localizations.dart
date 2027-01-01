@@ -2227,6 +2227,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Order rejected'**
   String get adminOrderRejectedMsg;
+
+  /// No description provided for @adminOrderShip.
+  ///
+  /// In en, this message translates to:
+  /// **'Ship'**
+  String get adminOrderShip;
+
+  /// No description provided for @adminOrderDeliver.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get adminOrderDeliver;
+
+  /// No description provided for @adminOrderShippedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Order marked as shipped'**
+  String get adminOrderShippedMsg;
+
+  /// No description provided for @adminOrderDeliveredMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Order marked as delivered'**
+  String get adminOrderDeliveredMsg;
+
+  /// No description provided for @adminDeliveryPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to be prepared'**
+  String get adminDeliveryPending;
+
+  /// No description provided for @adminDeliveryPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing'**
+  String get adminDeliveryPreparing;
+
+  /// No description provided for @adminDeliveryShipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipped'**
+  String get adminDeliveryShipped;
+
+  /// No description provided for @adminDeliveryDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get adminDeliveryDelivered;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

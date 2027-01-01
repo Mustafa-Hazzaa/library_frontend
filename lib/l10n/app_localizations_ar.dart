@@ -1190,4 +1190,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminOrderRejectedMsg => 'تم رفض الطلب';
+
+  @override
+  String get adminOrderShip => 'شحن';
+
+  @override
+  String get adminOrderDeliver => 'تم التسليم';
+
+  @override
+  String get adminOrderShippedMsg => 'تم تعليم الطلب كمشحون';
+
+  @override
+  String get adminOrderDeliveredMsg => 'تم تعليم الطلب كمسلَّم';
+
+  @override
+  String get adminDeliveryPending => 'بانتظار التجهيز';
+
+  @override
+  String get adminDeliveryPreparing => 'قيد التجهيز';
+
+  @override
+  String get adminDeliveryShipped => 'تم الشحن';
+
+  @override
+  String get adminDeliveryDelivered => 'تم التسليم';
 }

@@ -131,11 +131,6 @@ Future<List<Genre>> getGenres() async {
   }
 
   @override
-  Future<void> updateBook(int id, BookInput input) {
-    return _remoteDataSource.updateBook(id, input);
-  }
-
-  @override
   Future<void> deleteBook(int id) {
     return _remoteDataSource.deleteBook(id);
   }
@@ -152,6 +147,16 @@ Future<List<Genre>> getGenres() async {
   @override
   Future<void> removeFromFavorites(int bookId) {
     return _remoteDataSource.removeFromFavorites(bookId);
+  }
+
+    @override
+  Future<void> updateBook(int id, BookInput input) async {
+    await _remoteDataSource.updateBook(id, input);
+
+    final photo = input.imagePath;
+    if (photo != null) {
+      await _remoteDataSource.updateBookPhoto(id, photo);
+    }
   }
 
 }
