@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:library_frontend/core/providers/theme_provider.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../../core/widgets/l10n.dart';
@@ -39,14 +40,14 @@ class ProfileScreen extends ConsumerWidget {
   }
 }
 
-class _ProfileContent extends StatelessWidget {
+class _ProfileContent extends ConsumerWidget {
   const _ProfileContent({required this.profile, required this.isAdmin});
 
   final Profile profile;
   final bool isAdmin;
 
-  @override
-  Widget build(BuildContext context) {
+ @override
+Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final bottomInset = MediaQuery.paddingOf(context).bottom + 110;
@@ -57,7 +58,7 @@ class _ProfileContent extends StatelessWidget {
     );
 
     final tiles = <Widget>[
-      // للاتنين
+     
       ProfileMenuTile(
         icon: Icons.settings_outlined,
         iconBackground: scheme.secondaryContainer,
@@ -66,7 +67,21 @@ class _ProfileContent extends StatelessWidget {
         onTap: () => context.push('/settings'),
       ),
 
-      // المستخدم العادي فقط
+      ProfileMenuTile(
+        icon: Icons.dark_mode_outlined,
+        iconBackground: scheme.secondaryContainer,
+        iconColor: scheme.onSecondaryContainer,
+        title: 'Dark Mode',
+        trailing: Switch.adaptive(
+          value: ref.watch(themeModeProvider) == ThemeMode.dark,
+          onChanged: (enabled) {
+            ref.read(themeModeProvider.notifier).state =
+                enabled ? ThemeMode.dark : ThemeMode.light;
+          },
+        ),
+      ),
+
+
       if (!isAdmin) ...[
         ProfileMenuTile(
           icon: Icons.account_balance_wallet_outlined,
@@ -92,7 +107,6 @@ class _ProfileContent extends StatelessWidget {
         ),
       ],
 
-      // الأدمن فقط
       if (isAdmin)
         ProfileMenuTile(
           icon: Icons.forum_rounded,

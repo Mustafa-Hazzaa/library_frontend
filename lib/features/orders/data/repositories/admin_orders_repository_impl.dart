@@ -18,8 +18,12 @@ class AdminOrdersRepositoryImpl implements AdminOrdersRepository {
 
   @override
   Future<List<AdminOrder>> getOrders(AdminOrderTab tab) async {
-    final raw = await _remoteDataSource.getOrders(
-      pendingOnly: tab == AdminOrderTab.pending,
+       final raw = await _remoteDataSource.getOrders(
+      status: switch (tab) {
+        AdminOrderTab.pending => 'pending',
+        AdminOrderTab.approved => 'approved',
+        AdminOrderTab.rejected => 'rejected',
+      },
     );
 
     final wanted = _statusesByTab[tab]!;

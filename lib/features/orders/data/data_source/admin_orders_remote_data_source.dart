@@ -6,18 +6,18 @@ class AdminOrdersRemoteDataSource {
   final Dio _dio;
 
   static const _pendingPath = '/orders/pending';
-  static const _allPath = '/orders';
-
+  static const _historyPath = '/admin/orders';
+  
   List<dynamic> _asList(dynamic data) {
     if (data is List) return data;
     if (data is Map && data['data'] is List) return data['data'] as List;
     return const [];
   }
 
-  Future<List<Map<String, dynamic>>> getOrders({
-    required bool pendingOnly,
-  }) async {
-    final result = await _dio.get(pendingOnly ? _pendingPath : _allPath);
+  Future<List<Map<String, dynamic>>> getOrders({required String status}) async {
+    final result = status == 'pending'
+        ? await _dio.get(_pendingPath)
+        : await _dio.get(_historyPath, queryParameters: {'status': status});
 
     return _asList(result.data)
         .whereType<Map>()

@@ -163,11 +163,24 @@ class BooksRemoteDataSource {
     );
   }
 
-  Future<void> updateBook(int id, BookInput input) async {
-    await _dio.post(
+   Future<void> updateBook(int id, BookInput input) async {
+    await _dio.put(
       '/books/$id',
-      data: await _toFormData(input, spoofPut: true),
-      options: Options(contentType: 'multipart/form-data'),
+      data: {
+        'author_id': input.authorId,
+        'genre': input.genre,
+        'total_copies': input.totalCopies,
+        'available_copies': input.availableCopies,
+        'published_year': input.publishedYear,
+        'translations': [
+          for (final t in input.translations)
+            {
+              'language': t.language,
+              'title': t.title,
+              if (t.description.isNotEmpty) 'description': t.description,
+            },
+        ],
+      },
     );
   }
 
