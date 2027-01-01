@@ -2185,6 +2185,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No messages yet'**
   String get noMessagesYet;
+
+  /// No description provided for @adminOrderApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get adminOrderApprove;
+
+  /// No description provided for @adminOrderReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get adminOrderReject;
+
+  /// No description provided for @adminOrderUser.
+  ///
+  /// In en, this message translates to:
+  /// **'User #{id}'**
+  String adminOrderUser(int id);
+
+  /// No description provided for @adminOrdersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No orders here'**
+  String get adminOrdersEmpty;
+
+  /// No description provided for @adminOrderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The action failed. Please try again.'**
+  String get adminOrderFailed;
+
+  /// No description provided for @adminOrderApprovedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Order approved'**
+  String get adminOrderApprovedMsg;
+
+  /// No description provided for @adminOrderRejectedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Order rejected'**
+  String get adminOrderRejectedMsg;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

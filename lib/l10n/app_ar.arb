@@ -451,5 +451,17 @@
   "send": "إرسال",
   "supportUser": "المستخدم رقم {userId}",
   "supportConversation": "المحادثة رقم {id} • {status}",
-  "noMessagesYet": "لا توجد رسائل بعد"
+  "noMessagesYet": "لا توجد رسائل بعد",
+    "adminOrderApprove": "موافقة",
+  "adminOrderReject": "رفض",
+  "adminOrderUser": "مستخدم رقم {id}",
+  "@adminOrderUser": {
+    "placeholders": {
+      "id": { "type": "int" }
+    }
+  },
+  "adminOrdersEmpty": "لا توجد طلبات هنا",
+  "adminOrderFailed": "فشلت العملية، حاول مرة أخرى.",
+  "adminOrderApprovedMsg": "تمت الموافقة على الطلب",
+  "adminOrderRejectedMsg": "تم رفض الطلب"
 }

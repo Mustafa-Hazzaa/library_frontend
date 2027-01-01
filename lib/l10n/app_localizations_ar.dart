@@ -1167,4 +1167,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noMessagesYet => 'لا توجد رسائل بعد';
+
+  @override
+  String get adminOrderApprove => 'موافقة';
+
+  @override
+  String get adminOrderReject => 'رفض';
+
+  @override
+  String adminOrderUser(int id) {
+    return 'مستخدم رقم $id';
+  }
+
+  @override
+  String get adminOrdersEmpty => 'لا توجد طلبات هنا';
+
+  @override
+  String get adminOrderFailed => 'فشلت العملية، حاول مرة أخرى.';
+
+  @override
+  String get adminOrderApprovedMsg => 'تمت الموافقة على الطلب';
+
+  @override
+  String get adminOrderRejectedMsg => 'تم رفض الطلب';
 }

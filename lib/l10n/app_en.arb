@@ -493,5 +493,17 @@
       }
     }
   },
-  "noMessagesYet": "No messages yet"
+  "noMessagesYet": "No messages yet",
+    "adminOrderApprove": "Approve",
+  "adminOrderReject": "Reject",
+  "adminOrderUser": "User #{id}",
+  "@adminOrderUser": {
+    "placeholders": {
+      "id": { "type": "int" }
+    }
+  },
+  "adminOrdersEmpty": "No orders here",
+  "adminOrderFailed": "The action failed. Please try again.",
+  "adminOrderApprovedMsg": "Order approved",
+  "adminOrderRejectedMsg": "Order rejected"
 }

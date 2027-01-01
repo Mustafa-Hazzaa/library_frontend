@@ -1150,4 +1150,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noMessagesYet => 'No messages yet';
+
+  @override
+  String get adminOrderApprove => 'Approve';
+
+  @override
+  String get adminOrderReject => 'Reject';
+
+  @override
+  String adminOrderUser(int id) {
+    return 'User #$id';
+  }
+
+  @override
+  String get adminOrdersEmpty => 'No orders here';
+
+  @override
+  String get adminOrderFailed => 'The action failed. Please try again.';
+
+  @override
+  String get adminOrderApprovedMsg => 'Order approved';
+
+  @override
+  String get adminOrderRejectedMsg => 'Order rejected';
 }

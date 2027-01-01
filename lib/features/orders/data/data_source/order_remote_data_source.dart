@@ -15,6 +15,14 @@ Future<List<OrderModel>> getOrders() async {
       .toList();
 }
 
+Future<void> approveOrder(int id) async {
+  await _dio.post('/admin/orders/$id/approve');
+}
+
+Future<void> rejectOrder(int id) async {
+  await _dio.post('/admin/orders/$id/reject');
+}
+
 Future<List<OrderModel>> getPendingOrders() async {
   final result = await _dio.get('/orders/pending');
 

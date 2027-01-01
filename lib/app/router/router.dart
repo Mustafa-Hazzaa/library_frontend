@@ -1,4 +1,5 @@
 import 'package:library_frontend/app/router/home_entry.dart';
+import 'package:library_frontend/app/router/orders_entry.dart';
 import 'package:library_frontend/features/books/presentation/screens/books_screen.dart';
 import 'package:library_frontend/features/orders/presentation/screens/orders_screen.dart';
 import 'package:library_frontend/features/support/presentation/screens/support_screen.dart';
@@ -107,7 +108,7 @@ GoRouter createRouter({
             routes: [
               GoRoute(
                 path: '/orders',
-                builder: (context, state) => OrdersScreen(),
+                builder: (context, state) => const OrdersEntry(),
               ),
             ],
           ),
