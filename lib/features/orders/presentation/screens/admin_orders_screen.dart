@@ -70,7 +70,7 @@ class _AdminOrdersScreenState extends ConsumerState<AdminOrdersScreen> {
 
     final deliveryOptions = <(DeliveryFilter, String)>[
       (DeliveryFilter.all, l10n.all),
-      (DeliveryFilter.pending, l10n.adminDeliveryPending),
+     // (DeliveryFilter.pending, l10n.adminDeliveryPending),
       (DeliveryFilter.preparing, l10n.adminDeliveryPreparing),
       (DeliveryFilter.shipped, l10n.adminDeliveryShipped),
       (DeliveryFilter.delivered, l10n.adminDeliveryDelivered),

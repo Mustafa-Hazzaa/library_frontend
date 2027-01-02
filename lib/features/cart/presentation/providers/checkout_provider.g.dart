@@ -40,7 +40,7 @@ final class CheckoutProvider extends $NotifierProvider<Checkout, void> {
   }
 }
 
-String _$checkoutHash() => r'f9d94726d1ef175ceb88aaf75d7a5c7a599c00c7';
+String _$checkoutHash() => r'2ea70355dc95dfa873efdf9b8505f3be581901fc';
 
 abstract class _$Checkout extends $Notifier<void> {
   void build();

@@ -10,30 +10,39 @@ class AdminOrdersRepositoryImpl implements AdminOrdersRepository {
 
   final AdminOrdersRemoteDataSource _remoteDataSource;
 
-  @override
-  Future<List<AdminOrder>> getOrders(
-    AdminOrderTab tab, {
-    DeliveryFilter delivery = DeliveryFilter.all,
-  }) async {
-    final raw = await _remoteDataSource.getOrders(
-      status: switch (tab) {
-        AdminOrderTab.pending => 'pending',
-        AdminOrderTab.approved => 'approved',
-        AdminOrderTab.rejected => 'rejected',
-      },
-      deliveryStatus: delivery.apiValue,
-    );
+@override
+Future<List<AdminOrder>> getOrders(
+  AdminOrderTab tab, {
+  DeliveryFilter delivery = DeliveryFilter.all,
+}) async {
+  final statuses = switch (tab) {
+    AdminOrderTab.pending => ['pending'],
+    AdminOrderTab.approved => ['approved', 'active'],
+    AdminOrderTab.rejected => ['rejected'],
+  };
 
-    final orders = raw.map(AdminOrderMapper.fromJson).toList();
+  final results = await Future.wait(
+    statuses.map(
+      (status) => _remoteDataSource.getOrders(
+        status: status,
+        deliveryStatus: delivery.apiValue,
+      ),
+    ),
+  );
 
-    orders.sort((a, b) {
-      final da = a.orderedAt ?? DateTime.fromMillisecondsSinceEpoch(0);
-      final db = b.orderedAt ?? DateTime.fromMillisecondsSinceEpoch(0);
-      return db.compareTo(da);
-    });
+  final orders = results
+      .expand((list) => list)
+      .map(AdminOrderMapper.fromJson)
+      .toList();
 
-    return orders;
-  }
+  orders.sort((a, b) {
+    final da = a.orderedAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+    final db = b.orderedAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+    return db.compareTo(da);
+  });
+
+  return orders;
+}
 
 
   @override

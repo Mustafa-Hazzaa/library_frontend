@@ -36,18 +36,19 @@ Future<List<OrderModel>> getPendingOrders() async {
     return result.data['message'];
   }
 
-Future<OrderModel> createOrder(
-  List<CreateOrderItemModel> orderItems,
-) async {
-  final result = await _dio.post(
+Future<void> createOrder(
+  List<CreateOrderItemModel> orderItems, {
+  required String address,
+  required String paymentMethod,
+}) async {
+  await _dio.post(
     '/orders',
     data: {
+      'address': address,
+      'payment_method': paymentMethod,
       'order_items': orderItems.map((item) => item.toJson()).toList(),
     },
   );
-
-  return OrderModel.fromJson(result.data);
 }
-
 
 }

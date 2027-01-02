@@ -8,5 +8,9 @@ abstract class OrdersRepository {
 
   Future<String> cancelOrder(int id);
 
-  Future<Order> createOrder(List<CreateOrderItem> orderItems);
+ Future<void> createOrder(
+  List<CreateOrderItem> orderItems, {
+  required String address,
+  required String paymentMethod,
+});
 }

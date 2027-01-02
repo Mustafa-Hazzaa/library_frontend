@@ -47,37 +47,46 @@ class FakeOrdersRepository implements OrdersRepository {
     return 'Order cancelled';
   }
 
-  @override
-  Future<Order> createOrder(List<CreateOrderItem> orderItems) async {
-    await _wait();
-    final now = DateTime.now();
-    String date(DateTime d) => d.toIso8601String().substring(0, 10);
+@override
+Future<void> createOrder(
+  List<CreateOrderItem> orderItems, {
+  required String address,
+  required String paymentMethod,
+}) async {
+  await _wait();
 
-    final items = [
-      for (final item in orderItems)
-        OrderItem(
-          id: item.bookId,
-          borrowingDays: item.borrowingDays,
-          subtotal: _findBook(item.bookId).price * item.borrowingDays,
-          dailyRate: _findBook(item.bookId).price,
-          status: 'pending',
-          dueAt: date(now.add(Duration(days: item.borrowingDays))),
-          book: _findBook(item.bookId),
-        ),
-    ];
-    final order = Order(
-      id: now.millisecondsSinceEpoch,
-      userId: 1,
-      status: 'pending',
-      totalAmount: items.fold<double>(0, (sum, item) => sum + item.subtotal),
-      orderedAt: date(now),
-      items: items,
-      address: 'Damascus, Syria',
-      isPaid: false,
-      paymentMethod: 'unpaid',
-      deliveryStatus: 'pending',
-    );
-    _orders.insert(0, order);
-    return order;
-  }
+  final now = DateTime.now();
+  String date(DateTime d) => d.toIso8601String().substring(0, 10);
+
+  final items = [
+    for (final item in orderItems)
+      OrderItem(
+        id: item.bookId,
+        borrowingDays: item.borrowingDays,
+        subtotal: _findBook(item.bookId).price * item.borrowingDays,
+        dailyRate: _findBook(item.bookId).price,
+        status: 'pending',
+        dueAt: date(now.add(Duration(days: item.borrowingDays))),
+        book: _findBook(item.bookId),
+      ),
+  ];
+
+  final order = Order(
+    id: now.millisecondsSinceEpoch,
+    userId: 1,
+    status: 'pending',
+    totalAmount: items.fold<double>(
+      0,
+      (sum, item) => sum + item.subtotal,
+    ),
+    orderedAt: date(now),
+    items: items,
+    address: address,
+    isPaid: false,
+    paymentMethod: paymentMethod,
+    deliveryStatus: 'pending',
+  );
+
+  _orders.insert(0, order);
+}
 }

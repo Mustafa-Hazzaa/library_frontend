@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:library_frontend/features/books/domain/entities/book.dart';
 
 import '../../../books/data/models/book_model.dart';
 import '../../domain/entities/order_item.dart';
@@ -25,22 +26,22 @@ double toDouble(Object value) => double.parse(value.toString());
       String? borrowedAt,
       @JsonKey(name : "due_at")
       String? dueAt,
-      @JsonKey(name: "book")
-      required BookModel bookModel,
+    @JsonKey(name: "book")
+     required BookModel bookModel,
     }) = _OrderItemModel;
 
     factory OrderItemModel.fromJson(Map<String, dynamic> json) =>
         _$OrderItemModelFromJson(json);
 
-    OrderItem toEntity() {
-      return OrderItem(
-        id: id,
-        borrowingDays: borrowingDays,
-        subtotal: subtotal,
-        dailyRate: dailyRate,
-        status: status,
-        dueAt: dueAt ?? "",
-        book: bookModel.toEntity(),
-      );
-  }
+  OrderItem toEntity() {
+  return OrderItem(
+    id: id,
+    borrowingDays: borrowingDays,
+    subtotal: subtotal,
+    dailyRate: dailyRate,
+    status: status,
+    dueAt: dueAt ?? "",
+    book: bookModel.toEntity(),
+  );
+}
   }

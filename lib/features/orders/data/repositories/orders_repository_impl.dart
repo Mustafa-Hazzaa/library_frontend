@@ -40,10 +40,20 @@ class OrdersRepositoryImpl implements OrdersRepository {
   Future<String> cancelOrder(int id) =>
       _guard(() => _remoteDataSource.cancelOrder(id));
 
-  @override
-  Future<Order> createOrder(List<CreateOrderItem> orderItems) => _guard(() async {
-    final models = orderItems.map(CreateOrderItemModel.fromEntity).toList();
-    final result = await _remoteDataSource.createOrder(models);
-    return result.toEntity();
-  });
+@override
+Future<void> createOrder(
+  List<CreateOrderItem> orderItems, {
+  required String address,
+  required String paymentMethod,
+}) =>
+    _guard(() async {
+      final models =
+          orderItems.map(CreateOrderItemModel.fromEntity).toList();
+
+      await _remoteDataSource.createOrder(
+        models,
+        address: address,
+        paymentMethod: paymentMethod,
+      );
+    });
 }
