@@ -2275,6 +2275,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delivered'**
   String get adminDeliveryDelivered;
+
+  /// No description provided for @borrowReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return book'**
+  String get borrowReturn;
+
+  /// No description provided for @borrowReturnConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark \"{title}\" as returned now?'**
+  String borrowReturnConfirm(String title);
+
+  /// No description provided for @borrowReturnedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Return request submitted'**
+  String get borrowReturnedMsg;
+
+  /// No description provided for @walletTopUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Top up wallet'**
+  String get walletTopUpTitle;
+
+  /// No description provided for @walletTopUpEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Top up a user\'s wallet'**
+  String get walletTopUpEntry;
+
+  /// No description provided for @walletPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get walletPhone;
+
+  /// No description provided for @walletPhoneConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm phone number'**
+  String get walletPhoneConfirm;
+
+  /// No description provided for @walletAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get walletAmount;
+
+  /// No description provided for @walletContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get walletContinue;
+
+  /// No description provided for @walletPhonesMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone numbers do not match'**
+  String get walletPhonesMismatch;
+
+  /// No description provided for @walletInvalidPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid phone number'**
+  String get walletInvalidPhone;
+
+  /// No description provided for @walletInvalidAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount'**
+  String get walletInvalidAmount;
+
+  /// No description provided for @walletUserNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No user found with this phone number'**
+  String get walletUserNotFound;
+
+  /// No description provided for @walletConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Top up the wallet of {name} ({phone}) with {amount}?'**
+  String walletConfirmMessage(String name, String phone, String amount);
+
+  /// No description provided for @walletConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get walletConfirm;
+
+  /// No description provided for @walletTopUpDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet topped up'**
+  String get walletTopUpDone;
+
+  /// Due date label for a borrowed book or bill
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String billDue(String date);
+
+  /// No description provided for @dashboardClosestDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Closest due'**
+  String get dashboardClosestDue;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

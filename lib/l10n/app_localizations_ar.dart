@@ -1214,4 +1214,64 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminDeliveryDelivered => 'تم التسليم';
+
+  @override
+  String get borrowReturn => 'إرجاع الكتاب';
+
+  @override
+  String borrowReturnConfirm(String title) {
+    return 'هل تريد إرجاع «$title» الآن؟';
+  }
+
+  @override
+  String get borrowReturnedMsg => 'تم إرسال طلب الإرجاع';
+
+  @override
+  String get walletTopUpTitle => 'تعبئة المحفظة';
+
+  @override
+  String get walletTopUpEntry => 'تعبئة محفظة مستخدم';
+
+  @override
+  String get walletPhone => 'رقم الهاتف';
+
+  @override
+  String get walletPhoneConfirm => 'أعد كتابة رقم الهاتف';
+
+  @override
+  String get walletAmount => 'المبلغ';
+
+  @override
+  String get walletContinue => 'متابعة';
+
+  @override
+  String get walletPhonesMismatch => 'رقم الهاتف غير متطابق';
+
+  @override
+  String get walletInvalidPhone => 'أدخل رقم هاتف صحيحاً';
+
+  @override
+  String get walletInvalidAmount => 'أدخل مبلغاً صحيحاً';
+
+  @override
+  String get walletUserNotFound => 'لا يوجد مستخدم بهذا الرقم';
+
+  @override
+  String walletConfirmMessage(String name, String phone, String amount) {
+    return 'هل تريد تعبئة محفظة $name ($phone) بمبلغ $amount؟';
+  }
+
+  @override
+  String get walletConfirm => 'تأكيد';
+
+  @override
+  String get walletTopUpDone => 'تمت تعبئة المحفظة';
+
+  @override
+  String billDue(String date) {
+    return 'الاستحقاق $date';
+  }
+
+  @override
+  String get dashboardClosestDue => 'الأقرب استحقاقاً';
 }

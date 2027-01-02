@@ -51,12 +51,15 @@ class _AdminOrdersScreenState extends ConsumerState<AdminOrdersScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final tab = ref.watch(adminOrderTabProvider);
     final repository = ref.read(adminOrdersRepositoryProvider);
-    final ordersAsync = ref.watch(adminOrdersProvider(tab));
+        final tab = ref.watch(adminOrderTabProvider);
+    final delivery = tab == AdminOrderTab.approved
+        ? ref.watch(deliveryFilterProvider)
+        : DeliveryFilter.all;
+    final ordersAsync = ref.watch(adminOrdersProvider(tab, delivery));
 
     final pendingCount = ref
-        .watch(adminOrdersProvider(AdminOrderTab.pending))
+        .watch(adminOrdersProvider(AdminOrderTab.pending, DeliveryFilter.all))
         .asData
         ?.value
         .length;
@@ -65,9 +68,17 @@ class _AdminOrdersScreenState extends ConsumerState<AdminOrdersScreen> {
         ? l10n.billStatusPending
         : '${l10n.billStatusPending} ($pendingCount)';
 
+    final deliveryOptions = <(DeliveryFilter, String)>[
+      (DeliveryFilter.all, l10n.all),
+      (DeliveryFilter.pending, l10n.adminDeliveryPending),
+      (DeliveryFilter.preparing, l10n.adminDeliveryPreparing),
+      (DeliveryFilter.shipped, l10n.adminDeliveryShipped),
+      (DeliveryFilter.delivered, l10n.adminDeliveryDelivered),
+    ];
+
     Future<void> reload() async {
-      ref.invalidate(adminOrdersProvider(tab));
-      await ref.read(adminOrdersProvider(tab).future);
+      ref.invalidate(adminOrdersProvider(tab, delivery));
+      await ref.read(adminOrdersProvider(tab, delivery).future);
     }
 
     return Column(
@@ -98,6 +109,35 @@ class _AdminOrdersScreenState extends ConsumerState<AdminOrdersScreen> {
             ),
           ),
         ),
+
+                if (tab == AdminOrderTab.approved)
+          SizedBox(
+            height: 44,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              children: [
+                for (final (filter, label) in deliveryOptions)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(end: 8),
+                    child: ChoiceChip(
+                      label: Text(label),
+                      selected: delivery == filter,
+                      showCheckmark: false,
+                      selectedColor:
+                          Theme.of(context).colorScheme.secondaryContainer,
+                      side: BorderSide(
+                        color: Theme.of(context).colorScheme.outlineVariant,
+                      ),
+                      shape: const StadiumBorder(),
+                      onSelected: (_) => ref
+                          .read(deliveryFilterProvider.notifier)
+                          .set(filter),
+                    ),
+                  ),
+              ],
+            ),
+          ),
         Expanded(
           child: RefreshIndicator(
             onRefresh: reload,
@@ -115,7 +155,7 @@ class _AdminOrdersScreenState extends ConsumerState<AdminOrdersScreen> {
                   const SizedBox(height: 140),
                   Center(
                     child: FilledButton(
-                      onPressed: () => ref.invalidate(adminOrdersProvider(tab)),
+                      onPressed: () =>ref.invalidate(adminOrdersProvider(tab, delivery)),
                       child: Text(l10n.retry),
                     ),
                   ),

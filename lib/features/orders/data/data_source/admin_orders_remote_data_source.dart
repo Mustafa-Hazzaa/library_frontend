@@ -11,10 +11,18 @@ class AdminOrdersRemoteDataSource {
     return const [];
   }
 
-  Future<List<Map<String, dynamic>>> getOrders({required String status}) async {
+   Future<List<Map<String, dynamic>>> getOrders({
+    
+    required String status,
+    String? deliveryStatus,
+  }) async {
     final result = await _dio.get(
       '/admin/orders',
-      queryParameters: {'status': status, 'per_page': 40},
+      queryParameters: {
+        'status': status,
+        'per_page': 40,
+        if (deliveryStatus != null) 'delivery_status': deliveryStatus,
+      },
     );
 
     return _asList(result.data)

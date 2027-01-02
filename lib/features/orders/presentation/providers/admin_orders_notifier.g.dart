@@ -62,6 +62,59 @@ abstract class _$AdminOrderTabNotifier extends $Notifier<AdminOrderTab> {
   }
 }
 
+@ProviderFor(DeliveryFilterNotifier)
+final deliveryFilterProvider = DeliveryFilterNotifierProvider._();
+
+final class DeliveryFilterNotifierProvider
+    extends $NotifierProvider<DeliveryFilterNotifier, DeliveryFilter> {
+  DeliveryFilterNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'deliveryFilterProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$deliveryFilterNotifierHash();
+
+  @$internal
+  @override
+  DeliveryFilterNotifier create() => DeliveryFilterNotifier();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(DeliveryFilter value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<DeliveryFilter>(value),
+    );
+  }
+}
+
+String _$deliveryFilterNotifierHash() =>
+    r'9e4f1202285a3a2b0e215b9ecf0689618e4a372e';
+
+abstract class _$DeliveryFilterNotifier extends $Notifier<DeliveryFilter> {
+  DeliveryFilter build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<DeliveryFilter, DeliveryFilter>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<DeliveryFilter, DeliveryFilter>,
+              DeliveryFilter,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
 @ProviderFor(adminOrders)
 final adminOrdersProvider = AdminOrdersFamily._();
 
@@ -75,7 +128,7 @@ final class AdminOrdersProvider
     with $FutureModifier<List<AdminOrder>>, $FutureProvider<List<AdminOrder>> {
   AdminOrdersProvider._({
     required AdminOrdersFamily super.from,
-    required AdminOrderTab super.argument,
+    required (AdminOrderTab, DeliveryFilter) super.argument,
   }) : super(
          retry: null,
          name: r'adminOrdersProvider',
@@ -91,7 +144,7 @@ final class AdminOrdersProvider
   String toString() {
     return r'adminOrdersProvider'
         ''
-        '($argument)';
+        '$argument';
   }
 
   @$internal
@@ -102,8 +155,8 @@ final class AdminOrdersProvider
 
   @override
   FutureOr<List<AdminOrder>> create(Ref ref) {
-    final argument = this.argument as AdminOrderTab;
-    return adminOrders(ref, argument);
+    final argument = this.argument as (AdminOrderTab, DeliveryFilter);
+    return adminOrders(ref, argument.$1, argument.$2);
   }
 
   @override
@@ -117,10 +170,14 @@ final class AdminOrdersProvider
   }
 }
 
-String _$adminOrdersHash() => r'19994d94507aff9ccc27f3bf0d2291992ee00f0f';
+String _$adminOrdersHash() => r'3e90260ff3355c918fbc10a39d76919e36b7dc5e';
 
 final class AdminOrdersFamily extends $Family
-    with $FunctionalFamilyOverride<FutureOr<List<AdminOrder>>, AdminOrderTab> {
+    with
+        $FunctionalFamilyOverride<
+          FutureOr<List<AdminOrder>>,
+          (AdminOrderTab, DeliveryFilter)
+        > {
   AdminOrdersFamily._()
     : super(
         retry: null,
@@ -130,8 +187,8 @@ final class AdminOrdersFamily extends $Family
         isAutoDispose: true,
       );
 
-  AdminOrdersProvider call(AdminOrderTab tab) =>
-      AdminOrdersProvider._(argument: tab, from: this);
+  AdminOrdersProvider call(AdminOrderTab tab, DeliveryFilter delivery) =>
+      AdminOrdersProvider._(argument: (tab, delivery), from: this);
 
   @override
   String toString() => r'adminOrdersProvider';

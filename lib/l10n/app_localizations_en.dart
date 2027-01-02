@@ -1197,4 +1197,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminDeliveryDelivered => 'Delivered';
+
+  @override
+  String get borrowReturn => 'Return book';
+
+  @override
+  String borrowReturnConfirm(String title) {
+    return 'Mark \"$title\" as returned now?';
+  }
+
+  @override
+  String get borrowReturnedMsg => 'Return request submitted';
+
+  @override
+  String get walletTopUpTitle => 'Top up wallet';
+
+  @override
+  String get walletTopUpEntry => 'Top up a user\'s wallet';
+
+  @override
+  String get walletPhone => 'Phone number';
+
+  @override
+  String get walletPhoneConfirm => 'Confirm phone number';
+
+  @override
+  String get walletAmount => 'Amount';
+
+  @override
+  String get walletContinue => 'Continue';
+
+  @override
+  String get walletPhonesMismatch => 'Phone numbers do not match';
+
+  @override
+  String get walletInvalidPhone => 'Enter a valid phone number';
+
+  @override
+  String get walletInvalidAmount => 'Enter a valid amount';
+
+  @override
+  String get walletUserNotFound => 'No user found with this phone number';
+
+  @override
+  String walletConfirmMessage(String name, String phone, String amount) {
+    return 'Top up the wallet of $name ($phone) with $amount?';
+  }
+
+  @override
+  String get walletConfirm => 'Confirm';
+
+  @override
+  String get walletTopUpDone => 'Wallet topped up';
+
+  @override
+  String billDue(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get dashboardClosestDue => 'Closest due';
 }

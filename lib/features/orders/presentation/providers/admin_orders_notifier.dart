@@ -14,6 +14,20 @@ class AdminOrderTabNotifier extends _$AdminOrderTabNotifier {
 }
 
 @riverpod
-Future<List<AdminOrder>> adminOrders(Ref ref, AdminOrderTab tab) {
-  return ref.watch(adminOrdersRepositoryProvider).getOrders(tab);
+class DeliveryFilterNotifier extends _$DeliveryFilterNotifier {
+  @override
+  DeliveryFilter build() => DeliveryFilter.all;
+
+  void set(DeliveryFilter filter) => state = filter;
+}
+
+@riverpod
+Future<List<AdminOrder>> adminOrders(
+  Ref ref,
+  AdminOrderTab tab,
+  DeliveryFilter delivery,
+) {
+  return ref
+      .watch(adminOrdersRepositoryProvider)
+      .getOrders(tab, delivery: delivery);
 }

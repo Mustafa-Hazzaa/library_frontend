@@ -1,5 +1,14 @@
 enum AdminOrderTab { pending, approved, rejected }
 
+enum DeliveryFilter {
+  all,
+  pending,
+  preparing,
+  shipped,
+  delivered;
+  String? get apiValue => this == DeliveryFilter.all ? null : name;
+}
+
 class AdminOrderItem {
   const AdminOrderItem({
     required this.id,

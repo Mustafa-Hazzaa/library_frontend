@@ -513,5 +513,42 @@
   "adminDeliveryPending": "Waiting to be prepared",
   "adminDeliveryPreparing": "Preparing",
   "adminDeliveryShipped": "Shipped",
-  "adminDeliveryDelivered": "Delivered"
+  "adminDeliveryDelivered": "Delivered",
+    "borrowReturn": "Return book",
+  "borrowReturnConfirm": "Mark \"{title}\" as returned now?",
+  "@borrowReturnConfirm": {
+    "placeholders": { "title": { "type": "String" } }
+  },
+  "borrowReturnedMsg": "Return request submitted",
+  "walletTopUpTitle": "Top up wallet",
+  "walletTopUpEntry": "Top up a user's wallet",
+  "walletPhone": "Phone number",
+  "walletPhoneConfirm": "Confirm phone number",
+  "walletAmount": "Amount",
+  "walletContinue": "Continue",
+  "walletPhonesMismatch": "Phone numbers do not match",
+  "walletInvalidPhone": "Enter a valid phone number",
+  "walletInvalidAmount": "Enter a valid amount",
+  "walletUserNotFound": "No user found with this phone number",
+  "walletConfirmMessage": "Top up the wallet of {name} ({phone}) with {amount}?",
+  "@walletConfirmMessage": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "phone": { "type": "String" },
+      "amount": { "type": "String" }
+    }
+  },
+  "walletConfirm": "Confirm",
+  "walletTopUpDone": "Wallet topped up",
+ 
+  "billDue": "Due {date}",
+  "@billDue": {
+    "description": "Due date label for a borrowed book or bill",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+    "dashboardClosestDue": "Closest due"
 }

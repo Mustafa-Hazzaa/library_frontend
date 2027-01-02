@@ -1,5 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:library_frontend/features/admin_wallet/presentation/screens/wallet_topup_screen.dart';
+import 'package:library_frontend/features/dashboard/domain/entities/borrowing_filter.dart';
+import 'package:library_frontend/features/dashboard/presentation/widgets/borrowing_sheet.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/widgets/l10n.dart';
@@ -28,8 +31,16 @@ class DashboardScreen extends ConsumerWidget {
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
           const SliverPadding(
-            padding: EdgeInsets.fromLTRB(16, 12, 16, 0),
-            sliver: SliverToBoxAdapter(child: _RangeCard()),
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            sliver: SliverToBoxAdapter(
+              child: Column(
+                children: const [
+                  _RangeCard(),
+                  SizedBox(height: 12),
+                  _TopUpTile(),
+                ],
+              ),
+            ),
           ),
           ...recordsAsync.when(
             loading: () => const [
@@ -49,7 +60,7 @@ class DashboardScreen extends ConsumerWidget {
                 ),
               ),
             ],
-            data: (records) => _dataSlivers(context, records),
+          data: (records) => _dataSlivers(context, ref, records),
           ),
         ],
       ),
@@ -63,10 +74,15 @@ class DashboardScreen extends ConsumerWidget {
     );
   }
 
-  List<Widget> _dataSlivers(BuildContext context, List<BorrowRecord> records) {
+   List<Widget> _dataSlivers(
+    BuildContext context,
+    WidgetRef ref,
+    List<BorrowRecord> records,
+  ) {
     final theme = Theme.of(context);
     final l10n = context.l10n;
     final summary = DashboardSummary.fromRecords(records);
+    final listAsync = ref.watch(listBorrowingsProvider);
 
     return [
       SliverPadding(
@@ -84,25 +100,60 @@ class DashboardScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 8),
+              const _BorrowingFilterChips(),
+              const SizedBox(height: 8),
             ],
           ),
         ),
       ),
-      if (records.isEmpty)
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(32, 32, 32, embedded ? 140 : 32),
-            child: Center(child: Text(l10n.dashboardNoRecords)),
+      ...listAsync.when<List<Widget>>(
+        loading: () => const [
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.all(32),
+              child: Center(child: CircularProgressIndicator()),
+            ),
           ),
-        )
-      else
-        SliverPadding(
-          padding: EdgeInsets.fromLTRB(16, 0, 16, embedded ? 110 : 24),
-          sliver: SliverList.builder(
-            itemCount: records.length,
-            itemBuilder: (_, i) => _RecordTile(record: records[i]),
+        ],
+        error: (_, _) => [
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.all(32),
+              child: Center(
+                child: FilledButton(
+                  onPressed: () => ref.invalidate(listBorrowingsProvider),
+                  child: Text(l10n.retry),
+                ),
+              ),
+            ),
           ),
-        ),
+        ],
+        data: (list) {
+          if (list.isEmpty) {
+            return [
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(32, 32, 32, embedded ? 140 : 32),
+                  child: Center(child: Text(l10n.dashboardNoRecords)),
+                ),
+              ),
+            ];
+          }
+
+          return [
+            SliverPadding(
+              padding: EdgeInsets.fromLTRB(16, 0, 16, embedded ? 110 : 24),
+              sliver: SliverList.builder(
+                itemCount: list.length,
+                itemBuilder: (_, i) => _RecordTile(
+                  record: list[i],
+                  onTap: () => showBorrowingSheet(context, list[i]),
+                ),
+              ),
+            ),
+          ];
+        },
+      ),
     ];
   }
 }
@@ -373,9 +424,10 @@ class _SummaryCards extends StatelessWidget {
 }
 
 class _RecordTile extends StatelessWidget {
-  const _RecordTile({required this.record});
+  const _RecordTile({required this.record, required this.onTap});
 
   final BorrowRecord record;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -400,65 +452,142 @@ class _RecordTile extends StatelessWidget {
       _ => (record.status, scheme.onSurfaceVariant),
     };
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Material(
         color: scheme.surface,
         borderRadius: BorderRadius.circular(18),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(
               children: [
-                Text(
-                  record.bookTitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w600,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        record.bookTitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        parts.join(' · '),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  parts.join(' · '),
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: scheme.onSurfaceVariant,
-                  ),
+                const SizedBox(width: 10),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      '\$${record.subtotal.toStringAsFixed(2)}',
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        border: Border.all(color: statusColor, width: 1.5),
+                      ),
+                      child: Text(
+                        statusLabel,
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: statusColor,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
           ),
-          const SizedBox(width: 10),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
+        ),
+      ),
+    );
+  }
+}
+
+class _TopUpTile extends StatelessWidget {
+  const _TopUpTile();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+
+    return Material(
+      color: scheme.surface,
+      borderRadius: BorderRadius.circular(24),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => Navigator.of(context, rootNavigator: true).push(
+          MaterialPageRoute<void>(builder: (_) => const WalletTopUpScreen()),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Row(
             children: [
-              Text(
-                '\$${record.subtotal.toStringAsFixed(2)}',
-                style: theme.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
+              CircleAvatar(
+                backgroundColor: scheme.secondary,
+                foregroundColor: scheme.onSecondary,
+                child: const Icon(Icons.account_balance_wallet_outlined),
               ),
-              const SizedBox(height: 4),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(
-                  border: Border.all(color: statusColor, width: 1.5),
-                ),
-                child: Text(
-                  statusLabel,
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: statusColor,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
+              const SizedBox(width: 12),
+              Expanded(child: Text(context.l10n.walletTopUpEntry)),
+              const Icon(Icons.chevron_right),
             ],
           ),
-        ],
+        ),
       ),
+    );
+  }
+}
+class _BorrowingFilterChips extends ConsumerWidget {
+  const _BorrowingFilterChips();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final selected = ref.watch(borrowingFilterProvider);
+
+    final options = <(BorrowingFilter, String)>[
+      (BorrowingFilter.all, l10n.all),
+      (BorrowingFilter.overdue, l10n.itemOverdue),
+      (BorrowingFilter.closestDue, l10n.dashboardClosestDue),
+    ];
+
+    return Wrap(
+      spacing: 8,
+      children: [
+        for (final (filter, label) in options)
+          ChoiceChip(
+            label: Text(label),
+            selected: selected == filter,
+            showCheckmark: false,
+            selectedColor: scheme.secondaryContainer,
+            side: BorderSide(color: scheme.outlineVariant),
+            shape: const StadiumBorder(),
+            onSelected: (_) =>
+                ref.read(borrowingFilterProvider.notifier).set(filter),
+          ),
+      ],
     );
   }
 }

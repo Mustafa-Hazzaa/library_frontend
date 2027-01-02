@@ -471,5 +471,33 @@
   "adminDeliveryPending": "بانتظار التجهيز",
   "adminDeliveryPreparing": "قيد التجهيز",
   "adminDeliveryShipped": "تم الشحن",
-  "adminDeliveryDelivered": "تم التسليم"
+  "adminDeliveryDelivered": "تم التسليم",
+    "borrowReturn": "إرجاع الكتاب",
+  "borrowReturnConfirm": "هل تريد إرجاع «{title}» الآن؟",
+  "@borrowReturnConfirm": {
+    "placeholders": { "title": { "type": "String" } }
+  },
+  "borrowReturnedMsg": "تم إرسال طلب الإرجاع",
+  "walletTopUpTitle": "تعبئة المحفظة",
+  "walletTopUpEntry": "تعبئة محفظة مستخدم",
+  "walletPhone": "رقم الهاتف",
+  "walletPhoneConfirm": "أعد كتابة رقم الهاتف",
+  "walletAmount": "المبلغ",
+  "walletContinue": "متابعة",
+  "walletPhonesMismatch": "رقم الهاتف غير متطابق",
+  "walletInvalidPhone": "أدخل رقم هاتف صحيحاً",
+  "walletInvalidAmount": "أدخل مبلغاً صحيحاً",
+  "walletUserNotFound": "لا يوجد مستخدم بهذا الرقم",
+  "walletConfirmMessage": "هل تريد تعبئة محفظة {name} ({phone}) بمبلغ {amount}؟",
+  "@walletConfirmMessage": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "phone": { "type": "String" },
+      "amount": { "type": "String" }
+    }
+  },
+  "walletConfirm": "تأكيد",
+  "walletTopUpDone": "تمت تعبئة المحفظة",
+  "billDue": "الاستحقاق {date}",
+    "dashboardClosestDue": "الأقرب استحقاقاً"
 }

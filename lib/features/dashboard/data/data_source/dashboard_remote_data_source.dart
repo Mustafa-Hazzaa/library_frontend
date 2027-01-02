@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:library_frontend/features/dashboard/domain/entities/borrowing_filter.dart';
 
 import '../../domain/entities/dashboard_range.dart';
 import '../models/borrow_record_model.dart';
@@ -17,19 +18,24 @@ class DashboardRemoteDataSource {
     required DashboardRange range,
     int page = 1,
     int perPage = 100,
+    BorrowingFilter filter = BorrowingFilter.all,
   }) async {
     final result = await _dio.get(
       '/admin/borrowings',
       queryParameters: {
         'page': page,
-        'per_page': perPage,
-        'from': _day(range.from), 
+        'from': _day(range.from),
         if (range.to != null) 'to': _day(range.to!),
+        if (filter.apiValue != null) 'filter': filter.apiValue,
       },
     );
 
     return BorrowingsPageModel.fromJson(
       Map<String, dynamic>.from(result.data as Map),
     );
+  }
+
+    Future<void> returnBorrowing(int orderItemId) async {
+    await _dio.patch('/admin/borrowings/$orderItemId/return');
   }
 }
